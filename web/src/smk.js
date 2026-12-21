@@ -40,3 +40,49 @@ function drawPadCol() {
 }
 let pcDone = false;
 setInterval(async () => { if (info && !pcDone) { pcDone = true; try { if (localStorage.getItem('smk.padcol')) await pcSend(); } catch (e) {} } else if (!info) pcDone = false; }, 1500);
+/* KNOBS AND FADERS (LIVE page, beside the mix): which bank each is in and what each does there, with its value. Needs the firmware that sends the controls
+ * block after the pads (ED_LIVE, 16 bytes more); with an older one it shows what each does, without the state. */
+words({ kfTitle: 'Knobs and faders', kfHelp: 'K1-K8 are the eight knobs, F1-F4 the four faders. The lit bank is the one the keyboard is in now (KNOB BANK and FADER BANK); click another bank to read what it does. Bank B knobs show the value the editor was told (3 a click, back to 64 at RESET); the faders show their position. Needs the latest firmware to follow the keyboard.', kfKnobs: 'KNOBS', kfFaders: 'FADERS', kfOld: 'Update the firmware to follow the keyboard live.', kfTrk: 'TRACK', kfDrums: 'DRUMS' },
+  { kfTitle: 'Knobs et faders', kfHelp: 'K1-K8 sont les huit knobs, F1-F4 les quatre faders. Le banc allumé est celui du clavier en ce moment (KNOB BANK et FADER BANK) ; clique un autre banc pour lire ce qu\'il fait. Les knobs du banc B montrent la valeur connue de l\'éditeur (3 par cran, 64 au RESET) ; les faders, leur position. Il faut le dernier firmware pour suivre le clavier.', kfKnobs: 'KNOBS', kfFaders: 'FADERS', kfOld: 'Mets à jour le firmware pour suivre le clavier en direct.', kfTrk: 'PISTE', kfDrums: 'BATTERIE' },
+  { kfTitle: 'Knobs y faders', kfHelp: 'K1-K8 son los ocho knobs, F1-F4 los cuatro faders. El banco encendido es el del teclado ahora (KNOB BANK y FADER BANK); pulsa otro banco para leer lo que hace. Los knobs del banco B muestran el valor que conoce el editor (3 por clic, 64 tras RESET); los faders, su posición. Hace falta el último firmware para seguir el teclado.', kfKnobs: 'KNOBS', kfFaders: 'FADERS', kfOld: 'Actualiza el firmware para seguir el teclado en directo.', kfTrk: 'PISTA', kfDrums: 'BATERÍA' });
+Object.assign(T.pt, { kfTitle: 'Knobs e faders', kfHelp: 'K1-K8 são os oito knobs, F1-F4 os quatro faders. O banco aceso é o do teclado agora (KNOB BANK e FADER BANK); clique em outro banco para ler o que ele faz. Os knobs do banco B mostram o valor que o editor conhece (3 por clique, 64 após o RESET); os faders, a posição. É preciso o firmware mais recente para acompanhar o teclado.', kfOld: 'Atualize o firmware para acompanhar o teclado ao vivo.', kfTrk: 'FAIXA', kfDrums: 'BATERIA' });
+Object.assign(T.de, { kfTitle: 'Knobs und Fader', kfHelp: 'K1-K8 sind die acht Knobs, F1-F4 die vier Fader. Die leuchtende Bank ist die aktuelle des Keyboards (KNOB BANK und FADER BANK); klicke eine andere Bank, um zu lesen, was sie tut. Die Knobs der Bank B zeigen den dem Editor bekannten Wert (3 pro Raste, 64 nach RESET); die Fader ihre Position. Für die Live-Anzeige braucht es die neueste Firmware.', kfOld: 'Firmware aktualisieren, um das Keyboard live zu verfolgen.', kfTrk: 'SPUR', kfDrums: 'DRUMS' });
+Object.assign(T.it, { kfTitle: 'Knob e fader', kfHelp: 'K1-K8 sono gli otto knob, F1-F4 i quattro fader. Il banco acceso è quello della tastiera ora (KNOB BANK e FADER BANK); clicca un altro banco per leggere cosa fa. I knob del banco B mostrano il valore noto all\'editor (3 a scatto, 64 dopo RESET); i fader, la loro posizione. Serve l\'ultimo firmware per seguire la tastiera.', kfOld: 'Aggiorna il firmware per seguire la tastiera in diretta.', kfTrk: 'TRACCIA', kfDrums: 'BATTERIA' });
+Object.assign(T.ru, { kfTitle: 'Ручки и фейдеры', kfHelp: 'K1-K8 — восемь ручек, F1-F4 — четыре фейдера. Подсвеченный банк — тот, в котором сейчас клавиатура (KNOB BANK и FADER BANK); нажмите другой банк, чтобы прочитать, что он делает. Ручки банка B показывают значение, известное редактору (3 за щелчок, 64 после RESET); фейдеры — своё положение. Для слежения нужна последняя прошивка.', kfOld: 'Обновите прошивку, чтобы следить за клавиатурой вживую.', kfTrk: 'ДОРОЖКА', kfDrums: 'БАРАБАНЫ' });
+Object.assign(T.zh, { kfTitle: '旋钮和推子', kfHelp: 'K1-K8 是八个旋钮，F1-F4 是四个推子。亮着的组是键盘现在所在的组（KNOB BANK 和 FADER BANK）；点另一组可查看它的作用。B 组旋钮显示编辑器所知的值（每格 3，RESET 后为 64）；推子显示它们的位置。需要最新固件才能跟随键盘。', kfOld: '更新固件后才能实时跟随键盘。', kfTrk: '音轨', kfDrums: '鼓' });
+Object.assign(T.ja, { kfTitle: 'ノブとフェーダー', kfHelp: 'K1-K8 は 8 つのノブ、F1-F4 は 4 本のフェーダーです。点灯しているバンクが、いまキーボードのいるバンクです（KNOB BANK と FADER BANK）。ほかのバンクをクリックすると、その働きが読めます。バンク B のノブはエディターが知っている値（1 クリック 3、RESET で 64）、フェーダーは位置を示します。キーボードに追従するには最新のファームウェアが必要です。', kfOld: 'キーボードにライブで追従するにはファームウェアを更新してください。', kfTrk: 'トラック', kfDrums: 'ドラム' });
+const KF_A = [['VOLUME', 'K1'], ['TEMPO · PAGES', 'K2'], ['TRACK', 'K3'], ['SOUND', 'K4'], ['DIAL 1', 'K5'], ['DIAL 2', 'K6'], ['DIAL 3', 'K7'], ['DIAL 4', 'K8']];
+const KF_B = ['CUTOFF', 'RESONANCE', 'ATTACK', 'RELEASE', 'REVERB', 'DELAY', 'GLIDE', 'LEVEL'];
+const KF_F = ['LEVEL', 'FILTER', 'REVERB', 'DELAY', 'ENV A D S R'], KF_E = ['ATTACK', 'DECAY', 'SUSTAIN', 'RELEASE'];
+function smkLiveCard(mixCard) {
+  mixCard.classList.remove('wide'); mixCard.style.minWidth = '0';
+  const row = el('div', 'kfrow'), c = card(el('div'), L('kfTitle'), '', L('kfHelp'));
+  c.classList.add('kfcard'); row.append(mixCard, c);
+  const kt = el('div', 'kfhead'), kg = el('div', 'kfknobs'), ft = el('div', 'kfhead'), fg = el('div', 'kffad'), note = el('div', 'dim');
+  c.append(kt, kg, ft, fg, note);
+  let viewK = null, viewF = null, last = null;     /* a bank clicked to be read (the keyboard's own bank when null) */
+  const tiles = (g, n) => { g.innerHTML = ''; return Array.from({ length: n }, () => { const t = el('div', 'kft'); t.append(el('b'), el('span'), el('i')); t.lastChild.append(el('u')); g.appendChild(t); return t; }); };
+  const kT = tiles(kg, 8), fT = tiles(fg, 4);
+  const set = (t, id, fn, val, pct, on) => { t.children[0].textContent = id + (val ? ' · ' + val : ''); t.children[1].textContent = fn; t.children[2].firstChild.style.width = (pct < 0 ? 0 : pct) + '%'; t.title = val; t.classList.toggle('on', !!on); t.dataset.v = val; };
+  const head = (box, labels, active, cur, pick) => { box.innerHTML = ''; labels.forEach((n, i) => { const b = el('button', 'kfb' + (i === cur ? ' sel' : '') + (i === active ? ' act' : ''), n); b.onclick = () => pick(i); box.appendChild(b); }); };
+  const draw = st => {
+    last = st; const x = st && st.sx;
+    const kb = viewK !== null ? viewK : x ? x.kbank : 0, fb = viewF !== null ? viewF : x ? x.fbank : 0;
+    head(kt, ['A', 'B'].map(n => L('kfKnobs') + ' ' + n), x ? x.kbank : -1, kb, i => { viewK = i === (x ? x.kbank : 0) ? null : i; draw(last); });
+    head(ft, ['A', 'B', 'C', 'D', 'E'].map(n => L('kfFaders') + ' ' + n), x ? x.fbank : -1, fb, i => { viewF = i === (x ? x.fbank : 0) ? null : i; draw(last); });
+    for (let i = 0; i < 8; i++) {
+      const live = x && kb === x.kbank;
+      if (kb === 0) { const v = !st ? '' : i === 1 ? Math.round(st.bpm) + ' BPM' : i === 2 ? L('kfTrk') + ' ' + (st.trk + 1) : i === 0 && st.master !== 255 ? '' + st.master : '';
+        set(kT[i], KF_A[i][1], KF_A[i][0], v, i === 0 && st && st.master !== 255 ? st.master / 126 * 100 : 0, live); }
+      else set(kT[i], 'K' + (i + 1), KF_B[i], x ? '' + x.kv[i] : '', x ? x.kv[i] / 127 * 100 : 0, live);
+    }
+    for (let i = 0; i < 4; i++) {
+      const v = x ? x.fad[i] : 255, live = x && fb === x.fbank;
+      const fn = fb < 4 ? KF_F[fb] + ' · ' + (i < 3 ? 'T' + (i + 1) : L('kfDrums')) : KF_E[i];
+      set(fT[i], 'F' + (i + 1), fn, v === 255 || !x ? '' : '' + v, v === 255 || !x ? 0 : v / 127 * 100, live);
+    }
+    note.textContent = st && !x ? L('kfOld') : '';
+  };
+  draw(null); liveHooks.push(st => { if (st) draw(st); });
+  return row;
+}

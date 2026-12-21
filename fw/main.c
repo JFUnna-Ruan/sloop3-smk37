@@ -3420,7 +3420,18 @@ COLD static void ed_request(void)
             for (int i = 0; i < 16; i++) q[i] = dt < 0 ? 0x84 : (uint8_t)((S.trk[dt].patch.dtune[i] + 8) << 4 | (GB_DDEC(S.trk[dt].patch.ddec[i]) + 4));
         }
         r[0] = (uint8_t)op;
+#ifdef BOARD_SMK37
+        {   /* the SMK-37's controls, after the pads (the editor's LIVE page shows them): knob bank, fader bank, pads' mode, the eight knobs' bank-B values,
+             * the four faders (255: not read yet), 1 = this block is here */
+            uint8_t *x = q + 16; x[0] = sx_kbank; x[1] = sx_bank; x[2] = sx_padkeys;
+            for (int i = 0; i < 8; i++) x[3 + i] = sx_kv[i];
+            for (int i = 0; i < 4; i++) x[11 + i] = sx_fad[i] < 0 ? 255 : (uint8_t)sx_fad[i];
+            x[15] = 1;
+        }
+        ed_send(cmd, 1 + 45 + 22 * NTRK + 16 + 16); return;
+#else
         ed_send(cmd, 1 + 45 + 22 * NTRK + 16); return;
+#endif
     }
     default: ed_err(ED_ERR_BAD); return;
     }
