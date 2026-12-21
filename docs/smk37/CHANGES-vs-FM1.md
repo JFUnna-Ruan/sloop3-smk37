@@ -56,3 +56,6 @@ Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro a
 - Pad colours are not kept on the unit across power-off (the editor resends them).
 - Measuring the volume of the SAMPLE and FM6 engines on hardware.
 - Bank B of the knobs stays active inside submenus (the knobs then do not navigate them).
+
+## Controls on the editor's LIVE page (SMK-37)
+The ED_LIVE answer carries 16 bytes more after the pads on the SMK-37 build only (`BOARD_SMK37`): knob bank, fader bank, pads' mode, the eight bank-B knob values, the four fader values, and a 1 as marker. The editor shows them beside the mix ("Knobs and faders"). The FM-1 build is unchanged. Not yet tested on hardware: the editor works with the older firmware too (it then shows what each control does, without the state).

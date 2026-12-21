@@ -232,7 +232,8 @@ function drawLive() {
   const oc = card(cards, L('tools'), L('shortcuts'));
   const bLearn = button(L('learn'), () => { learnMode = !learnMode; bLearn.classList.toggle('on', learnMode); document.body.classList.toggle('learning', learnMode); if (learnMode) log(L('learnHint')); else { learnSel = null; for (const k in learnable) learnable[k].el.classList.remove('learn'); } }, '');
   const orow = el('div', 'row'); orow.append(bLearn, button(L('lock'), () => $('locked').classList.add('on')), button(L('panic'), panic, 'red')); oc.appendChild(orow);
-  cards.append(tc, sc, mc, pc, xc, fc, kc, dc, lc, rc, oc);         /* (the small cards first, side by side) */
+  const xw = typeof smkLiveCard === 'function' ? smkLiveCard(xc) : xc;     /* (the SMK-37 editor: the knobs and faders beside the mix) */
+  cards.append(tc, sc, mc, pc, xw, fc, kc, dc, lc, rc, oc);         /* (the small cards first, side by side) */
   /* drawn from the state */
   LIVE.upd = st => {
     bPlay.classList.toggle('on', st.playing); bPlay.textContent = st.playing ? '■ ' + L('stop') : '▶ ' + L('play');
