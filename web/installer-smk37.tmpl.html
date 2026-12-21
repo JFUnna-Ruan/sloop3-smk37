@@ -17,6 +17,7 @@
   main { max-width:680px; margin:0 auto; padding:28px 16px 56px; }
   .top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
   .brand { font-weight:300; font-size:24px; letter-spacing:.3em; text-transform:uppercase; color:var(--fg); } .brand span { color:var(--yellow); font-weight:400; }
+  .lang a { color:var(--blue); border:1px solid #3d8fc9; border-radius:999px; padding:5px 14px; font-size:13px; text-decoration:none; margin-right:6px; } .lang a:hover { background:#5fd4ff22; }
   .lang select { background:#0b2036aa; border:1px solid #3d8fc9; color:var(--fg); border-radius:999px; padding:5px 14px; font:inherit; font-size:13px; cursor:pointer; } .lang select option { background:#0b2036; color:#e6f6ff; }
   .lang button { background:#0b2036aa; border:1px solid #3d8fc9; color:var(--dim); border-radius:999px; padding:4px 14px; font:inherit; font-size:13px; cursor:pointer; letter-spacing:.08em; }
   .lang button[aria-pressed="true"] { color:#04202f; background:var(--blue); border-color:var(--blue); box-shadow:0 0 12px #5fd4ff66; }
@@ -43,7 +44,7 @@
 <body>
 <main>
 <div class="top"><div class="brand">Sloop3-<span>Smk37</span></div>
-<div class="lang"><select id="lang-sel" aria-label="Language"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option></select></div></div>
+<div class="lang"><a id="to-editor" href="editor.html" data-t="toEditor"></a> <select id="lang-sel" aria-label="Language"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option></select></div></div>
 <div class="strip"><i></i><i></i><i></i><i></i></div>
 <h1 data-t="h1"></h1>
 <!--HERO-->
@@ -78,6 +79,7 @@
 const $ = (id) => document.getElementById(id);
 const TEXT = {
   en: {
+    toEditor: "Open the editor",
     h1: "Sloop3-Smk37: SLOOP 3 for the M-VAVE SMK-37",
     lead: "SLOOP 3, written from scratch for the FM-1, ported to the SMK-37 (Pro and Elite): five tracks, the sound engines, the sequencer and the effects, played from the 37 velocity keys, the 16 RGB pads, the 4 faders, the wheels, the pedal and the 8 knobs.",
     betaT: "Public beta, tested on one SMK-37 Elite",
@@ -125,6 +127,7 @@ const TEXT = {
     device: "Device: ", pkgFor: " → package ",
   },
   es: {
+    toEditor: "Abrir el editor",
     h1: "Sloop3-Smk37: SLOOP 3 para el M-VAVE SMK-37",
     lead: "SLOOP 3, escrito desde cero para el FM-1, portado al SMK-37 (Pro y Elite): cinco pistas, los motores de sonido, el secuenciador y los efectos, tocados desde las 37 teclas con velocidad, los 16 pads RGB, los 4 faders, las ruedas, el pedal y los 8 knobs.",
     betaT: "Beta pública, probada en un SMK-37 Elite",
@@ -174,6 +177,7 @@ const TEXT = {
 };
 Object.assign(TEXT, {
   fr: {
+    toEditor: "Ouvrir l'éditeur",
     h1: "Sloop3-Smk37 : SLOOP 3 pour le M-VAVE SMK-37",
     lead: "SLOOP 3, écrit de zéro pour le FM-1, porté sur le SMK-37 (Pro et Elite) : cinq pistes, les moteurs sonores, le séquenceur et les effets, joués depuis les 37 touches sensibles à la vélocité, les 16 pads RVB, les 4 faders, les molettes, la pédale et les 8 knobs.",
     betaT: "Bêta publique, testée sur un SMK-37 Elite",
@@ -219,6 +223,7 @@ Object.assign(TEXT, {
     device: "Appareil : ", pkgFor: " → paquet ",
   },
   de: {
+    toEditor: "Editor öffnen",
     h1: "Sloop3-Smk37: SLOOP 3 für das M-VAVE SMK-37",
     lead: "SLOOP 3, von Grund auf für das FM-1 geschrieben, portiert auf das SMK-37 (Pro und Elite): fünf Spuren, die Klang-Engines, Sequencer und Effekte, gespielt über die 37 anschlagdynamischen Tasten, die 16 RGB-Pads, die 4 Fader, die Räder, das Pedal und die 8 Knobs.",
     betaT: "Öffentliche Beta, getestet an einem SMK-37 Elite",
@@ -264,6 +269,7 @@ Object.assign(TEXT, {
     device: "Gerät: ", pkgFor: " → Paket ",
   },
   it: {
+    toEditor: "Apri l'editor",
     h1: "Sloop3-Smk37: SLOOP 3 per l'M-VAVE SMK-37",
     lead: "SLOOP 3, scritto da zero per l'FM-1, portato sull'SMK-37 (Pro ed Elite): cinque tracce, i motori sonori, il sequencer e gli effetti, suonati dai 37 tasti con velocity, i 16 pad RGB, i 4 fader, le rotelle, il pedale e gli 8 knob.",
     betaT: "Beta pubblica, provata su un SMK-37 Elite",
@@ -309,6 +315,7 @@ Object.assign(TEXT, {
     device: "Dispositivo: ", pkgFor: " → pacchetto ",
   },
   ru: {
+    toEditor: "Открыть редактор",
     h1: "Sloop3-Smk37: SLOOP 3 для M-VAVE SMK-37",
     lead: "SLOOP 3, написанный с нуля для FM-1 и перенесённый на SMK-37 (Pro и Elite): пять треков, звуковые движки, секвенсор и эффекты; игра на 37 клавишах с velocity, 16 RGB-пэдах, 4 фейдерах, колёсах, педали и 8 ручках.",
     betaT: "Публичная бета, проверена на одном SMK-37 Elite",
@@ -354,6 +361,7 @@ Object.assign(TEXT, {
     device: "Устройство: ", pkgFor: " → пакет ",
   },
   zh: {
+    toEditor: "打开编辑器",
     h1: "Sloop3-Smk37：适用于 M-VAVE SMK-37 的 SLOOP 3",
     lead: "SLOOP 3 为 FM-1 从零编写，现已移植到 SMK-37（Pro 和 Elite）：五条轨道、各音源引擎、音序器和效果器，可通过 37 个力度键盘、16 个 RGB 打击垫、4 个推子、滚轮、踏板和 8 个旋钮演奏。",
     betaT: "公开测试版，已在一台 SMK-37 Elite 上测试",
@@ -399,6 +407,7 @@ Object.assign(TEXT, {
     device: "设备：", pkgFor: " → 安装包 ",
   },
   ja: {
+    toEditor: "エディターを開く",
     h1: "Sloop3-Smk37：M-VAVE SMK-37 向け SLOOP 3",
     lead: "FM-1 向けにゼロから作られた SLOOP 3 を SMK-37（Pro と Elite）に移植しました。5 トラック、各サウンドエンジン、シーケンサー、エフェクトを、37 のベロシティ鍵盤、16 個の RGB パッド、4 本のフェーダー、ホイール、ペダル、8 個のノブで演奏できます。",
     betaT: "公開ベータ、SMK-37 Elite 1 台で動作確認済み",
