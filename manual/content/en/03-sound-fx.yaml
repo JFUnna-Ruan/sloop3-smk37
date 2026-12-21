@@ -1,0 +1,175 @@
+part: 3
+pages:
+
+- layout: opener
+  title: Sound<br>& FX
+  sub: Twist, crush, echo, reverse. Make it sound like nobody else.
+  learn:
+  - Use 27 instant effects while the beat plays
+  - Sweep the filter like a DJ
+  - Add echo and reverb
+  - Mute, solo and do a drop
+  - Find any sound fast with the pads
+
+- title: Punch-in effects
+  lead: >-
+    Hold [btn:FX] and every key becomes an **effect**. It only lasts while you hold the key.
+    Let go and it's back to normal. Nothing gets recorded, so you can't break anything!
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: FX
+          lines: ["1 LOOP 1/4   9 LOW SWEEP", "5 STUTTER   13 GATE", "7 TAPE STOP 15 ECHO"]
+          width: 60mm
+          caption: "Holding FX: the 16 white keys have an effect each, and the black keys have 11 more."
+      right:
+      - panel: {marks: ["1 PLAY tap", "2 FX hold", "3 W7 press"], view: keys}
+      - steps:
+          small: true
+          items:
+          - tap: "[btn:PLAY] your beat."
+          - hold: "[btn:FX]."
+          - press: "Hold [w:7]: **tape stop**! The whole track slows down and dies."
+  - fxkeys: true
+  - tip:
+      title: BLACK KEYS TOO
+      body: >-
+        With [btn:FX] held, the black keys have 11 more. Best ones: [b:1] **kill low** (the bass
+        vanishes, then slams back in!), [b:4] **rewind**, [b:8] **freeze**, [b:11] **fade out**.
+
+- title: DJ knobs
+  lead: While you hold [btn:FX], the four dials become DJ controls for the whole track.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: FX HELD
+          marks: ["1 FX hold", "2 K5 turn", "3 K6 turn", "4 K7 turn", "5 K8 turn"]
+      right:
+      - steps:
+        - hold: "[btn:FX] (or lock it: hold [btn:FX] and tap [btn:HOME])."
+        - turn: >-
+            [knob:KNOB 1] **FILTER**. Left = muffled and underwater. Right = thin and tinny.
+            Middle = off. Sweep it slowly for a build-up!
+        - turn: "[knob:KNOB 2] **DUST**. Makes it sound like an old dusty record."
+        - turn: "[knob:KNOB 3] **DUCK**. Your synth tracks pump with the kick. Very techno."
+        - turn: "[knob:KNOB 4] **TRACK FILTER**. Like KNOB 1, but only for the track you picked."
+  - cols:
+      left:
+      - tip:
+          title: THROWS
+          body: >-
+            Hold [btn:FX] + [btn:OCT-]: everything gets drowned in **reverb** while you hold.
+            [btn:FX] + [btn:OCT+]: a giant **echo**. Do it on the last beat before the drop.
+      right:
+      - mission:
+          title: DJ
+          items:
+          - Sweep the filter from left to middle over 4 bars.
+          - Do a tape stop at the end of a bar.
+          - Kill the low end, then bring it back on the 1.
+
+- title: Echo and reverb
+  lead: "Reverb makes a sound feel like it's in a huge room. Echo (delay) repeats it: hey… hey… hey…"
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel: {view: top, screen: "FX: DST CHO DLY REV", marks: ["1 ALGORITHM turn", "2 FX tap", "3 K7 turn", "4 K8 turn"]}
+      right:
+      - steps:
+        - turn: "[knob:ALGORITHM]: pick a synth track (1 to 4)."
+        - tap: "[btn:FX]. The FX page opens."
+        - turn: "[knob:KNOB 3] **DLY**: more echo."
+        - turn: "[knob:KNOB 4] **REV**: more reverb."
+      - p: "[knob:KNOB 1] DST adds **distortion** (crunchy!). [knob:KNOB 2] CHO adds chorus (wide and shimmery)."
+  - tip:
+      title: FADERS DO IT TOO
+      body: >-
+        Press [btn:FADER BANK] until the faders are **REVERB** (bank C) or **DELAY** (bank D). Now
+        [f:1] to [f:3] are the reverb or echo of tracks 1 to 3, and [f:4] is the drums. Slide them
+        while the music plays!
+  - tip:
+      title: MORE FX PAGES
+      body: >-
+        Tap [btn:FX] again and again to flip through more pages: **FILTER**, **SLICER** (chops the
+        sound into rhythms), **INSERT** (fuzz, crush, phaser…) and the echo and reverb settings.
+        Turn [knob:SELECT] to go back a page.
+  - oops:
+      title: DRUMS ARE DIFFERENT
+      body: >-
+        Drum reverb lives on the drum pages: tap [btn:SEQ] on track 5 until you reach the **kit**
+        page, or use fader 4.
+
+- title: The mixer & the DROP
+  lead: >-
+    Hold [btn:GLO] to get the **mixer**. Muting and unmuting tracks is how DJs and producers make
+    things exciting.
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: MIX
+          lines: ["MUTE  1 2 3 4 5", "SOLO  1 2 3 4 5", "TAP  FILL  BAR"]
+          width: 60mm
+          caption: "The MIX layer: top row of pads mutes, bottom row solos."
+      right:
+      - table:
+          style: mini big
+          rows:
+          - ["[btn:GLO] + [p:1]–[p:5]", "**Mute** track 1–5"]
+          - ["[btn:GLO] + [p:9]–[p:13]", "**Solo** track 1–5 (only that one plays)"]
+          - ["[btn:GLO] + [knob:KNOB 1]–[knob:KNOB 4]", "**Level**, **pan**, **echo** and **reverb** of the track"]
+          - ["[btn:GLO] + [p:15]", "Drum **fill**"]
+          - ["[btn:GLO] + [p:14]", "**Tap** tempo"]
+  - h3: How to do a DROP
+  - steps:
+    - hold: "[btn:GLO] and mute the drums ([p:5]) and the bass ([p:1]). Only the chords or melody keep playing."
+    - hold: "[btn:FX] and slowly turn [knob:KNOB 1] right for a few bars. Tension…"
+    - hold: "On the last beat: [btn:FX] + [btn:OCT-] for a reverb throw."
+    - press: "Right on the **1**: turn the filter back to the middle and unmute drums and bass. **DROP!**"
+  - mission:
+      title: Drop it
+      items:
+      - Do a drop with your techno or dubstep beat.
+      - Show someone. Watch their face.
+
+- title: Find any sound with the pads
+  lead: >-
+    Over 150 sounds is a lot to scroll through. The **SOUNDS** page puts **16 sounds on the 16 pads**.
+    Press a pad and you hear it right away.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel: {view: top, screen: SOUNDS, pad_numbers: true, marks: ["1 EDIT tap", "2 K5 turn", "3 P3 press"]}
+      right:
+      - steps:
+        - turn: "[knob:ALGORITHM] to a synth track."
+        - tap: "[btn:EDIT] again and again until the screen says [scr:SOUNDS]. (Or just turn [knob:PRESETS] and tap [btn:EDIT] once.)"
+        - turn: "[knob:KNOB 1] (CAT) picks the **type** of sound. [knob:KNOB 2] (PAGE) picks the next 16."
+        - press: "Press a pad. That sound **goes on your track** and plays!"
+  - table:
+      style: help
+      rows:
+      - ["**FAVS**", "your 16 favourites"]
+      - ["**BASS KEYS ORGAN PAD LEAD PLUCK STAB FX**", "the factory sounds, sorted by type"]
+      - ["**YOURS**", "the 32 sounds you saved"]
+      - ["**DX7**", "27 **DX7** voices, built in. Your own banks go here too."]
+      - ["**KIT** (drum track)", "the drum kits, including **UNNADRUM**, a real sampled kit"]
+  - tip:
+      title: MAKE A FAVOURITE
+      body: >-
+        On a sound you love, turn [knob:KNOB 4] (FAV) right. A yellow dot appears. It's now in **FAVS**,
+        the first category. Turn left to remove it.
+  - mission:
+      title: Sound hunter
+      items:
+      - Find 3 favourites and put them in FAVS.
+      - Find a DX7 bell sound.
+      - Play the UNNADRUM kit and pick your favourite drum.

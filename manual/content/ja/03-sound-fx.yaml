@@ -1,0 +1,187 @@
+part: 3
+pages:
+- layout: opener
+  title: 音と<br>FX
+  sub: ねじって、つぶして、エコー、逆再生。だれにもまねできない音にしよう。
+  learn:
+  - ビートが鳴っている間に 27 個のインスタントエフェクトを使おう
+  - DJ みたいにフィルターをスイープしよう
+  - エコーとリバーブを足そう
+  - ミュート、ソロ、そしてドロップ
+  - パッドでどんな音もすぐ見つけよう
+- title: パンチインエフェクト
+  lead: '[btn:FX] を押しながらだと、すべてのキーが**エフェクト**になります。キーを押している間だけ続きます。離すと元どおり。録音はされないので、何もこわせません！'
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: FX
+          lines:
+          - 1 LOOP 1/4   9 LOW SWEEP
+          - 5 STUTTER   13 GATE
+          - 7 TAPE STOP 15 ECHO
+          width: 60mm
+          caption: FX を押している間：16 個の白鍵にそれぞれエフェクトがあり、黒鍵にはさらに 11 個あります。
+      right:
+      - panel:
+          marks:
+          - 1 PLAY tap
+          - 2 FX hold
+          - 3 W7 press
+          view: keys
+      - steps:
+          small: true
+          items:
+          - tap: ビートを [btn:PLAY]。
+          - hold: '[btn:FX].'
+          - press: '[w:7] を押さえる：**テープストップ**！ トラックぜんぶがゆっくりになって止まります。'
+  - fxkeys: true
+  - tip:
+      title: 黒鍵でも
+      body: '[btn:FX] を押している間、黒鍵にはさらに 11 個あります。おすすめ：[b:1] **kill low**（ベースが消えて、ドンともどる！）、[b:4] **rewind**、[b:8] **freeze**、[b:11] **fade out**。'
+- title: DJ ノブ
+  lead: '[btn:FX] を押している間、4 つのダイアルがトラック全体の DJ コントロールになります。'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: FX HELD
+          marks:
+          - 1 FX hold
+          - 2 K5 turn
+          - 3 K6 turn
+          - 4 K7 turn
+          - 5 K8 turn
+      right:
+      - steps:
+        - hold: '[btn:FX]（またはロック：[btn:FX] を押しながら [btn:HOME] をタップ）。'
+        - turn: '[knob:KNOB 1] **FILTER**。左 = こもって水の中みたい。右 = 細くてキンキン。まんなか = オフ。ゆっくり動かして盛り上げよう！'
+        - turn: '[knob:KNOB 2] **DUST**。ほこりをかぶった古いレコードのような音になります。'
+        - turn: '[knob:KNOB 3] **DUCK**。シンセトラックがキックにあわせてポンプします。とてもテクノ。'
+        - turn: '[knob:KNOB 4] **TRACK FILTER**。KNOB 1 と同じですが、選んだトラックだけに効きます。'
+  - cols:
+      left:
+      - tip:
+          title: スロー
+          body: '[btn:FX] + [btn:OCT-] を押す：押している間、すべてが**リバーブ**におぼれます。[btn:FX] + [btn:OCT+]：巨大な**エコー**。ドロップの直前の最後の拍でやってみよう。'
+      right:
+      - mission:
+          title: DJ
+          items:
+          - 4 小節かけて、フィルターを左からまんなかまでスイープしよう。
+          - 小節の終わりでテープストップをやろう。
+          - 低音を切って、「1」でもどそう。
+- title: エコーとリバーブ
+  lead: リバーブは、音を巨大な部屋の中にいるように感じさせます。エコー（ディレイ）はくり返します：おーい…おーい…おーい…
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: 'FX: DST CHO DLY REV'
+          marks:
+          - 1 ALGORITHM turn
+          - 2 FX tap
+          - 3 K7 turn
+          - 4 K8 turn
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM]：シンセトラックを選ぶ（1 から 4）。'
+        - tap: '[btn:FX]。FX ページが開きます。'
+        - turn: '[knob:KNOB 3] **DLY**：エコーが増えます。'
+        - turn: '[knob:KNOB 4] **REV**：リバーブが増えます。'
+      - p: '[knob:KNOB 1] DST は**ディストーション**を足します（ザラザラ！）。[knob:KNOB 2] CHO はコーラスを足します（広くてきらきら）。'
+  - tip:
+      title: フェーダーでもできる
+      body: フェーダーが **REVERB**（バンク C）か **DELAY**（バンク D）になるまで [btn:FADER BANK] を押します。これで [f:1] から [f:3] はトラック 1–3 のリバーブやエコー、[f:4] はドラムです。音楽が鳴っている間にスライドしよう！
+  - tip:
+      title: ほかの FX ページ
+      body: '[btn:FX] を何度もタップして、ほかのページをめくります：**FILTER**、**SLICER**（音をリズムに切りきざむ）、**INSERT**（ファズ、クラッシュ、フェイザー…）、そしてエコーとリバーブの設定。[knob:SELECT] を回すと 1 ページもどります。'
+  - oops:
+      title: ドラムはちがう
+      body: ドラムのリバーブはドラムのページにあります：トラック 5 で [btn:SEQ] を**キット**ページになるまでタップするか、フェーダー 4 を使います。
+- title: ミキサーと DROP
+  lead: '[btn:GLO] を押さえると**ミキサー**になります。トラックをミュート・ミュート解除するのが、DJ やプロデューサーが盛り上げる方法です。'
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: MIX
+          lines:
+          - MUTE  1 2 3 4 5
+          - SOLO  1 2 3 4 5
+          - TAP  FILL  BAR
+          width: 60mm
+          caption: MIX レイヤー：パッドの上の段がミュート、下の段がソロ。
+      right:
+      - table:
+          style: mini big
+          rows:
+          - - '[btn:GLO] + [p:1]–[p:5]'
+            - トラック 1–5 の**ミュート**
+          - - '[btn:GLO] + [p:9]–[p:13]'
+            - トラック 1–5 の**ソロ**（その 1 つだけが鳴る）
+          - - '[btn:GLO] + [knob:KNOB 1]–[knob:KNOB 4]'
+            - トラックの**レベル**、**パン**、**エコー**、**リバーブ**
+          - - '[btn:GLO] + [p:15]'
+            - ドラムの**フィル**
+          - - '[btn:GLO] + [p:14]'
+            - '**タップ**テンポ'
+  - h3: DROP のやり方
+  - steps:
+    - hold: '[btn:GLO] を押して、ドラム（[p:5]）とベース（[p:1]）をミュートします。コードかメロディだけが鳴りつづけます。'
+    - hold: '[btn:FX] を押して、数小節かけてゆっくり [knob:KNOB 1] を右に回します。緊張感…'
+    - hold: 最後の拍で：[btn:FX] + [btn:OCT-] でリバーブを投げます。
+    - press: ちょうど**1**で：フィルターをまんなかにもどして、ドラムとベースのミュートを解除します。**DROP！**
+  - mission:
+      title: ドロップしよう
+      items:
+      - テクノかダブステップのビートでドロップをやってみよう。
+      - だれかに見せよう。その顔を見よう。
+- title: パッドでどんな音も見つけよう
+  lead: 150 以上の音はスクロールするには多すぎます。**SOUNDS** ページは **16 個の音を 16 個のパッド**にのせます。パッドを押すとすぐに聞こえます。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: SOUNDS
+          pad_numbers: true
+          marks:
+          - 1 EDIT tap
+          - 2 K5 turn
+          - 3 P3 press
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] をシンセトラックに。'
+        - tap: 画面に [scr:SOUNDS] と出るまで [btn:EDIT] を何度も押します。（または [knob:PRESETS] を回して [btn:EDIT] を 1 回タップ。）
+        - turn: '[knob:KNOB 1]（CAT）は音の**種類**を選びます。[knob:KNOB 2]（PAGE）は次の 16 個を選びます。'
+        - press: パッドを押します。その音が**トラックにのって**鳴ります！
+  - table:
+      style: help
+      rows:
+      - - '**FAVS**'
+        - あなたのお気に入り 16 個
+      - - '**BASS KEYS ORGAN PAD LEAD PLUCK STAB FX**'
+        - 工場出荷の音（種類ごとに整理）
+      - - '**YOURS**'
+        - 保存した 32 個の音
+      - - '**DX7**'
+        - 内蔵の **DX7** の音 27 個。自分のバンクもここに入ります。
+      - - '**KIT**（ドラムトラック）'
+        - ドラムキット。本物のサンプリングキット **UNNADRUM** も入っています
+  - tip:
+      title: お気に入りを作ろう
+      body: 気に入った音で [knob:KNOB 4]（FAV）を右に回します。黄色い点が出ます。これで最初のカテゴリ **FAVS** に入りました。左に回すと外れます。
+  - mission:
+      title: 音のハンター
+      items:
+      - お気に入りを 3 つ見つけて FAVS に入れよう。
+      - DX7 のベルの音を見つけよう。
+      - UNNADRUM キットを弾いて、いちばん好きなドラムを選ぼう。

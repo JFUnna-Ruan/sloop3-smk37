@@ -44,7 +44,7 @@
 <body>
 <main>
 <div class="top"><div class="brand">Sloop3-<span>Smk37</span></div>
-<div class="lang"><a id="to-editor" href="editor.html" data-t="toEditor"></a> <select id="lang-sel" aria-label="Language"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option></select></div></div>
+<div class="lang"><a id="to-editor" href="editor.html" data-t="toEditor"></a> <select id="lang-sel" aria-label="Language"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="pt">Português</option></select></div></div>
 <div class="strip"><i></i><i></i><i></i><i></i></div>
 <h1 data-t="h1"></h1>
 <!--HERO-->
@@ -453,7 +453,53 @@ Object.assign(TEXT, {
     device: "デバイス：", pkgFor: " → パッケージ ",
   },
 });
-const LANGS = ["es", "en", "fr", "de", "it", "ru", "zh", "ja"];
+Object.assign(TEXT, { pt: {
+    toEditor: "Abrir o editor",
+    h1: "SLOOP 3 para o M-VAVE SMK-37",
+    lead: "O SLOOP 3, escrito do zero para o FM-1, portado para o SMK-37 (Pro e Elite): cinco faixas, os motores de som, o sequenciador e os efeitos, tocados pelas 37 teclas com velocity, pelos 16 pads RGB, pelos 4 faders, pelas rodas, pelo pedal e pelos 8 knobs.",
+    betaT: "Beta pública, testada em um SMK-37 Elite",
+    beta: "Este port foi testado em um SMK-37 Elite real. O pacote Pro é a mesma versão e não foi testado em um Pro. Não oficial, sem garantia, por sua conta e risco. Faça antes o backup da flash explicado abaixo.",
+    before: "Antes de instalar",
+    b1: "Conecte o teclado direto ao computador com um cabo USB de dados. Chrome ou Edge em um computador (Web MIDI com SysEx).",
+    b2: "Feche os outros aplicativos e abas que usam MIDI (DAWs, editores, M-UPGRADE).",
+    b3: "Recomendado: um backup completo da flash (1 MiB), lido duas vezes e comparado (docs/02 do kit). O firmware nunca escreve a calibração de fábrica (USRTRIM, 0xC1000) nem a área original.",
+    b4: "Esta página instala sobre o firmware da M-VAVE (V016) ou sobre o SLOOP Pro. Para trocar um teclado que já roda o Sloop3-Smk37, veja «Se algo der errado».",
+    modelL: "Modelo", auto: "Automático (recomendado): o pacote do teclado conectado",
+    modelHelp: "Use cada pacote apenas no seu próprio modelo. O automático lê o nome do teclado e escolhe Pro ou Elite; um modelo marcado é conferido com o teclado antes de escrever qualquer coisa.",
+    risk: "Entendo: firmware não oficial, sem garantia, por minha conta e risco. Fiz um backup da flash e não vou desconectar o cabo enquanto escreve.",
+    install: "Instalar o Sloop3-Smk37", rescueT: "Se algo der errado",
+    rescue: "Se a escrita parar: reconecte o cabo e aperte Instalar de novo; o teclado continua em modo de atualização e a escrita prossegue. Se o Sloop3-Smk37 não iniciar, ou se quiser trocar o firmware: segure só OCTAVE− ao ligar (RESCUE). REC ali reinicia o chip em seu modo de download USB (aparece um disco; escreva um pacote ou o seu backup com as ferramentas JieLi, veja docs/02, seções 4 e 5 do kit); PLAY inicia com um projeto vazio. O Sloop3-Smk37 não responde ao atualizador da M-VAVE nem a esta página enquanto roda: é preciso colocá-lo antes em modo de download.",
+    backT: "Voltar ao firmware da M-VAVE",
+    back: "Coloque o teclado em modo de download (RESCUE e depois REC) e escreva o seu próprio backup da flash, ou o pacote oficial do seu modelo, com as ferramentas JieLi. O M-UPGRADE não enxerga um Sloop3-Smk37 em funcionamento.",
+    fm1note: "Esta página é para o SMK-37. A versão do SLOOP 3 para o FM-1 tem o seu próprio instalador: isod89.github.io/sloop3-fm1.",
+    credits: "O código do protocolo de atualização vem do SLOOP Pro e do Felucca (Leo Kuroshita, Hügelton Instruments; M. Geisler), GPL-3.0. M-VAVE e SMK-37 são marcas dos seus donos; este projeto não tem ligação com eles.",
+    license: "GPL-3.0, sem garantia. Código:",
+    nomidi: "Este navegador não consegue. Abra a página no Chrome ou no Edge.", loadfail: "Não foi possível carregar: ",
+    ready: "Pronto: Sloop3-Smk37 ", start: "Iniciando", verify: "Verificando", loader: "Passando para o modo de atualização", write: "Escrevendo",
+    waitota: "O teclado reinicia em modo de atualização (não desconecte nada)… s: ", noreq: "O modo de atualização ainda não pediu nada… s: ", backwait: "Reiniciando… s: ",
+    reboot: "Reiniciando", done: "Pronto: o teclado roda ", stopped: "Interrompido. Reconecte o cabo USB e aperte Instalar de novo.",
+    error: "Erro: ", needRisk: "Marque antes a caixa acima.",
+    denied: "O acesso MIDI (SysEx) não foi permitido. Permita o MIDI nas configurações do site (barra de endereços) e tente de novo.",
+    notfound: "Teclado não encontrado. Verifique o cabo USB (de dados), feche os outros aplicativos que usam MIDI e tente de novo. Um teclado que já roda o Sloop3-Smk37 não responde: veja «Se algo der errado».",
+    other: "Este teclado roda um dos firmwares SMK do ChanceTheMaker, que só aceitam os seus próprios pacotes. Nada foi escrito.",
+    fm1: "O dispositivo conectado é um FM-1. Esta página é para o SMK-37. Nada foi escrito.",
+    nopkg: "Não há pacote para este dispositivo: ", model: "O modelo não confere: ",
+    lost: "A conexão USB foi perdida. Reconecte e tente de novo.",
+    noloader: "O Chrome não vê o teclado em modo de atualização. Não desligue o teclado: feche o Chrome por completo (todas as janelas), abra esta página de novo e aperte Instalar de novo: continua de onde parou.",
+    noreturn: "O teclado não voltou. Desligue-o e ligue-o.",
+    mismatch: "Escrito, mas o teclado informa outra versão: ",
+    foreign: "O teclado está no modo de atualização de outro firmware. Termine essa atualização com o atualizador dele (M-UPGRADE) e tente de novo: ",
+    oldstock: "Este teclado roda um firmware da M-VAVE anterior à V016: atualize-o antes para a V016 com o M-UPGRADE. Nada foi enviado: ",
+    timeout: "A verificação do pacote pelo teclado não terminou a tempo: nada foi escrito. Desligue e ligue, e tente de novo.",
+    norequest: "O modo de atualização apareceu mas não pediu nada: nada foi escrito. Reconecte o cabo e tente de novo.",
+    toomany: "O teclado continuou pedindo: interrompido. Reconecte o cabo e tente de novo.",
+    badreq: "O teclado pediu dados fora do pacote: interrompido. Recarregue a página e tente de novo: ",
+    fm1confirm: "Este pacote é para o FM-1: nada foi escrito.", fm1pkg: "Este pacote é para o FM-1: nada foi escrito.",
+    board: "Este pacote não é para esta placa: nada foi escrito.",
+    badpkg: "O arquivo a instalar está danificado. Recarregue a página.", leave: "Escrevendo. Não feche a página.",
+    device: "Dispositivo: ", pkgFor: " → pacote ",
+  } });
+const LANGS = ["es", "en", "fr", "de", "it", "ru", "zh", "ja", "pt"];
 let lang = (() => { const n = (navigator.language || "es").slice(0, 2).toLowerCase(); return LANGS.includes(n) ? n : "en"; })();
 try { const s = localStorage.getItem("sloop3smk-lang"); if (LANGS.includes(s)) lang = s; } catch (e) {}
 const t = (k) => TEXT[lang][k] !== undefined ? TEXT[lang][k] : TEXT.en[k];

@@ -1,0 +1,28 @@
+book_title: BEAT LAB · SMK-37
+part_word: 部分
+parts:
+  1: PART 1 · MEET YOUR SMK-37
+  2: PART 2 · BEATS
+  3: PART 3 · SOUND & FX
+  4: PART 4 · MELODY
+  5: PART 5 · SONGS
+  6: HELP!
+learn_title: 在这一部分你将……
+actions:
+  tap: TAP
+  press: 按
+  hold: HOLD
+  turn: 转
+  slide: 推
+  look: 看
+box:
+  tip: 高手技巧
+  oops: 哎呀！
+mission: 任务
+level_up: 升级
+recipe_kicker: 节拍配方
+grid_label: 音色 · 用这个选择
+soft: 轻
+tempo: 速度
+kit: KIT
+howto: '**设置：**[knob:ALGORITHM] → 音轨 5 · [knob:PRESETS] → [scr:{kit}] · 在 [scr:TRACKS] 屏幕上把 [knob:SELECT] 转到 **{bpm}** · 点按 [btn:SEQ] 进入网格 · 然后对每一行：黑键，再按打击垫 · [btn:PLAY]！'

@@ -1,0 +1,62 @@
+part: 0
+pages:
+- layout: cover
+  title: BEAT LAB
+  tagline: Crea ritmos, drops y canciones enteras con tu **SMK-37**
+  screen: SMK-37
+  owner: 'Este beat lab pertenece a:'
+  footer: Para el M-VAVE SMK-37 (Pro y Elite) con Sloop3-Smk37 (SLOOP 3), versión 3.4.4
+- title: Cómo funciona este libro
+  lead: Este libro es como un manual de LEGO para la música. Cada dibujo del SMK-37 tiene **puntos numerados**. Sigue los puntos en orden y pasará algo genial.
+  blocks:
+  - cols:
+      left:
+      - h3: Los colores de los puntos
+      - legend:
+          tap: Púlsalo y suéltalo enseguida. ¡Rápido!
+          press: Toca un pad o una tecla.
+          hold: Mantén el dedo PULSADO mientras haces lo siguiente.
+          turn: Gira un mando. Un clic cada vez, o déjalo girar.
+          slide: Mueve un fader o una rueda.
+          look: Mira la pantalla.
+      right:
+      - h3: Cómo está escrito
+      - notation:
+        - - '[btn:PLAY]'
+          - un botón
+        - - '[knob:KNOB 2]'
+          - un mando
+        - - '[p:5]'
+          - pad número 5
+        - - '[w:5]'
+          - tecla blanca número 5
+        - - '[b:1]'
+          - tecla negra número 1
+        - - '[o:C3]'
+          - una tecla de los extremos
+        - - '[f:2]'
+          - fader número 2
+        - - '[scr:KEY C]'
+          - palabras en la pantalla
+        - - '[btn:SEQ] + [p:3]'
+          - '**mantén** SEQ y, mientras lo mantienes, pulsa el pad 3'
+  - h3: Los recuadros
+  - cols:
+      left:
+      - tip: Trucos extra que usan los productores de verdad.
+      right:
+      - oops: Cómo arreglarlo cuando algo sale mal. (Pasará. ¡No pasa nada!)
+  - mission:
+      title: Misiones
+      items:
+      - Al final de cada sección hay una misión. Marca la casilla cuando la hayas hecho.
+      - No hay respuestas incorrectas. Si suena bien, ES bueno.
+  - road:
+      title: Tu camino
+      items:
+      - 1 · Conócelo
+      - 2 · Ritmos
+      - 3 · Sonido y FX
+      - 4 · Melodía
+      - 5 · Canciones
+      body: ¿Atascado? Ve a las páginas de **¡AYUDA!** del final. En las últimas páginas hay una chuleta.

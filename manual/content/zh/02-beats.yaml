@@ -1,0 +1,513 @@
+part: 2
+pages:
+- layout: opener
+  title: 节拍
+  sub: 鼓是每条音轨的心跳。我们来做几个。
+  learn:
+  - 学习 16 个鼓音色
+  - 通过演奏录下一段节拍
+  - 在**节拍网格**上一步一步搭建节拍
+  - 做 Techno、Dubstep、Drum & Bass 和 Amen Break
+  - 修正错误，重新开始
+- title: 16 个鼓音色
+  lead: 在音轨 5 上，每个打击垫都是一个鼓。学会大件在哪里：**底鼓**、**军鼓**和**踩镲**。
+  blocks:
+  - panel:
+      view: pads
+      lit: drums
+      pad_numbers: true
+      width: 62%
+  - drumtable: true
+  - cols:
+      left:
+      - h3: 三大件
+      - text: '**底鼓**（[p:1]）是“咚”。**军鼓**（[p:3]）和**拍手**（[p:4]）是“啪”。
+
+          **踩镲**（[p:5]）是保持节奏的“嗤-嗤-嗤”。
+
+
+          几乎所有节拍都只是这三样放在不同的位置。
+
+          '
+      right:
+      - h3: 适合你风格的鼓组
+      - table:
+          rows:
+          - - Techno
+            - '[scr:TECHNO] [scr:909] [scr:MINIMAL]'
+          - - Dubstep
+            - '[scr:DUBSTEP] [scr:TRAP]'
+          - - Drum & Bass
+            - '[scr:JUNGLE] [scr:BOOMBAP]'
+          - - House
+            - '[scr:HOUSE] [scr:D.HOUSE]'
+          - - 怪异
+            - '[scr:GLITCH] [scr:UNNADRUM] [scr:INDUSTR]'
+  - note: 同样的 16 个音色也在键盘中间的 16 个白键上。哪个顺手用哪个！
+- title: 录一段节拍
+  lead: 你来演奏，SMK-37 录音，然后一遍遍循环播放。我们来录你的第一段节拍。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: REC READY
+          pad_numbers: true
+          marks:
+          - 1 ALGORITHM turn
+          - 2 SELECT turn
+          - 3 REC tap
+          - 4 PLAY tap
+          - 5 P1 press
+          - 6 REC tap
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] 选到音轨 **5**（鼓）。'
+        - turn: '[knob:SELECT] 设置速度。先试试 **100**。慢一点更容易。'
+        - tap: '[btn:REC]。屏幕显示 [scr:REC READY]，REC 灯亮起。'
+        - tap: '[btn:PLAY]。你会听到节拍器预备拍……然后演奏你的节拍！'
+        - press: 弹打击垫。试试 [p:1] 和 [p:3]。
+        - tap: 完成后按 [btn:REC]。你的节拍继续循环。[btn:PLAY] 停止。
+  - cols:
+      left:
+      - h3: 你的第一段节拍：“boots and cats”
+      - text: '大声说出来：**BOOTS** and **CATS** and **BOOTS** and **CATS**。
+
+
+          BOOTS = 底鼓 [p:1]。CATS = 军鼓 [p:3]。然后在每个“and”上加踩镲 [p:5]。
+
+          '
+      right:
+      - tip:
+          title: 没有预备拍？直接弹
+          body: '在全新的空项目中，点按 [btn:REC]，然后**直接开始演奏**。录音从你的第一下开始。
+
+            在最后一小节之后的“1”上再点按一次 [btn:REC]，就得到一个循环。
+
+
+            SMK-37 可以帮你把敲击对准节拍，所以不必完美。
+
+            '
+- title: 在上面再加
+  lead: 在节拍播放时按 [btn:REC]，你弹的所有东西都会被**叠加**进去。制作人把这叫做**叠录**。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - tap: '[btn:PLAY] 开始你的节拍。'
+        - tap: '[btn:REC]。立刻开始录音。'
+        - press: 再弹一些鼓。第 2 拍和第 4 拍加个拍手？开头来个强音镲？
+        - tap: 再按 [btn:REC] 停止录音。节拍继续播放。
+      - h3: 鼓滚！
+      - steps:
+          start: 5
+          items:
+          - hold: '[btn:ARP] 并按住踩镲 [p:5]。立即得到一串 **brrrrrrt** 踩镲滚奏，完全合拍。'
+          - turn: 还按着 [btn:ARP]？转动 [knob:KNOB 1] 让滚奏更快或更慢。
+      - note: 录音时做第 5 和第 6 步，滚奏也会被录下来。
+      right:
+      - panel:
+          screen: REC
+          pad_numbers: true
+          marks:
+          - 1 PLAY tap
+          - 2 REC tap
+          - 5 ARP hold
+          - 5 P5 press
+          - 6 K5 turn
+      - tip:
+          title: 轻敲和重敲
+          body: 打击垫能感知你敲得多用力。轻轻点是幽灵音（很轻的敲击）。用力敲是响的。真正的鼓手会混合轻重敲击。这就是节拍有**律动**的原因。
+  - mission:
+      title: 录下来
+      items:
+      - 以 100 BPM 录下“boots and cats”。
+      - 在上面叠录一个拍手或开镲。
+      - 用 ARP 录一段踩镲滚奏。
+- title: 哎呀！修正错误
+  lead: 每个人都会录坏。专业制作人一整天都在录坏。下面是修正的方法。
+  blocks:
+  - fixes:
+    - title: 撤销最后一件事
+      panel:
+        marks:
+        - 1 EDIT hold
+        - 2 OCT- press
+        view: top
+        tags: true
+      body: '按住 [btn:EDIT]，按 [btn:OCT-]。你刚做的最后一件事就消失了。<br>改主意了？
+
+        按住 [btn:EDIT]，按 [btn:OCT+] **重做**。
+
+
+        *撤销会记住最近的 **3** 件事。*
+
+        '
+    - title: 擦除一个鼓音色
+      panel:
+        marks:
+        - 1 EDIT hold
+        - 2 P5 press
+        view: pads
+        pad_numbers: true
+        tags: true
+      body: '按住 [btn:EDIT]，按你想去掉的鼓（这里是踩镲 [p:5]）。
+
+
+        **停止时：**那个鼓从整个节拍中被抹掉。<br>**播放时：**只有
+
+        你按住打击垫的时候才会擦除。就像橡皮擦！
+
+        '
+  - cols:
+      left:
+      - oops:
+          title: 重新开始这条音轨
+          body: '按住 [btn:REC] 约 2 秒。屏幕上会有一个圆环逐渐填满。填满后，
+
+            所选音轨就被**清除**。提前松手则什么也不会发生。
+
+
+            改主意了？撤销可以把它找回来。
+
+            '
+      right:
+      - oops:
+          title: 全部重新开始
+          body: 想要一个全新的空项目？见第 5 部分的**重新开始**一页。你保存的项目会安然无恙。
+- title: 节拍网格
+  lead: 录音很好玩。但**节拍网格**才是搭建完美节拍的方法。一小节音乐被分成 **16 步**，而 16 个打击垫就是这些步。
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: DRUMS
+          lines:
+          - KICK    ▮▯▯▯▮▯▯▯▮▯▯▯▮▯▯▯
+          - SNARE   ▯▯▯▯▯▯▯▯▯▯▯▯▯▯▯▯
+          - HAT     ▯▯▯▯▯▯▯▯▯▯▯▯▯▯▯▯
+          width: 66mm
+          caption: DRUMS 网格。每一行是一个鼓音色，每一列是一步。
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] 选到音轨 **5**。'
+        - tap: '[btn:SEQ]。节拍网格打开。'
+        - press: '**黑键**选择你正在编辑哪个鼓。[b:1] = 底鼓。[scr:SOUND] 圆盘显示它的名字。'
+        - press: 现在每个**打击垫**就是一步。按 [p:1] 在第 1 步放一个底鼓。再按一次就移除。亮着的打击垫 = 会播放的步。
+        - tap: '[btn:PLAY] 来听。播放时你还可以继续添加步。'
+  - panel:
+      screen: DRUMS
+      width: 90%
+      pad_numbers: true
+      marks:
+      - 1 ALGORITHM turn
+      - 2 SEQ tap
+      - 3 B1 press
+      - 4 P1 press
+      - 4 P5 press
+      - 4 P9 press
+      - 4 P13 press
+      - 5 PLAY tap
+      lit:
+        P1: orange
+        P5: orange
+        P9: orange
+        P13: orange
+      caption: 第 1、5、9 和 13 步上四个底鼓。这是几乎所有舞曲的开头！
+- title: 用黑键选择鼓
+  lead: 在节拍网格上，黑键选择鼓时**不发出声音**。下面是哪个键对应哪个鼓。
+  blocks:
+  - panel:
+      view: keys
+      key_text: black-numbers
+      black_labels: grid
+      lit: grid
+  - cols:
+      left:
+      - h3: 成对
+      - p: 有些黑键包含**两个**音色。按一次是第一个，再按是第二个：
+      - p: '[b:1] KICK ↔ KICK 2 · [b:2] SNARE ↔ SNARE 2<br>[b:5] HAT ↔ PEDAL HAT · [b:7] LOW TOM ↔ HI TOM<br>[b:10] SHAKER ↔ CONGA'
+      right:
+      - oops:
+          title: 始终看一眼屏幕
+          body: 按打击垫之前先看 [scr:SOUND] 圆盘。如果显示 [scr:KICK 2] 但你想要 [scr:KICK]，再按一次黑键。
+  - h3: 怎么看配方卡片
+  - p: 接下来几页有节拍配方。每一行是一个鼓。彩色方块是要打开的步。方块里的数字是要按的打击垫。
+  - grid:
+    - - KICK
+      - - 1
+        - 5
+        - 9
+        - 13
+  - p: 所以这一行的意思是：按 [b:1] 选择 KICK，然后按 [p:1] [p:5] [p:9] [p:13]。**浅色**方块表示**轻**敲。怎么做见 Amen 那一页。
+- layout: recipe
+  title: TECHNO
+  sub: 四四拍底鼓。底鼓从不停。
+  bpm: 130
+  kit: TECHNO
+  rows:
+  - - KICK
+    - - 1
+      - 5
+      - 9
+      - 13
+  - - CLAP
+    - - 5
+      - 13
+  - - OPEN HAT
+    - - 3
+      - 7
+      - 11
+      - 15
+  - - RIM
+    - - 4
+      - 11
+      - 14
+  vibe: Techno 的核心就是底鼓每一拍都敲：**咚 咚 咚 咚**。反拍上的开镲让它变成 **咚-嗤 咚-嗤**。
+  level_up: 在每一步（1 到 16）上加一个 **SHAKER**（[b:10]）。以后加了贝斯或和弦（第 4 部分）后，按住 [btn:FX] 并转动 [knob:KNOB 3]（DUCK），让合成器跟着底鼓一起“泵”起来，就像真正的俱乐部舞曲。
+  mission:
+    title: Techno
+    items:
+    - 输入配方并按 PLAY。
+    - 试试 909 和 MINIMAL 鼓组。哪个冲击力最大？
+    - 把 RIM 移到不同的步上，直到听起来很有弹性。
+- layout: recipe
+  title: DUBSTEP
+  sub: 半速。慢而且沉重。
+  bpm: 140
+  kit: DUBSTEP
+  rows:
+  - - KICK
+    - - 1
+      - 11
+  - - SNARE
+    - - 9
+  - - HAT
+    - - 1
+      - 3
+      - 5
+      - 7
+      - 9
+      - 11
+      - 13
+      - 15
+  - - OPEN HAT
+    - - 16
+  vibe: Dubstep 很快（140），但**感觉**很慢，因为军鼓每小节只敲一次，正好在中间的第 9 步。所有这些空间是留给巨大的摇摆贝斯的（第 4 部分）。
+  level_up: 在第 **8** 或 **12** 步放第二个底鼓让它弹起来。在第 9 步也加一个拍手（[b:4]），让军鼓和拍手一起敲。这样“啪”声大得多。
+  mission:
+    title: Dubstep
+    items:
+    - 输入配方。
+    - 用 TRAP 鼓组试试同样的节奏型。
+    - 在第 13 到 16 步录一段 ARP 踩镲滚奏。
+- layout: recipe
+  title: DRUM & BASS
+  sub: Two-step。快速而流动。
+  bpm: 174
+  kit: JUNGLE
+  rows:
+  - - KICK
+    - - 1
+      - 11
+  - - SNARE
+    - - 5
+      - 13
+  - - HAT
+    - - 1
+      - 3
+      - 5
+      - 7
+      - 9
+      - 11
+      - 13
+      - 15
+  - - SHAKER
+    - - 2
+      - 4
+      - 6
+      - 8
+      - 10
+      - 12
+      - 14
+      - 16
+  vibe: Drum & Bass 以大约 **174** 的速度飞奔。底鼓和军鼓互相缠绕着起舞：**咚 - 啪 - - 咚 - 啪**。这个节奏型叫做 **two-step**。
+  level_up: 把摇摆稍微调高一点：在 [scr:TRACKS] 屏幕上，把 [knob:KNOB 1]（swing）转到大约 **20%**。这会让踩镲有拖拍感。然后试试用 RIDE（[b:9]）代替 HAT。
+  mission:
+    title: DnB
+    items:
+    - 以 174 输入 two-step。
+    - 减慢到 140，再加快到 180。在哪个速度听起来最好？
+    - 在第 14 步加一个幽灵底鼓。
+- class: rec
+  blocks:
+  - recipe_head:
+      kicker: 节拍配方 · 传奇
+      title: Amen Break
+      sub: 历史上最著名的鼓点（我们的版本）。
+      bpm: 170
+      kit: JUNGLE
+  - lead: 1969 年，一位名叫 Gregory Coleman 的鼓手打了一段 6 秒的鼓独奏。几十年后，制作人把它切碎，并用它发明了 **Jungle** 和 **Drum & Bass**。这里有一个可以输入的版本。
+  - grid: &id001
+    - - KICK
+      - - 1
+        - 3
+        - 11
+        - 12
+    - - SNARE
+      - - 5
+        - 8
+        - 10
+        - 13
+        - 16
+      - - 8
+        - 10
+        - 16
+    - - RIDE
+      - - 1
+        - 3
+        - 5
+        - 7
+        - 9
+        - 11
+        - 13
+        - 15
+    - - CRASH
+      - - 1
+  - keylist: *id001
+  - cols:
+      ratio: w55
+      left:
+      - h3: 制作轻军鼓
+      - p: 浅色的军鼓（8、10、16）是**幽灵音**：安静的小敲击。在网格上：
+      - steps:
+          small: true
+          items:
+          - turn: '[knob:KNOB 1] to [scr:SNARE].'
+          - turn: '[knob:KNOB 2] 到第 **8** 步。'
+          - turn: '[knob:KNOB 4]（LEVEL）到 [scr:SOFT] 或 [scr:GHOST]。'
+          - say: 对第 10 和第 16 步做同样的事。
+      right:
+      - panel:
+          marks:
+          - 1 K5 turn
+          - 2 K6 turn
+          - 3 K8 turn
+          view: top
+          screen: DRUMS
+      - tip:
+          title: 做成两小节
+          body: 按住 [btn:EDIT]，把 [knob:KNOB 2] 向右转一格：节拍翻倍到 32 步（复制自己）。在网格上点按 [btn:OCT+] 查看第 17–32 步。在那一页选择 KICK（[b:1]）并按 [p:12] 去掉它。然后选择 SNARE（[b:2]）：按 [p:13]（去掉）和 [p:15]（加上）。这样它就没那么重复了。
+- class: rec
+  kicker: 更多配方
+  title: 额外节拍
+  lead: 同样的思路，不同的风格。选鼓组，设置速度，输入进去。
+  blocks:
+  - minirec:
+      title: HOUSE
+      bpm: 124
+      kit: HOUSE
+      rows:
+      - - KICK
+        - - 1
+          - 5
+          - 9
+          - 13
+      - - CLAP
+        - - 5
+          - 13
+      - - OPEN HAT
+        - - 3
+          - 7
+          - 11
+          - 15
+      - - SHAKER
+        - - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          - 8
+          - 9
+          - 10
+          - 11
+          - 12
+          - 13
+          - 14
+          - 15
+          - 16
+  - minirec:
+      title: TRAP
+      bpm: 140
+      kit: TRAP
+      rows:
+      - - KICK
+        - - 1
+          - 7
+          - 11
+      - - CLAP
+        - - 9
+      - - HAT
+        - - 1
+          - 3
+          - 5
+          - 7
+          - 9
+          - 11
+          - 13
+          - 14
+          - 15
+          - 16
+      note: Trap 的踩镲全靠滚奏：在第 13–16 步上录一段 ARP 滚奏（[btn:ARP] + [p:5]）。
+  - minirec:
+      title: BREAKBEAT
+      bpm: 132
+      kit: BOOMBAP
+      rows:
+      - - KICK
+        - - 1
+          - 8
+          - 11
+      - - SNARE
+        - - 5
+          - 13
+      - - HAT
+        - - 1
+          - 3
+          - 5
+          - 7
+          - 9
+          - 11
+          - 13
+          - 15
+      - - OPEN HAT
+        - - 16
+- title: 律动工具
+  lead: 你的节拍能用了。现在让它**听起来**更好。
+  blocks:
+  - cards:
+    - title: 速度
+      body: 在 [scr:TRACKS] 屏幕上转动 [knob:SELECT]。或者按住 [btn:GLO]，按节拍点按 [p:14] 4 次。这就是**点按速度**。
+    - title: 摇摆
+      body: 在 [scr:TRACKS] 上，[knob:KNOB 1] 是摇摆。0 是像机器人一样笔直。调高后节拍会拖着走。嘻哈很喜欢。Techno 通常不喜欢。
+    - title: 移动节拍
+      body: 按住 [btn:EDIT] 并转动 [knob:KNOB 1]。每一下敲击向后或向前滑动一步。听起来像全新的节拍！
+    - title: 过门
+      body: 按住 [btn:GLO] + 按住 [p:15]：按住时鼓会演奏一段**过门**。[btn:GLO] + [p:16]：整个下一小节都是过门。
+    - title: 加倍
+      body: 按住 [btn:EDIT] 并向右转动 [knob:KNOB 2]：节拍变成两倍长（复制）。向左：一半长。
+    - title: 音色微调
+      body: 在网格上，点按 [btn:SEQ] 直到 [scr:SOUND] 页面。按一个打击垫选择鼓，然后 [knob:KNOB 2] TUNE 让它更高或更低，[knob:KNOB 3] DECAY 让它更短或更长。
+  - tip:
+      title: 只在有时才播放的过门
+      body: 想要一段只在你要求时才播放的军鼓滚奏？按住 [btn:SEQ]，按住那一步，然后点按 [btn:OCT+] 直到出现一个小小的 [scr:F]。这一步现在是 **FILL ONLY**。只有当你按住 [btn:GLO] + [p:15] 时才播放。高手的招数！
+  - mission:
+      title: 律动
+      items:
+      - 做一段 90 BPM、摇摆很强的节拍。
+      - 用 EDIT + KNOB 1 移动一段节拍，判断它是不是听起来更好。
+      - 把底鼓调低，直到听起来超级巨大。

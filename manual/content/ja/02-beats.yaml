@@ -1,0 +1,513 @@
+part: 2
+pages:
+- layout: opener
+  title: ビート
+  sub: ドラムはどのトラックの心臓の鼓動です。いくつか作ってみよう。
+  learn:
+  - 16 のドラム音を覚えよう
+  - 弾いてビートを録音しよう
+  - '**ビートグリッド**でビートを 1 ステップずつ作ろう'
+  - テクノ、ダブステップ、ドラムンベース、アーメンブレイクを作ろう
+  - まちがいを直して、やりなおそう
+- title: 16 のドラム音
+  lead: トラック 5 では、どのパッドもドラムです。大きいものの場所を覚えよう：**キック**、**スネア**、**ハット**。
+  blocks:
+  - panel:
+      view: pads
+      lit: drums
+      pad_numbers: true
+      width: 62%
+  - drumtable: true
+  - cols:
+      left:
+      - h3: ビッグ 3
+      - text: '**キック**（[p:1]）はドン。**スネア**（[p:3]）と**クラップ**（[p:4]）はパン。
+
+          **ハット**（[p:5]）はリズムを刻むチッチッチッ。
+
+
+          これまでに作られたほとんどのビートは、この 3 つが場所をかえただけです。
+
+          '
+      right:
+      - h3: きみのスタイルのキット
+      - table:
+          rows:
+          - - テクノ
+            - '[scr:TECHNO] [scr:909] [scr:MINIMAL]'
+          - - ダブステップ
+            - '[scr:DUBSTEP] [scr:TRAP]'
+          - - ドラムンベース
+            - '[scr:JUNGLE] [scr:BOOMBAP]'
+          - - ハウス
+            - '[scr:HOUSE] [scr:D.HOUSE]'
+          - - ヘンなもの
+            - '[scr:GLITCH] [scr:UNNADRUM] [scr:INDUSTR]'
+  - note: おなじ 16 の音は、キーボードのまんなかの 16 個の白鍵にもあります。好きなほうを使おう！
+- title: ビートを録音しよう
+  lead: きみが弾くと SMK-37 が録音して、ぐるぐるずっとくり返します。最初のビートを録音しよう。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: REC READY
+          pad_numbers: true
+          marks:
+          - 1 ALGORITHM turn
+          - 2 SELECT turn
+          - 3 REC tap
+          - 4 PLAY tap
+          - 5 P1 press
+          - 6 REC tap
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] をトラック **5**（ドラム）に。'
+        - turn: '[knob:SELECT] でテンポを決めます。まずは **100** でためそう。ゆっくりのほうが簡単です。'
+        - tap: '[btn:REC]。画面に [scr:REC READY] と出て、REC ランプが点きます。'
+        - tap: '[btn:PLAY]。クリックのカウントインが聞こえます……そしたらビートを弾こう！'
+        - press: パッドを弾こう。[p:1] と [p:3] をためそう。
+        - tap: 終わったら [btn:REC]。ビートはくり返しつづけます。[btn:PLAY] で止まります。
+  - cols:
+      left:
+      - h3: はじめてのビート：「boots and cats」
+      - text: '声に出して言おう：**BOOTS** and **CATS** and **BOOTS** and **CATS**。
+
+
+          BOOTS = キック [p:1]。CATS = スネア [p:3]。そして「and」ごとにハット [p:5] を足そう。
+
+          '
+      right:
+      - tip:
+          title: カウントインなし？ そのまま弾こう
+          body: 'まっさらな空のプロジェクトでは、[btn:REC] をタップして、あとは**そのまま弾きはじめる**だけ。テイクは
+
+            最初の 1 打からはじまります。最後の小節のあとの「1」でもう一度 [btn:REC] をタップするとループになります。
+
+
+            SMK-37 が打った音をビートにそろえてくれるので、完ぺきでなくても大丈夫です。
+
+            '
+- title: 上にもっと重ねよう
+  lead: ビートが鳴っている間に [btn:REC] を押すと、弾いたものが**追加**されます。プロデューサーはこれを**オーバーダブ**と呼びます。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - tap: '[btn:PLAY] でビートをスタート。'
+        - tap: '[btn:REC]。すぐに録音がはじまります。'
+        - press: ドラムをもう少し弾こう。2 拍目と 4 拍目にクラップ？ はじめにクラッシュ？
+        - tap: もう一度 [btn:REC] で録音を止めます。ビートは鳴りつづけます。
+      - h3: ドラムロール！
+      - steps:
+          start: 5
+          items:
+          - hold: '[btn:ARP] を押しながらハット [p:5] を押さえます。すぐに**ブルルルッ**とハイハットのロールが、ぴったりのリズムで出ます。'
+          - turn: まだ [btn:ARP] を押している？ [knob:KNOB 1] を回すと、ロールが速くなったり遅くなったりします。
+      - note: 録音中にステップ 5 と 6 をやると、ロールも録音されます。
+      right:
+      - panel:
+          screen: REC
+          pad_numbers: true
+          marks:
+          - 1 PLAY tap
+          - 2 REC tap
+          - 5 ARP hold
+          - 5 P5 press
+          - 6 K5 turn
+      - tip:
+          title: 弱い打音と強い打音
+          body: パッドは打つ強さを感じとります。そっとタップするとゴーストノート（小さな音）。強く打つと大きな音。本物のドラマーは弱い音と強い音をまぜます。それがビートの**グルーヴ**になります。
+  - mission:
+      title: 録音しよう
+      items:
+      - 100 BPM で「boots and cats」を録音しよう。
+      - 上にクラップかオープンハットをオーバーダブしよう。
+      - ARP でハットのロールを録音しよう。
+- title: おっと！まちがいを直そう
+  lead: だれでも録音を失敗します。プロのプロデューサーも一日じゅう失敗します。直し方はこちら。
+  blocks:
+  - fixes:
+    - title: 最後の操作を取り消す
+      panel:
+        marks:
+        - 1 EDIT hold
+        - 2 OCT- press
+        view: top
+        tags: true
+      body: '[btn:EDIT] を押しながら [btn:OCT-] を押します。最後にしたことが消えます。<br>やっぱりやめた？
+
+        [btn:EDIT] を押しながら [btn:OCT+] を押すと**やりなおし**。
+
+
+        *取り消しは最後の **3** つを覚えています。*
+
+        '
+    - title: ドラム音を 1 つ消す
+      panel:
+        marks:
+        - 1 EDIT hold
+        - 2 P5 press
+        view: pads
+        pad_numbers: true
+        tags: true
+      body: '[btn:EDIT] を押しながら、消したいドラム（ここではハット [p:5]）を押します。
+
+
+        **停止中：**そのドラムはビート全体から消えます。<br>**再生中：**パッドを押している間だけ
+
+        消えます。消しゴムみたい！
+
+        '
+  - cols:
+      left:
+      - oops:
+          title: このトラックをやりなおす
+          body: '[btn:REC] を約 2 秒間押し続けます。画面にリングがたまっていきます。いっぱいになると、
+
+            選んでいるトラックが**消去**されます。早く離すと何も起きません。
+
+
+            やっぱりやめた？ 取り消しで元にもどせます。
+
+            '
+      right:
+      - oops:
+          title: ぜんぶやりなおす
+          body: まったく新しい空のプロジェクトにしたい？ それはパート 5 の**はじめからやりなおす**ページにあります。保存したプロジェクトは安全です。
+- title: ビートグリッド
+  lead: 録音は楽しいです。でも、**ビートグリッド**は完ぺきなビートを作る方法です。音楽の 1 小節は **16 ステップ**にわかれていて、16 個のパッドがそのステップそのものです。
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: DRUMS
+          lines:
+          - KICK    ▮▯▯▯▮▯▯▯▮▯▯▯▮▯▯▯
+          - SNARE   ▯▯▯▯▯▯▯▯▯▯▯▯▯▯▯▯
+          - HAT     ▯▯▯▯▯▯▯▯▯▯▯▯▯▯▯▯
+          width: 66mm
+          caption: DRUMS グリッド。1 行が 1 つのドラム音、1 列が 1 ステップです。
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] をトラック **5** に。'
+        - tap: '[btn:SEQ]。ビートグリッドが開きます。'
+        - press: '**黒鍵**で、どのドラムを作るか選びます。[b:1] = キック。[scr:SOUND] ダイアルに名前が出ます。'
+        - press: こんどは**パッド**が 1 ステップずつです。[p:1] を押すと、ステップ 1 にキックが置かれます。もう一度押すと消えます。光っているパッド = 鳴るステップ。
+        - tap: '[btn:PLAY] で聞こう。鳴っている間もステップを足せます。'
+  - panel:
+      screen: DRUMS
+      width: 90%
+      pad_numbers: true
+      marks:
+      - 1 ALGORITHM turn
+      - 2 SEQ tap
+      - 3 B1 press
+      - 4 P1 press
+      - 4 P5 press
+      - 4 P9 press
+      - 4 P13 press
+      - 5 PLAY tap
+      lit:
+        P1: orange
+        P5: orange
+        P9: orange
+        P13: orange
+      caption: ステップ 1、5、9、13 に 4 つのキック。これがほとんどのダンス曲のはじまりです！
+- title: 黒鍵でドラムを選ぼう
+  lead: ビートグリッドでは、黒鍵は**音を出さずに**ドラムを選びます。どれがどれかはこちら。
+  blocks:
+  - panel:
+      view: keys
+      key_text: black-numbers
+      black_labels: grid
+      lit: grid
+  - cols:
+      left:
+      - h3: ペア
+      - p: 黒鍵には**2 つ**の音が入っているものがあります。1 回目は最初の音、もう一度で 2 つ目：
+      - p: '[b:1] KICK ↔ KICK 2 · [b:2] SNARE ↔ SNARE 2<br>[b:5] HAT ↔ PEDAL HAT · [b:7] LOW TOM ↔ HI TOM<br>[b:10] SHAKER ↔ CONGA'
+      right:
+      - oops:
+          title: いつも画面を確認しよう
+          body: パッドを押す前に [scr:SOUND] ダイアルを見よう。[scr:KICK 2] なのに [scr:KICK] がほしかったら、もう一度黒鍵を押します。
+  - h3: レシピカードの読み方
+  - p: 次のページにビートのレシピがあります。1 行が 1 つのドラムです。色つきの四角はオンにするステップ。四角の中の数字は押すパッドです。
+  - grid:
+    - - KICK
+      - - 1
+        - 5
+        - 9
+        - 13
+  - p: つまりこの行は：[b:1] を押して KICK を選び、[p:1] [p:5] [p:9] [p:13] を押す、という意味です。**うすい色**の四角は**弱い**打ち方です。やり方はアーメンのページで。
+- layout: recipe
+  title: TECHNO
+  sub: 四つ打ち。キックは止まりません。
+  bpm: 130
+  kit: TECHNO
+  rows:
+  - - KICK
+    - - 1
+      - 5
+      - 9
+      - 13
+  - - CLAP
+    - - 5
+      - 13
+  - - OPEN HAT
+    - - 3
+      - 7
+      - 11
+      - 15
+  - - RIM
+    - - 4
+      - 11
+      - 14
+  vibe: テクノは、キックがすべての拍に当たることがすべてです：**ドン ドン ドン ドン**。裏拍のオープンハットが **ドン-チッ ドン-チッ** にします。
+  level_up: 1 から 16 のすべてのステップに**シェイカー**（[b:10]）を足そう。あとでベースやコード（パート 4）を足したら、[btn:FX] を押しながら [knob:KNOB 3]（DUCK）を回すと、シンセがキックといっしょにポンプして、本物のクラブトラックになります。
+  mission:
+    title: テクノ
+    items:
+    - レシピを打ちこんで PLAY を押そう。
+    - 909 と MINIMAL のキットをためそう。どちらがいちばん強い？
+    - はずんで聞こえるまで、RIM をほかのステップに動かそう。
+- layout: recipe
+  title: DUBSTEP
+  sub: ハーフタイム。ゆっくりでずっしり。
+  bpm: 140
+  kit: DUBSTEP
+  rows:
+  - - KICK
+    - - 1
+      - 11
+  - - SNARE
+    - - 9
+  - - HAT
+    - - 1
+      - 3
+      - 5
+      - 7
+      - 9
+      - 11
+      - 13
+      - 15
+  - - OPEN HAT
+    - - 16
+  vibe: ダブステップは速い（140）のに、**ゆっくりに感じます**。スネアが 1 小節に 1 回、ステップ 9 のまんなかでしか鳴らないからです。その広い空きに、巨大なうねるベースが入ります（パート 4）。
+  level_up: はずませるために、ステップ **8** か **12** に 2 つ目のキックを置こう。ステップ 9 にはクラップ（[b:4]）も足して、スネアとクラップをいっしょに鳴らします。ずっと大きなパンになります。
+  mission:
+    title: ダブステップ
+    items:
+    - レシピを打ちこもう。
+    - 同じパターンで TRAP キットをためそう。
+    - ステップ 13 から 16 に ARP のハットロールを録音しよう。
+- layout: recipe
+  title: DRUM & BASS
+  sub: ツーステップ。速くて転がるリズム。
+  bpm: 174
+  kit: JUNGLE
+  rows:
+  - - KICK
+    - - 1
+      - 11
+  - - SNARE
+    - - 5
+      - 13
+  - - HAT
+    - - 1
+      - 3
+      - 5
+      - 7
+      - 9
+      - 11
+      - 13
+      - 15
+  - - SHAKER
+    - - 2
+      - 4
+      - 6
+      - 8
+      - 10
+      - 12
+      - 14
+      - 16
+  vibe: ドラムンベースは **174** あたりで駆けぬけます。キックとスネアがおたがいのまわりで踊ります：**ドン - パン - - ドン - パン**。このパターンは**ツーステップ**と呼ばれます。
+  level_up: スウィングを少し上げよう：[scr:TRACKS] 画面で [knob:KNOB 1]（swing）を約 **20%** まで回します。ハットがはねます。それからハットのかわりに RIDE（[b:9]）をためそう。
+  mission:
+    title: DnB
+    items:
+    - 174 でツーステップを打ちこもう。
+    - 140 まで遅くして、180 まで速くしよう。どこがいちばんいい？
+    - ステップ 14 にゴーストキックを足そう。
+- class: rec
+  blocks:
+  - recipe_head:
+      kicker: ビートレシピ · 伝説
+      title: アーメンブレイク
+      sub: 歴史上もっとも有名なドラムビート（わたしたちのバージョン）。
+      bpm: 170
+      kit: JUNGLE
+  - lead: 1969 年、グレゴリー・コールマンというドラマーが 6 秒のドラムソロを叩きました。数十年後、プロデューサーたちがそれを切りきざみ、**ジャングル**と**ドラムンベース**を生みだしました。打ちこめるバージョンがこちら。
+  - grid: &id001
+    - - KICK
+      - - 1
+        - 3
+        - 11
+        - 12
+    - - SNARE
+      - - 5
+        - 8
+        - 10
+        - 13
+        - 16
+      - - 8
+        - 10
+        - 16
+    - - RIDE
+      - - 1
+        - 3
+        - 5
+        - 7
+        - 9
+        - 11
+        - 13
+        - 15
+    - - CRASH
+      - - 1
+  - keylist: *id001
+  - cols:
+      ratio: w55
+      left:
+      - h3: 弱いスネアを作ろう
+      - p: うすい色のスネア（8、10、16）は**ゴーストノート**：小さな静かなタップです。グリッドで：
+      - steps:
+          small: true
+          items:
+          - turn: '[knob:KNOB 1] to [scr:SNARE].'
+          - turn: '[knob:KNOB 2] をステップ **8** に。'
+          - turn: '[knob:KNOB 4]（LEVEL）を [scr:SOFT] か [scr:GHOST] に。'
+          - say: ステップ 10 と 16 でも同じことをしよう。
+      right:
+      - panel:
+          marks:
+          - 1 K5 turn
+          - 2 K6 turn
+          - 3 K8 turn
+          view: top
+          screen: DRUMS
+      - tip:
+          title: 2 小節にしよう
+          body: '[btn:EDIT] を押しながら [knob:KNOB 2] を右に 1 クリック回すと、ビートが 32 ステップに倍になります（自分のコピー）。グリッドで [btn:OCT+] をタップするとステップ 17–32 が見えます。そのページで KICK（[b:1]）を選び、[p:12] を押して消します。次に SNARE（[b:2]）を選び、[p:13]（オフ）と [p:15]（オン）を押します。これでくり返しが減りました。'
+- class: rec
+  kicker: ほかのレシピ
+  title: ボーナスビート
+  lead: 同じ考え方で、ちがうスタイル。キットを選んで、テンポを決めて、打ちこもう。
+  blocks:
+  - minirec:
+      title: HOUSE
+      bpm: 124
+      kit: HOUSE
+      rows:
+      - - KICK
+        - - 1
+          - 5
+          - 9
+          - 13
+      - - CLAP
+        - - 5
+          - 13
+      - - OPEN HAT
+        - - 3
+          - 7
+          - 11
+          - 15
+      - - SHAKER
+        - - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          - 8
+          - 9
+          - 10
+          - 11
+          - 12
+          - 13
+          - 14
+          - 15
+          - 16
+  - minirec:
+      title: TRAP
+      bpm: 140
+      kit: TRAP
+      rows:
+      - - KICK
+        - - 1
+          - 7
+          - 11
+      - - CLAP
+        - - 9
+      - - HAT
+        - - 1
+          - 3
+          - 5
+          - 7
+          - 9
+          - 11
+          - 13
+          - 14
+          - 15
+          - 16
+      note: トラップのハットはロールがすべて：ステップ 13–16 に ARP ロール（[btn:ARP] + [p:5]）を録音しよう。
+  - minirec:
+      title: BREAKBEAT
+      bpm: 132
+      kit: BOOMBAP
+      rows:
+      - - KICK
+        - - 1
+          - 8
+          - 11
+      - - SNARE
+        - - 5
+          - 13
+      - - HAT
+        - - 1
+          - 3
+          - 5
+          - 7
+          - 9
+          - 11
+          - 13
+          - 15
+      - - OPEN HAT
+        - - 16
+- title: グルーヴ・ツール
+  lead: ビートはできました。こんどは**いい感じに**しよう。
+  blocks:
+  - cards:
+    - title: テンポ
+      body: '[scr:TRACKS] 画面で [knob:SELECT] を回します。または [btn:GLO] を押しながら [p:14] をリズムに合わせて 4 回タップします。これが**タップテンポ**です。'
+    - title: スウィング
+      body: '[scr:TRACKS] では [knob:KNOB 1] がスウィングです。0 はロボットのようにまっすぐ。上げるとビートがはねます。ヒップホップは大好き。テクノはたいてい使いません。'
+    - title: ビートをずらす
+      body: '[btn:EDIT] を押しながら [knob:KNOB 1] を回します。すべての打音が 1 ステップあとに、または前にずれます。まったく新しいビートみたいに聞こえます！'
+    - title: フィル
+      body: '[btn:GLO] を押しながら [p:15] を押さえる：押さえている間、ドラムが**フィル**を叩きます。[btn:GLO] + [p:16]：次の 1 小節ぜんぶがフィルになります。'
+    - title: 2 倍にする
+      body: '[btn:EDIT] を押しながら [knob:KNOB 2] を右に回す：ビートが 2 倍の長さに（コピー）。左：半分の長さに。'
+    - title: 音の調整
+      body: グリッドで [btn:SEQ] を [scr:SOUND] ページになるまでタップします。パッドを押してドラムを選び、[knob:KNOB 2] TUNE で高く・低く、[knob:KNOB 3] DECAY で短く・長くします。
+  - tip:
+      title: ときどきだけ鳴るフィル
+      body: 頼んだときだけ鳴るスネアロールがほしい？ [btn:SEQ] を押しながらステップを押さえ、小さな [scr:F] が出るまで [btn:OCT+] をタップします。そのステップは **FILL ONLY** になりました。[btn:GLO] + [p:15] を押さえているときだけ鳴ります。プロのワザ！
+  - mission:
+      title: グルーヴ
+      items:
+      - スウィングたっぷりの 90 BPM のビートを作ろう。
+      - EDIT + KNOB 1 でビートをずらして、よくなったか決めよう。
+      - キックをチューニングで下げて、ものすごく大きく聞こえるようにしよう。

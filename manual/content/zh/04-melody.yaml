@@ -1,0 +1,392 @@
+part: 4
+pages:
+- layout: opener
+  title: 旋律
+  sub: 贝斯线、和弦和曲调。在这里节拍变成音乐。
+  learn:
+  - 选择贝斯、和弦和主音音色
+  - 使用魔法键，让每个音符都合适
+  - 录一条贝斯线
+  - 用一根手指弹大和弦
+  - 做一个 Wobble 贝斯
+- title: 合成器音色
+  lead: 音轨 1 到 4 是合成器。下面是一个不错的用法：**1 = 贝斯**，**2 = 和弦**，**3 = 旋律**，**4 = 任何额外的东西**。
+  blocks:
+  - soundtab:
+      head:
+      - 1 · BASS
+      - 2 · CHORDS
+      - 3 · MELODY
+      rows:
+      - - Techno
+        - - ACID 303
+          - MONO BASS
+        - - RAVE STAB
+          - DUB CHORD
+        - - FM PLUCK
+          - SUPERSAW
+      - - Dubstep
+        - - WOBBLE
+          - SUB BASS
+        - - DARK STR
+          - ATMOS PAD
+        - - HOOVER
+          - SYNC LEAD
+      - - Drum & Bass
+        - - REESE
+          - SUB BASS
+        - - WARM PAD
+          - RHODES
+        - - GLASS BELL
+          - PWM LEAD
+      - - Chill
+        - - 808 BOOM
+          - UP BASS
+        - - RHODES
+          - LOFI KEYS
+        - - LOFI FLUTE
+          - KALIMBA
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] 选到音轨。'
+        - turn: '[knob:PRESETS] 直到看到音色名称。音色按类型排序：贝斯、键盘、管风琴、铺底、主音、拨弦和铃声、Stab、FX。'
+        - tap: 如果太低或太高，用 [btn:OCT-] / [btn:OCT+]。
+      right:
+      - tip:
+          title: 收藏
+          body: 找到喜欢的音色了？把它设为**收藏**，让它排在最前：进入 [scr:SOUNDS] 页面，把 [knob:KNOB 4]（FAV）向右转。
+  - oops:
+      title: Stab 已经会弹和弦
+      body: 名为 STAB 或 CHORD 的音色（比如 RAVE STAB）自己就能用一个键弹出整个和弦。不要为它们打开和弦模式。音符太多了！
+- title: 魔法键
+  lead: 通常有些音符一起听起来很棒，有些听起来……不对。让我们设置 SMK-37，让**每个白键都好听**。
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: KEY C MIN
+          lines:
+          - ROOT  C
+          - SCALE MIN
+          - KEYS  WHITE
+          - CHORD OFF
+          width: 56mm
+          caption: KEY 图层（按住 SEL）。C 是白键 5 和白键 12。
+      right:
+      - steps:
+        - hold: '[btn:SEL]（上排的第三个按钮）。'
+        - press: 继续按住，按 [w:5]。屏幕显示 [scr:KEY C]。你的歌现在是 C 调。
+        - turn: 继续按住，把 [knob:KNOB 2]（SCALE）转到 [scr:MIN]。小调 = 忧郁而暗沉。非常适合电子音乐。
+        - turn: 继续按住，把 [knob:KNOB 3]（KEYS）转到 [scr:WHITE]。
+  - panel:
+      width: 80%
+      screen: KEY C
+      marks:
+      - 1 SEL hold
+      - 2 W5 press
+      - 3 K6 turn
+      - 4 K7 turn
+      lit:
+        W5: green
+  - cols:
+      left:
+      - tip:
+          title: 刚才发生了什么？
+          body: 现在白键只演奏音阶里的音。[w:5] 是**主音**。旋律喜欢在它上面结束。黑键保持安静。
+      right:
+      - oops:
+          title: 每条音轨都要做
+          body: 对音轨 1、2、3 和 4 重复第 4 步。先用 [knob:ALGORITHM] 选好音轨。
+- title: 录一条贝斯线
+  lead: 你的节拍在播放，你在上面弹贝斯。就像一支真正的乐队。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: REC
+          marks:
+          - 1 ALGORITHM turn
+          - 2 PLAY tap
+          - 3 REC tap
+          - 4 W5 press
+          - 5 REC tap
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] 选到音轨 **1**（蓝色）。'
+        - tap: '[btn:PLAY] 你的节拍。先跟着练习几遍！'
+        - tap: 正好在“**1**”上按 [btn:REC]。（PLAY 灯每一拍都会闪。盯着它看！）
+        - press: 弹出你的贝斯线。按住一个键得到一个长音。
+        - tap: 再按 [btn:REC] 停止录音。
+      - oops:
+          title: 不喜欢？
+          body: 按住 [btn:EDIT] + [btn:OCT-] 撤销，然后再试一次。或者按住 [btn:REC] 2 秒钟彻底清除音轨 1。
+  - h3: 或者：把音符放在网格上
+  - p: 更适合快速、弹跳的贝斯线：
+  - steps:
+      small: true
+      items:
+      - press: 把你想要的音符弹一次，例如 [w:5]。
+      - hold: '[btn:SEQ]。现在打击垫又是步了，就像鼓的网格。'
+      - press: 按下这个音符应该播放的步。松开 SEQ。
+      - say: 弹另一个音符，再次按住 SEQ，加上它的步。重复！
+- title: 贝斯线配方
+  lead: 使用**魔法键**（调 C、音阶 MIN、琴键 WHITE）。然后用网格方法：弹琴键，按住 [btn:SEQ]，按步。
+  blocks:
+  - cols3:
+    - - brec:
+          title: ACID TECHNO
+          colour: orange
+          meta: '[scr:ACID 303] · 130'
+          table:
+            head:
+            - 弹
+            - 然后 SEQ + 步
+            rows:
+            - - 5
+              - - 1
+                - 3
+                - 4
+                - 7
+                - 9
+                - 11
+                - 15
+            - - 12
+              - - 6
+                - 14
+            - - 11
+              - - 12
+                - 16
+          after: '**让它嘶叫：**点按 [btn:EDIT] 直到屏幕显示 [scr:FLT]。播放时转动 [knob:KNOB 1]（CUT）和 [knob:KNOB 2]（RES）。这就是 Acid 音色！（或者使用旋钮的 B 组。）'
+    - - brec:
+          title: DUBSTEP
+          colour: violet
+          meta: '[scr:WOBBLE] · 140'
+          intro: Wobble 贝斯需要**长**音，所以现场录这一条：
+          table:
+            head:
+            - 按住
+            - 持续
+            rows:
+            - - 5
+              - 第 1 和第 2 拍
+            - - 3
+              - 第 3 拍
+            - - 4
+              - 第 4 拍
+          after: 先按 [btn:OCT-]：越低 = 越重。然后翻页，让它跟着节拍 **wobble**。
+    - - brec:
+          title: DRUM & BASS
+          colour: blue
+          meta: '[scr:REESE] · 174'
+          intro: 又长又低吼的音符。现场录，每小节一个或两小节一个：
+          table:
+            head:
+            - 按住
+            - 持续
+            rows:
+            - - 5
+              - 1 小节
+            - - 3
+              - 1 小节
+            - - 1
+              - 1 小节
+            - - 2
+              - 1 小节
+          after: 这一条有 4 小节长。先停止，选音轨 1，点按 [btn:REC]，然后点按 [btn:PLAY]。录下 4 小节，在最后一小节之后的“**1**”上再点按 [btn:REC]。
+  - tip:
+      title: 做你自己的
+      body: 规则 1：从 [w:5] 这个主音开始。规则 2：把贝斯音符放在**底鼓**不响的地方，让它们轮流出现。规则 3：少即是多。大的空隙听起来很棒。
+  - mission:
+      title: 贝斯
+      items:
+      - 做出 Acid 贝斯线并让它嘶叫。
+      - 写你自己的贝斯线。给它起个名字：________________
+- title: Wobble 实验室
+  lead: Dubstep 的 wobble 是由 **LFO** 产生的：一只看不见的手，替你飞快地把旋钮转上转下。我们来控制它。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: LFO
+          marks:
+          - 1 ALGORITHM turn
+          - 2 LFO tap
+          - 3 K5 turn
+          - 4 LFO tap
+          - 5 K5 turn
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] 选到装有 [scr:WOBBLE] 的贝斯音轨。'
+        - tap: '[btn:LFO] 直到屏幕顶部显示 [scr:LFO]。'
+        - turn: '[knob:KNOB 1] RATE：慢 wob… wob… 或快 wububububub。'
+        - tap: 再按 [btn:LFO] 进入 **LFO 2** 页面。
+        - turn: '[knob:KNOB 1] SYNC 到 [scr:1/8]。现在 wobble 锁定到你的节拍了！试试 [scr:1/4]、[scr:1/16] 和 [scr:8T]。'
+  - cols:
+      left:
+      - tip:
+          title: 多强？
+          body: 再点按一次 [btn:LFO] 进入 **LFO DEST**。[knob:KNOB 2]（FLT）决定 wobble 对声音的开合程度。拉到最大，WUB 最大。
+      right:
+      - tip:
+          title: 任何音色都能 Wobble
+          body: 在铺底或和弦上试试 LFO。在 LFO DEST 设置 FLT，把它放得非常慢。听起来像声音在呼吸。
+  - tip:
+      title: 使用调制轮
+      body: 调制轮可以手动加入一点颤音。它不是 wobble 贝斯，但能让长音更有生命力。
+  - mission:
+      title: Wobble
+      items:
+      - 做一个会改变速度的 wobble：先 1/8 一会儿，再 1/16。
+      - 让一个铺底缓缓呼吸。
+- title: 单指和弦
+  lead: '**和弦**就是几个音一起弹。通常需要很多根手指。在 SMK-37 上只需要**一根**。'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: KEY C
+          marks:
+          - 1 ALGORITHM turn
+          - 2 SEL hold
+          - 3 K5 turn
+          - 4 W5 press
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] 选到音轨 **2**（绿色）。选一个铺底或键盘音色。'
+        - hold: '[btn:SEL].'
+        - turn: '[knob:KNOB 1]（CHORD）到 [scr:TRIAD]。松开 SEL。'
+        - press: 按 [w:5]。一个完整的和弦！每个白键弹不同的和弦，而且都适合你的调。
+  - h3: “史诗”和弦进行
+  - p: 依次弹这些和弦，每个一小节。很多舞曲都用它：
+  - prog:
+    - - 5
+      - C minor
+    - - 10
+      - A♭
+    - - 8
+      - F minor
+    - - 9
+      - G minor
+  - cols:
+      left:
+      - tip:
+          title: 和弦风味
+          body: CHORD 还有 [scr:7TH]（柔和）、[scr:9TH]（梦幻）、[scr:SUS4]（飘浮）和 [scr:POWER]（摇滚！）。
+      right:
+      - tip:
+          title: 黑键魔法
+          body: 打开和弦后，按白键的同时**按住一个黑键**。它会改变和弦：[b:1] 在大调和小调之间切换，[b:2] 加一个七度。试试看！
+- title: 和弦脉冲
+  lead: 我们把史诗和弦进行放在音轨 2 上，做成每拍都跳动的 **4 小节循环**。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - hold: 在音轨 **2** 上（和弦打开），按住 [btn:SEQ] 并把 [knob:KNOB 2]（DIV）转到 [scr:1/4]。现在每一步持续整整一拍，所以 16 步 = 4 小节。
+        - press: 松开。按一次 [w:5]（C 小调和弦）。
+        - hold: '[btn:SEQ] 并按步 [p:1] [p:2] [p:3] [p:4]。松开。'
+        - press: 按 [w:10]。按住 [btn:SEQ]，按步 [p:5] [p:6] [p:7] [p:8]。
+        - press: 按 [w:8]。按住 [btn:SEQ]，按步 [p:9] [p:10] [p:11] [p:12]。
+        - press: 按 [w:9]。按住 [btn:SEQ]，按步 [p:13] [p:14] [p:15] [p:16]。
+        - tap: '[btn:PLAY]。大气忧郁的和弦垫在你的节拍下面！'
+      right:
+      - screen:
+          title: SEQ HELD
+          lines:
+          - STEP 1-4   C MIN
+          - STEP 5-8   A♭
+          - STEP 9-12  F MIN
+          - STEP 13-16 G MIN
+          width: 58mm
+          caption: 在合成器音轨上按住 SEQ：亮着的打击垫是有音符的步。
+      - tip:
+          title: 让它更顺滑
+          body: 点按 [btn:SEL] 两次进入 **SEL 2** 页面。把 [knob:KNOB 3] VLEAD 转到 [scr:ON]。和弦会互相滑动，而不是跳来跳去。
+  - cols:
+      left:
+      - oops:
+          title: 救命，和弦太长或太短
+          body: 点按 [btn:SEQ] 两次进入 **PATTERN** 页面。[knob:KNOB 4] GATE 设置每个音符持续多久。
+      right:
+      - mission:
+          title: 和弦
+          items:
+          - 做出和弦脉冲。
+          - 用 RAVE STAB 试试（和弦模式关闭！）。
+          - 用一个黑键改变一个和弦。
+- title: 写一段旋律
+  lead: 旋律就是人们回家路上哼的那一段。使用音轨 3（黄色），打开**魔法键**，并**关闭**和弦模式。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - h3: 一个起始乐句
+      - p: 使用网格方法：弹音符，按住 [btn:SEQ]，按步。
+      - notetable:
+          style: wide
+          head:
+          - 弹
+          - 然后 SEQ + 步
+          rows:
+          - - 12
+            - - 1
+              - 4
+          - - 11
+            - - 3
+          - - 9
+            - - 7
+              - 11
+          - - 10
+            - - 9
+          - - 7
+            - - 12
+          - - 8
+            - - 15
+      - p: 配 [scr:GLASS BELL]、[scr:FM PLUCK] 或 [scr:KALIMBA] 再加一点回声（FX 页面的 DLY）听起来很棒。
+      right:
+      - h3: 琶音器
+      - p: '**琶音**把和弦的音一个一个地弹出来：嗒-嗒-嗒-嗒-嗒。瞬间 Trance！'
+      - steps:
+          small: true
+          items:
+          - tap: '[btn:ARP]。ARP 页面打开。'
+          - turn: '[knob:KNOB 1] MODE 到 [scr:UP]。[knob:KNOB 2] RATE 到 [scr:1/16]。[knob:KNOB 3] OCT 到 **2**。'
+          - press: 按住一个和弦（或者在和弦模式打开时，按一个键）。嗒-嗒-嗒-嗒！
+      - tip:
+          title: 解放双手
+          body: 再点按 [btn:ARP] 进入 ARP 2。[knob:KNOB 3] HOLD [scr:ON] 会在你松手后继续运行琶音。在你的节拍上即兴吧！
+  - tip:
+      title: 旋律规则
+      body: 用几个音就好，不要太多。重复想法。结束在 [w:5] 或 [w:12]（主音）上，听起来就完整了。有时也可以模仿鼓的节奏。会很咬合。
+- title: 音色实验室
+  lead: 每个音色都可以被扭成新的音色。在合成器音轨上试试这些页面。音符播放时转动旋钮，并且**仔细听**。
+  blocks:
+  - cards:
+    - title: '[btn:EDIT] — 引擎'
+      body: 点按一次是第 1 页，两次是第 2 页。这里的 8 个旋钮是声音的核心，每种类型都不同。尽管转就是了！
+    - title: '[btn:ENV] — 形状'
+      body: '[knob:KNOB 1] ATTACK：慢慢淡入或瞬间出现。[knob:KNOB 4] RELEASE：松手后响多久。短 = 拨弦感，长 = 梦幻。（推子 E 组可以用滑块做到这个！）'
+    - title: '[btn:LFO] — 运动'
+      body: Wobble 实验室里的 wobble 机器。在 LFO DEST 页面把它指向 PIT（音高），就变成警笛。
+    - title: '[btn:FX] — 效果'
+      body: DST 用来加脆度，DLY 用来加回声，REV 用来加空间。然后是 FILTER、SLICER 和 INSERT 页面。
+  - oops:
+      title: 我把音色弄坏了
+      body: 转了太多旋钮，现在听起来很糟？把 [knob:PRESETS] 转一格再转回来。声音会重新加载。
+  - tip:
+      title: 切片器
+      body: 点按 [btn:FX] 直到到达 **SLICER**。把 [knob:KNOB 1] 设为 [scr:GATE]。现在一个长铺底被切成节奏：Trance Gate！[knob:KNOB 2] 从 16 种节奏型里选一个。
+  - mission:
+      title: 音色设计师
+      items:
+      - 把钢琴变成一个不像钢琴的东西。
+      - 做一个起音非常慢的音色。
+      - 用 SLICER 切碎一个铺底。

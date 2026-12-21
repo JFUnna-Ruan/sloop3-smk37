@@ -1,0 +1,62 @@
+part: 0
+pages:
+- layout: cover
+  title: BEAT LAB
+  tagline: Crea ritmi, drop e canzoni intere con il tuo **SMK-37**
+  screen: SMK-37
+  owner: 'Questo beat lab appartiene a:'
+  footer: Per il M-VAVE SMK-37 (Pro ed Elite) con Sloop3-Smk37 (SLOOP 3), versione 3.4.4
+- title: Come funziona questo libro
+  lead: Questo libro è come un manuale LEGO per la musica. Ogni immagine dell'SMK-37 ha dei **punti numerati**. Segui i punti in ordine e succede qualcosa di fantastico.
+  blocks:
+  - cols:
+      left:
+      - h3: I colori dei punti
+      - legend:
+          tap: Premilo e lascialo subito. Veloce!
+          press: Suona un pad o un tasto.
+          hold: Tieni il dito PREMUTO mentre fai la cosa successiva.
+          turn: Gira una manopola. Un clic alla volta, oppure falla girare.
+          slide: Muovi un fader o una rotella.
+          look: Guarda lo schermo.
+      right:
+      - h3: Come è scritto
+      - notation:
+        - - '[btn:PLAY]'
+          - un pulsante
+        - - '[knob:KNOB 2]'
+          - una manopola
+        - - '[p:5]'
+          - pad numero 5
+        - - '[w:5]'
+          - tasto bianco numero 5
+        - - '[b:1]'
+          - tasto nero numero 1
+        - - '[o:C3]'
+          - un tasto esterno
+        - - '[f:2]'
+          - fader numero 2
+        - - '[scr:KEY C]'
+          - parole sullo schermo
+        - - '[btn:SEQ] + [p:3]'
+          - '**tieni premuto** SEQ e, mentre lo tieni, premi il pad 3'
+  - h3: I riquadri
+  - cols:
+      left:
+      - tip: Trucchi in più usati dai veri produttori.
+      right:
+      - oops: Come rimediare quando qualcosa va storto. (Succederà. Nessun problema!)
+  - mission:
+      title: Missioni
+      items:
+      - Alla fine di ogni sezione c'è una missione. Spunta la casella quando l'hai fatta.
+      - Non ci sono risposte sbagliate. Se suona bene, È bello.
+  - road:
+      title: Il tuo percorso
+      items:
+      - 1 · Conoscilo
+      - 2 · Ritmi
+      - 3 · Suono ed FX
+      - 4 · Melodia
+      - 5 · Canzoni
+      body: Sei bloccato? Vai alle pagine **AIUTO!** in fondo. Nelle ultime pagine c'è un promemoria.

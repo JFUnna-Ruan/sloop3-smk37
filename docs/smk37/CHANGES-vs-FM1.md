@@ -44,7 +44,7 @@ Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro a
 - Save: the project CRC now masks each byte (`v & 255`); before, every autosave ended in SAVE FAILED.
 
 ## 6. Web editor and installer
-- **SLOOP 3 - SMK-37** is its own file (`tools/mkeditor.py --smk37` -> `Sloop3-Smk37-editor.html`); the FM-1 editor is untouched. Cyberpunk look, languages EN FR ES DE IT RU 中文 日本語 (editor only; the keyboard's screen is English only).
+- **SLOOP 3 - SMK-37** is its own file (`tools/mkeditor.py --smk37` -> `Sloop3-Smk37-editor.html`); the FM-1 editor is untouched. languages EN FR ES DE IT PT RU 中文 日本語 (editor only; the keyboard's screen is English only).
 - Kit page: destinations USR1, USR2, USR1+2; USR3, USR4, USR3+4 locked in red; about 7 s per slot. Keys description: 37 keys.
 - Pad colours tab: the 16 colours; sent with a new command `ED_PADCOL` (SMK only, RAM; the editor keeps them and sends them at each connection).
 - Installer page: cyberpunk look, EN FR ES, model check Pro/Elite, one package per model. `instalar.bat` installs through the mask-ROM route with a SHA-256 read-back.

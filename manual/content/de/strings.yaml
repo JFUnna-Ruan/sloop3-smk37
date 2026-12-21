@@ -1,0 +1,28 @@
+book_title: BEAT LAB · SMK-37
+part_word: TEIL
+parts:
+  1: PART 1 · MEET YOUR SMK-37
+  2: PART 2 · BEATS
+  3: PART 3 · SOUND & FX
+  4: PART 4 · MELODY
+  5: PART 5 · SONGS
+  6: HELP!
+learn_title: IN DIESEM TEIL WIRST DU…
+actions:
+  tap: TAP
+  press: DRÜCKEN
+  hold: HOLD
+  turn: DREHEN
+  slide: SCHIEBEN
+  look: SCHAUEN
+box:
+  tip: PROFI-TIPP
+  oops: HOPPLA!
+mission: MISSION
+level_up: NÄCHSTES LEVEL
+recipe_kicker: BEAT-REZEPT
+grid_label: SOUND · WÄHLEN MIT
+soft: weich
+tempo: TEMPO
+kit: KIT
+howto: '**Einrichten:** [knob:ALGORITHM] → Spur 5 · [knob:PRESETS] → [scr:{kit}] · dreh auf dem [scr:TRACKS]-Bildschirm [knob:SELECT] auf **{bpm}** · tipp [btn:SEQ] für das Raster · dann für jede Zeile: schwarze Taste, dann Pads · [btn:PLAY]!'

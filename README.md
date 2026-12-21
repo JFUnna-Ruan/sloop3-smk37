@@ -8,9 +8,11 @@
 - The firmware source (this repository; `hal/smk37/` is the SMK-37 port). The FM-1 build is unchanged: its `fw.area` SHA-256 prefix stays `b791c8673e01a80d`.
 - **[docs/smk37/CHANGES-vs-FM1.md](docs/smk37/CHANGES-vs-FM1.md): every change from the FM-1 firmware.**
 - [docs/smk37/README.md](docs/smk37/README.md): the port's notes.
-- `web/editor-smk37.html`: the web editor **SLOOP 3 - SMK-37** (build it with `python3 tools/mkeditor.py --smk37`). Languages: English, Français, Español, Deutsch, Italiano, Русский, 中文, 日本語.
+- `web/editor-smk37.html`: the web editor **SLOOP 3 - SMK-37** (build it with `python3 tools/mkeditor.py --smk37`). Languages: English, Français, Español, Deutsch, Italiano, Português, Русский, 中文, 日本語.
 - `web/installer-smk37.tmpl.html` and `tools/release_smk37.sh`: the installer page and the release script.
 - The packages (installer page, `.fwsc`, app areas, `instalar.bat`) are release assets, not in the source tree.
+
+- **[manual/](manual/)**: illustrated 54-page manual *BEAT LAB · SMK-37* (PDF) in 9 languages.
 
 ## Install (summary)
 1. Connect the keyboard straight to the computer (USB data cable). Chrome or Edge.

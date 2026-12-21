@@ -1,0 +1,201 @@
+part: 6
+pages:
+- title: 帮助！修复页
+  lead: 发生奇怪的事了？在这里找。
+  blocks:
+  - table:
+      style: help
+      rows:
+      - - 一切都很混乱，我在某个屏幕里迷路了
+        - 点按 [btn:HOME]。你就回到 TRACKS 屏幕了。永远有效。
+      - - 音符卡住了或声音停不下来
+        - 同时按 [btn:<] 和 [btn:>]。这就是 **PANIC**：所有声音停止。
+      - - 推子或旋钮乱成一团
+        - 按住 [btn:FADER BANK] 2 秒钟。这就是 **RESET**：回到 A 组，打击垫回到鼓，音量复位。
+      - - 旋钮不能改变菜单
+        - 你在旋钮的 B 组。点按 [btn:KNOB BANK] 回到 A 组。
+      - - 打击垫弹的是音符，不是鼓（或者反过来）
+        - 同时按住 [btn:KNOB BANK] 和 [btn:FADER BANK]，在 DRUM KIT 和 KEYS 之间切换。
+      - - 完全没有声音
+        - 把 [knob:MASTER] 调大。按住 [btn:GLO] 检查有没有被静音。有推子被推到最底吗？插着耳机吗？
+      - - 琴键做奇怪的事，有按钮在闪
+        - 有个图层被锁定了。点按 [btn:HOME] 解锁。
+      - - 黑键弹出奇怪的音符
+        - 魔法键开着。按住 [btn:SEL] 并把 [knob:KNOB 3] 转到 [scr:OFF]。
+      - - 一个键弹出整个和弦
+        - 和弦模式开着：按住 [btn:SEL]，[knob:KNOB 1] 转到 [scr:OFF]。或者这是一个 STAB 音色。
+      - - 我录了很糟糕的东西
+        - '[btn:EDIT] + [btn:OCT-] = 撤销。或者按住 [btn:REC] 2 秒钟清除音轨。'
+      - - 它在录音，但我不想录
+        - REC 灯亮着。点按 [btn:REC] 停止录音。
+      - - 录音后我的音符稍微移动了一点
+        - 这是正常的。SMK-37 会把它们对齐到节拍上，让它们听起来更紧凑。
+      - - 我调过的音色现在听起来很糟
+        - 把 [knob:PRESETS] 转开一格再转回来。它会重新加载。
+      - - '屏幕显示 [scr:AGAIN: ...]'
+        - 它想让你确认。再做一次继续，或者不管它来取消。
+      - - SMK-37 开不了机
+        - 用 USB-C 线给它充电。
+      - - 按钮或旋钮的作用不对
+        - 找一位大人，把下一页给他们看。
+- title: 给大人看的
+  lead: 家长可能需要的一些事项。本书适用于 **Sloop3-Smk37**，一个非官方固件。它在 SMK-37 **Elite** 上测试过。Pro 版本是同一个构建，**没有**在 Pro 上测试过。
+  blocks:
+  - cols:
+      left:
+      - h3: 安装
+      - p: 在电脑上用 Chrome 或 Edge 打开安装器页面，用 USB 连接键盘（数据线，不要用集线器），然后按步骤操作。**请先备份键盘的闪存。**一切风险自负，不提供任何保证。
+      - h3: 备份和更多项目
+      - p: 键盘只保存一个项目。要保存更多，请打开**编辑器**页面，连接后使用 **Projects → BACK UP EVERYTHING**。**RESTORE** 可以把文件放回去。编辑器还能发送你自己的采样、鼓组、DX7 音色和打击垫颜色。
+      - h3: 录制他们的曲子
+      - p: 通过 USB，键盘会显示为一个名为 **SLOOP 3** 的 MIDI 设备，也会显示为音频设备。可以用 GarageBand、Audacity 之类的软件录制。把 MASTER 开大一些。
+      - h3: 版本
+      - p: 按住 HOME → SYSTEM → 旋钮 4。它显示 **3.4.4-SMK37**。
+      right:
+      - h3: 救援
+      - table:
+          rows:
+          - - 无法启动或项目损坏
+            - 开机时单独按住 OCT−（RESCUE）。**PLAY** 会以空项目启动；你保存的项目还在。
+          - - 安装中途停了
+            - 重新连接线缆，在安装器页面再次点击“安装”。
+          - - 更换固件
+            - 正在运行的 Sloop3-Smk37 不会响应 M-VAVE 的升级工具或安装器。在 RESCUE 中按 **REC**（USB 下载模式），然后使用安装器页面里说明的方法。
+      - h3: 实用设置（按住 HOME）
+      - p: '**SCREEN → COLOR** 更改屏幕色板。**LIGHTS** 设置琴键灯。**AUDIO → SPEAKER LOWCUT** 防止小扬声器在大贝斯下听起来单薄（用耳机时保持 OFF）。'
+      - h3: 回到 M-VAVE 的固件
+      - p: 把键盘设为下载模式，写入你自己的备份或你型号的官方包，如安装器页面所述。
+  - note: SLOOP 3 是 isod89 开发的免费开源固件，基于 Leo Kuroshita / Hügelton Instruments 的 Felucca。Sloop3-Smk37 是它到 SMK-37 的移植。M-VAVE 和 SMK-37 是其所有者的商标。本书基于 BEAT LAB（SLOOP FM-1），以 CC BY-SA 4.0 共享。
+- title: 速查表
+  blocks:
+  - cols:
+      left:
+      - h3: 单独的按钮
+      - table:
+          style: cs
+          rows:
+          - - '[btn:PLAY]'
+            - 开始 / 停止
+          - - '[btn:REC]'
+            - 立即录音 / 停止录音
+          - - 按住 [btn:REC] 2 秒
+            - 清除这条音轨
+          - - '[btn:HOME]'
+            - 回到 TRACKS
+          - - '[btn:OCT-] [btn:OCT+]'
+            - 降低 / 升高八度（同时：回到中间）
+          - - 鼓上的 [btn:SEQ]
+            - 节拍网格（再按：鼓组、音色）
+          - - TRACKS 上的 [btn:SAVE]
+            - SONG / PROJECT 页面
+          - - '[btn:<] [btn:>]'
+            - 上一页 / 下一页
+          - - '[btn:<] + [btn:>]'
+            - PANIC
+          - - 按住 [btn:FADER BANK] 2 秒
+            - RESET
+      - h3: 旋钮、推子、滚轮
+      - table:
+          style: cs
+          rows:
+          - - '[knob:ALGORITHM]'
+            - 选音轨 1–5
+          - - '[knob:PRESETS]'
+            - 音色 / 鼓组
+          - - '[knob:SELECT]'
+            - 速度（在 TRACKS 上）
+          - - '[knob:MASTER]'
+            - 音量
+          - - '[btn:KNOB BANK]'
+            - 旋钮组 A / B
+          - - '[btn:FADER BANK]'
+            - 推子：音量、滤波、混响、延迟、包络
+          - - '[btn:KNOB BANK] + [btn:FADER BANK]'
+            - 打击垫：鼓组 / 琴键
+      - h3: 修复
+      - table:
+          style: cs
+          rows:
+          - - '[btn:EDIT] + [btn:OCT-]'
+            - UNDO
+          - - '[btn:EDIT] + [btn:OCT+]'
+            - 重做
+          - - '[btn:EDIT] + 打击垫 / 琴键'
+            - 擦除那个鼓 / 音符
+          - - SAVE 页面 → PROJECT → NEW
+            - 全新的空项目
+      right:
+      - h3: 按住 + …
+      - table:
+          style: cs
+          rows:
+          - - '[btn:FX] + 琴键'
+            - 即时效果
+          - - '[btn:FX] + [knob:KNOB 1]'
+            - DJ 滤波
+          - - '[btn:FX] + [knob:KNOB 3]'
+            - 闪避 / 泵感
+          - - '[btn:FX] + [btn:OCT-] / [btn:OCT+]'
+            - 混响 / 回声投掷
+          - - '[btn:ARP] + 打击垫'
+            - 鼓滚 / 音符重复
+          - - '[btn:SEQ] + 打击垫'
+            - 打开 / 关闭一步
+          - - '[btn:SEQ] + [knob:KNOB 2]'
+            - 步的速度（DIV）
+          - - '[btn:SEQ] + [knob:KNOB 4]'
+            - 有多少步
+          - - '[btn:SEL] + 琴键'
+            - 歌曲的调
+          - - '[btn:SEL] + [knob:KNOB 1]'
+            - 和弦
+          - - '[btn:SEL] + [knob:KNOB 2]'
+            - 音阶
+          - - '[btn:SEL] + [knob:KNOB 3]'
+            - 魔法键（WHITE）
+          - - '[btn:GLO] + [p:1]–[p:5]'
+            - 静音
+          - - '[btn:GLO] + [p:9]–[p:13]'
+            - 独奏
+          - - '[btn:GLO] + [p:15]'
+            - 过门
+          - - '[btn:GLO] + [p:14]'
+            - 点按速度
+          - - '[btn:SAVE] + [p:1]–[p:8]'
+            - 播放节奏型 1–8（按住：保存）
+          - - '[btn:SAVE] + [p:13]'
+            - 循环 ↔ 歌曲模式
+          - - '[btn:SAVE] + [p:14]'
+            - 录制歌曲顺序
+          - - 任意图层 + [btn:HOME]
+            - 保持打开
+- title: 速查表：琴键和打击垫
+  blocks:
+  - h3: 鼓音色（音轨 5）
+  - panel:
+      view: full
+      lit: drums
+      pad_numbers: true
+      key_numbers: true
+      white_labels: drums
+      key_text: black-numbers
+      black_labels: grid
+  - note: 黑键上方的标签 = 它们在节拍网格上选择哪个鼓。打击垫和中间的白键有相同的鼓。
+  - h3: 即时效果（按住 FX）
+  - fxkeys: true
+  - h3: 速度
+  - tempos:
+    - - Hip hop
+      - 85–95
+    - - House
+      - 120–126
+    - - Techno
+      - 125–135
+    - - Dubstep
+      - '140'
+    - - Trap
+      - '140'
+    - - Drum & bass
+      - 170–176
+  - h3: 魔法键（调 C、MIN、WHITE）
+  - p: '[w:5] 和 [w:12] = 主音。和弦：[w:5] Cm · [w:6] D° · [w:7] E♭ · [w:8] Fm · [w:9] Gm · [w:10] A♭ · [w:11] B♭'

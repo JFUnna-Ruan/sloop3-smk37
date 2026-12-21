@@ -1,0 +1,187 @@
+part: 3
+pages:
+- layout: opener
+  title: Suono<br>ed FX
+  sub: Torci, schiaccia, eco, inverti. Fallo suonare come nessun altro.
+  learn:
+  - Usa 27 effetti istantanei mentre il ritmo suona
+  - Muovi il filtro come un DJ
+  - Aggiungi eco e riverbero
+  - Mute, solo e fai un drop
+  - Trova qualsiasi suono in fretta con i pad
+- title: Effetti al volo
+  lead: Tieni premuto [btn:FX] e ogni tasto diventa un **effetto**. Dura solo finché tieni il tasto. Lascia e tutto torna normale. Non viene registrato nulla, quindi non puoi rompere niente!
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: FX
+          lines:
+          - 1 LOOP 1/4   9 LOW SWEEP
+          - 5 STUTTER   13 GATE
+          - 7 TAPE STOP 15 ECHO
+          width: 60mm
+          caption: 'Tenendo FX: i 16 tasti bianchi hanno un effetto ciascuno e i tasti neri ne hanno altri 11.'
+      right:
+      - panel:
+          marks:
+          - 1 PLAY tap
+          - 2 FX hold
+          - 3 W7 press
+          view: keys
+      - steps:
+          small: true
+          items:
+          - tap: '[btn:PLAY] il tuo ritmo.'
+          - hold: '[btn:FX].'
+          - press: 'Tieni premuto [w:7]: **tape stop**! Tutta la traccia rallenta e muore.'
+  - fxkeys: true
+  - tip:
+      title: ANCHE I TASTI NERI
+      body: 'Con [btn:FX] premuto, i tasti neri ne hanno altri 11. I migliori: [b:1] **kill low** (il basso sparisce e poi rientra di botto!), [b:4] **rewind**, [b:8] **freeze**, [b:11] **fade out**.'
+- title: Manopole da DJ
+  lead: Finché tieni [btn:FX], i quattro quadranti diventano controlli da DJ per tutta la traccia.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: FX HELD
+          marks:
+          - 1 FX hold
+          - 2 K5 turn
+          - 3 K6 turn
+          - 4 K7 turn
+          - 5 K8 turn
+      right:
+      - steps:
+        - hold: '[btn:FX] (o bloccalo: tieni premuto [btn:FX] e tocca [btn:HOME]).'
+        - turn: '[knob:KNOB 1] **FILTER**. Sinistra = ovattato, come sott''acqua. Destra = sottile e metallico. Centro = spento. Muovilo piano per una salita!'
+        - turn: '[knob:KNOB 2] **DUST**. Fa suonare come un vecchio disco impolverato.'
+        - turn: '[knob:KNOB 3] **DUCK**. Le tue tracce synth pompano con la cassa. Molto techno.'
+        - turn: '[knob:KNOB 4] **TRACK FILTER**. Come KNOB 1, ma solo per la traccia scelta.'
+  - cols:
+      left:
+      - tip:
+          title: LANCI
+          body: 'Tieni premuto [btn:FX] + [btn:OCT-]: tutto annega nel **riverbero** finché tieni. [btn:FX] + [btn:OCT+]: un **eco** gigante. Fallo sull''ultimo battito prima del drop.'
+      right:
+      - mission:
+          title: DJ
+          items:
+          - Muovi il filtro da sinistra al centro in 4 battute.
+          - Fai un tape stop alla fine di una battuta.
+          - Taglia i bassi e poi riportali sull'1.
+- title: Eco e riverbero
+  lead: 'Il riverbero fa sembrare un suono in una stanza enorme. L''eco (delay) lo ripete: ehi… ehi… ehi…'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: 'FX: DST CHO DLY REV'
+          marks:
+          - 1 ALGORITHM turn
+          - 2 FX tap
+          - 3 K7 turn
+          - 4 K8 turn
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM]: scegli una traccia synth (da 1 a 4).'
+        - tap: '[btn:FX]. Si apre la pagina FX.'
+        - turn: '[knob:KNOB 3] **DLY**: più eco.'
+        - turn: '[knob:KNOB 4] **REV**: più riverbero.'
+      - p: '[knob:KNOB 1] DST aggiunge **distorsione** (croccante!). [knob:KNOB 2] CHO aggiunge chorus (ampio e scintillante).'
+  - tip:
+      title: ANCHE I FADER LO FANNO
+      body: Premi [btn:FADER BANK] finché i fader sono **REVERB** (banco C) o **DELAY** (banco D). Ora da [f:1] a [f:3] sono il riverbero o l'eco delle tracce 1–3, e [f:4] è la batteria. Muovili mentre la musica suona!
+  - tip:
+      title: ALTRE PAGINE FX
+      body: 'Tocca [btn:FX] più volte per sfogliare altre pagine: **FILTER**, **SLICER** (taglia il suono in ritmi), **INSERT** (fuzz, crush, phaser…) e le impostazioni di eco e riverbero. Gira [knob:SELECT] per tornare indietro di una pagina.'
+  - oops:
+      title: LA BATTERIA È DIVERSA
+      body: 'Il riverbero della batteria sta nelle pagine della batteria: tocca [btn:SEQ] sulla traccia 5 fino alla pagina del **kit**, oppure usa il fader 4.'
+- title: Il mixer e il DROP
+  lead: Tieni premuto [btn:GLO] per avere il **mixer**. Silenziare e riattivare le tracce è il modo in cui DJ e produttori creano emozione.
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: MIX
+          lines:
+          - MUTE  1 2 3 4 5
+          - SOLO  1 2 3 4 5
+          - TAP  FILL  BAR
+          width: 60mm
+          caption: 'Il livello MIX: la fila in alto dei pad silenzia, quella in basso fa solo.'
+      right:
+      - table:
+          style: mini big
+          rows:
+          - - '[btn:GLO] + [p:1]–[p:5]'
+            - '**Mute** tracce 1–5'
+          - - '[btn:GLO] + [p:9]–[p:13]'
+            - '**Solo** tracce 1–5 (suona solo quella)'
+          - - '[btn:GLO] + [knob:KNOB 1]–[knob:KNOB 4]'
+            - '**Livello**, **pan**, **eco** e **riverbero** della traccia'
+          - - '[btn:GLO] + [p:15]'
+            - '**Fill** di batteria'
+          - - '[btn:GLO] + [p:14]'
+            - '**Tap** tempo'
+  - h3: Come fare un DROP
+  - steps:
+    - hold: '[btn:GLO] e silenzia la batteria ([p:5]) e il basso ([p:1]). Continuano solo gli accordi o la melodia.'
+    - hold: '[btn:FX] e gira piano [knob:KNOB 1] a destra per qualche battuta. Tensione…'
+    - hold: 'Sull''ultimo battito: [btn:FX] + [btn:OCT-] per un lancio di riverbero.'
+    - press: 'Proprio sull''**1**: riporta il filtro al centro e riattiva batteria e basso. **DROP!**'
+  - mission:
+      title: Lascialo cadere
+      items:
+      - Fai un drop con il tuo ritmo techno o dubstep.
+      - Mostralo a qualcuno. Guarda la sua faccia.
+- title: Trova qualsiasi suono con i pad
+  lead: Più di 150 suoni sono tanti da scorrere. La pagina **SOUNDS** mette **16 suoni sui 16 pad**. Premi un pad e lo senti subito.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: SOUNDS
+          pad_numbers: true
+          marks:
+          - 1 EDIT tap
+          - 2 K5 turn
+          - 3 P3 press
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] su una traccia synth.'
+        - tap: '[btn:EDIT] più volte finché lo schermo dice [scr:SOUNDS]. (Oppure gira [knob:PRESETS] e tocca [btn:EDIT] una volta.)'
+        - turn: '[knob:KNOB 1] (CAT) sceglie il **tipo** di suono. [knob:KNOB 2] (PAGE) sceglie i 16 successivi.'
+        - press: Premi un pad. Quel suono **va sulla tua traccia** e suona!
+  - table:
+      style: help
+      rows:
+      - - '**FAVS**'
+        - i tuoi 16 preferiti
+      - - '**BASS KEYS ORGAN PAD LEAD PLUCK STAB FX**'
+        - i suoni di fabbrica, ordinati per tipo
+      - - '**YOURS**'
+        - i 32 suoni che hai salvato
+      - - '**DX7**'
+        - 27 voci **DX7**, incluse. Anche i tuoi banchi vanno qui.
+      - - '**KIT** (traccia batteria)'
+        - i kit di batteria, compreso **UNNADRUM**, un vero kit campionato
+  - tip:
+      title: FAI UN PREFERITO
+      body: Su un suono che ami, gira [knob:KNOB 4] (FAV) a destra. Appare un punto giallo. Ora è in **FAVS**, la prima categoria. Gira a sinistra per toglierlo.
+  - mission:
+      title: Cacciatore di suoni
+      items:
+      - Trova 3 preferiti e mettili in FAVS.
+      - Trova un suono di campana DX7.
+      - Suona il kit UNNADRUM e scegli la tua batteria preferita.

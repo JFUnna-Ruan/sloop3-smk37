@@ -1,0 +1,201 @@
+part: 6
+pages:
+- title: HILFE! Reparatur-Seite
+  lead: Passiert etwas Merkwürdiges? Such es hier.
+  blocks:
+  - table:
+      style: help
+      rows:
+      - - Alles ist verwirrend und ich habe mich in einem Bildschirm verirrt
+        - Tipp [btn:HOME]. Du bist zurück auf dem TRACKS-Bildschirm. Klappt immer.
+      - - Noten hängen oder ein Sound hört nicht auf
+        - 'Drück [btn:<] und [btn:>] zusammen. Das ist **PANIC**: jeder Sound stoppt.'
+      - - Die Fader oder Regler sind durcheinander
+        - 'Halte [btn:FADER BANK] 2 Sekunden. Das ist **RESET**: Bänke auf A, Pads auf Drums, Pegel zurück.'
+      - - Die Regler ändern die Menüs nicht
+        - Du bist in Reglerbank B. Tipp [btn:KNOB BANK], um zurück in Bank A zu gehen.
+      - - Die Pads spielen Noten statt Drums (oder umgekehrt)
+        - Halte [btn:KNOB BANK] und [btn:FADER BANK] zusammen, um zwischen DRUM KIT und KEYS zu wechseln.
+      - - Gar kein Ton
+        - Dreh [knob:MASTER] auf. Halte [btn:GLO] und prüf, ob nichts stumm ist. Ist ein Fader ganz unten? Kopfhörer eingesteckt?
+      - - Die Tasten machen komische Sachen, eine Taste blinkt
+        - Eine Ebene ist gesperrt. Tipp [btn:HOME], um sie zu lösen.
+      - - Schwarze Tasten spielen seltsame Noten
+        - Magische Tasten sind an. Halte [btn:SEL] und dreh [knob:KNOB 3] auf [scr:OFF].
+      - - Eine Taste spielt einen ganzen Akkord
+        - 'Der Akkordmodus ist an: halte [btn:SEL], [knob:KNOB 1] auf [scr:OFF]. Oder es ist ein STAB-Sound.'
+      - - Ich habe etwas Furchtbares aufgenommen
+        - '[btn:EDIT] + [btn:OCT-] = rückgängig. Oder halte [btn:REC] 2 Sekunden, um die Spur zu löschen.'
+      - - Es nimmt auf und ich will das nicht
+        - Das REC-Licht ist an. Tipp [btn:REC], um die Aufnahme zu beenden.
+      - - Meine Noten haben sich nach der Aufnahme etwas verschoben
+        - Das ist normal. Das SMK-37 rastet sie auf den Beat, damit sie knackig klingen.
+      - - Ein Sound, den ich verändert habe, klingt jetzt furchtbar
+        - Dreh [knob:PRESETS] einen Klick weg und zurück. Er lädt neu.
+      - - 'Das Display zeigt [scr:AGAIN: ...]'
+        - Es will, dass du sicher bist. Tu es noch einmal, um weiterzumachen, oder lass es zum Abbrechen.
+      - - Das SMK-37 schaltet sich nicht ein
+        - Lade es mit dem USB-C-Kabel auf.
+      - - Tasten oder Regler tun das Falsche
+        - Hol einen Erwachsenen und zeig ihm die nächste Seite.
+- title: Für Erwachsene
+  lead: Ein paar Dinge, die Eltern brauchen könnten. Dieses Buch ist für **Sloop3-Smk37**, eine inoffizielle Firmware. Sie wurde auf einem SMK-37 **Elite** getestet. Die Pro-Version ist derselbe Build und wurde **nicht** auf einem Pro getestet.
+  blocks:
+  - cols:
+      left:
+      - h3: Installation
+      - p: Öffne die Installer-Seite in Chrome oder Edge auf einem Computer, schließ die Tastatur per USB an (Datenkabel, kein Hub) und folge den Schritten. **Mach zuerst ein Backup des Flash-Speichers der Tastatur.** Alles auf eigene Gefahr, ohne Garantie.
+      - h3: Backups und weitere Projekte
+      - p: Die Tastatur hält ein Projekt. Um mehr aufzuheben, öffne die **Editor**-Seite, verbinde dich und nutze **Projects → BACK UP EVERYTHING**. **RESTORE** spielt eine Datei zurück. Der Editor sendet auch deine eigenen Samples, Drum-Kits, DX7-Stimmen und Pad-Farben.
+      - h3: Ihre Tracks aufnehmen
+      - p: Über USB erscheint die Tastatur als MIDI-Gerät namens **SLOOP 3** und als Audio. Nimm sie in GarageBand, Audacity oder Ähnlichem auf. Lass MASTER weit aufgedreht.
+      - h3: Version
+      - p: Halte HOME → SYSTEM → Regler 4. Er zeigt **3.4.4-SMK37**.
+      right:
+      - h3: Rettung
+      - table:
+          rows:
+          - - Es startet nicht oder ein Projekt ist kaputt
+            - Halte OCT− allein beim Einschalten (RESCUE). **PLAY** startet mit einem leeren Projekt; dein gespeichertes bleibt.
+          - - Die Installation ist auf halbem Weg stehen geblieben
+            - Steck das Kabel neu an und drück auf der Installer-Seite nochmal Installieren.
+          - - Die Firmware wechseln
+            - Ein laufendes Sloop3-Smk37 antwortet weder dem M-VAVE-Updater noch dem Installer. Drück in RESCUE **REC** (USB-Download-Modus) und nutz den Weg, der auf der Installer-Seite erklärt ist.
+      - h3: Nützliche Einstellungen (HOME halten)
+      - p: '**SCREEN → COLOR** ändert die Farbpalette des Displays. **LIGHTS** stellt die Tastenlichter ein. **AUDIO → SPEAKER LOWCUT** verhindert, dass der kleine Lautsprecher bei großem Bass schwach klingt (bei Kopfhörern auf OFF lassen).'
+      - h3: Zurück zur Firmware von M-VAVE
+      - p: Versetz die Tastatur in den Download-Modus und spiel dein eigenes Backup oder das offizielle Paket deines Modells ein, wie es die Installer-Seite erklärt.
+  - note: SLOOP 3 ist freie Open-Source-Firmware von isod89, basierend auf Felucca von Leo Kuroshita / Hügelton Instruments. Sloop3-Smk37 ist die Portierung auf das SMK-37. M-VAVE und SMK-37 sind Marken ihrer Inhaber. Dieses Buch basiert auf BEAT LAB (SLOOP FM-1) und wird unter CC BY-SA 4.0 geteilt.
+- title: Spickzettel
+  blocks:
+  - cols:
+      left:
+      - h3: Tasten allein
+      - table:
+          style: cs
+          rows:
+          - - '[btn:PLAY]'
+            - Start / Stopp
+          - - '[btn:REC]'
+            - jetzt aufnehmen / Aufnahme beenden
+          - - '[btn:REC] 2 s halten'
+            - diese Spur löschen
+          - - '[btn:HOME]'
+            - zurück zu TRACKS
+          - - '[btn:OCT-] [btn:OCT+]'
+            - 'Oktave tiefer / höher (beide: Mitte)'
+          - - '[btn:SEQ] auf Drums'
+            - 'das Beat-Raster (nochmal: Kit, Sound)'
+          - - '[btn:SAVE] auf TRACKS'
+            - SONG- / PROJECT-Seiten
+          - - '[btn:<] [btn:>]'
+            - Seite zurück / vor
+          - - '[btn:<] + [btn:>]'
+            - PANIC
+          - - '[btn:FADER BANK] 2 s halten'
+            - RESET
+      - h3: Regler, Fader, Räder
+      - table:
+          style: cs
+          rows:
+          - - '[knob:ALGORITHM]'
+            - Spur 1–5 wählen
+          - - '[knob:PRESETS]'
+            - Sound / Drum-Kit
+          - - '[knob:SELECT]'
+            - Tempo (auf TRACKS)
+          - - '[knob:MASTER]'
+            - Lautstärke
+          - - '[btn:KNOB BANK]'
+            - Reglerbank A / B
+          - - '[btn:FADER BANK]'
+            - 'Fader: Pegel, Filter, Hall, Delay, Hüllkurve'
+          - - '[btn:KNOB BANK] + [btn:FADER BANK]'
+            - 'Pads: Drum-Kit / Tasten'
+      - h3: Reparieren
+      - table:
+          style: cs
+          rows:
+          - - '[btn:EDIT] + [btn:OCT-]'
+            - UNDO
+          - - '[btn:EDIT] + [btn:OCT+]'
+            - wiederholen
+          - - '[btn:EDIT] + Pad / Taste'
+            - dieses Drum / diese Note löschen
+          - - SAVE-Seiten → PROJECT → NEW
+            - neues leeres Projekt
+      right:
+      - h3: Halte + …
+      - table:
+          style: cs
+          rows:
+          - - '[btn:FX] + Taste'
+            - Punch-in-Effekt
+          - - '[btn:FX] + [knob:KNOB 1]'
+            - DJ-Filter
+          - - '[btn:FX] + [knob:KNOB 3]'
+            - Duck / Pumpen
+          - - '[btn:FX] + [btn:OCT-] / [btn:OCT+]'
+            - Hall- / Echo-Wurf
+          - - '[btn:ARP] + Pad'
+            - Drum-Wirbel / Notenwiederholung
+          - - '[btn:SEQ] + Pad'
+            - einen Step an / aus
+          - - '[btn:SEQ] + [knob:KNOB 2]'
+            - Step-Geschwindigkeit (DIV)
+          - - '[btn:SEQ] + [knob:KNOB 4]'
+            - wie viele Steps
+          - - '[btn:SEL] + Taste'
+            - Tonart des Songs
+          - - '[btn:SEL] + [knob:KNOB 1]'
+            - Akkorde
+          - - '[btn:SEL] + [knob:KNOB 2]'
+            - Skala
+          - - '[btn:SEL] + [knob:KNOB 3]'
+            - magische Tasten (WHITE)
+          - - '[btn:GLO] + [p:1]–[p:5]'
+            - Mute
+          - - '[btn:GLO] + [p:9]–[p:13]'
+            - Solo
+          - - '[btn:GLO] + [p:15]'
+            - Fill
+          - - '[btn:GLO] + [p:14]'
+            - Tap Tempo
+          - - '[btn:SAVE] + [p:1]–[p:8]'
+            - 'Pattern 1–8 spielen (halten: speichern)'
+          - - '[btn:SAVE] + [p:13]'
+            - Loop- ↔ Song-Modus
+          - - '[btn:SAVE] + [p:14]'
+            - Song-Reihenfolge aufnehmen
+          - - jede Ebene + [btn:HOME]
+            - offen halten
+- title: 'Spickzettel: Tasten und Pads'
+  blocks:
+  - h3: Drum-Sounds (Spur 5)
+  - panel:
+      view: full
+      lit: drums
+      pad_numbers: true
+      key_numbers: true
+      white_labels: drums
+      key_text: black-numbers
+      black_labels: grid
+  - note: Beschriftungen über den schwarzen Tasten = welches Drum sie im Beat-Raster wählen. Die Pads und die weißen Mitteltasten haben dieselben Drums.
+  - h3: Punch-in-Effekte (FX halten)
+  - fxkeys: true
+  - h3: Tempi
+  - tempos:
+    - - Hip hop
+      - 85–95
+    - - House
+      - 120–126
+    - - Techno
+      - 125–135
+    - - Dubstep
+      - '140'
+    - - Trap
+      - '140'
+    - - Drum & bass
+      - 170–176
+  - h3: Magische Tasten (Tonart C, MIN, WHITE)
+  - p: '[w:5] und [w:12] = Grundtöne. Akkorde: [w:5] Cm · [w:6] D° · [w:7] E♭ · [w:8] Fm · [w:9] Gm · [w:10] A♭ · [w:11] B♭'

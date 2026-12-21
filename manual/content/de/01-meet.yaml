@@ -1,0 +1,425 @@
+part: 1
+pages:
+- layout: opener
+  title: Lerne dein<br>SMK-37 kennen
+  sub: Ein winziges Musikstudio mit 37 Tasten, 16 Pads und 4 Fadern.
+  learn:
+  - Schalte es ein und finde jedes Bedienelement
+  - Lerne die fünf farbigen Spuren kennen
+  - 'Entdecke das große Geheimnis: TAP oder HOLD'
+  - Nutze die Pads, die Fader und die Räder
+  - Spiel zum ersten Mal Drums und Synths
+- title: Lerne das SMK-37 kennen
+  lead: Hier ist jedes Bedienelement. Versuch nicht, dir alles zu merken. Du lernst sie nach und nach.
+  blocks:
+  - panel:
+      view: labels
+      screen: TRACKS
+      callouts:
+      - - PITCH
+        - Pitch-Rad
+        - -20
+        - 70
+        - Ende
+      - - MOD
+        - Mod-Rad
+        - -20
+        - 160
+        - Ende
+      - - KNOBBANK
+        - Bänke
+        - -20
+        - 262
+        - Ende
+      - - OCT-
+        - Oktave
+        - -20
+        - 338
+        - Ende
+      - - F4
+        - 4 Fader
+        - 1640
+        - 120
+        - Start
+      - - GLO
+        - Tasten
+        - 1640
+        - 282
+        - Start
+      - - REC
+        - REC + PLAY
+        - 1640
+        - 340
+        - Start
+      - - P8
+        - 16 Pads
+        - 1640
+        - 200
+        - Start
+      - - C6
+        - Außentasten
+        - 1640
+        - 480
+        - Start
+      - - W16
+        - Mitteltasten
+        - 1640
+        - 570
+        - Start
+  - cols:
+      left:
+      - h3: Drehregler (die runden)
+      - text: '[knob:MASTER] (**K1**) ist die **Lautstärke**. [knob:ALGORITHM] (K3) wählt, welche **Spur** du spielst.
+
+          [knob:PRESETS] (K4) wählt den **Sound**. [knob:SELECT] (K2) stellt das **Tempo** ein (wie schnell).
+
+
+          [knob:KNOB 1] bis [knob:KNOB 4] (K5 bis K8) ändern, was die vier kleinen Regler unten im
+
+          Display anzeigen. Ihre Aufgabe wechselt auf jedem Bildschirm!
+
+          '
+      right:
+      - h3: Pads, Fader, Räder
+      - p: Die **16 Pads** spielen Drums und Noten und leuchten in Farben. Die **4 Fader** sind Mischer. Die **Räder** biegen die Tonhöhe und fügen Vibrato hinzu. Du probierst sie alle in diesem Teil aus.
+      - h3: Tasten
+      - p: '[btn:PLAY] startet und stoppt. [btn:REC] nimmt auf. [btn:HOME] bringt dich immer zurück zum Hauptbildschirm. Die anderen Tasten öffnen Werkzeuge, die du in diesem Buch kennenlernst.'
+- title: Die Tasten und ihre Namen
+  lead: Die auf dem SMK-37 aufgedruckten Namen sind anders als die, die SLOOP verwendet. Dieses Buch nutzt die **SLOOP-Namen**. Hier ist die Übersetzung.
+  blocks:
+  - panel:
+      view: top
+      screen: TRACKS
+      marks:
+      - 1 ARP look
+      - 2 LFO look
+      - 3 SEL look
+      - 4 ENV look
+      - 5 GLO look
+      - 6 SAVE look
+      - 7 HOME look
+      - 8 EDIT look
+      - 9 FX look
+      - 10 SEQ look
+      - 11 PLAY look
+      - 12 REC look
+  - cols:
+      left:
+      - table:
+          style: cs
+          rows:
+          - - 1 ARP
+            - 'aufgedruckt: ARP'
+          - - 2 LFO
+            - 'aufgedruckt: NOTE REPEAT'
+          - - 3 SEL
+            - 'aufgedruckt: SCALE'
+          - - 4 ENV
+            - 'aufgedruckt: CHORD'
+          - - 5 GLO
+            - 'aufgedruckt: GLOBE'
+          - - 6 SAVE
+            - 'aufgedruckt: BT'
+      right:
+      - table:
+          style: cs
+          rows:
+          - - 7 HOME
+            - 'aufgedruckt: PATCH'
+          - - 8 EDIT
+            - 'aufgedruckt: PARA'
+          - - 9 FX
+            - 'aufgedruckt: FX'
+          - - 10 SEQ
+            - 'aufgedruckt: SEQ'
+          - - 11 PLAY
+            - 'aufgedruckt: SEQ PLAY'
+          - - 12 REC
+            - 'aufgedruckt: SEQ REC'
+  - note: 'Bei den Reglern ist es derselbe Trick: **K1** = MASTER, **K2** = SELECT, **K3** = ALGORITHM, **K4** = PRESETS, **K5** bis **K8** = KNOB 1 bis KNOB 4. Und die vier Extra-Tasten unter dem Display sind [btn:KNOB BANK], [btn:FADER BANK], [btn:<] und [btn:>].'
+- title: Kenn deine Tasten und Pads
+  lead: Dieses Buch spricht von Tasten und Pads mit **Nummern**. Die 16 Pads sind von 1 bis 16 nummeriert (obere Reihe 1 bis 8). Die weißen Mitteltasten sind auch 1 bis 16, von links nach rechts. Schwarze Tasten sind B1 bis B11.
+  blocks:
+  - panel:
+      view: keys
+      key_numbers: true
+      key_text: black-numbers
+  - panel:
+      view: pads
+      pad_numbers: true
+      width: 70%
+      caption: Die 16 Pads. Pad 1 und weiße Taste 1 haben auf Ebenen und Rastern dieselbe Aufgabe.
+  - cols:
+      left:
+      - tip:
+          title: DIE AUSSENTASTEN
+          body: Die 5 Tasten an jedem Ende (die warm gefärbten) gehören nur dem SMK-37. Sie spielen den Sound der Spur. Auf der Drum-Spur spielen sie Kick, Snare, Hi-Hat, Cowbell, offene Hi-Hat, Crash und Ride, egal auf welchem Bildschirm du bist.
+      right:
+      - oops:
+          title: IGNORIERE DIE AUFGEDRUCKTEN WÖRTER
+          body: Unter den Tasten steht vielleicht etwas anderes. Dein SMK-37 läuft mit **Sloop3-Smk37**, das die Tasten anders nutzt. Nimm einfach die Nummern aus diesem Buch.
+- title: Schalte es ein
+  blocks:
+  - cols:
+      ratio: w60
+      left:
+      - steps:
+        - press: Schalte das SMK-37 ein. Es zeigt das SLOOP-Boot-Logo und dann den Hauptbildschirm. Er heißt [scr:TRACKS]-Bildschirm.
+        - turn: Dreh [knob:MASTER] ungefähr auf die Hälfte. Das ist die Lautstärke. Sie startet auf einem guten Pegel.
+        - press: Drück ein paar Pads. Du spielst Drums!
+        - press: Drück ein paar Tasten. Du machst Musik!
+      - oops:
+          title: PASSIERT NICHTS?
+          body: 'Vielleicht ist der Akku leer. Steck das USB-C-Kabel an ein Ladegerät oder den Computer und versuch es nochmal.
+
+
+            Kein Ton? Dreh MASTER auf. Kopfhörer eingesteckt? Dann kommt der Ton dort heraus statt aus dem Lautsprecher.
+
+            '
+      right:
+      - panel:
+          marks:
+          - 1 SCREEN look
+          - 2 K1 turn
+          view: top
+          screen: SLOOP
+      - tip:
+          title: ER MERKT ES SICH
+          body: 'Wenn du aufhörst zu spielen, speichert das SMK-37 deine Musik nach ein paar Sekunden von selbst. Aus- und wieder einschalten: Alles ist noch da.'
+- title: Die fünf Spuren
+  lead: Das SMK-37 ist wie eine Band mit **5 Spielern**. Jeder heißt **Spur** und hat seine eigene Farbe.
+  blocks:
+  - tracks:
+    - name: BLAU
+      kind: a synth
+      hint: super für Bass
+    - name: GRÜN
+      kind: a synth
+      hint: super für Akkorde
+    - name: GELB
+      kind: a synth
+      hint: super für Melodie
+    - name: PINK
+      kind: one more synth
+      hint: Pads oder Leads
+    - name: ORANGE
+      kind: the drums!
+      hint: 16 Drum-Sounds
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: TRACKS
+          lines:
+          - 1 BASS    ▮▮▯▯
+          - 2 CHORDS  ▮▮▮▯
+          - 3 LEAD    ▮▯▯▯
+          - 4 PAD     ▮▮▯▯
+          - 5 DRUMS   ▮▮▮▮
+          width: 56mm
+          caption: 'Der TRACKS-Bildschirm: eine Spur pro Zeile. Die hervorgehobene spielst du gerade.'
+      right:
+      - steps:
+        - turn: Dreh [knob:ALGORITHM], um eine Spur zu wählen. Der Bildschirm wechselt die Farbe passend dazu.
+        - press: Spiel die Tasten. Du hörst den Sound **dieser** Spur.
+        - turn: Dreh [knob:PRESETS], um den Sound der Spur zu ändern. Es gibt jede Menge!
+      - panel:
+          marks:
+          - 1 ALGORITHM turn
+          - 3 PRESETS turn
+          view: top
+          screen: TRACKS
+  - note: Am Anfang sind die Pads immer die Drums. Egal welche Spur du wählst, ein Pad spielt einen Drum-Sound. Mehr dazu auf der **Pads**-Seite.
+- title: 'Das große Geheimnis: TAP oder HOLD'
+  lead: Jede Taste hat **zwei verschiedene Aufgaben**. Es kommt darauf an, wie du sie drückst.
+  blocks:
+  - cols:
+      left:
+      - bigcard:
+          colour: tap
+          title: TAP
+          body: 'Drücken und schnell loslassen.
+
+
+            Sie öffnet **Seiten** mit Einstellungen auf dem Display. Nochmal tippen für die nächste Seite.
+
+
+            [btn:HOME] bringt dich zurück.
+
+            '
+      right:
+      - bigcard:
+          colour: hold
+          title: HOLD
+          body: 'Finger draufhalten.
+
+
+            Die Pads, Tasten und Regler bekommen **neue Aufgaben**, solange du hältst. Das nennt man **Ebene**.
+
+            Lass los und alles ist wieder normal.
+
+            '
+  - h3: 'Probier es: die Mixer-Ebene'
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          marks:
+          - 1 GLO hold
+          - 2 P5 press
+          - 3 P5 press @596,168
+          screen: MIX
+          pad_numbers: true
+      right:
+      - steps:
+        - hold: '[btn:GLO]. Die Pads zeigen **Mute**-Kacheln (obere Reihe) und **Solo**-Kacheln (untere Reihe).'
+        - press: Halte gedrückt und drück [p:5]. Die Drums sind stumm!
+        - press: Drück [p:5] nochmal. Die Drums sind zurück.
+        - say: Lass [btn:GLO] los. Wieder normal!
+      - tip:
+          title: EINE EBENE FESTHALTEN
+          body: Brauchst du beide Hände? Halte eine Ebenen-Taste und **tippe** [btn:HOME]. Die Ebene bleibt offen. Tippe nochmal [btn:HOME], um sie zu lösen.
+- title: Erste Jam
+  lead: Bevor du etwas baust, spiel einfach. Jeder Sound im SMK-37 wartet darauf, gefunden zu werden.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - h3: Die Drums
+      - steps:
+        - turn: '[knob:ALGORITHM] auf Spur **5** (orange).'
+        - press: Jedes Pad ist ein anderes Drum. [p:1] ist eine Kick, [p:3] eine Snare, [p:5] eine Hi-Hat.
+        - turn: '[knob:PRESETS] wählt ein anderes **Drum-Kit**. Probier [scr:808], [scr:TECHNO], [scr:JUNGLE], [scr:DUBSTEP].'
+        - press: Schlag die Pads **sanft** und **hart**. Die Pads spüren, wie fest du drückst!
+      - h3: Die Synths
+      - steps:
+          start: 5
+          items:
+          - turn: '[knob:ALGORITHM] auf Spur **1**, **2**, **3** oder **4**.'
+          - turn: '[knob:PRESETS]: Bässe, Klaviere, Pads, Leads, Glocken, seltsame Geräusche…'
+          - tap: '[btn:OCT-] / [btn:OCT+] verschieben die Tasten tiefer oder höher. Beide zusammen tippen bringt dich zurück zur Mitte.'
+      right:
+      - panel:
+          marks:
+          - 1 ALGORITHM turn
+          - 2 P1 press
+          - 3 PRESETS turn
+          - 7 OCT+ tap
+          screen: TRACKS
+          pad_numbers: true
+      - tip:
+          title: SPIEL MIT DEN RÄDERN
+          body: Halte eine Note und beweg das **Pitch-Rad** und das **Mod-Rad**. Das Pitch-Rad biegt die Note. Das Mod-Rad fügt ein wackeliges Vibrato hinzu.
+  - mission:
+      title: Sound-Entdecker
+      items:
+      - 'Finde 3 Drum-Kits, die dir gefallen. Schreib sie hier auf: ______________________'
+      - Finde einen Bass-Sound, der den Lautsprecher wackeln lässt.
+      - 'Finde den seltsamsten Sound im SMK-37. (Tipp: such nach SCRATCH, ROBOT oder RISER.)'
+- title: Reglerbänke
+  lead: Die 8 Drehregler haben **zwei Bänke**. Bank A ist die normale. Bank B ist ein Satz Klangregler.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: 'B: CUT RES ATK REL'
+          marks:
+          - 1 KNOBBANK tap
+          - 2 K1 turn
+          - 3 K5 turn
+      right:
+      - steps:
+        - tap: '[btn:KNOB BANK]. Das Display zeigt [scr:B: CUT RES ATK REL].'
+        - turn: Dreh an irgendeinem Regler. In Bank B ändern alle acht Regler **die Spur, auf der du bist**.
+        - tap: Nochmal [btn:KNOB BANK]. Zurück zu Bank A.
+  - table:
+      style: help
+      rows:
+      - - '**Bank A**'
+        - K1 Lautstärke · K2 Tempo und Seiten · K3 Spur · K4 Sound · K5 bis K8 die vier Regler im Display
+      - - '**Bank B**'
+        - K1 **CUTOFF** · K2 **RESONANCE** · K3 **ATTACK** · K4 **RELEASE** · K5 **REVERB** · K6 **DELAY** · K7 **GLIDE** · K8 **LEVEL**
+  - tip:
+      title: WACKEL AM FILTER
+      body: Spiel eine lange Note und dreh in Bank B an K1 (CUTOFF). Es klingt, als würde sich der Sound öffnen und schließen. Das ist der berühmte Filter-Sweep.
+  - oops:
+      title: DIE REGLER ÄNDERN DIE MENÜS NICHT MEHR
+      body: In Bank B ändern die Regler keine Menüs. Wenn das Display nicht auf K2 reagiert, tipp [btn:KNOB BANK], bis du wieder in Bank A bist.
+- title: Fader und Räder
+  lead: Die 4 Fader sind dein **Mixer**. Die Räder sind zum ausdrucksstarken Spielen da.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: BANK A
+          marks:
+          - 1 FADERBANK tap
+          - 2 F1 slide
+          - 3 F4 slide
+          - 4 PITCH slide
+          - 5 MOD slide
+      right:
+      - steps:
+        - slide: '[f:1] bis [f:3] sind der **Pegel** der Spuren 1, 2 und 3. [f:4] sind die **Drums**.'
+        - tap: '[btn:FADER BANK] ändert, was die Fader tun (das Display sagt es dir).'
+        - slide: 'Pitch-Rad: biegt die Note nach oben und unten. Es federt in die Mitte zurück.'
+        - slide: 'Mod-Rad: Vibrato (wackelnde Tonhöhe). Weiter oben ist mehr.'
+  - table:
+      style: help
+      rows:
+      - - '**Bank A**'
+        - '**LEVEL** (Lautstärke) der Spuren 1 bis 3 und der Drums'
+      - - '**Bank B**'
+        - '**FILTER**: links klingt es dunkel und gedämpft, Mitte ist aus, rechts klingt es dünn'
+      - - '**Bank C**'
+        - '**REVERB** (wie viel Raumklang)'
+      - - '**Bank D**'
+        - '**DELAY** (Echo)'
+      - - '**Bank E**'
+        - 'Die **Hüllkurve** der Spur, auf der du bist: **A**ttack, **D**ecay, **S**ustain, **R**elease'
+  - tip:
+      title: FADER ÜBERNEHMEN SANFT
+      body: Ein Fader tut nichts, bis du ihn **bewegst**. So kannst du die Bank wechseln, ohne dass etwas springt. Starte die Musik und fahr die Fader wie ein DJ!
+  - note: Wenn du ein Sustain-**Pedal** in die Pedalbuchse steckst, hält es die Noten, die du loslässt, wie ein Klavierpedal.
+- title: Pads, PANIC und RESET
+  lead: Zwei Modi für die Pads und zwei Tasten für den Fall, dass etwas schiefgeht.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - h3: Pad-Modi
+      - p: '**DRUM KIT** (der Start): ein Pad ist ein Drum-Sound, auf jeder Spur. **KEYS**: die 16 Pads sind die 16 weißen Tasten, und auf den Rastern sind sie die Steps.'
+      - steps:
+          small: true
+          items:
+          - hold: '[btn:KNOB BANK] und [btn:FADER BANK] **zusammen**. Die Pads wechseln zwischen DRUM KIT und KEYS.'
+          - press: Spiel ein Pad, um zu hören, in welchem Modus du bist.
+      - note: Auf jedem anderen Bildschirm als TRACKS (dem Raster, einer Ebene) sind die Pads immer die 16 weißen Tasten.
+      right:
+      - bigcard:
+          colour: pink
+          title: PANIC
+          body: 'Noten hängen? Drück [btn:<] und [btn:>] **zusammen**.
+
+
+            Jeder Sound stoppt und Bend und Vibrato werden zurückgesetzt. Der Beat läuft weiter.
+
+            '
+      - bigcard:
+          colour: violet
+          title: RESET
+          body: 'Fader und Regler durcheinander? **Halte** [btn:FADER BANK] 2 Sekunden lang.
+
+
+            Die Bänke gehen zurück auf A, die Pads zurück zum Drum-Kit und der Pegel jeder Spur wird zurückgesetzt.
+
+            Deine Sounds und Patterns bleiben.
+
+            '
+  - tip:
+      title: PAD-FARBEN
+      body: 'Die Pad-Farben passen zu dem, was sie spielen: rote Kicks, weiße Snares und Claps, gelbe Hats und Crashes, blaue Toms, grünes Ride, lila Cowbell. Im Web-Editor kannst du eigene wählen.'

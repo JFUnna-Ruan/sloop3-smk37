@@ -1,0 +1,187 @@
+part: 3
+pages:
+- layout: opener
+  title: 音色<br>和效果
+  sub: 扭曲、压碎、回声、倒放。让它听起来与众不同。
+  learn:
+  - 节拍播放时使用 27 种即时效果
+  - 像 DJ 一样扫动滤波器
+  - 加入回声和混响
+  - 静音、独奏，做一个 Drop
+  - 用打击垫快速找到任何音色
+- title: 即时效果
+  lead: 按住 [btn:FX]，每个琴键都变成一个**效果**。只在你按住琴键时有效。松开就恢复正常。什么都不会被录下来，所以你不会搞坏任何东西！
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: FX
+          lines:
+          - 1 LOOP 1/4   9 LOW SWEEP
+          - 5 STUTTER   13 GATE
+          - 7 TAPE STOP 15 ECHO
+          width: 60mm
+          caption: 按住 FX：16 个白键各有一个效果，黑键还有 11 个。
+      right:
+      - panel:
+          marks:
+          - 1 PLAY tap
+          - 2 FX hold
+          - 3 W7 press
+          view: keys
+      - steps:
+          small: true
+          items:
+          - tap: '[btn:PLAY] 你的节拍。'
+          - hold: '[btn:FX].'
+          - press: 按住 [w:7]：**磁带停止**！整条音轨减速然后消失。
+  - fxkeys: true
+  - tip:
+      title: 黑键也可以
+      body: 按住 [btn:FX] 时，黑键还有 11 个。最好的几个：[b:1] **kill low**（低音消失，然后猛地回来！）、[b:4] **rewind**、[b:8] **freeze**、[b:11] **fade out**。
+- title: DJ 旋钮
+  lead: 当你按住 [btn:FX] 时，四个圆盘变成整条音轨的 DJ 控制。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: FX HELD
+          marks:
+          - 1 FX hold
+          - 2 K5 turn
+          - 3 K6 turn
+          - 4 K7 turn
+          - 5 K8 turn
+      right:
+      - steps:
+        - hold: '[btn:FX]（或者锁定：按住 [btn:FX] 并点按 [btn:HOME]）。'
+        - turn: '[knob:KNOB 1] **FILTER**。向左 = 闷闷的，像在水下。向右 = 又薄又尖。中间 = 关闭。慢慢扫动来做渐强！'
+        - turn: '[knob:KNOB 2] **DUST**。听起来像一张布满灰尘的旧唱片。'
+        - turn: '[knob:KNOB 3] **DUCK**。你的合成器音轨跟着底鼓“泵”起来。很 Techno。'
+        - turn: '[knob:KNOB 4] **TRACK FILTER**。和 KNOB 1 一样，但只作用于你选的那条音轨。'
+  - cols:
+      left:
+      - tip:
+          title: 投掷
+          body: 按住 [btn:FX] + [btn:OCT-]：按住期间一切都淹没在**混响**里。[btn:FX] + [btn:OCT+]：一个巨大的**回声**。在 Drop 之前的最后一拍上使用。
+      right:
+      - mission:
+          title: DJ
+          items:
+          - 用 4 小节把滤波器从左扫到中间。
+          - 在一小节结尾做一次磁带停止。
+          - 去掉低频，然后在“1”上把它带回来。
+- title: 回声和混响
+  lead: 混响让声音像在一个巨大的房间里。回声（延迟）会重复它：嘿……嘿……嘿……
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: 'FX: DST CHO DLY REV'
+          marks:
+          - 1 ALGORITHM turn
+          - 2 FX tap
+          - 3 K7 turn
+          - 4 K8 turn
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM]：选择一条合成器音轨（1 到 4）。'
+        - tap: '[btn:FX]。FX 页面打开。'
+        - turn: '[knob:KNOB 3] **DLY**：更多回声。'
+        - turn: '[knob:KNOB 4] **REV**：更多混响。'
+      - p: '[knob:KNOB 1] DST 加入**失真**（脆脆的！）。[knob:KNOB 2] CHO 加入合唱（宽广闪亮）。'
+  - tip:
+      title: 推子也能做
+      body: 按 [btn:FADER BANK] 直到推子变成 **REVERB**（C 组）或 **DELAY**（D 组）。现在 [f:1] 到 [f:3] 是音轨 1 到 3 的混响或回声，[f:4] 是鼓。音乐播放时推动它们！
+  - tip:
+      title: 更多 FX 页面
+      body: 一次又一次点按 [btn:FX] 翻看更多页面：**FILTER**、**SLICER**（把声音切成节奏）、**INSERT**（失真、压碎、移相……）以及回声和混响设置。转动 [knob:SELECT] 返回上一页。
+  - oops:
+      title: 鼓不一样
+      body: 鼓的混响在鼓页面上：在音轨 5 上点按 [btn:SEQ] 直到**鼓组**页面，或者使用推子 4。
+- title: 调音台和 DROP
+  lead: 按住 [btn:GLO] 进入**调音台**。静音和取消静音音轨是 DJ 和制作人制造兴奋感的方式。
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: MIX
+          lines:
+          - MUTE  1 2 3 4 5
+          - SOLO  1 2 3 4 5
+          - TAP  FILL  BAR
+          width: 60mm
+          caption: MIX 图层：打击垫的上排静音，下排独奏。
+      right:
+      - table:
+          style: mini big
+          rows:
+          - - '[btn:GLO] + [p:1]–[p:5]'
+            - '**静音**音轨 1–5'
+          - - '[btn:GLO] + [p:9]–[p:13]'
+            - '**独奏**音轨 1–5（只有那条播放）'
+          - - '[btn:GLO] + [knob:KNOB 1]–[knob:KNOB 4]'
+            - 音轨的**音量**、**声像**、**回声**和**混响**
+          - - '[btn:GLO] + [p:15]'
+            - 鼓**过门**
+          - - '[btn:GLO] + [p:14]'
+            - '**点按**速度'
+  - h3: 如何做一个 DROP
+  - steps:
+    - hold: '[btn:GLO]，把鼓（[p:5]）和贝斯（[p:1]）静音。只剩和弦或旋律继续播放。'
+    - hold: '[btn:FX]，在几小节里慢慢把 [knob:KNOB 1] 向右转。紧张感……'
+    - hold: 在最后一拍：[btn:FX] + [btn:OCT-] 做一次混响投掷。
+    - press: 正好在“**1**”上：把滤波器转回中间，并取消鼓和贝斯的静音。**DROP！**
+  - mission:
+      title: 放出 Drop
+      items:
+      - 用你的 Techno 或 Dubstep 节拍做一个 Drop。
+      - 给别人看。看看他们的表情。
+- title: 用打击垫找到任何音色
+  lead: 超过 150 个音色，翻起来太多了。**SOUNDS** 页面把 **16 个音色放在 16 个打击垫上**。按一个打击垫，立刻就能听到。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: SOUNDS
+          pad_numbers: true
+          marks:
+          - 1 EDIT tap
+          - 2 K5 turn
+          - 3 P3 press
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] 选到一条合成器音轨。'
+        - tap: 一次又一次按 [btn:EDIT]，直到屏幕显示 [scr:SOUNDS]。（或者转动 [knob:PRESETS] 并点按一次 [btn:EDIT]。）
+        - turn: '[knob:KNOB 1]（CAT）选择音色的**类型**。[knob:KNOB 2]（PAGE）选择接下来的 16 个。'
+        - press: 按一个打击垫。那个音色就**加到你的音轨上**并播放！
+  - table:
+      style: help
+      rows:
+      - - '**FAVS**'
+        - 你的 16 个收藏
+      - - '**BASS KEYS ORGAN PAD LEAD PLUCK STAB FX**'
+        - 出厂音色，按类型排序
+      - - '**YOURS**'
+        - 你保存的 32 个音色
+      - - '**DX7**'
+        - 27 个内置的 **DX7** 音色。你自己的音色库也放在这里。
+      - - '**KIT**（鼓音轨）'
+        - 鼓组，包括真正的采样鼓组 **UNNADRUM**
+  - tip:
+      title: 做一个收藏
+      body: 遇到你喜欢的音色，把 [knob:KNOB 4]（FAV）向右转。会出现一个黄点。它现在在第一个分类 **FAVS** 里。向左转即可移除。
+  - mission:
+      title: 音色猎人
+      items:
+      - 找出 3 个收藏并放进 FAVS。
+      - 找一个 DX7 的钟声音色。
+      - 演奏 UNNADRUM 鼓组，选出你最喜欢的鼓。

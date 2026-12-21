@@ -1,0 +1,28 @@
+book_title: BEAT LAB · SMK-37
+part_word: パート
+parts:
+  1: PART 1 · MEET YOUR SMK-37
+  2: PART 2 · BEATS
+  3: PART 3 · SOUND & FX
+  4: PART 4 · MELODY
+  5: PART 5 · SONGS
+  6: HELP!
+learn_title: このパートでは…
+actions:
+  tap: TAP
+  press: 押す
+  hold: HOLD
+  turn: 回す
+  slide: スライド
+  look: 見る
+box:
+  tip: プロのワザ
+  oops: おっと！
+mission: ミッション
+level_up: レベルアップ
+recipe_kicker: ビートレシピ
+grid_label: 音 · 選ぶには
+soft: 弱め
+tempo: テンポ
+kit: KIT
+howto: '**セットアップ：**[knob:ALGORITHM] → トラック 5 · [knob:PRESETS] → [scr:{kit}] · [scr:TRACKS] 画面で [knob:SELECT] を **{bpm}** に · [btn:SEQ] をタップしてグリッドへ · それから各行で：黒鍵、そしてパッド · [btn:PLAY]！'

@@ -1,0 +1,62 @@
+part: 0
+pages:
+- layout: cover
+  title: BEAT LAB
+  tagline: Mach Beats, Drops und ganze Songs mit deinem **SMK-37**
+  screen: SMK-37
+  owner: 'Dieses Beat Lab gehört:'
+  footer: Für das M-VAVE SMK-37 (Pro und Elite) mit Sloop3-Smk37 (SLOOP 3), Version 3.4.4
+- title: So funktioniert dieses Buch
+  lead: Dieses Buch ist wie eine LEGO-Anleitung für Musik. Jedes Bild vom SMK-37 hat **nummerierte Punkte**. Geh die Punkte der Reihe nach durch und etwas Cooles passiert.
+  blocks:
+  - cols:
+      left:
+      - h3: Die Punktfarben
+      - legend:
+          tap: Drücken und sofort loslassen. Schnell!
+          press: Spiel ein Pad oder eine Taste.
+          hold: Lass den Finger GEDRÜCKT, während du das Nächste machst.
+          turn: Dreh an einem Regler. Klick für Klick oder einfach durchdrehen.
+          slide: Beweg einen Fader oder ein Rad.
+          look: Schau auf das Display.
+      right:
+      - h3: So ist es geschrieben
+      - notation:
+        - - '[btn:PLAY]'
+          - eine Taste
+        - - '[knob:KNOB 2]'
+          - ein Drehregler
+        - - '[p:5]'
+          - Pad Nummer 5
+        - - '[w:5]'
+          - weiße Taste Nummer 5
+        - - '[b:1]'
+          - schwarze Taste Nummer 1
+        - - '[o:C3]'
+          - eine Außentaste
+        - - '[f:2]'
+          - Fader Nummer 2
+        - - '[scr:KEY C]'
+          - Wörter auf dem Display
+        - - '[btn:SEQ] + [p:3]'
+          - '**halte** SEQ gedrückt und drück dabei Pad 3'
+  - h3: Die Kästen
+  - cols:
+      left:
+      - tip: Extra-Tricks, die echte Produzenten nutzen.
+      right:
+      - oops: So behebst du es, wenn etwas schiefgeht. (Das passiert. Kein Problem!)
+  - mission:
+      title: Missionen
+      items:
+      - Am Ende jedes Abschnitts gibt es eine Mission. Hak das Kästchen ab, wenn du sie geschafft hast.
+      - Es gibt keine falschen Antworten. Wenn es cool klingt, IST es cool.
+  - road:
+      title: Deine Reise
+      items:
+      - 1 · Lerne es kennen
+      - 2 · Beats
+      - 3 · Sound & FX
+      - 4 · Melodie
+      - 5 · Songs
+      body: Hängst du fest? Geh zu den **HILFE!**-Seiten hinten. Auf den allerletzten Seiten ist ein Spickzettel.
