@@ -364,23 +364,17 @@ pages:
           - 5 MOD slide
       right:
       - steps:
-        - slide: '[f:1] a [f:3] son el **nivel** de las pistas 1, 2 y 3. [f:4] es la **batería**.'
+        - slide: '[f:1] a [f:4] son **volumen**, **filtro**, **reverb** y **delay** de una pista. [btn:FADER BANK] elige cuál: T1 a T4, y T5 es la batería.'
         - tap: '[btn:FADER BANK] cambia lo que hacen los faders (la pantalla te lo dice).'
         - slide: 'Rueda de pitch: dobla la nota hacia arriba y abajo. Vuelve sola al centro.'
         - slide: 'Rueda de mod: vibrato (tono ondulante). Arriba es más.'
   - table:
       style: help
       rows:
-      - - '**Banco A**'
-        - '**LEVEL** (volumen) de las pistas 1 a 3 y de la batería'
-      - - '**Banco B**'
-        - '**FILTER**: a la izquierda lo hace oscuro y apagado, en el centro está apagado, a la derecha lo hace fino'
-      - - '**Banco C**'
-        - '**REVERB** (cuánto sonido de sala)'
-      - - '**Banco D**'
-        - '**DELAY** (eco)'
-      - - '**Banco E**'
+      - - '**Banco G**'
         - 'La **envolvente** de la pista en la que estás: **A**taque, **D**ecaimiento, **S**ostenido, **R**elease'
+      - - '**Banco T1–T5**'
+        - Un banco para cada pista (T5 es la batería). [f:1] **LEVEL**, [f:2] **FILTER**, [f:3] **REVERB**, [f:4] **DELAY**. Todas las pistas se pueden mezclar.
   - tip:
       title: LOS FADERS TOMAN EL MANDO SUAVEMENTE
       body: Un fader no hace nada hasta que lo **mueves**. Así puedes cambiar de banco sin saltos. ¡Arranca la música y maneja los faders como un DJ!

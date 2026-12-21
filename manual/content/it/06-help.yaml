@@ -11,7 +11,7 @@ pages:
       - - Note bloccate o un suono non si ferma
         - 'Premi [btn:<] e [btn:>] insieme. Questo è **PANIC**: ogni suono si ferma.'
       - - I fader o le manopole sono in confusione
-        - 'Tieni premuto [btn:FADER BANK] per 2 secondi. Questo è **RESET**: banchi su A, pad sulla batteria, livelli ripristinati.'
+        - 'Tieni premuto [btn:FADER BANK] per 2 secondi. Questo è **RESET**: banchi su G / A, pad sulla batteria, livelli ripristinati.'
       - - Le manopole non cambiano i menu
         - Sei nel banco di manopole B. Tocca [btn:KNOB BANK] per tornare al banco A.
       - - I pad suonano note, non batteria (o viceversa)
@@ -109,7 +109,7 @@ pages:
           - - '[btn:KNOB BANK]'
             - banco di manopole A / B
           - - '[btn:FADER BANK]'
-            - 'fader: livello, filtro, riverbero, delay, inviluppo'
+            - 'fader: G inviluppo · T1–T5 livello, filtro, riverbero, delay'
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
             - 'pad: kit di batteria / tasti'
       - h3: Sistema

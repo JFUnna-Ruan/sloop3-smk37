@@ -2775,8 +2775,8 @@ COLD __attribute__((noinline)) static void smk_controls(void)   /* (noinline: it
         }
         if ((rel >> SMKX_FADER_BANK) & 1u) {         /* FADER BANK alone, let go: the next bank (a fader takes over once moved) */
             if (!sx_fb_combo) {
-                static const char *const NM[5] = { "FADERS A: LEVEL", "FADERS B: FILTER", "FADERS C: REVERB", "FADERS D: DELAY", "FADERS E: ENV A D S R" };
-                sx_bank = sx_bank >= 4 ? 0 : sx_bank + 1;
+                static const char *const NM[6] = { "FADERS G: ENV A D S R", "FADERS T1: L F R D", "FADERS T2: L F R D", "FADERS T3: L F R D", "FADERS T4: L F R D", "FADERS T5: L F R D" };
+                sx_bank = sx_bank >= 5 ? 0 : sx_bank + 1;
                 for (int i = 0; i < 4; i++) sx_fad[i] = -1;
                 say(NM[sx_bank]);
             }
@@ -2815,11 +2815,11 @@ COLD __attribute__((noinline)) static void smk_controls(void)   /* (noinline: it
         if (sx_fad[i] < 0) { sx_fad[i] = v; continue; }
         if (v - sx_fad[i] >= 2 || sx_fad[i] - v >= 2) {
             sx_fad[i] = v;
-            if (sx_bank < 4) {                       /* faders 1-3 the first three tracks, 4 the drums (SLOOP Pro's), by the bank's CC */
-                int t = POS[i < 3 ? i : 3];
-                if (i == 3) for (int q = 0; q < NTRK; q++) if (is_drum(q)) { t = q; break; }
-                midi_control(0, t, SX_FAD_CC[sx_bank], v);
-            } else if (!is_drum(trk)) {              /* E: ATTACK, DECAY, SUSTAIN, RELEASE of the track shown, as CC_PARAM does */
+            if (sx_bank > 0) {                       /* T1..T5: the faders are LEVEL, FILTER, REVERB, DELAY (CCs 7, 74, 91, 94) of that track (T5 the drums) */
+                int t = POS[sx_bank - 1];
+                if (sx_bank == 5) for (int q = 0; q < NTRK; q++) if (is_drum(q)) { t = q; break; }
+                midi_control(0, t, SX_FAD_CC[i], v);
+            } else if (!is_drum(trk)) {              /* G (general): ATTACK, DECAY, SUSTAIN, RELEASE of the track shown, as CC_PARAM does */
                 static const uint8_t EP[4] = { SP_ATK, SP_DEC, SP_SUS, SP_REL };
                 base[trk][EP[i]] = S.trk[trk].patch.p[EP[i]] = (float)v * (1.0f / 127.0f); edited(trk);
             }

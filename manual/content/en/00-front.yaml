@@ -1,17 +1,13 @@
 part: 0
 pages:
-
 - layout: cover
   title: BEAT LAB
   tagline: Make beats, drops and whole songs on your **SMK-37**
   screen: SMK-37
-  owner: "This beat lab belongs to:"
+  owner: 'This beat lab belongs to:'
   footer: For the M-VAVE SMK-37 (Pro and Elite) running Sloop3-Smk37 (SLOOP 3), version 3.4.4
-
 - title: How this book works
-  lead: >-
-    This book is like a LEGO manual for music. Every picture of the SMK-37 has **numbered dots**.
-    Do the dots in order and something cool happens.
+  lead: This book is like a LEGO manual for music. Every picture of the SMK-37 has **numbered dots**. Do the dots in order and something cool happens.
   blocks:
   - cols:
       left:
@@ -26,15 +22,24 @@ pages:
       right:
       - h3: How things are written
       - notation:
-        - ["[btn:PLAY]", "a button"]
-        - ["[knob:KNOB 2]", "a knob"]
-        - ["[p:5]", "pad number 5"]
-        - ["[w:5]", "white key number 5"]
-        - ["[b:1]", "black key number 1"]
-        - ["[o:C3]", "an outer key"]
-        - ["[f:2]", "fader number 2"]
-        - ["[scr:KEY C]", "words on the screen"]
-        - ["[btn:SEQ] + [p:3]", "**hold** SEQ, and while you hold it, press pad 3"]
+        - - '[btn:PLAY]'
+          - a button
+        - - '[knob:KNOB 2]'
+          - a knob
+        - - '[p:5]'
+          - pad number 5
+        - - '[w:5]'
+          - white key number 5
+        - - '[b:1]'
+          - black key number 1
+        - - '[o:C3]'
+          - an outer key
+        - - '[f:2]'
+          - fader number 2
+        - - '[scr:KEY C]'
+          - words on the screen
+        - - '[btn:SEQ] + [p:3]'
+          - '**hold** SEQ, and while you hold it, press pad 3'
   - h3: The boxes
   - cols:
       left:
@@ -48,6 +53,10 @@ pages:
       - There are no wrong answers. If it sounds cool, it IS cool.
   - road:
       title: Your journey
-      items: [1 · Meet it, 2 · Beats, 3 · Sound & FX, 4 · Melody, 5 · Songs]
-      body: >-
-        Stuck? Go to the **HELP!** pages at the back. There's a cheat sheet on the very last pages.
+      items:
+      - 1 · Meet it
+      - 2 · Beats
+      - 3 · Sound & FX
+      - 4 · Melody
+      - 5 · Songs
+      body: Stuck? Go to the **HELP!** pages at the back. There's a cheat sheet on the very last pages.

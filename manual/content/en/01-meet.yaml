@@ -1,109 +1,163 @@
 part: 1
 pages:
-
 - layout: opener
   title: Meet your<br>SMK-37
   sub: A tiny music studio with 37 keys, 16 pads and 4 faders.
   learn:
   - Turn it on and find every control
   - Learn the five coloured tracks
-  - "Discover the big secret: TAP vs HOLD"
+  - 'Discover the big secret: TAP vs HOLD'
   - Use the pads, the faders and the wheels
   - Play drums and synths for the first time
-
 - title: Meet the SMK-37
   lead: Here's every control. Don't try to remember it all. You'll learn them one at a time.
   blocks:
   - panel:
       view: labels
       screen: TRACKS
-      callouts:   # [control, label, label x, label y, text anchor]
-      - [PITCH, Pitch wheel, -20, 70, end]
-      - [MOD, Mod wheel, -20, 160, end]
-      - [KNOBBANK, Banks, -20, 262, end]
-      - [OCT-, Octave, -20, 338, end]
-      - [F4, 4 faders, 1640, 120, start]
-      - [GLO, Buttons, 1640, 282, start]
-      - [REC, REC + PLAY, 1640, 340, start]
-      - [P8, 16 pads, 1640, 200, start]
-      - [C6, Outer keys, 1640, 480, start]
-      - [W16, Middle keys, 1640, 570, start]
+      callouts:
+      - - PITCH
+        - Pitch wheel
+        - -20
+        - 70
+        - end
+      - - MOD
+        - Mod wheel
+        - -20
+        - 160
+        - end
+      - - KNOBBANK
+        - Banks
+        - -20
+        - 262
+        - end
+      - - OCT-
+        - Octave
+        - -20
+        - 338
+        - end
+      - - F4
+        - 4 faders
+        - 1640
+        - 120
+        - start
+      - - GLO
+        - Buttons
+        - 1640
+        - 282
+        - start
+      - - REC
+        - REC + PLAY
+        - 1640
+        - 340
+        - start
+      - - P8
+        - 16 pads
+        - 1640
+        - 200
+        - start
+      - - C6
+        - Outer keys
+        - 1640
+        - 480
+        - start
+      - - W16
+        - Middle keys
+        - 1640
+        - 570
+        - start
   - cols:
       left:
       - h3: Knobs (the round ones)
-      - text: |
-          [knob:MASTER] (**K1**) is the **volume**. [knob:ALGORITHM] (K3) picks which **track** you're playing.
+      - text: '[knob:MASTER] (**K1**) is the **volume**. [knob:ALGORITHM] (K3) picks which **track** you''re playing.
+
           [knob:PRESETS] (K4) picks the **sound**. [knob:SELECT] (K2) sets the **tempo** (how fast).
 
+
           [knob:KNOB 1] to [knob:KNOB 4] (K5 to K8) change whatever the four little dials at the bottom of the
+
           screen say. Their job changes on every screen!
+
+          '
       right:
       - h3: Pads, faders, wheels
-      - p: >-
-          The **16 pads** play drums and notes and light up in colours. The **4 faders** are mixers. The
-          **wheels** bend the pitch and add vibrato. You'll try them all in this part.
+      - p: The **16 pads** play drums and notes and light up in colours. The **4 faders** are mixers. The **wheels** bend the pitch and add vibrato. You'll try them all in this part.
       - h3: Buttons
-      - p: >-
-          [btn:PLAY] starts and stops. [btn:REC] records. [btn:HOME] always takes you back to the main
-          screen. The other buttons open tools you'll meet in this book.
-
+      - p: '[btn:PLAY] starts and stops. [btn:REC] records. [btn:HOME] always takes you back to the main screen. The other buttons open tools you''ll meet in this book.'
 - title: The buttons and their names
-  lead: >-
-    The names printed on the SMK-37 are different from the names SLOOP uses. This book uses the
-    **SLOOP names**. Here's the translation.
+  lead: The names printed on the SMK-37 are different from the names SLOOP uses. This book uses the **SLOOP names**. Here's the translation.
   blocks:
   - panel:
       view: top
       screen: TRACKS
-      marks: ["1 ARP look", "2 LFO look", "3 SEL look", "4 ENV look", "5 GLO look", "6 SAVE look", "7 HOME look", "8 EDIT look", "9 FX look", "10 SEQ look", "11 PLAY look", "12 REC look"]
+      marks:
+      - 1 ARP look
+      - 2 LFO look
+      - 3 SEL look
+      - 4 ENV look
+      - 5 GLO look
+      - 6 SAVE look
+      - 7 HOME look
+      - 8 EDIT look
+      - 9 FX look
+      - 10 SEQ look
+      - 11 PLAY look
+      - 12 REC look
   - cols:
       left:
       - table:
           style: cs
           rows:
-          - ["1 ARP", "printed: ARP"]
-          - ["2 LFO", "printed: NOTE REPEAT"]
-          - ["3 SEL", "printed: SCALE"]
-          - ["4 ENV", "printed: CHORD"]
-          - ["5 GLO", "printed: GLOBE"]
-          - ["6 SAVE", "printed: BT"]
+          - - 1 ARP
+            - 'printed: ARP'
+          - - 2 LFO
+            - 'printed: NOTE REPEAT'
+          - - 3 SEL
+            - 'printed: SCALE'
+          - - 4 ENV
+            - 'printed: CHORD'
+          - - 5 GLO
+            - 'printed: GLOBE'
+          - - 6 SAVE
+            - 'printed: BT'
       right:
       - table:
           style: cs
           rows:
-          - ["7 HOME", "printed: PATCH"]
-          - ["8 EDIT", "printed: PARA"]
-          - ["9 FX", "printed: FX"]
-          - ["10 SEQ", "printed: SEQ"]
-          - ["11 PLAY", "printed: SEQ PLAY"]
-          - ["12 REC", "printed: SEQ REC"]
-  - note: >-
-      The knobs are the same trick: **K1** = MASTER, **K2** = SELECT, **K3** = ALGORITHM, **K4** = PRESETS,
-      **K5** to **K8** = KNOB 1 to KNOB 4. And the four extra buttons under the screen are
-      [btn:KNOB BANK], [btn:FADER BANK], [btn:<] and [btn:>].
-
+          - - 7 HOME
+            - 'printed: PATCH'
+          - - 8 EDIT
+            - 'printed: PARA'
+          - - 9 FX
+            - 'printed: FX'
+          - - 10 SEQ
+            - 'printed: SEQ'
+          - - 11 PLAY
+            - 'printed: SEQ PLAY'
+          - - 12 REC
+            - 'printed: SEQ REC'
+  - note: 'The knobs are the same trick: **K1** = MASTER, **K2** = SELECT, **K3** = ALGORITHM, **K4** = PRESETS, **K5** to **K8** = KNOB 1 to KNOB 4. And the four extra buttons under the screen are [btn:KNOB BANK], [btn:FADER BANK], [btn:<] and [btn:>].'
 - title: Know your keys and pads
-  lead: >-
-    This book talks about keys and pads by **number**. The 16 pads are numbered 1 to 16 (top row 1 to 8).
-    The middle white keys are 1 to 16 too, from left to right. Black keys are B1 to B11.
+  lead: This book talks about keys and pads by **number**. The 16 pads are numbered 1 to 16 (top row 1 to 8). The middle white keys are 1 to 16 too, from left to right. Black keys are B1 to B11.
   blocks:
-  - panel: {view: keys, key_numbers: true, key_text: black-numbers}
-  - panel: {view: pads, pad_numbers: true, width: 70%, caption: "The 16 pads. Pad 1 and white key 1 do the same job on layers and grids."}
+  - panel:
+      view: keys
+      key_numbers: true
+      key_text: black-numbers
+  - panel:
+      view: pads
+      pad_numbers: true
+      width: 70%
+      caption: The 16 pads. Pad 1 and white key 1 do the same job on layers and grids.
   - cols:
       left:
       - tip:
           title: THE OUTER KEYS
-          body: >-
-            The 5 keys at each end (the warm-coloured ones) are the SMK-37's own. They play the
-            track's sound. On the drum track they play a kick, snare, hat, cowbell, open hat, crash
-            and ride, whatever screen you are on.
+          body: The 5 keys at each end (the warm-coloured ones) are the SMK-37's own. They play the track's sound. On the drum track they play a kick, snare, hat, cowbell, open hat, crash and ride, whatever screen you are on.
       right:
       - oops:
           title: IGNORE THE PRINTED WORDS
-          body: >-
-            Under the keys it may say other things. Your SMK-37 runs **Sloop3-Smk37**, which
-            uses the keys differently. Just use the numbers in this book.
-
+          body: Under the keys it may say other things. Your SMK-37 runs **Sloop3-Smk37**, which uses the keys differently. Just use the numbers in this book.
 - title: Switch it on
   blocks:
   - cols:
@@ -116,46 +170,67 @@ pages:
         - press: Press some keys. You're playing music!
       - oops:
           title: NOTHING HAPPENS?
-          body: |
-            The battery might be flat. Plug the USB-C cable into a charger or computer and try again.
+          body: 'The battery might be flat. Plug the USB-C cable into a charger or computer and try again.
+
 
             No sound? Turn MASTER up. Headphones plugged in? The sound goes there instead of the speaker.
+
+            '
       right:
-      - panel: {marks: ["1 SCREEN look", "2 K1 turn"], view: top, screen: SLOOP}
+      - panel:
+          marks:
+          - 1 SCREEN look
+          - 2 K1 turn
+          view: top
+          screen: SLOOP
       - tip:
           title: IT REMEMBERS
-          body: >-
-            When you stop playing, the SMK-37 saves your music by itself after a few seconds.
-            Switch off, switch on: everything is still there.
-
+          body: 'When you stop playing, the SMK-37 saves your music by itself after a few seconds. Switch off, switch on: everything is still there.'
 - title: The five tracks
   lead: The SMK-37 is like a band with **5 players**. Each one is called a **track** and has its own colour.
   blocks:
   - tracks:
-    - {name: BLUE, kind: a synth, hint: great for bass}
-    - {name: GREEN, kind: a synth, hint: great for chords}
-    - {name: YELLOW, kind: a synth, hint: great for melody}
-    - {name: PINK, kind: one more synth, hint: pads or leads}
-    - {name: ORANGE, kind: the drums!, hint: 16 drum sounds}
+    - name: BLUE
+      kind: a synth
+      hint: great for bass
+    - name: GREEN
+      kind: a synth
+      hint: great for chords
+    - name: YELLOW
+      kind: a synth
+      hint: great for melody
+    - name: PINK
+      kind: one more synth
+      hint: pads or leads
+    - name: ORANGE
+      kind: the drums!
+      hint: 16 drum sounds
   - cols:
       ratio: w45
       left:
       - screen:
           title: TRACKS
-          lines: ["1 BASS    ▮▮▯▯", "2 CHORDS  ▮▮▮▯", "3 LEAD    ▮▯▯▯", "4 PAD     ▮▮▯▯", "5 DRUMS   ▮▮▮▮"]
+          lines:
+          - 1 BASS    ▮▮▯▯
+          - 2 CHORDS  ▮▮▮▯
+          - 3 LEAD    ▮▯▯▯
+          - 4 PAD     ▮▮▯▯
+          - 5 DRUMS   ▮▮▮▮
           width: 56mm
-          caption: "The TRACKS screen: one track per row. The highlighted one is the one you're playing."
+          caption: 'The TRACKS screen: one track per row. The highlighted one is the one you''re playing.'
       right:
       - steps:
         - turn: Turn [knob:ALGORITHM] to choose a track. The screen changes colour to match.
         - press: Play the keys. You hear **that** track's sound.
         - turn: Turn [knob:PRESETS] to change the sound of the track. There are loads!
-      - panel: {marks: ["1 ALGORITHM turn", "3 PRESETS turn"], view: top, screen: TRACKS}
-  - note: >-
-      The pads are always the drums at the start. Whatever track you pick, a pad plays a drum sound.
-      More about that on the **Pads** page.
-
-- title: "The big secret: TAP or HOLD"
+      - panel:
+          marks:
+          - 1 ALGORITHM turn
+          - 3 PRESETS turn
+          view: top
+          screen: TRACKS
+  - note: The pads are always the drums at the start. Whatever track you pick, a pad plays a drum sound. More about that on the **Pads** page.
+- title: 'The big secret: TAP or HOLD'
   lead: Every button does **two different jobs**. It depends on how you press it.
   blocks:
   - cols:
@@ -163,38 +238,47 @@ pages:
       - bigcard:
           colour: tap
           title: TAP
-          body: |
-            Press and let go quickly.
+          body: 'Press and let go quickly.
+
 
             It opens **pages** of settings on the screen. Tap again for the next page.
 
+
             [btn:HOME] takes you back.
+
+            '
       right:
       - bigcard:
           colour: hold
           title: HOLD
-          body: |
-            Keep your finger on it.
+          body: 'Keep your finger on it.
+
 
             The pads, keys and knobs get **new jobs** while you hold. This is called a **layer**.
+
             Let go and everything goes back to normal.
-  - h3: "Try it: the mixer layer"
+
+            '
+  - h3: 'Try it: the mixer layer'
   - cols:
       ratio: w55
       left:
-      - panel: {marks: ["1 GLO hold", "2 P5 press", "3 P5 press @596,168"], screen: MIX, pad_numbers: true}
+      - panel:
+          marks:
+          - 1 GLO hold
+          - 2 P5 press
+          - 3 P5 press @596,168
+          screen: MIX
+          pad_numbers: true
       right:
       - steps:
-        - hold: "[btn:GLO]. The pads show **mute** tiles (top row) and **solo** tiles (bottom row)."
-        - press: "While holding, press [p:5]. The drums are muted!"
-        - press: "Press [p:5] again. The drums are back."
+        - hold: '[btn:GLO]. The pads show **mute** tiles (top row) and **solo** tiles (bottom row).'
+        - press: While holding, press [p:5]. The drums are muted!
+        - press: Press [p:5] again. The drums are back.
         - say: Let go of [btn:GLO]. Normal again!
       - tip:
           title: LOCK A LAYER
-          body: >-
-            Need both hands? Hold a layer button and **tap** [btn:HOME]. The layer stays open.
-            Tap [btn:HOME] again to unlock.
-
+          body: Need both hands? Hold a layer button and **tap** [btn:HOME]. The layer stays open. Tap [btn:HOME] again to unlock.
 - title: First jam
   lead: Before you make anything, just play. Every sound in the SMK-37 is waiting to be found.
   blocks:
@@ -203,88 +287,98 @@ pages:
       left:
       - h3: The drums
       - steps:
-        - turn: "[knob:ALGORITHM] to track **5** (orange)."
+        - turn: '[knob:ALGORITHM] to track **5** (orange).'
         - press: Every pad is a different drum. [p:1] is a kick, [p:3] is a snare, [p:5] is a hi-hat.
-        - turn: "[knob:PRESETS] picks a different **drum kit**. Try [scr:808], [scr:TECHNO], [scr:JUNGLE], [scr:DUBSTEP]."
+        - turn: '[knob:PRESETS] picks a different **drum kit**. Try [scr:808], [scr:TECHNO], [scr:JUNGLE], [scr:DUBSTEP].'
         - press: Hit the pads **softly** and **hard**. The pads feel how hard you press!
       - h3: The synths
       - steps:
           start: 5
           items:
-          - turn: "[knob:ALGORITHM] to track **1**, **2**, **3** or **4**."
-          - turn: "[knob:PRESETS]: basses, pianos, pads, leads, bells, weird noises…"
-          - tap: "[btn:OCT-] / [btn:OCT+] move the keys lower or higher. Tap both together to go back to the middle."
+          - turn: '[knob:ALGORITHM] to track **1**, **2**, **3** or **4**.'
+          - turn: '[knob:PRESETS]: basses, pianos, pads, leads, bells, weird noises…'
+          - tap: '[btn:OCT-] / [btn:OCT+] move the keys lower or higher. Tap both together to go back to the middle.'
       right:
-      - panel: {marks: ["1 ALGORITHM turn", "2 P1 press", "3 PRESETS turn", "7 OCT+ tap"], screen: TRACKS, pad_numbers: true}
+      - panel:
+          marks:
+          - 1 ALGORITHM turn
+          - 2 P1 press
+          - 3 PRESETS turn
+          - 7 OCT+ tap
+          screen: TRACKS
+          pad_numbers: true
       - tip:
           title: PLAY WITH THE WHEELS
-          body: >-
-            While you hold a note, move the **pitch wheel** and the **mod wheel**. The pitch wheel
-            bends the note. The mod wheel adds a wobbly vibrato.
+          body: While you hold a note, move the **pitch wheel** and the **mod wheel**. The pitch wheel bends the note. The mod wheel adds a wobbly vibrato.
   - mission:
       title: Sound explorer
       items:
-      - "Find 3 drum kits you like. Write them here: ______________________"
+      - 'Find 3 drum kits you like. Write them here: ______________________'
       - Find a bass sound that makes the speaker wobble.
-      - "Find the weirdest sound in the SMK-37. (Hint: look for SCRATCH, ROBOT or RISER.)"
-
+      - 'Find the weirdest sound in the SMK-37. (Hint: look for SCRATCH, ROBOT or RISER.)'
 - title: Knob banks
   lead: The 8 knobs have **two banks**. Bank A is the normal one. Bank B is a set of sound controls.
   blocks:
   - cols:
       ratio: w55
       left:
-      - panel: {view: top, screen: "B: CUT RES ATK REL", marks: ["1 KNOBBANK tap", "2 K1 turn", "3 K5 turn"]}
+      - panel:
+          view: top
+          screen: 'B: CUT RES ATK REL'
+          marks:
+          - 1 KNOBBANK tap
+          - 2 K1 turn
+          - 3 K5 turn
       right:
       - steps:
-        - tap: "[btn:KNOB BANK]. The screen says [scr:B: CUT RES ATK REL]."
-        - turn: "Turn any knob. In bank B all eight knobs change **the track you are on**."
-        - tap: "[btn:KNOB BANK] again. Back to bank A."
+        - tap: '[btn:KNOB BANK]. The screen says [scr:B: CUT RES ATK REL].'
+        - turn: Turn any knob. In bank B all eight knobs change **the track you are on**.
+        - tap: '[btn:KNOB BANK] again. Back to bank A.'
   - table:
       style: help
       rows:
-      - ["**Bank A**", "K1 volume · K2 tempo and pages · K3 track · K4 sound · K5 to K8 the four dials on the screen"]
-      - ["**Bank B**", "K1 **CUTOFF** · K2 **RESONANCE** · K3 **ATTACK** · K4 **RELEASE** · K5 **REVERB** · K6 **DELAY** · K7 **GLIDE** · K8 **LEVEL**"]
+      - - '**Bank A**'
+        - K1 volume · K2 tempo and pages · K3 track · K4 sound · K5 to K8 the four dials on the screen
+      - - '**Bank B**'
+        - K1 **CUTOFF** · K2 **RESONANCE** · K3 **ATTACK** · K4 **RELEASE** · K5 **REVERB** · K6 **DELAY** · K7 **GLIDE** · K8 **LEVEL**
   - tip:
       title: WIGGLE THE FILTER
-      body: >-
-        Play a long note and turn K1 (CUTOFF) in bank B. It sounds like the sound is opening and closing.
-        That's the famous filter sweep.
+      body: Play a long note and turn K1 (CUTOFF) in bank B. It sounds like the sound is opening and closing. That's the famous filter sweep.
   - oops:
       title: THE KNOBS STOPPED MOVING THE MENUS
-      body: >-
-        In bank B the knobs don't change menus. If the screen won't react to K2, tap [btn:KNOB BANK]
-        until you are back in bank A.
-
+      body: In bank B the knobs don't change menus. If the screen won't react to K2, tap [btn:KNOB BANK] until you are back in bank A.
 - title: Faders and wheels
   lead: The 4 faders are your **mixer**. The wheels are for playing expressively.
   blocks:
   - cols:
       ratio: w55
       left:
-      - panel: {view: top, screen: "BANK A", marks: ["1 FADERBANK tap", "2 F1 slide", "3 F4 slide", "4 PITCH slide", "5 MOD slide"]}
+      - panel:
+          view: top
+          screen: BANK A
+          marks:
+          - 1 FADERBANK tap
+          - 2 F1 slide
+          - 3 F4 slide
+          - 4 PITCH slide
+          - 5 MOD slide
       right:
       - steps:
-        - slide: "[f:1] to [f:3] are the **level** of tracks 1, 2 and 3. [f:4] is the **drums**."
-        - tap: "[btn:FADER BANK] to change what the faders do (the screen tells you)."
-        - slide: "Pitch wheel: bends the note up and down. It springs back to the middle."
-        - slide: "Mod wheel: vibrato (wobbly pitch). Up is more."
+        - slide: '[f:1] to [f:4] are **level**, **filter**, **reverb** and **delay** of one track. [btn:FADER BANK] picks which one: T1 to T4, and T5 is the drums.'
+        - tap: '[btn:FADER BANK] to change what the faders do (the screen tells you).'
+        - slide: 'Pitch wheel: bends the note up and down. It springs back to the middle.'
+        - slide: 'Mod wheel: vibrato (wobbly pitch). Up is more.'
   - table:
       style: help
       rows:
-      - ["**Bank A**", "**LEVEL** (volume) of tracks 1 to 3 and the drums"]
-      - ["**Bank B**", "**FILTER**: left makes it dark and muffled, middle is off, right makes it thin"]
-      - ["**Bank C**", "**REVERB** (how much room sound)"]
-      - ["**Bank D**", "**DELAY** (echo)"]
-      - ["**Bank E**", "The **envelope** of the track you are on: **A**ttack, **D**ecay, **S**ustain, **R**elease"]
+      - - '**Bank G**'
+        - 'The **envelope** of the track you are on: **A**ttack, **D**ecay, **S**ustain, **R**elease'
+      - - '**Bank T1–T5**'
+        - One bank for each track (T5 is the drums). [f:1] **LEVEL**, [f:2] **FILTER**, [f:3] **REVERB**, [f:4] **DELAY**. Every track can be mixed.
   - tip:
       title: FADERS TAKE OVER SOFTLY
-      body: >-
-        A fader does nothing until you **move** it. That means you can change banks without anything
-        jumping. Start the music and ride the faders like a DJ!
-  - note: >-
-      If you plug a sustain **pedal** into the pedal jack, it holds the notes you let go of, like a piano pedal.
-
+      body: A fader does nothing until you **move** it. That means you can change banks without anything jumping. Start the music and ride the faders like a DJ!
+  - note: If you plug a sustain **pedal** into the pedal jack, it holds the notes you let go of, like a piano pedal.
 - title: Pads, PANIC and RESET
   lead: Two modes for the pads, and two buttons for when things go wrong.
   blocks:
@@ -292,34 +386,34 @@ pages:
       ratio: w55
       left:
       - h3: Pad modes
-      - p: >-
-          **DRUM KIT** (the start): a pad is a drum sound, on every track. **KEYS**: the 16 pads
-          are the 16 white keys, and on the grids they are the steps.
+      - p: '**DRUM KIT** (the start): a pad is a drum sound, on every track. **KEYS**: the 16 pads are the 16 white keys, and on the grids they are the steps.'
       - steps:
           small: true
           items:
-          - hold: "[btn:KNOB BANK] and [btn:FADER BANK] **together**. The pads swap between DRUM KIT and KEYS."
+          - hold: '[btn:KNOB BANK] and [btn:FADER BANK] **together**. The pads swap between DRUM KIT and KEYS.'
           - press: Play a pad to hear which mode you're in.
-      - note: >-
-          On any other screen than TRACKS (the grid, a layer) the pads are always the 16 white keys.
+      - note: On any other screen than TRACKS (the grid, a layer) the pads are always the 16 white keys.
       right:
       - bigcard:
           colour: pink
           title: PANIC
-          body: |
-            Notes stuck? Press [btn:<] and [btn:>] **together**.
+          body: 'Notes stuck? Press [btn:<] and [btn:>] **together**.
+
 
             Every sound stops and the bend and vibrato reset. The beat keeps going.
+
+            '
       - bigcard:
           colour: violet
           title: RESET
-          body: |
-            Faders and knobs in a mess? **Hold** [btn:FADER BANK] for 2 seconds.
+          body: 'Faders and knobs in a mess? **Hold** [btn:FADER BANK] for 2 seconds.
 
-            Banks go back to A, the pads go back to the drum kit, and every track's level is reset.
+
+            Banks go back to A, the pads go back to the drum kit, and every track''s level is reset.
+
             Your sounds and patterns stay.
+
+            '
   - tip:
       title: PAD COLOURS
-      body: >-
-        The pad colours match what they play: red kicks, white snares and claps, yellow hats and
-        crashes, blue toms, green ride, purple cowbell. You can choose your own in the web editor.
+      body: 'The pad colours match what they play: red kicks, white snares and claps, yellow hats and crashes, blue toms, green ride, purple cowbell. You can choose your own in the web editor.'

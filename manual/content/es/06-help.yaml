@@ -11,7 +11,7 @@ pages:
       - - Hay notas atascadas o un sonido no para
         - 'Pulsa [btn:<] y [btn:>] a la vez. Eso es **PANIC**: todos los sonidos se detienen.'
       - - Los faders o los mandos están hechos un lío
-        - 'Mantén [btn:FADER BANK] 2 segundos. Eso es **RESET**: bancos A, pads a batería, niveles de vuelta.'
+        - 'Mantén [btn:FADER BANK] 2 segundos. Eso es **RESET**: bancos G / A, pads a batería, niveles de vuelta.'
       - - Los mandos no cambian los menús
         - Estás en el banco de mandos B. Toca [btn:KNOB BANK] para volver al banco A.
       - - Los pads tocan notas, no baterías (o al revés)
@@ -109,7 +109,7 @@ pages:
           - - '[btn:KNOB BANK]'
             - banco de mandos A / B
           - - '[btn:FADER BANK]'
-            - 'faders: nivel, filtro, reverb, delay, envolvente'
+            - 'faders: G envolvente · T1–T5 volumen, filtro, reverb, delay'
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
             - 'pads: kit de batería / teclas'
       - h3: Arréglalo

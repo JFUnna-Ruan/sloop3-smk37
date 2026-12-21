@@ -364,23 +364,17 @@ pages:
           - 5 MOD slide
       right:
       - steps:
-        - slide: Da [f:1] a [f:3] sono il **livello** delle tracce 1, 2 e 3. [f:4] è la **batteria**.
+        - slide: 'Da [f:1] a [f:4] sono **livello**, **filtro**, **riverbero** e **delay** di una traccia. [btn:FADER BANK] sceglie quale: da T1 a T4, e T5 è la batteria.'
         - tap: '[btn:FADER BANK] cambia cosa fanno i fader (lo dice lo schermo).'
         - slide: 'Rotella del pitch: piega la nota su e giù. Torna da sola al centro.'
         - slide: 'Rotella della mod: vibrato (intonazione ondeggiante). Più in alto è più forte.'
   - table:
       style: help
       rows:
-      - - '**Banco A**'
-        - '**LEVEL** (volume) delle tracce da 1 a 3 e della batteria'
-      - - '**Banco B**'
-        - '**FILTER**: a sinistra lo rende scuro e ovattato, al centro è spento, a destra lo rende sottile'
-      - - '**Banco C**'
-        - '**REVERB** (quanto suono di stanza)'
-      - - '**Banco D**'
-        - '**DELAY** (eco)'
-      - - '**Banco E**'
+      - - '**Banco G**'
         - 'L''**inviluppo** della traccia su cui sei: **A**ttack, **D**ecay, **S**ustain, **R**elease'
+      - - '**Banco T1–T5**'
+        - Un banco per ogni traccia (T5 è la batteria). [f:1] **LEVEL**, [f:2] **FILTER**, [f:3] **REVERB**, [f:4] **DELAY**. Ogni traccia si può mixare.
   - tip:
       title: I FADER SUBENTRANO DOLCEMENTE
       body: Un fader non fa nulla finché non lo **muovi**. Così puoi cambiare banco senza salti. Fai partire la musica e muovi i fader come un DJ!

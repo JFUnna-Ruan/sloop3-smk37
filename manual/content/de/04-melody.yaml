@@ -373,7 +373,7 @@ pages:
     - title: '[btn:EDIT] — der Motor'
       body: Einmal tippen für Seite 1, zweimal für Seite 2. Die 8 Regler hier sind das Innenleben des Sounds, und sie sind bei jeder Art anders. Dreh einfach!
     - title: '[btn:ENV] — die Form'
-      body: '[knob:KNOB 1] ATTACK: langsames Einblenden oder sofort. [knob:KNOB 4] RELEASE: wie lange es nach dem Loslassen klingt. Kurz = gezupft, lang = verträumt. (Fader-Bank E macht das mit Schiebereglern!)'
+      body: '[knob:KNOB 1] ATTACK: langsames Einblenden oder sofort. [knob:KNOB 4] RELEASE: wie lange es nach dem Loslassen klingt. Kurz = gezupft, lang = verträumt. (Fader-Bank G macht das mit Schiebereglern!)'
     - title: '[btn:LFO] — Bewegung'
       body: Die Wobble-Maschine aus dem Wobble-Labor. Richte sie auf der LFO-DEST-Seite auf PIT (Tonhöhe) für eine Sirene.
     - title: '[btn:FX] — Effekte'

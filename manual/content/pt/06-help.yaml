@@ -11,7 +11,7 @@ pages:
       - - Notas travadas ou um som que não para
         - 'Aperte [btn:<] e [btn:>] juntos. Isso é **PANIC**: todo som para.'
       - - Os faders ou knobs estão uma bagunça
-        - 'Segure [btn:FADER BANK] por 2 segundos. Isso é **RESET**: bancos em A, pads na bateria, níveis de volta.'
+        - 'Segure [btn:FADER BANK] por 2 segundos. Isso é **RESET**: bancos em G / A, pads na bateria, níveis de volta.'
       - - Os knobs não mudam os menus
         - Você está no banco de knobs B. Toque [btn:KNOB BANK] para voltar ao banco A.
       - - Os pads tocam notas, não bateria (ou o contrário)
@@ -109,7 +109,7 @@ pages:
           - - '[btn:KNOB BANK]'
             - banco de knobs A / B
           - - '[btn:FADER BANK]'
-            - 'faders: nível, filtro, reverb, delay, envelope'
+            - 'faders: G envelope · T1–T5 volume, filtro, reverb, delay'
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
             - 'pads: kit de bateria / teclas'
       - h3: Conserte

@@ -1,4 +1,3 @@
-# Labels the layout uses on many pages. Translate the values, keep the keys.
 book_title: BEAT LAB · SMK-37
 part_word: PART
 parts:
@@ -9,14 +8,14 @@ parts:
   5: PART 5 · SONGS
   6: HELP!
 learn_title: IN THIS PART YOU WILL…
-actions:          # the words on the coloured dots
+actions:
   tap: TAP
   press: PRESS
   hold: HOLD
   turn: TURN
   slide: SLIDE
   look: LOOK
-box:              # default box titles
+box:
   tip: PRO TIP
   oops: OOPS!
 mission: MISSION
@@ -26,8 +25,4 @@ grid_label: SOUND · PICK WITH
 soft: soft
 tempo: TEMPO
 kit: KIT
-# {kit} and {bpm} are filled in for each recipe
-howto: >-
-  **Set up:** [knob:ALGORITHM] → track 5 · [knob:PRESETS] → [scr:{kit}] · on the [scr:TRACKS]
-  screen turn [knob:SELECT] to **{bpm}** · tap [btn:SEQ] for the grid · then for each row:
-  black key, then pads · [btn:PLAY]!
+howto: '**Set up:** [knob:ALGORITHM] → track 5 · [knob:PRESETS] → [scr:{kit}] · on the [scr:TRACKS] screen turn [knob:SELECT] to **{bpm}** · tap [btn:SEQ] for the grid · then for each row: black key, then pads · [btn:PLAY]!'

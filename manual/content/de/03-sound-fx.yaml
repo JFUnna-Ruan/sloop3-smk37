@@ -97,7 +97,7 @@ pages:
       - p: '[knob:KNOB 1] DST fügt **Verzerrung** hinzu (knackig!). [knob:KNOB 2] CHO fügt Chorus hinzu (breit und schimmernd).'
   - tip:
       title: FADER KÖNNEN DAS AUCH
-      body: Drück [btn:FADER BANK], bis die Fader **REVERB** (Bank C) oder **DELAY** (Bank D) sind. Jetzt sind [f:1] bis [f:3] der Hall oder das Echo der Spuren 1 bis 3, und [f:4] sind die Drums. Schieb sie, während die Musik spielt!
+      body: Drücke [btn:FADER BANK], bis der Bildschirm T1 bis T5 zeigt (die gewünschte Spur). [f:3] ist ihr **REVERB** und [f:4] ihr **DELAY**. Schiebe sie, während die Musik läuft!
   - tip:
       title: MEHR FX-SEITEN
       body: 'Tipp immer wieder auf [btn:FX], um weitere Seiten durchzublättern: **FILTER**, **SLICER** (zerhackt den Sound in Rhythmen), **INSERT** (Fuzz, Crush, Phaser…) und die Echo- und Hall-Einstellungen. Dreh [knob:SELECT], um eine Seite zurückzugehen.'
