@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+# The web editor in one file: web/src/editor.css, body.html and the scripts, inlined into web/editor.html (a page
+# that works opened from the disk, with nothing else). Written for this project.
+import os, sys
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'web', 'src')
+JS = ['core.js', 'live.js', 'sound.js', 'seq.js', 'mixer.js', 'library.js', 'files.js', 'kit.js', 'banks.js', 'main.js']
+SMK_PATCH = [
+    ("$('b_lang').textContent = lang === 'en' ? 'FR' : lang === 'fr' ? 'ES' : 'EN';", "$('b_lang').value = lang;"),
+    ("$('b_lang').onclick = () => { lang = lang === 'en' ? 'fr' : lang === 'fr' ? 'es' : 'en';", "$('b_lang').onchange = () => { lang = $('b_lang').value; document.documentElement.lang = lang;"),
+    ("const T = { en: {}, fr: {}, es: {} };", "const T = { en: {}, fr: {}, es: {}, de: {}, it: {}, ru: {}, zh: {}, ja: {} };"),
+    ("const L = k => (T[lang][k] !== undefined ? T[lang][k] : T.en[k] !== undefined ? T.en[k] : k);", "const L0 = k => (T[lang][k] !== undefined ? T[lang][k] : T.en[k] !== undefined ? T.en[k] : k);\nconst L = k => { const v = L0(k); return typeof v === 'string' ? v.replace(/FM-1/g, 'SMK-37') : v; };   /* (the SMK-37 editor: the FM-1's words say SMK-37) */"),
+    ("let lang = typeof navigator !== 'undefined' && /^fr/i.test(navigator.language || '') ? 'fr' :", "const LANGS = ['en', 'fr', 'es', 'de', 'it', 'ru', 'zh', 'ja'];\nlet lang = (() => { try { const s = localStorage.getItem('sloop3.lang'); if (LANGS.includes(s)) return s; } catch (e) {} const n = (typeof navigator !== 'undefined' && navigator.language || '').slice(0, 2).toLowerCase(); return LANGS.includes(n) ? n : 'en'; })();\nlet lang0 = typeof navigator !== 'undefined' && /^fr/i.test(navigator.language || '') ? 'fr' :"),
+    ("LIVE: 15, NOTES2: 16, LOCKS: 17, SONG: 18, HOME: 19, NAMES: 20 };", "LIVE: 15, NOTES2: 16, LOCKS: 17, SONG: 18, HOME: 19, NAMES: 20, PADCOL: 21 };"),
+    ("['mkkit', '▣', drawMkKit], ", "['mkkit', '▣', drawMkKit], ['padcol', '◈', drawPadCol], "),
+    ("const kN = () => (KD.slots && KD.slots.length ? KD.slots.length : 4);", "const kN = () => 2;"),
+    ("const kDest = (d = KD.dest) => (d === KPAIR ?", "const kDest = (d = KD.dest) => (d === 5 ? 'USR3+4' : d === KPAIR ?"),
+    ("for (const d of [KPAIR, ...Array.from({ length: kN() }, (_, i) => i)]) {", "for (const d of [0, 1, KPAIR, 2, 3, 5]) {\n    const lock = d === 2 || d === 3 || d === 5;"),
+    ("s.onclick = () => { KD.dest = d; drawMkKit(); };", "s.onclick = () => { if (lock) return; KD.dest = d; drawMkKit(); };\n    if (lock) s.style.cssText = 'cursor:not-allowed;border:1px solid #ff3355;background:#2a0710;opacity:.8';"),
+    ("s.append(el('b', '', kDest(d) + ' '), el('span', 'dim', d === KPAIR ? L('mkBig') : L('mkOne')), el('br'), el('span', un.length ? 'warn' : 'dim', un.length ? un.join(' + ') : (KD.slots ? L('emptySlot') : '')));",
+     "s.append(el('b', lock ? 'bad' : '', kDest(d) + ' '), el('span', lock ? 'bad' : 'dim', lock ? '' : d === KPAIR ? L('mkBig') : L('mkOne')), el('br'), el('span', lock ? 'bad' : un.length ? 'warn' : 'dim', lock ? L('smkLocked') : un.length ? un.join(' + ') : (KD.slots ? L('emptySlot') : '')));"),
+]
+def rd(n):
+    with open(os.path.join(SRC, n), encoding='utf-8') as f: return f.read()
+def main():
+    smk = '--smk37' in sys.argv                       # SLOOP 3 - SMK-37: its own file, its own title and skin (web/src/editor-smk.css)
+    av = [a for a in sys.argv[1:] if a != '--smk37']
+    out = av[0] if av else os.path.join(SRC, '..', 'editor-smk37.html' if smk else 'editor.html')
+    names = JS[:JS.index('banks.js')] + ['smk.js'] + JS[JS.index('banks.js'):] if smk else JS
+    if smk: names = names[:names.index('main.js')] + ['lang-de.js', 'lang-it.js', 'lang-ru.js', 'lang-zh.js', 'lang-ja.js', 'lang-extra.js'] + names[names.index('main.js'):]
+    js = '\n'.join(rd(n) for n in names)
+    if smk:                                           # the SMK-37 differences: two sample slots, USR3, USR4, USR3+4 shown locked
+        for old, new in SMK_PATCH:
+            assert js.count(old) == 1, old[:60]
+            js = js.replace(old, new)
+    for bad in ('</script', '<!--'):
+        assert bad not in js.lower(), bad
+    html = ('<!DOCTYPE html>\n<html lang="en"' + (' translate="no"' if smk else '') + '><head><meta charset="utf-8">' + ('<meta name="google" content="notranslate">' if smk else '') + '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+            '<title>' + ('SLOOP 3 - SMK-37' if smk else 'SLOOP 3 editor') + '</title>\n<style>\n' + rd('editor.css') + (rd('editor-smk.css') if smk else '') + '</style></head>\n<body>\n' +
+            (rd('body.html').replace('<section class="tab" id="tab_kits"></section>', '<section class="tab" id="tab_padcol"></section>\n    <section class="tab" id="tab_kits"></section>').replace('<button class="btn sm" id="b_lang">FR</button>', '<select class="sel" id="b_lang" title="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option></select>').replace('SLOOP <span>3</span> <small', 'SLOOP <span>3</span> <b class="smkb">- SMK-37</b> <small') if smk else rd('body.html')) +
+            '<script>\n"use strict";\n' + js + '</script></body></html>\n')
+    with open(out, 'w', encoding='utf-8') as f: f.write(html)
+    print('%s: %d bytes' % (out, len(html.encode())))
+if __name__ == '__main__': main()
