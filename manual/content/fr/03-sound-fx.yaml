@@ -97,7 +97,7 @@ pages:
       - p: '[knob:KNOB 1] DST ajoute de la **distorsion** (craquante !). [knob:KNOB 2] CHO ajoute du chorus (large et scintillant).'
   - tip:
       title: LES FADERS AUSSI
-      body: Appuie sur [btn:FADER BANK] jusqu'à ce que les faders soient **REVERB** (banque C) ou **DELAY** (banque D). Maintenant [f:1] à [f:3] règlent la réverb ou l'écho des pistes 1 à 3, et [f:4] la batterie. Fais-les glisser pendant que la musique joue !
+      body: Appuie sur [btn:FADER BANK] jusqu'à ce que l'écran affiche T1 à T5 (la piste voulue). [f:3] est sa **REVERB** et [f:4] son **DELAY**. Glisse-les pendant que la musique joue !
   - tip:
       title: PLUS DE PAGES FX
       body: 'Appuie encore et encore sur [btn:FX] pour feuilleter d''autres pages : **FILTER**, **SLICER** (découpe le son en rythmes), **INSERT** (fuzz, crush, phaser…) et les réglages d''écho et de réverb. Tourne [knob:SELECT] pour revenir d''une page.'

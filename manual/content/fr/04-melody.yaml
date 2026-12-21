@@ -373,7 +373,7 @@ pages:
     - title: '[btn:EDIT] — le moteur'
       body: Appuie une fois pour la page 1, deux fois pour la page 2. Les 8 potards ici sont les entrailles du son, et ils changent selon le type. Tourne tout !
     - title: '[btn:ENV] — la forme'
-      body: '[knob:KNOB 1] ATTACK : fondu lent ou instantané. [knob:KNOB 4] RELEASE : combien de temps ça résonne après que tu relâches. Court = pincé, long = rêveur. (La banque de faders E fait ça avec des curseurs !)'
+      body: '[knob:KNOB 1] ATTACK : fondu lent ou instantané. [knob:KNOB 4] RELEASE : combien de temps ça résonne après que tu relâches. Court = pincé, long = rêveur. (La banque de faders G fait ça avec des curseurs !)'
     - title: '[btn:LFO] — mouvement'
       body: La machine à wobble du Labo wobble. Pointe-la sur PIT (pitch) dans la page LFO DEST pour une sirène.
     - title: '[btn:FX] — effets'

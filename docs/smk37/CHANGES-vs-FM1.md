@@ -30,10 +30,10 @@ Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro a
 - Pad layers: SAVE held shows the patterns (pads 0-7), loop (12), song rec (13), track (14), song (15). GLO held shows mutes (0-4), solos (8-12), tap tempo (13), FILL (14), BAR (15) laid out like the screen. FX, HOME and EDIT layers are as on the FM-1.
 - The outer keys play the track's instrument; `<` `>` are one SELECT click back and forward.
 - Pitch wheel bends all tracks; the mod wheel is vibrato (CC 1); the pedal is sustain.
-- **Faders**: FADER BANK steps A LEVEL, B FILTER, C REVERB, D DELAY, E ENV A D S R. In A-D faders 1-3 are the first three tracks and fader 4 the drums; E acts on the track shown. A fader takes over where it stands.
+- **Faders**: FADER BANK steps G, T1, T2, T3, T4, T5. G (general) is ATTACK, DECAY, SUSTAIN, RELEASE of the track shown (synths only). T1..T5: the four faders are LEVEL, FILTER, REVERB, DELAY of that track (T1-T4 the synth tracks in the panel's order, T5 the drums), so every track can be mixed. Power-on and RESET: bank G.
 - **Knob bank B** (KNOB BANK alone): K1 CUTOFF, K2 RESONANCE, K3 ATTACK, K4 RELEASE, K5 REVERB, K6 DELAY, K7 GLIDE, K8 LEVEL of the track shown. Bank A is the FM-1's layout.
 - **PANIC**: `<` and `>` together: every sound released, pedal, keyboard hold, bend and vibrato cleared; the sequencer goes on.
-- **RESET of the controls**: FADER BANK held 2 s: fader and knob banks A, pads to drum kit, knob values 64, every track's level 0.45, filter off. It does not restore a sound's own values.
+- **RESET of the controls**: FADER BANK held 2 s: fader bank G, knob bank A, pads to drum kit, knob values 64, every track's level 0.45, filter off. It does not restore a sound's own values.
 - K4 opens SOUNDS: engine, group, page and the FAV wheel (DX7 category included). USR3 and USR4 show in red in the kit picker.
 
 ## 5. Sound and behaviour

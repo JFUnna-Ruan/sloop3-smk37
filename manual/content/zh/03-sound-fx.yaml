@@ -97,7 +97,7 @@ pages:
       - p: '[knob:KNOB 1] DST 加入**失真**（脆脆的！）。[knob:KNOB 2] CHO 加入合唱（宽广闪亮）。'
   - tip:
       title: 推子也能做
-      body: 按 [btn:FADER BANK] 直到推子变成 **REVERB**（C 组）或 **DELAY**（D 组）。现在 [f:1] 到 [f:3] 是音轨 1 到 3 的混响或回声，[f:4] 是鼓。音乐播放时推动它们！
+      body: 按 [btn:FADER BANK]，直到屏幕显示 T1 到 T5（你想要的音轨）。[f:3] 是它的 **REVERB**，[f:4] 是它的 **DELAY**。音乐播放时滑动它们！
   - tip:
       title: 更多 FX 页面
       body: 一次又一次点按 [btn:FX] 翻看更多页面：**FILTER**、**SLICER**（把声音切成节奏）、**INSERT**（失真、压碎、移相……）以及回声和混响设置。转动 [knob:SELECT] 返回上一页。

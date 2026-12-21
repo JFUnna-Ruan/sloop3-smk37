@@ -373,7 +373,7 @@ pages:
     - title: '[btn:EDIT] — il motore'
       body: Tocca una volta per la pagina 1, due per la pagina 2. Le 8 manopole qui sono le viscere del suono e cambiano per ogni tipo. Gira e basta!
     - title: '[btn:ENV] — la forma'
-      body: '[knob:KNOB 1] ATTACK: dissolvenza lenta o istantanea. [knob:KNOB 4] RELEASE: quanto risuona dopo che lasci. Breve = pizzicato, lungo = sognante. (Il banco di fader E lo fa con i cursori!)'
+      body: '[knob:KNOB 1] ATTACK: dissolvenza lenta o istantanea. [knob:KNOB 4] RELEASE: quanto risuona dopo che lasci. Breve = pizzicato, lungo = sognante. (Il banco di fader G lo fa con i cursori!)'
     - title: '[btn:LFO] — movimento'
       body: La macchina del wobble del Laboratorio wobble. Puntala su PIT (pitch) nella pagina LFO DEST per una sirena.
     - title: '[btn:FX] — effetti'

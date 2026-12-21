@@ -11,7 +11,7 @@ pages:
       - - Des notes sont bloquées ou un son ne s'arrête pas
         - 'Appuie sur [btn:<] et [btn:>] ensemble. C''est **PANIC** : tous les sons s''arrêtent.'
       - - Les faders ou les potards sont en pagaille
-        - 'Maintiens [btn:FADER BANK] 2 secondes. C''est **RESET** : banques A, pads sur la batterie, niveaux remis.'
+        - 'Maintiens [btn:FADER BANK] 2 secondes. C''est **RESET** : banques G / A, pads sur la batterie, niveaux remis.'
       - - Les potards ne changent pas les menus
         - Tu es en banque de potards B. Tape [btn:KNOB BANK] pour revenir à la banque A.
       - - Les pads jouent des notes, pas de la batterie (ou l'inverse)
@@ -109,7 +109,7 @@ pages:
           - - '[btn:KNOB BANK]'
             - banque de potards A / B
           - - '[btn:FADER BANK]'
-            - 'faders : niveau, filtre, réverb, delay, enveloppe'
+            - 'faders : G enveloppe · T1–T5 niveau, filtre, réverb, delay'
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
             - 'pads : kit de batterie / touches'
       - h3: Répare

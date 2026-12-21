@@ -364,23 +364,17 @@ pages:
           - 5 MOD slide
       right:
       - steps:
-        - slide: '[f:1] a [f:3] são o **nível** das faixas 1, 2 e 3. [f:4] é a **bateria**.'
+        - slide: '[f:1] a [f:4] são **volume**, **filtro**, **reverb** e **delay** de uma faixa. [btn:FADER BANK] escolhe qual: T1 a T4, e T5 é a bateria.'
         - tap: '[btn:FADER BANK] muda o que os faders fazem (a tela mostra).'
         - slide: 'Roda de pitch: dobra a nota para cima e para baixo. Ela volta sozinha ao meio.'
         - slide: 'Roda de mod: vibrato (tom ondulante). Para cima é mais.'
   - table:
       style: help
       rows:
-      - - '**Banco A**'
-        - '**LEVEL** (volume) das faixas 1 a 3 e da bateria'
-      - - '**Banco B**'
-        - '**FILTER**: à esquerda deixa escuro e abafado, no meio está desligado, à direita deixa fino'
-      - - '**Banco C**'
-        - '**REVERB** (quanto som de sala)'
-      - - '**Banco D**'
-        - '**DELAY** (eco)'
-      - - '**Banco E**'
+      - - '**Banco G**'
         - 'O **envelope** da faixa em que você está: **A**ttack, **D**ecay, **S**ustain, **R**elease'
+      - - '**Banco T1–T5**'
+        - Um banco para cada faixa (T5 é a bateria). [f:1] **LEVEL**, [f:2] **FILTER**, [f:3] **REVERB**, [f:4] **DELAY**. Todas as faixas podem ser mixadas.
   - tip:
       title: OS FADERS ASSUMEM SUAVEMENTE
       body: Um fader não faz nada até você **mexer** nele. Assim dá para trocar de banco sem pulos. Comece a música e mexa nos faders como um DJ!

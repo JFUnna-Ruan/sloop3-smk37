@@ -373,7 +373,7 @@ pages:
     - title: '[btn:EDIT] — 引擎'
       body: 点按一次是第 1 页，两次是第 2 页。这里的 8 个旋钮是声音的核心，每种类型都不同。尽管转就是了！
     - title: '[btn:ENV] — 形状'
-      body: '[knob:KNOB 1] ATTACK：慢慢淡入或瞬间出现。[knob:KNOB 4] RELEASE：松手后响多久。短 = 拨弦感，长 = 梦幻。（推子 E 组可以用滑块做到这个！）'
+      body: '[knob:KNOB 1] ATTACK：慢慢淡入或瞬间出现。[knob:KNOB 4] RELEASE：松手后响多久。短 = 拨弦感，长 = 梦幻。（推子 G 组可以用滑块做到这个！）'
     - title: '[btn:LFO] — 运动'
       body: Wobble 实验室里的 wobble 机器。在 LFO DEST 页面把它指向 PIT（音高），就变成警笛。
     - title: '[btn:FX] — 效果'

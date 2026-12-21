@@ -1,72 +1,71 @@
 part: 6
 pages:
-
 - title: HELP! Fix-it page
   lead: Something weird happening? Find it here.
   blocks:
   - table:
       style: help
       rows:
-      - ["Everything's confusing and I'm lost in some screen", "Tap [btn:HOME]. You're back on the TRACKS screen. Always works."]
-      - ["Notes are stuck or a sound won't stop", "Press [btn:<] and [btn:>] together. That's **PANIC**: every sound stops."]
-      - ["The faders or knobs are in a mess", "Hold [btn:FADER BANK] for 2 seconds. That's **RESET**: banks A, pads to drums, levels back."]
-      - ["The knobs don't change the menus", "You are in knob bank B. Tap [btn:KNOB BANK] to go back to bank A."]
-      - ["The pads play notes, not drums (or the other way round)", "Hold [btn:KNOB BANK] and [btn:FADER BANK] together to swap DRUM KIT and KEYS."]
-      - ["No sound at all", "Turn up [knob:MASTER]. Hold [btn:GLO] and check nothing is muted. Is a fader all the way down? Headphones plugged in?"]
-      - ["The keys do strange things, a button is blinking", "A layer is locked. Tap [btn:HOME] to unlock it."]
-      - ["Black keys play strange notes", "Magic keys are on. Hold [btn:SEL] and turn [knob:KNOB 3] to [scr:OFF]."]
-      - ["One key plays a whole chord", "Chord mode is on: hold [btn:SEL], [knob:KNOB 1] to [scr:OFF]. Or it's a STAB sound."]
-      - ["I recorded something horrible", "[btn:EDIT] + [btn:OCT-] = undo. Or hold [btn:REC] 2 seconds to clear the track."]
-      - ["It's recording and I don't want it to", "The REC light is on. Tap [btn:REC] to stop recording."]
-      - ["My notes moved a tiny bit after recording", "That's normal. The SMK-37 snaps them onto the beat so they sound tight."]
-      - ["A sound I tweaked sounds awful now", "Turn [knob:PRESETS] one click away and back. It reloads."]
-      - ["The screen says [scr:AGAIN: ...]", "It wants you to be sure. Do it one more time to go ahead, or leave it to cancel."]
-      - ["The SMK-37 won't switch on", "Charge it with the USB-C cable."]
-      - ["Buttons or knobs do the wrong thing", "Get a grown-up and show them the next page."]
-
+      - - Everything's confusing and I'm lost in some screen
+        - Tap [btn:HOME]. You're back on the TRACKS screen. Always works.
+      - - Notes are stuck or a sound won't stop
+        - 'Press [btn:<] and [btn:>] together. That''s **PANIC**: every sound stops.'
+      - - The faders or knobs are in a mess
+        - 'Hold [btn:FADER BANK] for 2 seconds. That''s **RESET**: banks G / A, pads to drums, levels back.'
+      - - The knobs don't change the menus
+        - You are in knob bank B. Tap [btn:KNOB BANK] to go back to bank A.
+      - - The pads play notes, not drums (or the other way round)
+        - Hold [btn:KNOB BANK] and [btn:FADER BANK] together to swap DRUM KIT and KEYS.
+      - - No sound at all
+        - Turn up [knob:MASTER]. Hold [btn:GLO] and check nothing is muted. Is a fader all the way down? Headphones plugged in?
+      - - The keys do strange things, a button is blinking
+        - A layer is locked. Tap [btn:HOME] to unlock it.
+      - - Black keys play strange notes
+        - Magic keys are on. Hold [btn:SEL] and turn [knob:KNOB 3] to [scr:OFF].
+      - - One key plays a whole chord
+        - 'Chord mode is on: hold [btn:SEL], [knob:KNOB 1] to [scr:OFF]. Or it''s a STAB sound.'
+      - - I recorded something horrible
+        - '[btn:EDIT] + [btn:OCT-] = undo. Or hold [btn:REC] 2 seconds to clear the track.'
+      - - It's recording and I don't want it to
+        - The REC light is on. Tap [btn:REC] to stop recording.
+      - - My notes moved a tiny bit after recording
+        - That's normal. The SMK-37 snaps them onto the beat so they sound tight.
+      - - A sound I tweaked sounds awful now
+        - Turn [knob:PRESETS] one click away and back. It reloads.
+      - - 'The screen says [scr:AGAIN: ...]'
+        - It wants you to be sure. Do it one more time to go ahead, or leave it to cancel.
+      - - The SMK-37 won't switch on
+        - Charge it with the USB-C cable.
+      - - Buttons or knobs do the wrong thing
+        - Get a grown-up and show them the next page.
 - title: For grown-ups
-  lead: >-
-    A few things a parent might need. This book is for **Sloop3-Smk37**, an unofficial firmware. It was
-    tested on an SMK-37 **Elite**. The Pro version is the same build and has **not** been tested on a Pro.
+  lead: A few things a parent might need. This book is for **Sloop3-Smk37**, an unofficial firmware. It was tested on an SMK-37 **Elite**. The Pro version is the same build and has **not** been tested on a Pro.
   blocks:
   - cols:
       left:
       - h3: Install
-      - p: >-
-          Open the installer page in Chrome or Edge on a computer, plug the keyboard in by USB (a data
-          cable, no hub) and follow the steps. **Make a backup of the keyboard's flash first.**
-          Everything is at your own risk, with no warranty.
+      - p: Open the installer page in Chrome or Edge on a computer, plug the keyboard in by USB (a data cable, no hub) and follow the steps. **Make a backup of the keyboard's flash first.** Everything is at your own risk, with no warranty.
       - h3: Backups and more projects
-      - p: >-
-          The keyboard holds one project. To keep more, open the **editor** page, connect, and use
-          **Projects → BACK UP EVERYTHING**. **RESTORE** puts a file back. The editor also sends your own
-          samples, drum kits, DX7 voices and pad colours.
+      - p: The keyboard holds one project. To keep more, open the **editor** page, connect, and use **Projects → BACK UP EVERYTHING**. **RESTORE** puts a file back. The editor also sends your own samples, drum kits, DX7 voices and pad colours.
       - h3: Recording their tracks
-      - p: >-
-          Over USB the keyboard shows up as a MIDI device called **SLOOP 3**, and as audio. Record it in
-          GarageBand, Audacity or similar. Keep MASTER well up.
+      - p: Over USB the keyboard shows up as a MIDI device called **SLOOP 3**, and as audio. Record it in GarageBand, Audacity or similar. Keep MASTER well up.
       - h3: Version
       - p: Hold HOME → SYSTEM → knob 4. It says **3.4.4-SMK37**.
       right:
       - h3: Rescue
       - table:
           rows:
-          - ["It won't start or a project is broken", "Hold OCT− alone while switching on (RESCUE). **PLAY** starts with an empty project; your saved one stays."]
-          - ["Install stopped half-way", "Reconnect the cable and press Install again on the installer page."]
-          - ["Change the firmware", "A running Sloop3-Smk37 doesn't answer M-VAVE's updater or the installer. In RESCUE press **REC** (USB download mode) and use the route explained on the installer page."]
+          - - It won't start or a project is broken
+            - Hold OCT− alone while switching on (RESCUE). **PLAY** starts with an empty project; your saved one stays.
+          - - Install stopped half-way
+            - Reconnect the cable and press Install again on the installer page.
+          - - Change the firmware
+            - A running Sloop3-Smk37 doesn't answer M-VAVE's updater or the installer. In RESCUE press **REC** (USB download mode) and use the route explained on the installer page.
       - h3: Useful settings (hold HOME)
-      - p: >-
-          **SCREEN → COLOR** changes the screen palette. **LIGHTS** sets the key lights. **AUDIO →
-          SPEAKER LOWCUT** stops the little speaker from sounding weak on big bass (leave it OFF on headphones).
+      - p: '**SCREEN → COLOR** changes the screen palette. **LIGHTS** sets the key lights. **AUDIO → SPEAKER LOWCUT** stops the little speaker from sounding weak on big bass (leave it OFF on headphones).'
       - h3: Back to M-VAVE's firmware
-      - p: >-
-          Put the keyboard in download mode and write your own backup, or the official package of your
-          model, as the installer page explains.
-  - note: >-
-      SLOOP 3 is free, open-source firmware by isod89, based on Felucca by Leo Kuroshita / Hügelton
-      Instruments. Sloop3-Smk37 is the port to the SMK-37. M-VAVE and SMK-37 are trademarks of their
-      owners. This book is based on BEAT LAB (SLOOP FM-1) and shared under CC BY-SA 4.0.
-
+      - p: Put the keyboard in download mode and write your own backup, or the official package of your model, as the installer page explains.
+  - note: SLOOP 3 is free, open-source firmware by isod89, based on Felucca by Leo Kuroshita / Hügelton Instruments. Sloop3-Smk37 is the port to the SMK-37. M-VAVE and SMK-37 are trademarks of their owners. This book is based on BEAT LAB (SLOOP FM-1) and shared under CC BY-SA 4.0.
 - title: Cheat sheet
   blocks:
   - cols:
@@ -75,71 +74,128 @@ pages:
       - table:
           style: cs
           rows:
-          - ["[btn:PLAY]", "start / stop"]
-          - ["[btn:REC]", "record now / stop recording"]
-          - ["hold [btn:REC] 2 s", "clear this track"]
-          - ["[btn:HOME]", "back to TRACKS"]
-          - ["[btn:OCT-] [btn:OCT+]", "octave down / up (both: middle)"]
-          - ["[btn:SEQ] on drums", "the beat grid (again: kit, sound)"]
-          - ["[btn:SAVE] on TRACKS", "SONG / PROJECT pages"]
-          - ["[btn:<] [btn:>]", "page back / forward"]
-          - ["[btn:<] + [btn:>]", "PANIC"]
-          - ["hold [btn:FADER BANK] 2 s", "RESET"]
+          - - '[btn:PLAY]'
+            - start / stop
+          - - '[btn:REC]'
+            - record now / stop recording
+          - - hold [btn:REC] 2 s
+            - clear this track
+          - - '[btn:HOME]'
+            - back to TRACKS
+          - - '[btn:OCT-] [btn:OCT+]'
+            - 'octave down / up (both: middle)'
+          - - '[btn:SEQ] on drums'
+            - 'the beat grid (again: kit, sound)'
+          - - '[btn:SAVE] on TRACKS'
+            - SONG / PROJECT pages
+          - - '[btn:<] [btn:>]'
+            - page back / forward
+          - - '[btn:<] + [btn:>]'
+            - PANIC
+          - - hold [btn:FADER BANK] 2 s
+            - RESET
       - h3: Knobs, faders, wheels
       - table:
           style: cs
           rows:
-          - ["[knob:ALGORITHM]", "pick track 1–5"]
-          - ["[knob:PRESETS]", "sound / drum kit"]
-          - ["[knob:SELECT]", "tempo (on TRACKS)"]
-          - ["[knob:MASTER]", "volume"]
-          - ["[btn:KNOB BANK]", "knob bank A / B"]
-          - ["[btn:FADER BANK]", "faders: level, filter, reverb, delay, envelope"]
-          - ["[btn:KNOB BANK] + [btn:FADER BANK]", "pads: drum kit / keys"]
+          - - '[knob:ALGORITHM]'
+            - pick track 1–5
+          - - '[knob:PRESETS]'
+            - sound / drum kit
+          - - '[knob:SELECT]'
+            - tempo (on TRACKS)
+          - - '[knob:MASTER]'
+            - volume
+          - - '[btn:KNOB BANK]'
+            - knob bank A / B
+          - - '[btn:FADER BANK]'
+            - 'faders: G envelope · T1–T5 level, filter, reverb, delay'
+          - - '[btn:KNOB BANK] + [btn:FADER BANK]'
+            - 'pads: drum kit / keys'
       - h3: Fix it
       - table:
           style: cs
           rows:
-          - ["[btn:EDIT] + [btn:OCT-]", "UNDO"]
-          - ["[btn:EDIT] + [btn:OCT+]", "redo"]
-          - ["[btn:EDIT] + pad / key", "erase that drum / note"]
-          - ["SAVE pages → PROJECT → NEW", "fresh empty project"]
+          - - '[btn:EDIT] + [btn:OCT-]'
+            - UNDO
+          - - '[btn:EDIT] + [btn:OCT+]'
+            - redo
+          - - '[btn:EDIT] + pad / key'
+            - erase that drum / note
+          - - SAVE pages → PROJECT → NEW
+            - fresh empty project
       right:
       - h3: Hold + …
       - table:
           style: cs
           rows:
-          - ["[btn:FX] + key", "punch-in effect"]
-          - ["[btn:FX] + [knob:KNOB 1]", "DJ filter"]
-          - ["[btn:FX] + [knob:KNOB 3]", "duck / pump"]
-          - ["[btn:FX] + [btn:OCT-] / [btn:OCT+]", "reverb / echo throw"]
-          - ["[btn:ARP] + pad", "drum roll / note repeat"]
-          - ["[btn:SEQ] + pad", "switch a step on / off"]
-          - ["[btn:SEQ] + [knob:KNOB 2]", "step speed (DIV)"]
-          - ["[btn:SEQ] + [knob:KNOB 4]", "how many steps"]
-          - ["[btn:SEL] + key", "key of the song"]
-          - ["[btn:SEL] + [knob:KNOB 1]", "chords"]
-          - ["[btn:SEL] + [knob:KNOB 2]", "scale"]
-          - ["[btn:SEL] + [knob:KNOB 3]", "magic keys (WHITE)"]
-          - ["[btn:GLO] + [p:1]–[p:5]", "mute"]
-          - ["[btn:GLO] + [p:9]–[p:13]", "solo"]
-          - ["[btn:GLO] + [p:15]", "fill"]
-          - ["[btn:GLO] + [p:14]", "tap tempo"]
-          - ["[btn:SAVE] + [p:1]–[p:8]", "play pattern 1–8 (hold: save)"]
-          - ["[btn:SAVE] + [p:13]", "loop ↔ song mode"]
-          - ["[btn:SAVE] + [p:14]", "record song order"]
-          - ["any layer + [btn:HOME]", "lock it open"]
-
-- title: "Cheat sheet: keys and pads"
+          - - '[btn:FX] + key'
+            - punch-in effect
+          - - '[btn:FX] + [knob:KNOB 1]'
+            - DJ filter
+          - - '[btn:FX] + [knob:KNOB 3]'
+            - duck / pump
+          - - '[btn:FX] + [btn:OCT-] / [btn:OCT+]'
+            - reverb / echo throw
+          - - '[btn:ARP] + pad'
+            - drum roll / note repeat
+          - - '[btn:SEQ] + pad'
+            - switch a step on / off
+          - - '[btn:SEQ] + [knob:KNOB 2]'
+            - step speed (DIV)
+          - - '[btn:SEQ] + [knob:KNOB 4]'
+            - how many steps
+          - - '[btn:SEL] + key'
+            - key of the song
+          - - '[btn:SEL] + [knob:KNOB 1]'
+            - chords
+          - - '[btn:SEL] + [knob:KNOB 2]'
+            - scale
+          - - '[btn:SEL] + [knob:KNOB 3]'
+            - magic keys (WHITE)
+          - - '[btn:GLO] + [p:1]–[p:5]'
+            - mute
+          - - '[btn:GLO] + [p:9]–[p:13]'
+            - solo
+          - - '[btn:GLO] + [p:15]'
+            - fill
+          - - '[btn:GLO] + [p:14]'
+            - tap tempo
+          - - '[btn:SAVE] + [p:1]–[p:8]'
+            - 'play pattern 1–8 (hold: save)'
+          - - '[btn:SAVE] + [p:13]'
+            - loop ↔ song mode
+          - - '[btn:SAVE] + [p:14]'
+            - record song order
+          - - any layer + [btn:HOME]
+            - lock it open
+- title: 'Cheat sheet: keys and pads'
   blocks:
   - h3: Drum sounds (track 5)
-  - panel: {view: full, lit: drums, pad_numbers: true, key_numbers: true, white_labels: drums, key_text: black-numbers, black_labels: grid}
+  - panel:
+      view: full
+      lit: drums
+      pad_numbers: true
+      key_numbers: true
+      white_labels: drums
+      key_text: black-numbers
+      black_labels: grid
   - note: Labels above the black keys = which drum they pick on the beat grid. The pads and the middle white keys have the same drums.
   - h3: Punch-in effects (hold FX)
   - fxkeys: true
   - h3: Tempos
-  - tempos: [[Hip hop, 85–95], [House, 120–126], [Techno, 125–135], [Dubstep, "140"], [Trap, "140"], [Drum & bass, 170–176]]
+  - tempos:
+    - - Hip hop
+      - 85–95
+    - - House
+      - 120–126
+    - - Techno
+      - 125–135
+    - - Dubstep
+      - '140'
+    - - Trap
+      - '140'
+    - - Drum & bass
+      - 170–176
   - h3: Magic keys (key C, MIN, WHITE)
-  - p: >-
-      [w:5] and [w:12] = home notes. Chords: [w:5] Cm · [w:6] D° · [w:7] E♭ · [w:8] Fm ·
-      [w:9] Gm · [w:10] A♭ · [w:11] B♭
+  - p: '[w:5] and [w:12] = home notes. Chords: [w:5] Cm · [w:6] D° · [w:7] E♭ · [w:8] Fm · [w:9] Gm · [w:10] A♭ · [w:11] B♭'

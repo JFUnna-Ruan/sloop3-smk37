@@ -11,7 +11,7 @@ pages:
       - - Noten hängen oder ein Sound hört nicht auf
         - 'Drück [btn:<] und [btn:>] zusammen. Das ist **PANIC**: jeder Sound stoppt.'
       - - Die Fader oder Regler sind durcheinander
-        - 'Halte [btn:FADER BANK] 2 Sekunden. Das ist **RESET**: Bänke auf A, Pads auf Drums, Pegel zurück.'
+        - 'Halte [btn:FADER BANK] 2 Sekunden. Das ist **RESET**: Bänke auf G / A, Pads auf Drums, Pegel zurück.'
       - - Die Regler ändern die Menüs nicht
         - Du bist in Reglerbank B. Tipp [btn:KNOB BANK], um zurück in Bank A zu gehen.
       - - Die Pads spielen Noten statt Drums (oder umgekehrt)
@@ -109,7 +109,7 @@ pages:
           - - '[btn:KNOB BANK]'
             - Reglerbank A / B
           - - '[btn:FADER BANK]'
-            - 'Fader: Pegel, Filter, Hall, Delay, Hüllkurve'
+            - 'Fader: G Hüllkurve · T1–T5 Pegel, Filter, Hall, Delay'
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
             - 'Pads: Drum-Kit / Tasten'
       - h3: Reparieren

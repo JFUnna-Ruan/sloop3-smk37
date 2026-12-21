@@ -2254,7 +2254,7 @@ Object.assign(T.zh, { kfTitle: '旋钮和推子', kfHelp: 'K1-K8 是八个旋钮
 Object.assign(T.ja, { kfTitle: 'ノブとフェーダー', kfHelp: 'K1-K8 は 8 つのノブ、F1-F4 は 4 本のフェーダーです。点灯しているバンクが、いまキーボードのいるバンクです（KNOB BANK と FADER BANK）。ほかのバンクをクリックすると、その働きが読めます。バンク B のノブはエディターが知っている値（1 クリック 3、RESET で 64）、フェーダーは位置を示します。キーボードに追従するには最新のファームウェアが必要です。', kfOld: 'キーボードにライブで追従するにはファームウェアを更新してください。', kfTrk: 'トラック', kfDrums: 'ドラム' });
 const KF_A = [['VOLUME', 'K1'], ['TEMPO · PAGES', 'K2'], ['TRACK', 'K3'], ['SOUND', 'K4'], ['DIAL 1', 'K5'], ['DIAL 2', 'K6'], ['DIAL 3', 'K7'], ['DIAL 4', 'K8']];
 const KF_B = ['CUTOFF', 'RESONANCE', 'ATTACK', 'RELEASE', 'REVERB', 'DELAY', 'GLIDE', 'LEVEL'];
-const KF_F = ['LEVEL', 'FILTER', 'REVERB', 'DELAY', 'ENV A D S R'], KF_E = ['ATTACK', 'DECAY', 'SUSTAIN', 'RELEASE'];
+const KF_F = ['LEVEL', 'FILTER', 'REVERB', 'DELAY'], KF_E = ['ATTACK', 'DECAY', 'SUSTAIN', 'RELEASE'], KF_FB = ['G', 'T1', 'T2', 'T3', 'T4', 'T5'];   /* G: the track shown's envelope; T1..T5: level, filter, reverb, delay of that track */
 function smkLiveCard(mixCard) {
   mixCard.classList.remove('wide'); mixCard.style.minWidth = '0';
   const row = el('div', 'kfrow'), c = card(el('div'), L('kfTitle'), '', L('kfHelp'));
@@ -2270,7 +2270,7 @@ function smkLiveCard(mixCard) {
     last = st; const x = st && st.sx;
     const kb = viewK !== null ? viewK : x ? x.kbank : 0, fb = viewF !== null ? viewF : x ? x.fbank : 0;
     head(kt, ['A', 'B'].map(n => L('kfKnobs') + ' ' + n), x ? x.kbank : -1, kb, i => { viewK = i === (x ? x.kbank : 0) ? null : i; draw(last); });
-    head(ft, ['A', 'B', 'C', 'D', 'E'].map(n => L('kfFaders') + ' ' + n), x ? x.fbank : -1, fb, i => { viewF = i === (x ? x.fbank : 0) ? null : i; draw(last); });
+    head(ft, KF_FB.map(n => L('kfFaders') + ' ' + n), x ? x.fbank : -1, fb, i => { viewF = i === (x ? x.fbank : 0) ? null : i; draw(last); });
     for (let i = 0; i < 8; i++) {
       const live = x && kb === x.kbank;
       if (kb === 0) { const v = !st ? '' : i === 1 ? Math.round(st.bpm) + ' BPM' : i === 2 ? L('kfTrk') + ' ' + (st.trk + 1) : i === 0 && st.master !== 255 ? '' + st.master : '';
@@ -2279,7 +2279,7 @@ function smkLiveCard(mixCard) {
     }
     for (let i = 0; i < 4; i++) {
       const v = x ? x.fad[i] : 255, live = x && fb === x.fbank;
-      const fn = fb < 4 ? KF_F[fb] + ' · ' + (i < 3 ? 'T' + (i + 1) : L('kfDrums')) : KF_E[i];
+      const fn = fb > 0 ? KF_F[i] : KF_E[i];
       set(fT[i], 'F' + (i + 1), fn, v === 255 || !x ? '' : '' + v, v === 255 || !x ? 0 : v / 127 * 100, live);
     }
     note.textContent = st && !x ? L('kfOld') : '';

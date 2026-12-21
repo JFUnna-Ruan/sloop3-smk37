@@ -373,7 +373,7 @@ pages:
     - title: '[btn:EDIT] — o motor'
       body: Toque uma vez para a página 1, duas para a página 2. Os 8 knobs aqui são as entranhas do som e são diferentes para cada tipo. Basta girar!
     - title: '[btn:ENV] — a forma'
-      body: '[knob:KNOB 1] ATTACK: entrada lenta ou instantânea. [knob:KNOB 4] RELEASE: quanto tempo ressoa depois que você solta. Curto = pontuado, longo = sonhador. (O banco de faders E faz isso com deslizadores!)'
+      body: '[knob:KNOB 1] ATTACK: entrada lenta ou instantânea. [knob:KNOB 4] RELEASE: quanto tempo ressoa depois que você solta. Curto = pontuado, longo = sonhador. (O banco de faders G faz isso com deslizadores!)'
     - title: '[btn:LFO] — movimento'
       body: A máquina de wobble do Laboratório wobble. Aponte para PIT (pitch) na página LFO DEST para uma sirene.
     - title: '[btn:FX] — efeitos'

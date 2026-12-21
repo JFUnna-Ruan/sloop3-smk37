@@ -373,7 +373,7 @@ pages:
     - title: '[btn:EDIT] — el motor'
       body: Toca una vez para la página 1, dos para la página 2. Los 8 mandos de aquí son las tripas del sonido y son distintos para cada tipo. ¡Gira cosas!
     - title: '[btn:ENV] — la forma'
-      body: '[knob:KNOB 1] ATTACK: entrada lenta o instantánea. [knob:KNOB 4] RELEASE: cuánto suena tras soltar. Corto = punteado, largo = soñador. (¡El banco E de faders lo hace con deslizadores!)'
+      body: '[knob:KNOB 1] ATTACK: entrada lenta o instantánea. [knob:KNOB 4] RELEASE: cuánto suena tras soltar. Corto = punteado, largo = soñador. (¡El banco G de faders lo hace con deslizadores!)'
     - title: '[btn:LFO] — movimiento'
       body: La máquina de wobble del Laboratorio Wobble. Apúntala a PIT (pitch) en la página LFO DEST para una sirena.
     - title: '[btn:FX] — efectos'
