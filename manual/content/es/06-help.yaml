@@ -1,0 +1,201 @@
+part: 6
+pages:
+- title: ¡AYUDA! Página de arreglos
+  lead: ¿Pasa algo raro? Búscalo aquí.
+  blocks:
+  - table:
+      style: help
+      rows:
+      - - Todo es confuso y me he perdido en alguna pantalla
+        - Toca [btn:HOME]. Vuelves a la pantalla TRACKS. Siempre funciona.
+      - - Hay notas atascadas o un sonido no para
+        - 'Pulsa [btn:<] y [btn:>] a la vez. Eso es **PANIC**: todos los sonidos se detienen.'
+      - - Los faders o los mandos están hechos un lío
+        - 'Mantén [btn:FADER BANK] 2 segundos. Eso es **RESET**: bancos A, pads a batería, niveles de vuelta.'
+      - - Los mandos no cambian los menús
+        - Estás en el banco de mandos B. Toca [btn:KNOB BANK] para volver al banco A.
+      - - Los pads tocan notas, no baterías (o al revés)
+        - Mantén [btn:KNOB BANK] y [btn:FADER BANK] a la vez para cambiar entre DRUM KIT y KEYS.
+      - - No hay nada de sonido
+        - Sube [knob:MASTER]. Mantén [btn:GLO] y comprueba que nada esté silenciado. ¿Hay un fader abajo del todo? ¿Hay auriculares conectados?
+      - - Las teclas hacen cosas raras, un botón parpadea
+        - Hay una capa bloqueada. Toca [btn:HOME] para soltarla.
+      - - Las teclas negras tocan notas raras
+        - Las teclas mágicas están activadas. Mantén [btn:SEL] y gira [knob:KNOB 3] a [scr:OFF].
+      - - Una tecla toca un acorde entero
+        - 'El modo acorde está activado: mantén [btn:SEL], [knob:KNOB 1] a [scr:OFF]. O es un sonido STAB.'
+      - - He grabado algo horrible
+        - '[btn:EDIT] + [btn:OCT-] = deshacer. O mantén [btn:REC] 2 segundos para borrar la pista.'
+      - - Está grabando y no quiero
+        - La luz REC está encendida. Toca [btn:REC] para dejar de grabar.
+      - - Mis notas se movieron un poquito tras grabar
+        - Es normal. El SMK-37 las ajusta al tiempo para que suenen firmes.
+      - - Un sonido que retoqué suena fatal ahora
+        - Gira [knob:PRESETS] un clic y vuelve. Se recarga.
+      - - 'La pantalla dice [scr:AGAIN: ...]'
+        - Quiere que estés seguro. Hazlo una vez más para seguir, o déjalo para cancelar.
+      - - El SMK-37 no se enciende
+        - Cárgalo con el cable USB-C.
+      - - Los botones o mandos hacen lo que no deben
+        - Busca a un adulto y enséñale la página siguiente.
+- title: Para adultos
+  lead: Unas cosas que un padre o madre puede necesitar. Este libro es para **Sloop3-Smk37**, un firmware no oficial. Se probó en un SMK-37 **Elite**. La versión Pro es la misma compilación y **no** se ha probado en un Pro.
+  blocks:
+  - cols:
+      left:
+      - h3: Instalación
+      - p: Abre la página del instalador en Chrome o Edge en un ordenador, conecta el teclado por USB (cable de datos, sin hub) y sigue los pasos. **Haz antes una copia de seguridad de la flash del teclado.** Todo es bajo tu propio riesgo, sin garantía.
+      - h3: Copias de seguridad y más proyectos
+      - p: El teclado guarda un proyecto. Para guardar más, abre la página del **editor**, conecta y usa **Projects → BACK UP EVERYTHING**. **RESTORE** devuelve un archivo. El editor también envía tus propios samples, kits de batería, voces DX7 y colores de pads.
+      - h3: Grabar sus pistas
+      - p: Por USB el teclado aparece como un dispositivo MIDI llamado **SLOOP 3**, y como audio. Grábalo en GarageBand, Audacity o similar. Mantén MASTER bien alto.
+      - h3: Versión
+      - p: Mantén HOME → SYSTEM → mando 4. Dice **3.4.4-SMK37**.
+      right:
+      - h3: Rescate
+      - table:
+          rows:
+          - - No arranca o un proyecto está roto
+            - Mantén OCT− solo mientras lo enciendes (RESCUE). **PLAY** arranca con un proyecto vacío; el guardado se queda.
+          - - La instalación se paró a medias
+            - Vuelve a conectar el cable y pulsa Instalar otra vez en la página del instalador.
+          - - Cambiar el firmware
+            - Un Sloop3-Smk37 en marcha no responde al actualizador de M-VAVE ni al instalador. En RESCUE pulsa **REC** (modo de descarga USB) y usa el procedimiento explicado en la página del instalador.
+      - h3: Ajustes útiles (mantén HOME)
+      - p: '**SCREEN → COLOR** cambia la paleta de la pantalla. **LIGHTS** ajusta las luces de las teclas. **AUDIO → SPEAKER LOWCUT** evita que el altavoz pequeño suene débil con graves fuertes (déjalo en OFF con auriculares).'
+      - h3: Volver al firmware de M-VAVE
+      - p: Pon el teclado en modo de descarga y escribe tu propia copia de seguridad, o el paquete oficial de tu modelo, como explica la página del instalador.
+  - note: SLOOP 3 es un firmware libre y de código abierto de isod89, basado en Felucca de Leo Kuroshita / Hügelton Instruments. Sloop3-Smk37 es la adaptación al SMK-37. M-VAVE y SMK-37 son marcas de sus propietarios. Este libro se basa en BEAT LAB (SLOOP FM-1) y se comparte bajo CC BY-SA 4.0.
+- title: Chuleta
+  blocks:
+  - cols:
+      left:
+      - h3: Botones solos
+      - table:
+          style: cs
+          rows:
+          - - '[btn:PLAY]'
+            - iniciar / parar
+          - - '[btn:REC]'
+            - grabar ahora / parar de grabar
+          - - mantén [btn:REC] 2 s
+            - borra esta pista
+          - - '[btn:HOME]'
+            - volver a TRACKS
+          - - '[btn:OCT-] [btn:OCT+]'
+            - 'octava abajo / arriba (ambos: centro)'
+          - - '[btn:SEQ] en batería'
+            - 'la cuadrícula de ritmo (otra vez: kit, sonido)'
+          - - '[btn:SAVE] en TRACKS'
+            - páginas SONG / PROJECT
+          - - '[btn:<] [btn:>]'
+            - página atrás / adelante
+          - - '[btn:<] + [btn:>]'
+            - PANIC
+          - - mantén [btn:FADER BANK] 2 s
+            - RESET
+      - h3: Mandos, faders, ruedas
+      - table:
+          style: cs
+          rows:
+          - - '[knob:ALGORITHM]'
+            - elige pista 1–5
+          - - '[knob:PRESETS]'
+            - sonido / kit de batería
+          - - '[knob:SELECT]'
+            - tempo (en TRACKS)
+          - - '[knob:MASTER]'
+            - volumen
+          - - '[btn:KNOB BANK]'
+            - banco de mandos A / B
+          - - '[btn:FADER BANK]'
+            - 'faders: nivel, filtro, reverb, delay, envolvente'
+          - - '[btn:KNOB BANK] + [btn:FADER BANK]'
+            - 'pads: kit de batería / teclas'
+      - h3: Arréglalo
+      - table:
+          style: cs
+          rows:
+          - - '[btn:EDIT] + [btn:OCT-]'
+            - UNDO
+          - - '[btn:EDIT] + [btn:OCT+]'
+            - rehacer
+          - - '[btn:EDIT] + pad / tecla'
+            - borra esa batería / nota
+          - - páginas SAVE → PROJECT → NEW
+            - proyecto nuevo vacío
+      right:
+      - h3: Mantén + …
+      - table:
+          style: cs
+          rows:
+          - - '[btn:FX] + tecla'
+            - efecto al vuelo
+          - - '[btn:FX] + [knob:KNOB 1]'
+            - filtro DJ
+          - - '[btn:FX] + [knob:KNOB 3]'
+            - duck / bombeo
+          - - '[btn:FX] + [btn:OCT-] / [btn:OCT+]'
+            - lanzamiento de reverb / eco
+          - - '[btn:ARP] + pad'
+            - redoble de batería / repetición de nota
+          - - '[btn:SEQ] + pad'
+            - activa / desactiva un paso
+          - - '[btn:SEQ] + [knob:KNOB 2]'
+            - velocidad de paso (DIV)
+          - - '[btn:SEQ] + [knob:KNOB 4]'
+            - cuántos pasos
+          - - '[btn:SEL] + tecla'
+            - tonalidad de la canción
+          - - '[btn:SEL] + [knob:KNOB 1]'
+            - acordes
+          - - '[btn:SEL] + [knob:KNOB 2]'
+            - escala
+          - - '[btn:SEL] + [knob:KNOB 3]'
+            - teclas mágicas (WHITE)
+          - - '[btn:GLO] + [p:1]–[p:5]'
+            - mute
+          - - '[btn:GLO] + [p:9]–[p:13]'
+            - solo
+          - - '[btn:GLO] + [p:15]'
+            - fill
+          - - '[btn:GLO] + [p:14]'
+            - tap tempo
+          - - '[btn:SAVE] + [p:1]–[p:8]'
+            - 'toca patrón 1–8 (mantener: guarda)'
+          - - '[btn:SAVE] + [p:13]'
+            - modo bucle ↔ canción
+          - - '[btn:SAVE] + [p:14]'
+            - graba el orden de la canción
+          - - cualquier capa + [btn:HOME]
+            - déjala abierta
+- title: 'Chuleta: teclas y pads'
+  blocks:
+  - h3: Sonidos de batería (pista 5)
+  - panel:
+      view: full
+      lit: drums
+      pad_numbers: true
+      key_numbers: true
+      white_labels: drums
+      key_text: black-numbers
+      black_labels: grid
+  - note: Las etiquetas sobre las teclas negras = qué batería eligen en la cuadrícula de ritmo. Los pads y las teclas blancas del centro tienen las mismas baterías.
+  - h3: Efectos al vuelo (mantén FX)
+  - fxkeys: true
+  - h3: Tempos
+  - tempos:
+    - - Hip hop
+      - 85–95
+    - - House
+      - 120–126
+    - - Techno
+      - 125–135
+    - - Dubstep
+      - '140'
+    - - Trap
+      - '140'
+    - - Drum & bass
+      - 170–176
+  - h3: Teclas mágicas (tono C, MIN, WHITE)
+  - p: '[w:5] y [w:12] = notas base. Acordes: [w:5] Cm · [w:6] D° · [w:7] E♭ · [w:8] Fm · [w:9] Gm · [w:10] A♭ · [w:11] B♭'

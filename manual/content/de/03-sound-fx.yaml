@@ -1,0 +1,187 @@
+part: 3
+pages:
+- layout: opener
+  title: Sound<br>& FX
+  sub: Verdreh, zerquetsch, Echo, rückwärts. Lass es klingen wie sonst niemand.
+  learn:
+  - Nutze 27 Sofort-Effekte, während der Beat spielt
+  - Fahr den Filter wie ein DJ
+  - Füge Echo und Hall hinzu
+  - Mute, Solo und mach einen Drop
+  - Finde jeden Sound schnell mit den Pads
+- title: Punch-in-Effekte
+  lead: Halte [btn:FX] und jede Taste wird ein **Effekt**. Er dauert nur, solange du die Taste hältst. Lass los und alles ist wieder normal. Nichts wird aufgenommen, du kannst also nichts kaputt machen!
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: FX
+          lines:
+          - 1 LOOP 1/4   9 LOW SWEEP
+          - 5 STUTTER   13 GATE
+          - 7 TAPE STOP 15 ECHO
+          width: 60mm
+          caption: 'FX gehalten: die 16 weißen Tasten haben je einen Effekt, und die schwarzen Tasten haben 11 weitere.'
+      right:
+      - panel:
+          marks:
+          - 1 PLAY tap
+          - 2 FX hold
+          - 3 W7 press
+          view: keys
+      - steps:
+          small: true
+          items:
+          - tap: '[btn:PLAY] deinen Beat.'
+          - hold: '[btn:FX].'
+          - press: 'Halte [w:7]: **Tape Stop**! Die ganze Spur wird langsamer und stirbt.'
+  - fxkeys: true
+  - tip:
+      title: AUCH SCHWARZE TASTEN
+      body: 'Bei gehaltenem [btn:FX] haben die schwarzen Tasten 11 weitere. Die besten: [b:1] **Kill Low** (der Bass verschwindet und knallt dann zurück!), [b:4] **Rewind**, [b:8] **Freeze**, [b:11] **Fade Out**.'
+- title: DJ-Regler
+  lead: Solange du [btn:FX] hältst, werden die vier Regler zu DJ-Reglern für die ganze Spur.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: FX HELD
+          marks:
+          - 1 FX hold
+          - 2 K5 turn
+          - 3 K6 turn
+          - 4 K7 turn
+          - 5 K8 turn
+      right:
+      - steps:
+        - hold: '[btn:FX] (oder sperr es: halte [btn:FX] und tipp [btn:HOME]).'
+        - turn: '[knob:KNOB 1] **FILTER**. Links = dumpf, wie unter Wasser. Rechts = dünn und blechern. Mitte = aus. Fahr ihn langsam für einen Aufbau!'
+        - turn: '[knob:KNOB 2] **DUST**. Lässt es wie eine alte, staubige Schallplatte klingen.'
+        - turn: '[knob:KNOB 3] **DUCK**. Deine Synth-Spuren pumpen mit der Kick. Sehr Techno.'
+        - turn: '[knob:KNOB 4] **TRACK FILTER**. Wie KNOB 1, aber nur für die gewählte Spur.'
+  - cols:
+      left:
+      - tip:
+          title: WÜRFE
+          body: 'Halte [btn:FX] + [btn:OCT-]: alles ertrinkt in **Hall**, solange du hältst. [btn:FX] + [btn:OCT+]: ein riesiges **Echo**. Mach es auf dem letzten Schlag vor dem Drop.'
+      right:
+      - mission:
+          title: DJ
+          items:
+          - Fahr den Filter über 4 Takte von links zur Mitte.
+          - Mach am Ende eines Takts einen Tape Stop.
+          - Nimm die Tiefen weg und hol sie auf der 1 zurück.
+- title: Echo und Hall
+  lead: 'Hall lässt einen Sound klingen, als wäre er in einem riesigen Raum. Echo (Delay) wiederholt ihn: hey… hey… hey…'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: 'FX: DST CHO DLY REV'
+          marks:
+          - 1 ALGORITHM turn
+          - 2 FX tap
+          - 3 K7 turn
+          - 4 K8 turn
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM]: wähl eine Synth-Spur (1 bis 4).'
+        - tap: '[btn:FX]. Die FX-Seite öffnet sich.'
+        - turn: '[knob:KNOB 3] **DLY**: mehr Echo.'
+        - turn: '[knob:KNOB 4] **REV**: mehr Hall.'
+      - p: '[knob:KNOB 1] DST fügt **Verzerrung** hinzu (knackig!). [knob:KNOB 2] CHO fügt Chorus hinzu (breit und schimmernd).'
+  - tip:
+      title: FADER KÖNNEN DAS AUCH
+      body: Drück [btn:FADER BANK], bis die Fader **REVERB** (Bank C) oder **DELAY** (Bank D) sind. Jetzt sind [f:1] bis [f:3] der Hall oder das Echo der Spuren 1 bis 3, und [f:4] sind die Drums. Schieb sie, während die Musik spielt!
+  - tip:
+      title: MEHR FX-SEITEN
+      body: 'Tipp immer wieder auf [btn:FX], um weitere Seiten durchzublättern: **FILTER**, **SLICER** (zerhackt den Sound in Rhythmen), **INSERT** (Fuzz, Crush, Phaser…) und die Echo- und Hall-Einstellungen. Dreh [knob:SELECT], um eine Seite zurückzugehen.'
+  - oops:
+      title: DRUMS SIND ANDERS
+      body: 'Drum-Hall liegt auf den Drum-Seiten: tipp auf Spur 5 auf [btn:SEQ], bis du die **Kit**-Seite erreichst, oder nutz Fader 4.'
+- title: Der Mixer und der DROP
+  lead: Halte [btn:GLO], um den **Mixer** zu bekommen. Spuren stummschalten und wieder einschalten ist, wie DJs und Produzenten Spannung erzeugen.
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: MIX
+          lines:
+          - MUTE  1 2 3 4 5
+          - SOLO  1 2 3 4 5
+          - TAP  FILL  BAR
+          width: 60mm
+          caption: 'Die MIX-Ebene: die obere Pad-Reihe schaltet stumm, die untere Solo.'
+      right:
+      - table:
+          style: mini big
+          rows:
+          - - '[btn:GLO] + [p:1]–[p:5]'
+            - '**Mute** Spur 1–5'
+          - - '[btn:GLO] + [p:9]–[p:13]'
+            - '**Solo** Spur 1–5 (nur diese spielt)'
+          - - '[btn:GLO] + [knob:KNOB 1]–[knob:KNOB 4]'
+            - '**Pegel**, **Pan**, **Echo** und **Hall** der Spur'
+          - - '[btn:GLO] + [p:15]'
+            - Drum-**Fill**
+          - - '[btn:GLO] + [p:14]'
+            - '**Tap**-Tempo'
+  - h3: So machst du einen DROP
+  - steps:
+    - hold: '[btn:GLO] und schalte die Drums ([p:5]) und den Bass ([p:1]) stumm. Nur die Akkorde oder die Melodie spielen weiter.'
+    - hold: '[btn:FX] und dreh [knob:KNOB 1] ein paar Takte lang langsam nach rechts. Spannung…'
+    - hold: 'Auf dem letzten Schlag: [btn:FX] + [btn:OCT-] für einen Hall-Wurf.'
+    - press: 'Genau auf der **1**: dreh den Filter zurück in die Mitte und schalte Drums und Bass wieder ein. **DROP!**'
+  - mission:
+      title: Lass ihn fallen
+      items:
+      - Mach einen Drop mit deinem Techno- oder Dubstep-Beat.
+      - Zeig es jemandem. Beobachte sein Gesicht.
+- title: Finde jeden Sound mit den Pads
+  lead: Über 150 Sounds sind viel zum Durchscrollen. Die **SOUNDS**-Seite legt **16 Sounds auf die 16 Pads**. Drück ein Pad und du hörst es sofort.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: SOUNDS
+          pad_numbers: true
+          marks:
+          - 1 EDIT tap
+          - 2 K5 turn
+          - 3 P3 press
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] auf eine Synth-Spur.'
+        - tap: '[btn:EDIT] immer wieder, bis das Display [scr:SOUNDS] zeigt. (Oder dreh [knob:PRESETS] und tipp einmal [btn:EDIT].)'
+        - turn: '[knob:KNOB 1] (CAT) wählt die **Art** des Sounds. [knob:KNOB 2] (PAGE) wählt die nächsten 16.'
+        - press: Drück ein Pad. Dieser Sound **kommt auf deine Spur** und spielt!
+  - table:
+      style: help
+      rows:
+      - - '**FAVS**'
+        - deine 16 Favoriten
+      - - '**BASS KEYS ORGAN PAD LEAD PLUCK STAB FX**'
+        - die Werks-Sounds, nach Art sortiert
+      - - '**YOURS**'
+        - die 32 Sounds, die du gespeichert hast
+      - - '**DX7**'
+        - 27 **DX7**-Stimmen, eingebaut. Deine eigenen Bänke kommen auch hierher.
+      - - '**KIT** (Drum-Spur)'
+        - die Drum-Kits, darunter **UNNADRUM**, ein echtes gesampeltes Kit
+  - tip:
+      title: MACH EINEN FAVORITEN
+      body: Dreh bei einem Sound, den du liebst, [knob:KNOB 4] (FAV) nach rechts. Ein gelber Punkt erscheint. Er ist jetzt in **FAVS**, der ersten Kategorie. Nach links drehen entfernt ihn.
+  - mission:
+      title: Sound-Jäger
+      items:
+      - Finde 3 Favoriten und leg sie in FAVS.
+      - Finde einen DX7-Glockensound.
+      - Spiel das UNNADRUM-Kit und wähl dein Lieblings-Drum.

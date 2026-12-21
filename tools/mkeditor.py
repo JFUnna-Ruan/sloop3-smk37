@@ -8,9 +8,9 @@ JS = ['core.js', 'live.js', 'sound.js', 'seq.js', 'mixer.js', 'library.js', 'fil
 SMK_PATCH = [
     ("$('b_lang').textContent = lang === 'en' ? 'FR' : lang === 'fr' ? 'ES' : 'EN';", "$('b_lang').value = lang;"),
     ("$('b_lang').onclick = () => { lang = lang === 'en' ? 'fr' : lang === 'fr' ? 'es' : 'en';", "$('b_lang').onchange = () => { lang = $('b_lang').value; document.documentElement.lang = lang;"),
-    ("const T = { en: {}, fr: {}, es: {} };", "const T = { en: {}, fr: {}, es: {}, de: {}, it: {}, ru: {}, zh: {}, ja: {} };"),
+    ("const T = { en: {}, fr: {}, es: {} };", "const T = { en: {}, fr: {}, es: {}, de: {}, it: {}, ru: {}, zh: {}, ja: {}, pt: {} };"),
     ("const L = k => (T[lang][k] !== undefined ? T[lang][k] : T.en[k] !== undefined ? T.en[k] : k);", "const L0 = k => (T[lang][k] !== undefined ? T[lang][k] : T.en[k] !== undefined ? T.en[k] : k);\nconst L = k => { const v = L0(k); return typeof v === 'string' ? v.replace(/FM-1/g, 'SMK-37') : v; };   /* (the SMK-37 editor: the FM-1's words say SMK-37) */"),
-    ("let lang = typeof navigator !== 'undefined' && /^fr/i.test(navigator.language || '') ? 'fr' :", "const LANGS = ['en', 'fr', 'es', 'de', 'it', 'ru', 'zh', 'ja'];\nlet lang = (() => { try { const s = localStorage.getItem('sloop3.lang'); if (LANGS.includes(s)) return s; } catch (e) {} const n = (typeof navigator !== 'undefined' && navigator.language || '').slice(0, 2).toLowerCase(); return LANGS.includes(n) ? n : 'en'; })();\nlet lang0 = typeof navigator !== 'undefined' && /^fr/i.test(navigator.language || '') ? 'fr' :"),
+    ("let lang = typeof navigator !== 'undefined' && /^fr/i.test(navigator.language || '') ? 'fr' :", "const LANGS = ['en', 'fr', 'es', 'de', 'it', 'ru', 'zh', 'ja', 'pt'];\nlet lang = (() => { try { const s = localStorage.getItem('sloop3.lang'); if (LANGS.includes(s)) return s; } catch (e) {} const n = (typeof navigator !== 'undefined' && navigator.language || '').slice(0, 2).toLowerCase(); return LANGS.includes(n) ? n : 'en'; })();\nlet lang0 = typeof navigator !== 'undefined' && /^fr/i.test(navigator.language || '') ? 'fr' :"),
     ("LIVE: 15, NOTES2: 16, LOCKS: 17, SONG: 18, HOME: 19, NAMES: 20 };", "LIVE: 15, NOTES2: 16, LOCKS: 17, SONG: 18, HOME: 19, NAMES: 20, PADCOL: 21 };"),
     ("['mkkit', '▣', drawMkKit], ", "['mkkit', '▣', drawMkKit], ['padcol', '◈', drawPadCol], "),
     ("const kN = () => (KD.slots && KD.slots.length ? KD.slots.length : 4);", "const kN = () => 2;"),
@@ -27,7 +27,7 @@ def main():
     av = [a for a in sys.argv[1:] if a != '--smk37']
     out = av[0] if av else os.path.join(SRC, '..', 'editor-smk37.html' if smk else 'editor.html')
     names = JS[:JS.index('banks.js')] + ['smk.js'] + JS[JS.index('banks.js'):] if smk else JS
-    if smk: names = names[:names.index('main.js')] + ['lang-de.js', 'lang-it.js', 'lang-ru.js', 'lang-zh.js', 'lang-ja.js', 'lang-extra.js'] + names[names.index('main.js'):]
+    if smk: names = names[:names.index('main.js')] + ['lang-de.js', 'lang-it.js', 'lang-ru.js', 'lang-zh.js', 'lang-ja.js', 'lang-pt.js', 'lang-extra.js'] + names[names.index('main.js'):]
     js = '\n'.join(rd(n) for n in names)
     if smk:                                           # the SMK-37 differences: two sample slots, USR3, USR4, USR3+4 shown locked
         for old, new in SMK_PATCH:
@@ -37,7 +37,7 @@ def main():
         assert bad not in js.lower(), bad
     html = ('<!DOCTYPE html>\n<html lang="en"' + (' translate="no"' if smk else '') + '><head><meta charset="utf-8">' + ('<meta name="google" content="notranslate">' if smk else '') + '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             '<title>' + ('SLOOP 3 - SMK-37' if smk else 'SLOOP 3 editor') + '</title>\n<style>\n' + rd('editor.css') + (rd('editor-smk.css') if smk else '') + '</style></head>\n<body>\n' +
-            (rd('body.html').replace('<section class="tab" id="tab_kits"></section>', '<section class="tab" id="tab_padcol"></section>\n    <section class="tab" id="tab_kits"></section>').replace('<button class="btn sm" id="b_lang">FR</button>', '<a class="btn sm" id="b_inst" href="index.html" style="text-decoration:none" title="Installer">Installer</a><select class="sel" id="b_lang" title="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option></select>').replace('SLOOP <span>3</span> <small', 'SLOOP <span>3</span> <b class="smkb">- SMK-37</b> <small') if smk else rd('body.html')) +
+            (rd('body.html').replace('<section class="tab" id="tab_kits"></section>', '<section class="tab" id="tab_padcol"></section>\n    <section class="tab" id="tab_kits"></section>').replace('<button class="btn sm" id="b_lang">FR</button>', '<a class="btn sm" id="b_inst" href="index.html" style="text-decoration:none" title="Installer">Installer</a><select class="sel" id="b_lang" title="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="pt">Português</option></select>').replace('SLOOP <span>3</span> <small', 'SLOOP <span>3</span> <b class="smkb">- SMK-37</b> <small') if smk else rd('body.html')) +
             '<script>\n"use strict";\n' + js + '</script></body></html>\n')
     with open(out, 'w', encoding='utf-8') as f: f.write(html)
     print('%s: %d bytes' % (out, len(html.encode())))

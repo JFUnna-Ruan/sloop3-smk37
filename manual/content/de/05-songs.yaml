@@ -1,0 +1,236 @@
+part: 5
+pages:
+- layout: opener
+  title: Songs
+  sub: Ein Loop ist cool. Ein SONG nimmt die Leute auf eine Reise mit.
+  learn:
+  - 'Verstehe Abschnitte: Intro, Build, Drop, Break'
+  - Speichere Loops in den Patterns 1 bis 8
+  - Ändere und repariere ein gespeichertes Pattern
+  - Spiel deinen Song live oder nimm die Reihenfolge auf
+  - Neu anfangen
+- title: So funktionieren Songs
+  lead: Ein Song sind ein paar Loops, die der Reihe nach gespielt werden. Jede Spur hat **8 Patterns**, nummeriert von **1 bis 8**. Ein Pattern ist ein Loop. Wenn du auf allen Spuren dieselbe Nummer nimmst, ist das ein **Abschnitt**.
+  blocks:
+  - sections:
+    - letter: '1'
+      name: INTRO
+      hint: nur Drums & Akkorde
+    - letter: '2'
+      name: BUILD
+      hint: Bass dazu, Filter auf
+    - letter: '3'
+      name: DROP
+      hint: alles!
+    - letter: '4'
+      name: BREAK
+      hint: keine Drums, chillig
+  - h3: 'Dann könnte ein Song so gehen:'
+  - songline:
+    - - '1'
+      - 4 Takte
+    - - '2'
+      - '4'
+    - - '3'
+      - '8'
+    - - '4'
+      - '4'
+    - - '2'
+      - '4'
+    - - '3'
+      - '8'
+  - h3: 'Der Trick: bau zuerst den DROP'
+  - p: 'Mach zuerst deinen größten, besten Loop: Beat, Bass, Akkorde, Melodie. Dann mach die anderen Abschnitte, indem du **Dinge wegnimmst**. Viel einfacher, als jedes Mal bei null anzufangen.'
+  - cols:
+      left:
+      - tip:
+          title: WAS JETZT SPIELT
+          body: 'Was du gerade spielst und bearbeitest, kann sich frei ändern und wird von selbst gespeichert. Die **8 Patterns** sind wie Speicherplätze in einem Spiel: sie ändern sich nur, wenn **du** darin speicherst.'
+      right:
+      - oops:
+          title: EIN PROJEKT AUF EINMAL
+          body: Das SMK-37 behält ein Projekt (alle deine Spuren, Patterns und deinen Song). Willst du ein fertiges Projekt aufheben und ein neues anfangen? Bitte einen Erwachsenen, ein Backup auf dem Computer zu speichern (siehe Ende dieses Buchs).
+- title: Speichere deine Loops
+  lead: Halte [btn:SAVE] und die Pads werden zu deinen Pattern-Tasten.
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: SAVE HELD
+          lines:
+          - PAT 1 2 3 4 5 6 7 8
+          - LOOP SONGREC TRK/ALL SONG
+          width: 60mm
+          caption: 'SAVE gehalten: Pad 1 bis 8 sind die Patterns. Pad 13 bis 16 sind Song-Werkzeuge.'
+      right:
+      - table:
+          style: mini big
+          rows:
+          - - '[btn:SAVE] + [p:1]–[p:8] **tippen**'
+            - Pattern 1–8 **spielen** (im nächsten Takt)
+          - - '[btn:SAVE] + [p:1]–[p:8] **1,5 s halten**'
+            - Deinen Loop in Pattern 1–8 **speichern**
+          - - '[btn:SAVE] + [p:13]'
+            - Zwischen **Loop**- ↔ **Song**-Modus wechseln
+          - - '[btn:SAVE] + [p:14]'
+            - Die Song-Reihenfolge **aufnehmen**
+          - - '[btn:SAVE] + [p:15]'
+            - Patterns für **diese Spur** oder **alle** Spuren
+          - - '[btn:SAVE] + [p:16]'
+            - Der **SONG**-Bildschirm
+  - h3: Mach Abschnitte aus deinem Drop
+  - steps:
+    - hold: '[btn:SAVE] + [p:15], bis das Display **ALL** zeigt. Jetzt bewegt eine Pattern-Taste alle Spuren zusammen.'
+    - hold: '[btn:SAVE] + [p:3], 1,5 s gedrückt halten: dein ganzer Loop wird als **3** (der Drop) gespeichert. Ein großes grünes ✓ **SAVED** zeigt, dass es fertig ist.'
+    - hold: 'Mach das **Intro**: wähl Spur 5 und lösche die Kick ([btn:EDIT] + [p:1]) und leere den Bass (Spur 1, [btn:REC] halten). Dann speichert [btn:SAVE] + [p:1] 1,5 s lang es als **1**.'
+    - hold: '[btn:SAVE] + [p:3] (tippen) lädt den Drop zurück. Mach daraus einen **Build** und speicher ihn als **2**.'
+    - hold: Lade die 3 nochmal, leere die Drums (Spur 5, [btn:REC] halten). Speicher sie als **4**.
+  - oops:
+      title: EIN PATTERN ÜBERSCHREIBEN
+      body: 'Wenn in einem Pattern schon etwas ist, fragt das SMK-37, ob du sicher bist ([scr:AGAIN: SAVE INTO n]): halte dasselbe Pad **noch einmal**, um zu überschreiben.'
+- title: Ändere ein gespeichertes Pattern
+  lead: Pattern 2 schon gespeichert, aber du willst es verbessern? Lade es, ändere es, speicher es zurück.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: SAVE HELD
+          pad_numbers: true
+          marks:
+          - 1 PLAY tap
+          - 2 SAVE hold
+          - 2 P2 press
+          lit:
+            P2: green
+      right:
+      - steps:
+        - tap: '[btn:PLAY], um zu **stoppen**.'
+        - hold: '[btn:SAVE] + [p:2]. Pattern 2 ist jetzt das, was spielt.'
+        - press: 'Ändere irgendwas: Drums, Bass, Sounds, Effekte, Tempo.'
+        - hold: '[btn:SAVE] + [p:2] 1,5 s lang, dann noch einmal, wenn es fragt. Pattern 2 ist aktualisiert!'
+  - h3: Loops live wechseln
+  - p: Während die Musik spielt, springt [btn:SAVE] + [p:1]–[p:8] zu einem anderen Pattern. Es wartet bis zum Ende des Takts, so ist es immer im Takt. So **führst du** einen Song auf.
+  - tip:
+      title: SCHNELLE KETTE
+      body: 'Halte [btn:SAVE] gedrückt und tipp mehrere Pads, wie [p:1] [p:1] [p:2] [p:3]. Lass los. Das SMK-37 spielt sie in dieser Reihenfolge, immer im Kreis: 1 1 2 3 1 1 2 3…'
+  - oops:
+      title: EIN ALTES PATTERN SPIELEN?
+      body: Ein Pattern, das du spielst, kommt **so zurück, wie du es gespeichert hast**, mit seinem Sound, auch wenn du es danach geändert hast. Speicher es nochmal, wenn dir die Änderungen gefallen.
+- title: Bring deinen Song in Reihenfolge
+  lead: Zwei Wege, die Reihenfolge deines Songs festzulegen. Nimm, was dir gefällt.
+  blocks:
+  - cols:
+      left:
+      - bigcard:
+          title: 'WEG 1: SPIEL ES'
+          colour: yellow
+          blocks:
+          - steps:
+              small: true
+              items:
+              - tap: '[btn:PLAY] deine Musik.'
+              - hold: '[btn:SAVE] + [p:14]. Ab dem nächsten Takt schreibt das SMK-37 die Patterns auf, die du spielst.'
+              - hold: Wechsle Patterns mit [btn:SAVE] + [p:1]–[p:8], wann du willst.
+              - tap: '[btn:PLAY], um zu stoppen. Dein Song ist geschrieben.'
+      right:
+      - bigcard:
+          title: 'WEG 2: SCHREIB ES'
+          colour: yellow
+          blocks:
+          - steps:
+              small: true
+              items:
+              - tap: '[btn:PLAY], um zu stoppen. Geh auf [scr:TRACKS] ([btn:HOME]) und tipp [btn:SAVE]. Seiten: SONG 1/3, **SONG 2/3**, PROJECT 3/3.'
+              - turn: '[knob:SELECT] geht zur nächsten Seite. **SONG 2/3** ist der Song Zeile für Zeile.'
+              - say: Jede Zeile sagt, ab welchem Takt, welches Pattern jede Spur spielt und welche Spuren stumm sind. Die Regler im Display nennen jede Einstellung.
+              - tap: '[btn:HOME] zum Verlassen.'
+  - h3: Spiel deinen Song
+  - panel:
+      width: 78%
+      tags: true
+      pad_numbers: true
+      marks:
+      - 1 SAVE hold
+      - 2 P13 press
+      - 3 PLAY tap
+      lit:
+        P13: yellow
+  - p: 'Halte [btn:SAVE], drück [p:13]: das Display wechselt in den **Song**-Modus. Drück [btn:PLAY]: dein ganzer Song spielt von Anfang bis Ende! Mach [btn:SAVE] + [p:13] nochmal, um zurück in den **Loop**-Modus zu gehen.'
+- title: Speichere dein Projekt
+  lead: Deine Musik speichert sich von selbst. Aber um ein fertiges Projekt sicher aufzuheben, speicher es mit Absicht.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: PROJECT 3/3
+          marks:
+          - 1 SAVE tap
+          - 2 SAVE tap
+          - 3 K5 turn
+      right:
+      - steps:
+        - tap: '[btn:SAVE] auf dem [scr:TRACKS]-Bildschirm.'
+        - tap: 'Nochmal [btn:SAVE]: die Seite **PROJECT 3/3**.'
+        - turn: '[knob:KNOB 1] (SAVE) einen Klick. Ein grünes Fenster sagt, dass es gespeichert ist.'
+      - tip:
+          title: EIN SCHNELLER WEG
+          body: 'Halte [btn:HOME] und drück die weiße Taste 5 ([w:5]): das ist auch SAVE. Weiße Taste 1 ist OPEN und weiße Taste 3 ist NEW.'
+- title: Neu anfangen
+  lead: Willst du ein ganz neues, leeres Projekt? So geht's. Dein **gespeichertes** Projekt bleibt sicher.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: PROJECT 3/3
+          marks:
+          - 1 PLAY tap
+          - 2 SAVE tap
+          - 3 SAVE tap
+          - 4 K6 turn
+      right:
+      - steps:
+        - tap: '[btn:PLAY], um die Musik zu stoppen.'
+        - tap: '[btn:SAVE] auf dem [scr:TRACKS]-Bildschirm, dann nochmal [btn:SAVE] für **PROJECT 3/3**.'
+        - turn: '[knob:KNOB 2] (NEW) einen Klick. Das Display fragt, ob du sicher bist. Dreh sofort **einen weiteren Klick**.'
+      - p: Fertig! Leere Spuren mit den Startsounds.
+  - cards:
+    - title: Nur eine Spur?
+      body: Halte [btn:REC] 2 Sekunden. Nur die gewählte Spur wird gelöscht.
+    - title: Nur ein Drum?
+      body: 'Gestoppt: halte [btn:EDIT] und drück das Pad des Drums. Es ist aus dem ganzen Beat weg.'
+    - title: Hoppla, das falsche!
+      body: '[btn:EDIT] + [btn:OCT-] macht es rückgängig. Mach es sofort.'
+  - oops:
+      title: VORSICHT
+      body: 'Bevor du neu anfängst, speicher alles, was du liebst: ein Pattern oder das ganze Projekt. Wenn du nur **zurück** zu dem willst, was du gespeichert hast, nutz LOAD auf derselben Seite.'
+- kicker: FINALE MISSION
+  title: Mach einen ganzen Track
+  lead: Du weißt alles, was du brauchst. Plane hier deinen Track und mach ihn dann. Füll diese Seite mit Bleistift aus!
+  blocks:
+  - plan:
+    - 'Track-Name:'
+    - - 'Stil:'
+      - 'Tempo:'
+    - 'Drum-Kit:'
+    - 'Bass-Sound (1):'
+    - 'Akkord-Sound (2):'
+    - 'Melodie-Sound (3):'
+  - h3: Song-Reihenfolge (schreib in jedes Kästchen ein Pattern und Takte)
+  - slots:
+      count: 8
+      label: Takte
+  - mission:
+      title: Das große Ding
+      items:
+      - Bau den DROP-Loop und speicher ihn als Pattern 3.
+      - Mach 1, 2 und 4, indem du Dinge wegnimmst.
+      - Bring den Song in Reihenfolge und speicher das Projekt.
+      - Spiel ihn im Song-Modus von Anfang bis Ende.
+      - Spiel ihn deiner Familie vor. Verbeug dich.
+  - cert:
+      title: ★ ZERTIFIZIERTER PRODUZENT ★
+      line: 'Unterschrift: ______________________ &nbsp;&nbsp; Datum: ____________'

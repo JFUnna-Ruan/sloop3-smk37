@@ -1,0 +1,425 @@
+part: 1
+pages:
+- layout: opener
+  title: 认识你的<br>SMK-37
+  sub: 一个小小的音乐工作室，有 37 个琴键、16 个打击垫和 4 个推子。
+  learn:
+  - 开机并找到每一个控制器
+  - 认识五条彩色音轨
+  - 发现大秘密：TAP 与 HOLD
+  - 使用打击垫、推子和滚轮
+  - 第一次演奏鼓和合成器
+- title: 认识 SMK-37
+  lead: 这里是每一个控制器。不用全部记住，你会一个一个学会它们。
+  blocks:
+  - panel:
+      view: labels
+      screen: TRACKS
+      callouts:
+      - - PITCH
+        - 弯音轮
+        - -20
+        - 70
+        - 结束
+      - - MOD
+        - 调制轮
+        - -20
+        - 160
+        - 结束
+      - - KNOBBANK
+        - 组
+        - -20
+        - 262
+        - 结束
+      - - OCT-
+        - 八度
+        - -20
+        - 338
+        - 结束
+      - - F4
+        - 4 个推子
+        - 1640
+        - 120
+        - 开始
+      - - GLO
+        - 按钮
+        - 1640
+        - 282
+        - 开始
+      - - REC
+        - REC + PLAY
+        - 1640
+        - 340
+        - 开始
+      - - P8
+        - 16 个打击垫
+        - 1640
+        - 200
+        - 开始
+      - - C6
+        - 两端的键
+        - 1640
+        - 480
+        - 开始
+      - - W16
+        - 中间的键
+        - 1640
+        - 570
+        - 开始
+  - cols:
+      left:
+      - h3: 旋钮（圆形的）
+      - text: '[knob:MASTER]（**K1**）是**音量**。[knob:ALGORITHM]（K3）选择你在弹哪条**音轨**。
+
+          [knob:PRESETS]（K4）选择**音色**。[knob:SELECT]（K2）设置**速度**（多快）。
+
+
+          [knob:KNOB 1] 到 [knob:KNOB 4]（K5 到 K8）改变屏幕底部四个小圆盘上写的内容。
+
+          它们的作用在每个屏幕上都不同！
+
+          '
+      right:
+      - h3: 打击垫、推子、滚轮
+      - p: '**16 个打击垫**可以演奏鼓和音符，还会亮起各种颜色。**4 个推子**是调音台。**滚轮**可以弯曲音高并加入颤音。这一部分你会把它们都试一遍。'
+      - h3: 按钮
+      - p: '[btn:PLAY] 开始和停止。[btn:REC] 录音。[btn:HOME] 总是带你回到主屏幕。其他按钮会打开你在这本书里会遇到的工具。'
+- title: 按钮和它们的名字
+  lead: SMK-37 上印的名字和 SLOOP 用的名字不一样。这本书使用 **SLOOP 的名字**。下面是对照。
+  blocks:
+  - panel:
+      view: top
+      screen: TRACKS
+      marks:
+      - 1 ARP look
+      - 2 LFO look
+      - 3 SEL look
+      - 4 ENV look
+      - 5 GLO look
+      - 6 SAVE look
+      - 7 HOME look
+      - 8 EDIT look
+      - 9 FX look
+      - 10 SEQ look
+      - 11 PLAY look
+      - 12 REC look
+  - cols:
+      left:
+      - table:
+          style: cs
+          rows:
+          - - 1 ARP
+            - 印刷：ARP
+          - - 2 LFO
+            - 印刷：NOTE REPEAT
+          - - 3 SEL
+            - 印刷：SCALE
+          - - 4 ENV
+            - 印刷：CHORD
+          - - 5 GLO
+            - 印刷：GLOBE
+          - - 6 SAVE
+            - 印刷：BT
+      right:
+      - table:
+          style: cs
+          rows:
+          - - 7 HOME
+            - 印刷：PATCH
+          - - 8 EDIT
+            - 印刷：PARA
+          - - 9 FX
+            - 印刷：FX
+          - - 10 SEQ
+            - 印刷：SEQ
+          - - 11 PLAY
+            - 印刷：SEQ PLAY
+          - - 12 REC
+            - 印刷：SEQ REC
+  - note: 旋钮也是同样的道理：**K1** = MASTER，**K2** = SELECT，**K3** = ALGORITHM，**K4** = PRESETS，**K5** 到 **K8** = KNOB 1 到 KNOB 4。屏幕下面的四个额外按钮是 [btn:KNOB BANK]、[btn:FADER BANK]、[btn:<] 和 [btn:>]。
+- title: 认识你的琴键和打击垫
+  lead: 这本书用**编号**来称呼琴键和打击垫。16 个打击垫编号为 1 到 16（上排 1 到 8）。中间的白键也是 1 到 16，从左到右。黑键是 B1 到 B11。
+  blocks:
+  - panel:
+      view: keys
+      key_numbers: true
+      key_text: black-numbers
+  - panel:
+      view: pads
+      pad_numbers: true
+      width: 70%
+      caption: 16 个打击垫。打击垫 1 和白键 1 在图层和网格上的作用相同。
+  - cols:
+      left:
+      - tip:
+          title: 两端的键
+          body: 两端各 5 个键（暖色的）是 SMK-37 自己的。它们演奏音轨的音色。在鼓音轨上，它们演奏底鼓、军鼓、踩镲、牛铃、开镲、强音镲和叮叮镲，无论你在哪个屏幕。
+      right:
+      - oops:
+          title: 不要管印刷的字
+          body: 琴键下面可能印着别的字。你的 SMK-37 运行的是 **Sloop3-Smk37**，它对琴键的用法不同。只用这本书里的编号就行。
+- title: 开机
+  blocks:
+  - cols:
+      ratio: w60
+      left:
+      - steps:
+        - press: 打开 SMK-37。它会显示 SLOOP 小船标志，然后进入主屏幕，叫做 [scr:TRACKS] 屏幕。
+        - turn: 把 [knob:MASTER] 转到大约一半。这是音量。它一开始就是个不错的音量。
+        - press: 按几下打击垫。你在打鼓！
+        - press: 按几个琴键。你在演奏音乐！
+      - oops:
+          title: 没反应？
+          body: '电池可能没电了。把 USB-C 线插到充电器或电脑上再试一次。
+
+
+            没声音？把 MASTER 调大。插着耳机吗？声音会从耳机出来，而不是扬声器。
+
+            '
+      right:
+      - panel:
+          marks:
+          - 1 SCREEN look
+          - 2 K1 turn
+          view: top
+          screen: SLOOP
+      - tip:
+          title: 它会记住
+          body: 你停止演奏后，SMK-37 几秒钟后会自动保存你的音乐。关机再开机：一切都还在。
+- title: 五条音轨
+  lead: SMK-37 就像一支有 **5 位乐手**的乐队。每一位叫做一条**音轨**，有自己的颜色。
+  blocks:
+  - tracks:
+    - name: 蓝色
+      kind: a synth
+      hint: 很适合贝斯
+    - name: 绿色
+      kind: a synth
+      hint: 很适合和弦
+    - name: 黄色
+      kind: a synth
+      hint: 很适合旋律
+    - name: 粉色
+      kind: one more synth
+      hint: 铺底或主音
+    - name: 橙色
+      kind: the drums!
+      hint: 16 个鼓音色
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: TRACKS
+          lines:
+          - 1 BASS    ▮▮▯▯
+          - 2 CHORDS  ▮▮▮▯
+          - 3 LEAD    ▮▯▯▯
+          - 4 PAD     ▮▮▯▯
+          - 5 DRUMS   ▮▮▮▮
+          width: 56mm
+          caption: TRACKS 屏幕：每行一条音轨。高亮的那条就是你正在演奏的。
+      right:
+      - steps:
+        - turn: 转动 [knob:ALGORITHM] 选择音轨。屏幕会变成对应的颜色。
+        - press: 弹琴键。你听到的是**那条**音轨的音色。
+        - turn: 转动 [knob:PRESETS] 更换音轨的音色。有好多好多！
+      - panel:
+          marks:
+          - 1 ALGORITHM turn
+          - 3 PRESETS turn
+          view: top
+          screen: TRACKS
+  - note: 打击垫一开始总是鼓。不管你选哪条音轨，打击垫演奏的都是鼓音色。详见**打击垫**那一页。
+- title: 大秘密：TAP 或 HOLD
+  lead: 每个按钮都有**两种不同的功能**，取决于你怎么按。
+  blocks:
+  - cols:
+      left:
+      - bigcard:
+          colour: tap
+          title: TAP
+          body: '按下后快速松开。
+
+
+            它会在屏幕上打开设置**页面**。再点一下进入下一页。
+
+
+            [btn:HOME] 带你返回。
+
+            '
+      right:
+      - bigcard:
+          colour: hold
+          title: HOLD
+          body: '手指一直按着。
+
+
+            按住期间，打击垫、琴键和旋钮会有**新的功能**。这叫做**图层**。
+
+            松开后一切恢复正常。
+
+            '
+  - h3: 试一试：混音图层
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          marks:
+          - 1 GLO hold
+          - 2 P5 press
+          - 3 P5 press @596,168
+          screen: MIX
+          pad_numbers: true
+      right:
+      - steps:
+        - hold: '[btn:GLO]。打击垫显示**静音**方块（上排）和**独奏**方块（下排）。'
+        - press: 按住的同时按 [p:5]。鼓被静音了！
+        - press: 再按一次 [p:5]。鼓回来了。
+        - say: 松开 [btn:GLO]。恢复正常！
+      - tip:
+          title: 锁定一个图层
+          body: 需要两只手？按住一个图层按钮，再**点按** [btn:HOME]。图层会保持打开。再点一次 [btn:HOME] 解锁。
+- title: 第一次即兴
+  lead: 在做任何东西之前，先随便弹弹。SMK-37 里的每个音色都在等着被你发现。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - h3: 鼓
+      - steps:
+        - turn: '[knob:ALGORITHM] 选到音轨 **5**（橙色）。'
+        - press: 每个打击垫都是不同的鼓。[p:1] 是底鼓，[p:3] 是军鼓，[p:5] 是踩镲。
+        - turn: '[knob:PRESETS] 选择不同的**鼓组**。试试 [scr:808]、[scr:TECHNO]、[scr:JUNGLE]、[scr:DUBSTEP]。'
+        - press: '**轻轻地**、**用力地**敲打击垫。打击垫能感知你按得多重！'
+      - h3: 合成器
+      - steps:
+          start: 5
+          items:
+          - turn: '[knob:ALGORITHM] 选到音轨 **1**、**2**、**3** 或 **4**。'
+          - turn: '[knob:PRESETS]：贝斯、钢琴、铺底、主音、铃声、奇怪的噪音……'
+          - tap: '[btn:OCT-] / [btn:OCT+] 把琴键移低或移高。两个一起点按可回到中间。'
+      right:
+      - panel:
+          marks:
+          - 1 ALGORITHM turn
+          - 2 P1 press
+          - 3 PRESETS turn
+          - 7 OCT+ tap
+          screen: TRACKS
+          pad_numbers: true
+      - tip:
+          title: 玩玩滚轮
+          body: 按住一个音符时，移动**弯音轮**和**调制轮**。弯音轮弯曲音符，调制轮加入抖动的颤音。
+  - mission:
+      title: 音色探险家
+      items:
+      - 找出 3 个你喜欢的鼓组，写在这里：______________________
+      - 找一个能让扬声器抖动的贝斯音色。
+      - 找出 SMK-37 里最奇怪的音色。（提示：找 SCRATCH、ROBOT 或 RISER。）
+- title: 旋钮组
+  lead: 8 个旋钮有**两组**。A 组是普通的。B 组是一套音色控制。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: 'B: CUT RES ATK REL'
+          marks:
+          - 1 KNOBBANK tap
+          - 2 K1 turn
+          - 3 K5 turn
+      right:
+      - steps:
+        - tap: '[btn:KNOB BANK]。屏幕显示 [scr:B: CUT RES ATK REL]。'
+        - turn: 转动任意旋钮。在 B 组中，八个旋钮都会改变**你当前所在的音轨**。
+        - tap: 再按 [btn:KNOB BANK]。回到 A 组。
+  - table:
+      style: help
+      rows:
+      - - '**A 组**'
+        - K1 音量 · K2 速度和翻页 · K3 音轨 · K4 音色 · K5 到 K8 屏幕上的四个圆盘
+      - - '**B 组**'
+        - K1 **CUTOFF** · K2 **RESONANCE** · K3 **ATTACK** · K4 **RELEASE** · K5 **REVERB** · K6 **DELAY** · K7 **GLIDE** · K8 **LEVEL**
+  - tip:
+      title: 摇一摇滤波器
+      body: 弹一个长音，在 B 组里转动 K1（CUTOFF）。听起来像音色在打开和关闭。这就是著名的滤波扫频。
+  - oops:
+      title: 旋钮不再改变菜单了
+      body: 在 B 组里，旋钮不会改变菜单。如果屏幕对 K2 没反应，就点按 [btn:KNOB BANK]，直到回到 A 组。
+- title: 推子和滚轮
+  lead: 4 个推子是你的**调音台**。滚轮用来富有表现力地演奏。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: BANK A
+          marks:
+          - 1 FADERBANK tap
+          - 2 F1 slide
+          - 3 F4 slide
+          - 4 PITCH slide
+          - 5 MOD slide
+      right:
+      - steps:
+        - slide: '[f:1] 到 [f:3] 是音轨 1、2 和 3 的**音量**。[f:4] 是**鼓**。'
+        - tap: '[btn:FADER BANK] 改变推子的作用（屏幕会告诉你）。'
+        - slide: 弯音轮：把音符向上或向下弯曲。它会弹回中间。
+        - slide: 调制轮：颤音（抖动的音高）。往上推越多越强。
+  - table:
+      style: help
+      rows:
+      - - '**A 组**'
+        - 音轨 1 到 3 和鼓的 **LEVEL**（音量）
+      - - '**B 组**'
+        - '**FILTER**：往左变暗、变闷，中间是关闭，往右变薄'
+      - - '**C 组**'
+        - '**REVERB**（多少房间声）'
+      - - '**D 组**'
+        - '**DELAY**（回声）'
+      - - '**E 组**'
+        - 你当前所在音轨的**包络**：**A**ttack（起音）、**D**ecay（衰减）、**S**ustain（延音）、**R**elease（释放）
+  - tip:
+      title: 推子会柔和接管
+      body: 推子在你**推动**它之前什么也不做。所以你可以切换组而不会有跳变。开始播放音乐，像 DJ 一样推推子吧！
+  - note: 如果你把延音**踏板**插进踏板插孔，它会保持你松开的音符，就像钢琴踏板一样。
+- title: 打击垫、PANIC 和 RESET
+  lead: 打击垫有两种模式，还有两个在出问题时用的按钮。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - h3: 打击垫模式
+      - p: '**DRUM KIT**（初始模式）：每个打击垫是一个鼓音色，在每条音轨上都是。**KEYS**：16 个打击垫就是 16 个白键，在网格上则是各个步。'
+      - steps:
+          small: true
+          items:
+          - hold: '[btn:KNOB BANK] 和 [btn:FADER BANK] **一起按**。打击垫在 DRUM KIT 和 KEYS 之间切换。'
+          - press: 弹一个打击垫，听听你在哪种模式。
+      - note: 在 TRACKS 以外的任何屏幕（网格、图层）上，打击垫始终是 16 个白键。
+      right:
+      - bigcard:
+          colour: pink
+          title: PANIC
+          body: '音符卡住了？同时按 [btn:<] 和 [btn:>]（**一起按**）。
+
+
+            所有声音都会停止，弯音和颤音复位。节拍继续播放。
+
+            '
+      - bigcard:
+          colour: violet
+          title: RESET
+          body: '推子和旋钮乱了？**按住** [btn:FADER BANK] 2 秒钟。
+
+
+            各组回到 A，打击垫回到鼓组，每条音轨的音量复位。
+
+            你的音色和节奏型会保留。
+
+            '
+  - tip:
+      title: 打击垫的颜色
+      body: 打击垫的颜色和它们演奏的内容对应：红色底鼓，白色军鼓和拍手，黄色踩镲和强音镲，蓝色嗵鼓，绿色叮叮镲，紫色牛铃。你可以在网页编辑器里选择自己的颜色。

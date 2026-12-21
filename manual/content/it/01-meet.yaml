@@ -1,0 +1,425 @@
+part: 1
+pages:
+- layout: opener
+  title: Conosci il tuo<br>SMK-37
+  sub: Un piccolo studio musicale con 37 tasti, 16 pad e 4 fader.
+  learn:
+  - Accendilo e trova ogni comando
+  - Impara le cinque tracce colorate
+  - 'Scopri il grande segreto: TAP o HOLD'
+  - Usa i pad, i fader e le rotelle
+  - Suona batteria e synth per la prima volta
+- title: Conosci l'SMK-37
+  lead: Ecco ogni comando. Non cercare di ricordarli tutti. Li imparerai uno alla volta.
+  blocks:
+  - panel:
+      view: labels
+      screen: TRACKS
+      callouts:
+      - - PITCH
+        - Rotella del pitch
+        - -20
+        - 70
+        - fine
+      - - MOD
+        - Rotella della mod
+        - -20
+        - 160
+        - fine
+      - - KNOBBANK
+        - Banchi
+        - -20
+        - 262
+        - fine
+      - - OCT-
+        - Ottava
+        - -20
+        - 338
+        - fine
+      - - F4
+        - 4 fader
+        - 1640
+        - 120
+        - inizio
+      - - GLO
+        - Pulsanti
+        - 1640
+        - 282
+        - inizio
+      - - REC
+        - REC + PLAY
+        - 1640
+        - 340
+        - inizio
+      - - P8
+        - 16 pad
+        - 1640
+        - 200
+        - inizio
+      - - C6
+        - Tasti esterni
+        - 1640
+        - 480
+        - inizio
+      - - W16
+        - Tasti centrali
+        - 1640
+        - 570
+        - inizio
+  - cols:
+      left:
+      - h3: Manopole (quelle rotonde)
+      - text: '[knob:MASTER] (**K1**) è il **volume**. [knob:ALGORITHM] (K3) sceglie quale **traccia** suoni.
+
+          [knob:PRESETS] (K4) sceglie il **suono**. [knob:SELECT] (K2) imposta il **tempo** (la velocità).
+
+
+          [knob:KNOB 1] fino a [knob:KNOB 4] (K5 fino a K8) cambiano ciò che dicono i quattro piccoli quadranti in basso
+
+          sullo schermo. Il loro compito cambia in ogni schermata!
+
+          '
+      right:
+      - h3: Pad, fader, rotelle
+      - p: I **16 pad** suonano batteria e note e si illuminano di colori. I **4 fader** sono mixer. Le **rotelle** piegano l'intonazione e aggiungono vibrato. Li proverai tutti in questa parte.
+      - h3: Pulsanti
+      - p: '[btn:PLAY] avvia e ferma. [btn:REC] registra. [btn:HOME] ti riporta sempre alla schermata principale. Gli altri pulsanti aprono strumenti che incontrerai in questo libro.'
+- title: I pulsanti e i loro nomi
+  lead: I nomi stampati sull'SMK-37 sono diversi da quelli usati da SLOOP. Questo libro usa i **nomi SLOOP**. Ecco la traduzione.
+  blocks:
+  - panel:
+      view: top
+      screen: TRACKS
+      marks:
+      - 1 ARP look
+      - 2 LFO look
+      - 3 SEL look
+      - 4 ENV look
+      - 5 GLO look
+      - 6 SAVE look
+      - 7 HOME look
+      - 8 EDIT look
+      - 9 FX look
+      - 10 SEQ look
+      - 11 PLAY look
+      - 12 REC look
+  - cols:
+      left:
+      - table:
+          style: cs
+          rows:
+          - - 1 ARP
+            - 'stampato: ARP'
+          - - 2 LFO
+            - 'stampato: NOTE REPEAT'
+          - - 3 SEL
+            - 'stampato: SCALE'
+          - - 4 ENV
+            - 'stampato: CHORD'
+          - - 5 GLO
+            - 'stampato: GLOBE'
+          - - 6 SAVE
+            - 'stampato: BT'
+      right:
+      - table:
+          style: cs
+          rows:
+          - - 7 HOME
+            - 'stampato: PATCH'
+          - - 8 EDIT
+            - 'stampato: PARA'
+          - - 9 FX
+            - 'stampato: FX'
+          - - 10 SEQ
+            - 'stampato: SEQ'
+          - - 11 PLAY
+            - 'stampato: SEQ PLAY'
+          - - 12 REC
+            - 'stampato: SEQ REC'
+  - note: 'Con le manopole è lo stesso trucco: **K1** = MASTER, **K2** = SELECT, **K3** = ALGORITHM, **K4** = PRESETS, **K5** fino a **K8** = KNOB 1 fino a KNOB 4. E i quattro pulsanti extra sotto lo schermo sono [btn:KNOB BANK], [btn:FADER BANK], [btn:<] e [btn:>].'
+- title: Conosci i tuoi tasti e pad
+  lead: Questo libro parla di tasti e pad con un **numero**. I 16 pad sono numerati da 1 a 16 (fila in alto da 1 a 8). Anche i tasti bianchi centrali vanno da 1 a 16, da sinistra a destra. I tasti neri sono da B1 a B11.
+  blocks:
+  - panel:
+      view: keys
+      key_numbers: true
+      key_text: black-numbers
+  - panel:
+      view: pads
+      pad_numbers: true
+      width: 70%
+      caption: I 16 pad. Il pad 1 e il tasto bianco 1 fanno lo stesso lavoro su livelli e griglie.
+  - cols:
+      left:
+      - tip:
+          title: I TASTI ESTERNI
+          body: I 5 tasti a ogni estremità (quelli di colore caldo) sono propri dell'SMK-37. Suonano il suono della traccia. Sulla traccia della batteria suonano cassa, rullante, hi-hat, cowbell, hi-hat aperto, crash e ride, qualunque schermata tu abbia.
+      right:
+      - oops:
+          title: IGNORA LE PAROLE STAMPATE
+          body: Sotto i tasti potrebbero esserci altre scritte. Il tuo SMK-37 usa **Sloop3-Smk37**, che usa i tasti in modo diverso. Usa semplicemente i numeri di questo libro.
+- title: Accendilo
+  blocks:
+  - cols:
+      ratio: w60
+      left:
+      - steps:
+        - press: Accendi l'SMK-37. Mostra il logo della barca SLOOP e poi la schermata principale. Si chiama schermata [scr:TRACKS].
+        - turn: Gira [knob:MASTER] più o meno a metà. È il volume. Parte a un buon livello.
+        - press: Premi qualche pad. Stai suonando la batteria!
+        - press: Premi qualche tasto. Stai suonando musica!
+      - oops:
+          title: NON SUCCEDE NIENTE?
+          body: 'Forse la batteria è scarica. Collega il cavo USB-C a un caricabatterie o al computer e riprova.
+
+
+            Niente suono? Alza MASTER. Hai le cuffie collegate? Il suono esce da lì invece che dall''altoparlante.
+
+            '
+      right:
+      - panel:
+          marks:
+          - 1 SCREEN look
+          - 2 K1 turn
+          view: top
+          screen: SLOOP
+      - tip:
+          title: SE LO RICORDA
+          body: 'Quando smetti di suonare, l''SMK-37 salva la tua musica da solo dopo qualche secondo. Spegni, riaccendi: è tutto ancora lì.'
+- title: Le cinque tracce
+  lead: L'SMK-37 è come una band con **5 musicisti**. Ognuno si chiama **traccia** e ha il suo colore.
+  blocks:
+  - tracks:
+    - name: BLU
+      kind: a synth
+      hint: ottimo per i bassi
+    - name: VERDE
+      kind: a synth
+      hint: ottimo per gli accordi
+    - name: GIALLO
+      kind: a synth
+      hint: ottimo per la melodia
+    - name: ROSA
+      kind: one more synth
+      hint: pad o lead
+    - name: ARANCIONE
+      kind: the drums!
+      hint: 16 suoni di batteria
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: TRACKS
+          lines:
+          - 1 BASS    ▮▮▯▯
+          - 2 CHORDS  ▮▮▮▯
+          - 3 LEAD    ▮▯▯▯
+          - 4 PAD     ▮▮▯▯
+          - 5 DRUMS   ▮▮▮▮
+          width: 56mm
+          caption: 'La schermata TRACKS: una traccia per riga. Quella evidenziata è quella che stai suonando.'
+      right:
+      - steps:
+        - turn: Gira [knob:ALGORITHM] per scegliere una traccia. Lo schermo cambia colore di conseguenza.
+        - press: Suona i tasti. Senti il suono di **quella** traccia.
+        - turn: Gira [knob:PRESETS] per cambiare il suono della traccia. Ce ne sono tantissimi!
+      - panel:
+          marks:
+          - 1 ALGORITHM turn
+          - 3 PRESETS turn
+          view: top
+          screen: TRACKS
+  - note: All'inizio i pad sono sempre la batteria. Qualunque traccia scegli, un pad suona un suono di batteria. Altro nella pagina **Pad**.
+- title: 'Il grande segreto: TAP o HOLD'
+  lead: Ogni pulsante fa **due lavori diversi**. Dipende da come lo premi.
+  blocks:
+  - cols:
+      left:
+      - bigcard:
+          colour: tap
+          title: TAP
+          body: 'Premi e lascia subito.
+
+
+            Apre **pagine** di impostazioni sullo schermo. Tocca di nuovo per la pagina successiva.
+
+
+            [btn:HOME] ti riporta indietro.
+
+            '
+      right:
+      - bigcard:
+          colour: hold
+          title: HOLD
+          body: 'Tieni il dito sopra.
+
+
+            I pad, i tasti e le manopole ricevono **nuovi compiti** finché tieni premuto. Si chiama **livello**.
+
+            Lascia e tutto torna normale.
+
+            '
+  - h3: 'Provalo: il livello mixer'
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          marks:
+          - 1 GLO hold
+          - 2 P5 press
+          - 3 P5 press @596,168
+          screen: MIX
+          pad_numbers: true
+      right:
+      - steps:
+        - hold: '[btn:GLO]. I pad mostrano riquadri **mute** (fila in alto) e **solo** (fila in basso).'
+        - press: Tenendo premuto, premi [p:5]. La batteria è muta!
+        - press: Premi di nuovo [p:5]. La batteria torna.
+        - say: Lascia [btn:GLO]. Di nuovo normale!
+      - tip:
+          title: BLOCCA UN LIVELLO
+          body: Ti servono entrambe le mani? Tieni un pulsante di livello e **tocca** [btn:HOME]. Il livello resta aperto. Tocca di nuovo [btn:HOME] per sbloccarlo.
+- title: Prima jam
+  lead: Prima di creare qualcosa, suona e basta. Ogni suono dell'SMK-37 aspetta di essere trovato.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - h3: La batteria
+      - steps:
+        - turn: '[knob:ALGORITHM] sulla traccia **5** (arancione).'
+        - press: Ogni pad è una batteria diversa. [p:1] è una cassa, [p:3] un rullante, [p:5] un hi-hat.
+        - turn: '[knob:PRESETS] sceglie un altro **kit di batteria**. Prova [scr:808], [scr:TECHNO], [scr:JUNGLE], [scr:DUBSTEP].'
+        - press: Colpisci i pad **piano** e **forte**. I pad sentono quanto forte premi!
+      - h3: I synth
+      - steps:
+          start: 5
+          items:
+          - turn: '[knob:ALGORITHM] sulla traccia **1**, **2**, **3** o **4**.'
+          - turn: '[knob:PRESETS]: bassi, pianoforti, pad, lead, campane, rumori strani…'
+          - tap: '[btn:OCT-] / [btn:OCT+] spostano i tasti più in basso o più in alto. Tocca entrambi insieme per tornare al centro.'
+      right:
+      - panel:
+          marks:
+          - 1 ALGORITHM turn
+          - 2 P1 press
+          - 3 PRESETS turn
+          - 7 OCT+ tap
+          screen: TRACKS
+          pad_numbers: true
+      - tip:
+          title: GIOCA CON LE ROTELLE
+          body: Mentre tieni una nota, muovi la **rotella del pitch** e la **rotella della mod**. Quella del pitch piega la nota. Quella della mod aggiunge un vibrato ondeggiante.
+  - mission:
+      title: Esploratore di suoni
+      items:
+      - 'Trova 3 kit di batteria che ti piacciono. Scrivili qui: ______________________'
+      - Trova un suono di basso che fa vibrare l'altoparlante.
+      - 'Trova il suono più strano dell''SMK-37. (Indizio: cerca SCRATCH, ROBOT o RISER.)'
+- title: Banchi delle manopole
+  lead: Le 8 manopole hanno **due banchi**. Il banco A è quello normale. Il banco B è un insieme di controlli del suono.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: 'B: CUT RES ATK REL'
+          marks:
+          - 1 KNOBBANK tap
+          - 2 K1 turn
+          - 3 K5 turn
+      right:
+      - steps:
+        - tap: '[btn:KNOB BANK]. Lo schermo dice [scr:B: CUT RES ATK REL].'
+        - turn: Gira una manopola qualsiasi. Nel banco B tutte e otto le manopole cambiano **la traccia su cui sei**.
+        - tap: '[btn:KNOB BANK] di nuovo. Torni al banco A.'
+  - table:
+      style: help
+      rows:
+      - - '**Banco A**'
+        - K1 volume · K2 tempo e pagine · K3 traccia · K4 suono · K5 fino a K8 i quattro quadranti sullo schermo
+      - - '**Banco B**'
+        - K1 **CUTOFF** · K2 **RESONANCE** · K3 **ATTACK** · K4 **RELEASE** · K5 **REVERB** · K6 **DELAY** · K7 **GLIDE** · K8 **LEVEL**
+  - tip:
+      title: AGITA IL FILTRO
+      body: Suona una nota lunga e gira K1 (CUTOFF) nel banco B. Sembra che il suono si apra e si chiuda. È il famoso sweep di filtro.
+  - oops:
+      title: LE MANOPOLE NON CAMBIANO PIÙ I MENU
+      body: Nel banco B le manopole non cambiano i menu. Se lo schermo non risponde a K2, tocca [btn:KNOB BANK] finché non torni al banco A.
+- title: Fader e rotelle
+  lead: I 4 fader sono il tuo **mixer**. Le rotelle servono per suonare con espressione.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: BANK A
+          marks:
+          - 1 FADERBANK tap
+          - 2 F1 slide
+          - 3 F4 slide
+          - 4 PITCH slide
+          - 5 MOD slide
+      right:
+      - steps:
+        - slide: Da [f:1] a [f:3] sono il **livello** delle tracce 1, 2 e 3. [f:4] è la **batteria**.
+        - tap: '[btn:FADER BANK] cambia cosa fanno i fader (lo dice lo schermo).'
+        - slide: 'Rotella del pitch: piega la nota su e giù. Torna da sola al centro.'
+        - slide: 'Rotella della mod: vibrato (intonazione ondeggiante). Più in alto è più forte.'
+  - table:
+      style: help
+      rows:
+      - - '**Banco A**'
+        - '**LEVEL** (volume) delle tracce da 1 a 3 e della batteria'
+      - - '**Banco B**'
+        - '**FILTER**: a sinistra lo rende scuro e ovattato, al centro è spento, a destra lo rende sottile'
+      - - '**Banco C**'
+        - '**REVERB** (quanto suono di stanza)'
+      - - '**Banco D**'
+        - '**DELAY** (eco)'
+      - - '**Banco E**'
+        - 'L''**inviluppo** della traccia su cui sei: **A**ttack, **D**ecay, **S**ustain, **R**elease'
+  - tip:
+      title: I FADER SUBENTRANO DOLCEMENTE
+      body: Un fader non fa nulla finché non lo **muovi**. Così puoi cambiare banco senza salti. Fai partire la musica e muovi i fader come un DJ!
+  - note: Se colleghi un **pedale** sustain alla presa pedale, tiene le note che lasci, come un pedale di pianoforte.
+- title: Pad, PANIC e RESET
+  lead: Due modalità per i pad e due pulsanti per quando le cose vanno male.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - h3: Modalità dei pad
+      - p: '**DRUM KIT** (l''inizio): un pad è un suono di batteria, su ogni traccia. **KEYS**: i 16 pad sono i 16 tasti bianchi e, sulle griglie, sono gli step.'
+      - steps:
+          small: true
+          items:
+          - hold: '[btn:KNOB BANK] e [btn:FADER BANK] **insieme**. I pad passano da DRUM KIT a KEYS.'
+          - press: Suona un pad per sentire in quale modalità sei.
+      - note: In qualsiasi schermata diversa da TRACKS (la griglia, un livello) i pad sono sempre i 16 tasti bianchi.
+      right:
+      - bigcard:
+          colour: pink
+          title: PANIC
+          body: 'Note bloccate? Premi [btn:<] e [btn:>] **insieme**.
+
+
+            Ogni suono si ferma e pitch e vibrato si azzerano. Il ritmo continua.
+
+            '
+      - bigcard:
+          colour: violet
+          title: RESET
+          body: 'Fader e manopole in confusione? **Tieni premuto** [btn:FADER BANK] per 2 secondi.
+
+
+            I banchi tornano ad A, i pad tornano al kit di batteria e il livello di ogni traccia si azzera.
+
+            I tuoi suoni e pattern restano.
+
+            '
+  - tip:
+      title: COLORI DEI PAD
+      body: 'I colori dei pad corrispondono a ciò che suonano: casse rosse, rullanti e clap bianchi, hi-hat e crash gialli, tom blu, ride verde, cowbell viola. Puoi scegliere i tuoi nell''editor web.'

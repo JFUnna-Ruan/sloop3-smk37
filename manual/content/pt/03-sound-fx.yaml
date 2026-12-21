@@ -1,0 +1,187 @@
+part: 3
+pages:
+- layout: opener
+  title: Som<br>e FX
+  sub: Torça, esmague, eco, inverta. Faça soar como ninguém mais.
+  learn:
+  - Use 27 efeitos instantâneos enquanto a batida toca
+  - Varra o filtro como um DJ
+  - Adicione eco e reverb
+  - Mute, solo e faça um drop
+  - Encontre qualquer som rápido com os pads
+- title: Efeitos na hora
+  lead: Segure [btn:FX] e cada tecla vira um **efeito**. Só dura enquanto você segura a tecla. Solte e volta tudo ao normal. Nada é gravado, então você não quebra nada!
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: FX
+          lines:
+          - 1 LOOP 1/4   9 LOW SWEEP
+          - 5 STUTTER   13 GATE
+          - 7 TAPE STOP 15 ECHO
+          width: 60mm
+          caption: 'Segurando FX: as 16 teclas brancas têm um efeito cada e as teclas pretas têm mais 11.'
+      right:
+      - panel:
+          marks:
+          - 1 PLAY tap
+          - 2 FX hold
+          - 3 W7 press
+          view: keys
+      - steps:
+          small: true
+          items:
+          - tap: '[btn:PLAY] na sua batida.'
+          - hold: '[btn:FX].'
+          - press: 'Segure [w:7]: **tape stop**! A faixa inteira desacelera e morre.'
+  - fxkeys: true
+  - tip:
+      title: AS TECLAS PRETAS TAMBÉM
+      body: 'Com [btn:FX] segurado, as teclas pretas têm mais 11. As melhores: [b:1] **kill low** (o baixo some e volta de repente!), [b:4] **rewind**, [b:8] **freeze**, [b:11] **fade out**.'
+- title: Knobs de DJ
+  lead: Enquanto você segura [btn:FX], os quatro mostradores viram controles de DJ para a faixa inteira.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: FX HELD
+          marks:
+          - 1 FX hold
+          - 2 K5 turn
+          - 3 K6 turn
+          - 4 K7 turn
+          - 5 K8 turn
+      right:
+      - steps:
+        - hold: '[btn:FX] (ou trave: segure [btn:FX] e toque [btn:HOME]).'
+        - turn: '[knob:KNOB 1] **FILTER**. Esquerda = abafado, como debaixo d''água. Direita = fino e metálico. Meio = desligado. Varra devagar para um build-up!'
+        - turn: '[knob:KNOB 2] **DUST**. Faz soar como um disco velho e empoeirado.'
+        - turn: '[knob:KNOB 3] **DUCK**. Suas faixas de synth pulsam com o bumbo. Bem techno.'
+        - turn: '[knob:KNOB 4] **TRACK FILTER**. Como o KNOB 1, mas só para a faixa escolhida.'
+  - cols:
+      left:
+      - tip:
+          title: ARREMESSOS
+          body: 'Segure [btn:FX] + [btn:OCT-]: tudo se afoga em **reverb** enquanto você segura. [btn:FX] + [btn:OCT+]: um **eco** gigante. Faça no último tempo antes do drop.'
+      right:
+      - mission:
+          title: DJ
+          items:
+          - Varra o filtro da esquerda ao meio ao longo de 4 compassos.
+          - Faça um tape stop no fim de um compasso.
+          - Corte os graves e traga de volta no 1.
+- title: Eco e reverb
+  lead: 'O reverb faz um som parecer estar numa sala enorme. O eco (delay) repete: ei… ei… ei…'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: 'FX: DST CHO DLY REV'
+          marks:
+          - 1 ALGORITHM turn
+          - 2 FX tap
+          - 3 K7 turn
+          - 4 K8 turn
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM]: escolha uma faixa de synth (1 a 4).'
+        - tap: '[btn:FX]. A página FX abre.'
+        - turn: '[knob:KNOB 3] **DLY**: mais eco.'
+        - turn: '[knob:KNOB 4] **REV**: mais reverb.'
+      - p: '[knob:KNOB 1] DST adiciona **distorção** (crocante!). [knob:KNOB 2] CHO adiciona chorus (largo e brilhante).'
+  - tip:
+      title: OS FADERS TAMBÉM FAZEM
+      body: Aperte [btn:FADER BANK] até os faders serem **REVERB** (banco C) ou **DELAY** (banco D). Agora [f:1] a [f:3] são o reverb ou o eco das faixas 1 a 3, e [f:4] é a bateria. Deslize enquanto a música toca!
+  - tip:
+      title: MAIS PÁGINAS FX
+      body: 'Toque [btn:FX] várias vezes para folhear mais páginas: **FILTER**, **SLICER** (corta o som em ritmos), **INSERT** (fuzz, crush, phaser…) e os ajustes de eco e reverb. Gire [knob:SELECT] para voltar uma página.'
+  - oops:
+      title: A BATERIA É DIFERENTE
+      body: 'O reverb da bateria fica nas páginas da bateria: toque [btn:SEQ] na faixa 5 até chegar à página do **kit**, ou use o fader 4.'
+- title: O mixer e o DROP
+  lead: Segure [btn:GLO] para ter o **mixer**. Silenciar e reativar faixas é como DJs e produtores criam emoção.
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: MIX
+          lines:
+          - MUTE  1 2 3 4 5
+          - SOLO  1 2 3 4 5
+          - TAP  FILL  BAR
+          width: 60mm
+          caption: 'A camada MIX: a fileira de cima dos pads silencia, a de baixo faz solo.'
+      right:
+      - table:
+          style: mini big
+          rows:
+          - - '[btn:GLO] + [p:1]–[p:5]'
+            - '**Mute** faixas 1–5'
+          - - '[btn:GLO] + [p:9]–[p:13]'
+            - '**Solo** faixas 1–5 (só aquela toca)'
+          - - '[btn:GLO] + [knob:KNOB 1]–[knob:KNOB 4]'
+            - '**Nível**, **pan**, **eco** e **reverb** da faixa'
+          - - '[btn:GLO] + [p:15]'
+            - '**Fill** de bateria'
+          - - '[btn:GLO] + [p:14]'
+            - '**Tap** tempo'
+  - h3: Como fazer um DROP
+  - steps:
+    - hold: '[btn:GLO] e silencie a bateria ([p:5]) e o baixo ([p:1]). Só os acordes ou a melodia continuam.'
+    - hold: '[btn:FX] e gire devagar [knob:KNOB 1] para a direita por alguns compassos. Tensão…'
+    - hold: 'No último tempo: [btn:FX] + [btn:OCT-] para um arremesso de reverb.'
+    - press: 'Bem no **1**: volte o filtro ao meio e reative bateria e baixo. **DROP!**'
+  - mission:
+      title: Solte o drop
+      items:
+      - Faça um drop com sua batida de techno ou dubstep.
+      - Mostre para alguém. Veja a cara da pessoa.
+- title: Encontre qualquer som com os pads
+  lead: Mais de 150 sons é muito para rolar. A página **SOUNDS** põe **16 sons nos 16 pads**. Aperte um pad e você ouve na hora.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: SOUNDS
+          pad_numbers: true
+          marks:
+          - 1 EDIT tap
+          - 2 K5 turn
+          - 3 P3 press
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] numa faixa de synth.'
+        - tap: '[btn:EDIT] várias vezes até a tela dizer [scr:SOUNDS]. (Ou gire [knob:PRESETS] e toque [btn:EDIT] uma vez.)'
+        - turn: '[knob:KNOB 1] (CAT) escolhe o **tipo** de som. [knob:KNOB 2] (PAGE) escolhe os próximos 16.'
+        - press: Aperte um pad. Esse som **vai para a sua faixa** e toca!
+  - table:
+      style: help
+      rows:
+      - - '**FAVS**'
+        - seus 16 favoritos
+      - - '**BASS KEYS ORGAN PAD LEAD PLUCK STAB FX**'
+        - os sons de fábrica, ordenados por tipo
+      - - '**YOURS**'
+        - os 32 sons que você salvou
+      - - '**DX7**'
+        - 27 vozes **DX7**, embutidas. Seus próprios bancos também ficam aqui.
+      - - '**KIT** (faixa de bateria)'
+        - os kits de bateria, incluindo o **UNNADRUM**, um kit de samples de verdade
+  - tip:
+      title: FAÇA UM FAVORITO
+      body: Num som que você ama, gire [knob:KNOB 4] (FAV) para a direita. Aparece um ponto amarelo. Agora ele está em **FAVS**, a primeira categoria. Gire para a esquerda para tirar.
+  - mission:
+      title: Caçador de sons
+      items:
+      - Encontre 3 favoritos e ponha em FAVS.
+      - Encontre um som de sino DX7.
+      - Toque o kit UNNADRUM e escolha sua bateria favorita.

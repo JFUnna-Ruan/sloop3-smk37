@@ -1,0 +1,28 @@
+book_title: BEAT LAB · SMK-37
+part_word: PARTE
+parts:
+  1: PART 1 · MEET YOUR SMK-37
+  2: PART 2 · BEATS
+  3: PART 3 · SOUND & FX
+  4: PART 4 · MELODY
+  5: PART 5 · SONGS
+  6: HELP!
+learn_title: IN QUESTA PARTE IMPARERAI A…
+actions:
+  tap: TAP
+  press: PREMI
+  hold: HOLD
+  turn: GIRA
+  slide: SCORRI
+  look: GUARDA
+box:
+  tip: TRUCCO DA PRO
+  oops: OPS!
+mission: MISSIONE
+level_up: LIVELLO SUCCESSIVO
+recipe_kicker: RICETTA DI RITMO
+grid_label: SUONO · SCEGLI CON
+soft: piano
+tempo: TEMPO
+kit: KIT
+howto: '**Preparazione:** [knob:ALGORITHM] → traccia 5 · [knob:PRESETS] → [scr:{kit}] · nella schermata [scr:TRACKS] gira [knob:SELECT] su **{bpm}** · tocca [btn:SEQ] per la griglia · poi per ogni riga: tasto nero, poi pad · [btn:PLAY]!'

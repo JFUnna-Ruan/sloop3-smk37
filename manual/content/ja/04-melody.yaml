@@ -1,0 +1,392 @@
+part: 4
+pages:
+- layout: opener
+  title: メロディ
+  sub: ベースライン、コード、メロディ。ビートが音楽になるところです。
+  learn:
+  - ベース、コード、リードの音を選ぼう
+  - マジックキーですべての音をぴったりにしよう
+  - ベースラインを録音しよう
+  - ひとつの指で大きなコードを弾こう
+  - ワブルベースを作ろう
+- title: シンセの音
+  lead: トラック 1 から 4 はシンセです。使い方のおすすめ：**1 = ベース**、**2 = コード**、**3 = メロディ**、**4 = なんでも追加**。
+  blocks:
+  - soundtab:
+      head:
+      - 1 · BASS
+      - 2 · CHORDS
+      - 3 · MELODY
+      rows:
+      - - テクノ
+        - - ACID 303
+          - MONO BASS
+        - - RAVE STAB
+          - DUB CHORD
+        - - FM PLUCK
+          - SUPERSAW
+      - - ダブステップ
+        - - WOBBLE
+          - SUB BASS
+        - - DARK STR
+          - ATMOS PAD
+        - - HOOVER
+          - SYNC LEAD
+      - - ドラムンベース
+        - - REESE
+          - SUB BASS
+        - - WARM PAD
+          - RHODES
+        - - GLASS BELL
+          - PWM LEAD
+      - - チル
+        - - 808 BOOM
+          - UP BASS
+        - - RHODES
+          - LOFI KEYS
+        - - LOFI FLUTE
+          - KALIMBA
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] をトラックに。'
+        - turn: 音の名前が見えるまで [knob:PRESETS] を回します。音は種類ごとに並んでいます：ベース、キーボード、オルガン、パッド、リード、プラック＆ベル、スタブ、FX。
+        - tap: 低すぎたり高すぎたりしたら [btn:OCT-] / [btn:OCT+]。
+      right:
+      - tip:
+          title: お気に入り
+          body: 大好きな音を見つけた？ **お気に入り**にして最初に出るようにしよう：[scr:SOUNDS] ページへ行って、[knob:KNOB 4]（FAV）を右に回します。
+  - oops:
+      title: スタブはもうコードを鳴らす
+      body: STAB や CHORD という名前の音（RAVE STAB など）は、ひとつのキーで和音ぜんぶを自分で鳴らします。そのときはコードモードをオンにしません。音が多すぎます！
+- title: マジックキー
+  lead: ふつうは、いっしょに鳴らしてすてきな音もあれば、…まちがって聞こえる音もあります。SMK-37 を**すべての白鍵がいい音になる**ように設定しよう。
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: KEY C MIN
+          lines:
+          - ROOT  C
+          - SCALE MIN
+          - KEYS  WHITE
+          - CHORD OFF
+          width: 56mm
+          caption: KEY レイヤー（SEL を押さえる）。ドは白鍵 5 と白鍵 12 です。
+      right:
+      - steps:
+        - hold: '[btn:SEL]（上の段の 3 番目のボタン）。'
+        - press: 押したまま [w:5] を押します。画面に [scr:KEY C] と出ます。きみの曲はいまドのキーです。
+        - turn: 押したまま [knob:KNOB 2]（SCALE）を [scr:MIN] に回します。マイナー = 憂いがあって暗い。電子音楽にぴったりです。
+        - turn: 押したまま [knob:KNOB 3]（KEYS）を [scr:WHITE] に回します。
+  - panel:
+      width: 80%
+      screen: KEY C
+      marks:
+      - 1 SEL hold
+      - 2 W5 press
+      - 3 K6 turn
+      - 4 K7 turn
+      lit:
+        W5: green
+  - cols:
+      left:
+      - tip:
+          title: いま何が起きた？
+          body: これで白鍵はスケールの音だけを鳴らします。[w:5] は**ホームノート**です。メロディはここで終わるのが大好きです。黒鍵は静かになります。
+      right:
+      - oops:
+          title: トラックごとにやろう
+          body: トラック 1、2、3、4 でステップ 4 をくり返します。先に [knob:ALGORITHM] でトラックを選びます。
+- title: ベースラインを録音しよう
+  lead: ビートが鳴って、その上できみがベースを弾きます。本物のバンドみたいに。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: REC
+          marks:
+          - 1 ALGORITHM turn
+          - 2 PLAY tap
+          - 3 REC tap
+          - 4 W5 press
+          - 5 REC tap
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] をトラック **1**（青）に。'
+        - tap: ビートを [btn:PLAY]。まず何回かいっしょに練習しよう！
+        - tap: ちょうど**1**で [btn:REC]。（PLAY ランプは拍ごとに光ります。見ていよう！）
+        - press: ベースラインを弾こう。長い音は鍵盤を押さえつづけます。
+        - tap: もう一度 [btn:REC] で録音を止めます。
+      - oops:
+          title: 気に入らなかった？
+          body: '[btn:EDIT] + [btn:OCT-] を押しながら取り消して、もう一度やってみよう。または [btn:REC] を 2 秒押してトラック 1 を完全に消します。'
+  - h3: または：グリッドに音を置く
+  - p: 速くてはずむベースラインに向いています：
+  - steps:
+      small: true
+      items:
+      - press: ほしい音を一度弾きます。たとえば [w:5]。
+      - hold: '[btn:SEQ]。パッドがドラムグリッドのようにステップにもどります。'
+      - press: その音を鳴らしたいステップを押します。SEQ を離します。
+      - say: 別の音を弾いて、もう一度 SEQ を押さえ、そのステップを足します。くり返し！
+- title: ベースラインのレシピ
+  lead: '**マジックキー**（キー C、スケール MIN、キー WHITE）を使います。それからグリッド方式：キーを弾き、[btn:SEQ] を押さえ、ステップを押します。'
+  blocks:
+  - cols3:
+    - - brec:
+          title: ACID TECHNO
+          colour: orange
+          meta: '[scr:ACID 303] · 130'
+          table:
+            head:
+            - 弾く
+            - そして SEQ + ステップ
+            rows:
+            - - 5
+              - - 1
+                - 3
+                - 4
+                - 7
+                - 9
+                - 11
+                - 15
+            - - 12
+              - - 6
+                - 14
+            - - 11
+              - - 12
+                - 16
+          after: '**ビヨビヨさせよう：**画面に [scr:FLT] と出るまで [btn:EDIT] をタップします。鳴らしながら [knob:KNOB 1]（CUT）と [knob:KNOB 2]（RES）を回します。これがアシッドの音です！（ノブのバンク B を使ってもいい。）'
+    - - brec:
+          title: DUBSTEP
+          colour: violet
+          meta: '[scr:WOBBLE] · 140'
+          intro: ワブルベースには**長い**音が必要なので、これはライブで録音しよう：
+          table:
+            head:
+            - 押さえる
+            - 長さ
+            rows:
+            - - 5
+              - 拍 1 と 2
+            - - 3
+              - 拍 3
+            - - 4
+              - 拍 4
+          after: まず [btn:OCT-] を押します：低い = 重い。それからページをめくって、テンポにあわせて**ワブル**させます。
+    - - brec:
+          title: DRUM & BASS
+          colour: blue
+          meta: '[scr:REESE] · 174'
+          intro: 長くてうなる音。ライブで録音しよう、1 小節か 2 小節に 1 つ：
+          table:
+            head:
+            - 押さえる
+            - 長さ
+            rows:
+            - - 5
+              - 1 小節
+            - - 3
+              - 1 小節
+            - - 1
+              - 1 小節
+            - - 2
+              - 1 小節
+          after: これは 4 小節の長さです。まず止めて、トラック 1 を選び、[btn:REC] をタップして、それから [btn:PLAY] をタップします。4 小節を録音して、最後の小節のあとの**1**でもう一度 [btn:REC] をタップします。
+  - tip:
+      title: 自分のを作ろう
+      body: ルール 1：ホームノートの [w:5] から始める。ルール 2：ベースの音は**キック**がないところに置いて、交代で鳴らす。ルール 3：少ないほうがいい。大きなすきまがかっこいい。
+  - mission:
+      title: ベース
+      items:
+      - アシッドベースラインを作って、ビヨビヨさせよう。
+      - 自分のベースラインを作ろう。名前をつけよう：________________
+- title: ワブルラボ
+  lead: ダブステップのワブルは **LFO** で作られます。見えない手が、ノブを上げ下げするのをすごく速くやってくれるのです。コントロールしてみよう。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: LFO
+          marks:
+          - 1 ALGORITHM turn
+          - 2 LFO tap
+          - 3 K5 turn
+          - 4 LFO tap
+          - 5 K5 turn
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] を [scr:WOBBLE] が入ったベーストラックに。'
+        - tap: 画面の上に [scr:LFO] と出るまで [btn:LFO] を押します。
+        - turn: '[knob:KNOB 1] RATE：ゆっくり ウォブ…ウォブ… や、速く ウブブブブブ。'
+        - tap: もう一度 [btn:LFO] で **LFO 2** ページ。
+        - turn: '[knob:KNOB 1] SYNC を [scr:1/8] に。これでワブルがビートにロックされます！ [scr:1/4]、[scr:1/16]、[scr:8T] もためそう。'
+  - cols:
+      left:
+      - tip:
+          title: どのくらい強く？
+          body: もう一度 [btn:LFO] をタップして **LFO DEST**。[knob:KNOB 2]（FLT）は、ワブルが音をどれだけ開閉するかです。最大にすると最大の WUB。
+      right:
+      - tip:
+          title: どんな音もワブルできる
+          body: パッドやコードで LFO をためそう。LFO DEST で FLT を設定して、とてもゆっくりにします。音が息をしているように聞こえます。
+  - tip:
+      title: モジュレーションホイールを使おう
+      body: モジュレーションホイールで手動の小さなビブラートが足せます。ワブルベースではありませんが、長い音が生きているように感じられます。
+  - mission:
+      title: ワブル
+      items:
+      - 速さが変わるワブルを作ろう：しばらく 1/8、それから 1/16。
+      - パッドをゆっくり呼吸させよう。
+- title: 指 1 本のコード
+  lead: '**コード**は、いくつかの音をいっしょに弾くことです。ふつうはたくさんの指がいります。SMK-37 なら**1 本**で大丈夫。'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: KEY C
+          marks:
+          - 1 ALGORITHM turn
+          - 2 SEL hold
+          - 3 K5 turn
+          - 4 W5 press
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] をトラック **2**（緑）に。パッドか鍵盤系の音を選びます。'
+        - hold: '[btn:SEL].'
+        - turn: '[knob:KNOB 1]（CHORD）を [scr:TRIAD] に。SEL を離します。'
+        - press: '[w:5] を押します。和音まるごと！ 白鍵ごとにちがうコードが鳴り、どれもキーに合っています。'
+  - h3: 「エピック」進行
+  - p: このコードを 1 小節ずつ順番に弾きます。たくさんのダンス曲で使われています：
+  - prog:
+    - - 5
+      - C minor
+    - - 10
+      - A♭
+    - - 8
+      - F minor
+    - - 9
+      - G minor
+  - cols:
+      left:
+      - tip:
+          title: コードの味つけ
+          body: CHORD には [scr:7TH]（なめらか）、[scr:9TH]（夢みたい）、[scr:SUS4]（ふわふわ）、[scr:POWER]（ロック！）もあります。
+      right:
+      - tip:
+          title: 黒鍵のマジック
+          body: コードがオンのとき、白鍵を押しながら**黒鍵を押さえる**とコードが変わります：[b:1] はメジャーとマイナーを入れかえ、[b:2] は 7th を足します。実験しよう！
+- title: コードパルス
+  lead: エピック進行をトラック 2 に、拍ごとに脈打つ **4 小節ループ**として置いてみよう。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - hold: トラック **2**（コードがオン）で、[btn:SEQ] を押さえて [knob:KNOB 2]（DIV）を [scr:1/4] に回します。1 ステップがまるまる 1 拍になるので、16 ステップ = 4 小節です。
+        - press: 離します。[w:5]（ハ短調のコード）を一度押します。
+        - hold: '[btn:SEQ] を押して、ステップ [p:1] [p:2] [p:3] [p:4] を押します。離します。'
+        - press: '[w:10] を押します。[btn:SEQ] を押さえて、ステップ [p:5] [p:6] [p:7] [p:8] を押します。'
+        - press: '[w:8] を押します。[btn:SEQ] を押さえて、ステップ [p:9] [p:10] [p:11] [p:12] を押します。'
+        - press: '[w:9] を押します。[btn:SEQ] を押さえて、ステップ [p:13] [p:14] [p:15] [p:16] を押します。'
+        - tap: '[btn:PLAY]。ビートの下に大きな憂いのあるコード！'
+      right:
+      - screen:
+          title: SEQ HELD
+          lines:
+          - STEP 1-4   C MIN
+          - STEP 5-8   A♭
+          - STEP 9-12  F MIN
+          - STEP 13-16 G MIN
+          width: 58mm
+          caption: シンセトラックで SEQ を押さえているとき：光っているパッドは音があるステップです。
+      - tip:
+          title: なめらかにしよう
+          body: '[btn:SEL] を 2 回タップして **SEL 2** ページへ。[knob:KNOB 3] VLEAD を [scr:ON] に。コードが飛びはねずになめらかにつながります。'
+  - cols:
+      left:
+      - oops:
+          title: 助けて、コードが長すぎる・短すぎる
+          body: '[btn:SEQ] を 2 回タップして **PATTERN** ページへ。[knob:KNOB 4] GATE は各音の長さを決めます。'
+      right:
+      - mission:
+          title: コード
+          items:
+          - コードパルスを作ろう。
+          - RAVE STAB でためそう（コードモードはオフ！）。
+          - 黒鍵でコードをひとつ変えよう。
+- title: メロディを作ろう
+  lead: メロディは、みんなが帰り道に口ずさむ部分です。トラック 3（黄）を使い、**マジックキー**をオン、コードモードは**オフ**にします。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - h3: はじめのフック
+      - p: グリッド方式を使います：音を弾き、[btn:SEQ] を押さえ、ステップを押します。
+      - notetable:
+          style: wide
+          head:
+          - 弾く
+          - そして SEQ + ステップ
+          rows:
+          - - 12
+            - - 1
+              - 4
+          - - 11
+            - - 3
+          - - 9
+            - - 7
+              - 11
+          - - 10
+            - - 9
+          - - 7
+            - - 12
+          - - 8
+            - - 15
+      - p: '[scr:GLASS BELL]、[scr:FM PLUCK]、[scr:KALIMBA] に少しのエコー（FX ページの DLY）でとてもいい感じです。'
+      right:
+      - h3: アルペジエーター
+      - p: '**アルペジオ**はコードの音を 1 つずつ鳴らします：タタタタタ。すぐトランス！'
+      - steps:
+          small: true
+          items:
+          - tap: '[btn:ARP]。ARP ページが開きます。'
+          - turn: '[knob:KNOB 1] MODE を [scr:UP] に。[knob:KNOB 2] RATE を [scr:1/16] に。[knob:KNOB 3] OCT を **2** に。'
+          - press: コードを押さえます（コードモードがオンなら、キー 1 つ）。タタタタ！
+      - tip:
+          title: ハンズフリー
+          body: もう一度 [btn:ARP] をタップして ARP 2 に。[knob:KNOB 3] HOLD [scr:ON] は、離したあともアルペジオを走らせつづけます。ビートの上でジャムろう！
+  - tip:
+      title: メロディのルール
+      body: 音は少しだけ使って、たくさんは使いません。アイデアをくり返します。[w:5] か [w:12]（ホームノート）で終わると、終わった感じになります。ときどきドラムのリズムをまねしよう。ぴったりかみあいます。
+- title: サウンドラボ
+  lead: どの音もねじって新しい音にできます。シンセトラックで、これらのページをためそう。音が鳴っている間にノブを回して、**聞いてみよう**。
+  blocks:
+  - cards:
+    - title: '[btn:EDIT] — エンジン'
+      body: 1 回タップでページ 1、2 回でページ 2。ここの 8 つのノブは音の中身で、種類ごとにちがいます。とにかく回そう！
+    - title: '[btn:ENV] — かたち'
+      body: '[knob:KNOB 1] ATTACK：ゆっくりフェードインか、すぐ。[knob:KNOB 4] RELEASE：離したあと、どれだけ鳴りつづけるか。短い = はじく感じ、長い = 夢みたい。（フェーダーバンク E ならスライダーでできます！）'
+    - title: '[btn:LFO] — 動き'
+      body: ワブルラボのワブルマシン。LFO DEST ページで PIT（ピッチ）に向けると、サイレンになります。
+    - title: '[btn:FX] — エフェクト'
+      body: DST でザラザラ、DLY でエコー、REV で広がり。それから FILTER、SLICER、INSERT ページ。
+  - oops:
+      title: 音をこわしてしまった
+      body: ノブを回しすぎてひどい音になった？ [knob:PRESETS] を 1 クリック回してもどすだけ。音がまっさらに読みこまれます。
+  - tip:
+      title: スライサー
+      body: '**SLICER** に着くまで [btn:FX] をタップします。[knob:KNOB 1] を [scr:GATE] に。長いパッドがリズムにきざまれます：トランスゲート！ [knob:KNOB 2] は 16 パターンから 1 つを選びます。'
+  - mission:
+      title: サウンドデザイナー
+      items:
+      - ピアノを、ピアノに聞こえないものに変えよう。
+      - とてもゆっくりなアタックの音を作ろう。
+      - SLICER でパッドをきざもう。

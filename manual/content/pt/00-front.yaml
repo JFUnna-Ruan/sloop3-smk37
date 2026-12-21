@@ -1,0 +1,62 @@
+part: 0
+pages:
+- layout: cover
+  title: BEAT LAB
+  tagline: Faça batidas, drops e músicas inteiras com o seu **SMK-37**
+  screen: SMK-37
+  owner: 'Este beat lab pertence a:'
+  footer: Para o M-VAVE SMK-37 (Pro e Elite) com Sloop3-Smk37 (SLOOP 3), versão 3.4.4
+- title: Como este livro funciona
+  lead: Este livro é como um manual de LEGO para música. Cada imagem do SMK-37 tem **pontos numerados**. Siga os pontos em ordem e algo legal acontece.
+  blocks:
+  - cols:
+      left:
+      - h3: As cores dos pontos
+      - legend:
+          tap: Aperte e solte na hora. Rápido!
+          press: Toque um pad ou uma tecla.
+          hold: Mantenha o dedo APERTADO enquanto faz a próxima coisa.
+          turn: Gire um botão. Um clique por vez, ou deixe girar.
+          slide: Mova um fader ou uma roda.
+          look: Olhe a tela.
+      right:
+      - h3: Como está escrito
+      - notation:
+        - - '[btn:PLAY]'
+          - um botão
+        - - '[knob:KNOB 2]'
+          - um knob
+        - - '[p:5]'
+          - pad número 5
+        - - '[w:5]'
+          - tecla branca número 5
+        - - '[b:1]'
+          - tecla preta número 1
+        - - '[o:C3]'
+          - uma tecla das pontas
+        - - '[f:2]'
+          - fader número 2
+        - - '[scr:KEY C]'
+          - palavras na tela
+        - - '[btn:SEQ] + [p:3]'
+          - '**segure** SEQ e, enquanto segura, aperte o pad 3'
+  - h3: As caixas
+  - cols:
+      left:
+      - tip: Truques extras que produtores de verdade usam.
+      right:
+      - oops: Como consertar quando algo dá errado. (Vai dar. Tudo bem!)
+  - mission:
+      title: Missões
+      items:
+      - No fim de cada seção há uma missão. Marque a caixinha quando terminar.
+      - Não existem respostas erradas. Se soa legal, É legal.
+  - road:
+      title: Sua jornada
+      items:
+      - 1 · Conheça
+      - 2 · Batidas
+      - 3 · Som e FX
+      - 4 · Melodia
+      - 5 · Músicas
+      body: Travou? Vá às páginas de **AJUDA!** no final. Tem uma colinha nas últimas páginas.

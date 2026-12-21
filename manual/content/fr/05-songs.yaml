@@ -1,0 +1,236 @@
+part: 5
+pages:
+- layout: opener
+  title: Morceaux
+  sub: Une boucle, c'est cool. Un MORCEAU emmène les gens en voyage.
+  learn:
+  - 'Comprends les sections : intro, montée, drop, break'
+  - Sauvegarde des boucles dans les patterns 1 à 8
+  - Change et répare un pattern sauvegardé
+  - Joue ton morceau en direct ou enregistre l'ordre
+  - Repartir de zéro
+- title: Comment fonctionnent les morceaux
+  lead: Un morceau, c'est quelques boucles jouées dans l'ordre. Chaque piste a **8 patterns**, numérotés de **1 à 8**. Un pattern est une boucle. Si tu utilises le même numéro sur toutes les pistes, c'est une **section**.
+  blocks:
+  - sections:
+    - letter: '1'
+      name: INTRO
+      hint: juste batterie et accords
+    - letter: '2'
+      name: BUILD
+      hint: ajoute la basse, monte le filtre
+    - letter: '3'
+      name: DROP
+      hint: tout !
+    - letter: '4'
+      name: BREAK
+      hint: pas de batterie, tranquille
+  - h3: 'Ensuite un morceau pourrait aller comme ça :'
+  - songline:
+    - - '1'
+      - 4 mesures
+    - - '2'
+      - '4'
+    - - '3'
+      - '8'
+    - - '4'
+      - '4'
+    - - '2'
+      - '4'
+    - - '3'
+      - '8'
+  - h3: 'L''astuce : construis le DROP d''abord'
+  - p: 'Fais d''abord ta plus grande et meilleure boucle : rythme, basse, accords, mélodie. Puis fais les autres sections en **retirant des choses**. Bien plus facile que de repartir de zéro à chaque fois.'
+  - cols:
+      left:
+      - tip:
+          title: CE QUI JOUE MAINTENANT
+          body: 'Ce que tu joues et modifies en ce moment peut changer librement, et se sauvegarde tout seul. Les **8 patterns** sont comme des emplacements de sauvegarde dans un jeu : ils ne changent que quand **toi** tu sauvegardes dedans.'
+      right:
+      - oops:
+          title: UN PROJET À LA FOIS
+          body: Le SMK-37 garde un projet (toutes tes pistes, patterns et ton morceau). Tu veux garder un projet terminé et en commencer un nouveau ? Demande à un adulte de faire une sauvegarde sur l'ordinateur (voir la fin de ce livre).
+- title: Sauvegarde tes boucles
+  lead: Maintiens [btn:SAVE] et les pads deviennent tes boutons de pattern.
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: SAVE HELD
+          lines:
+          - PAT 1 2 3 4 5 6 7 8
+          - LOOP SONGREC TRK/ALL SONG
+          width: 60mm
+          caption: 'SAVE maintenu : les pads 1 à 8 sont les patterns. Les pads 13 à 16 sont les outils de morceau.'
+      right:
+      - table:
+          style: mini big
+          rows:
+          - - '[btn:SAVE] + [p:1]–[p:8] **tap**'
+            - '**Joue** le pattern 1–8 (à la mesure suivante)'
+          - - '[btn:SAVE] + [p:1]–[p:8] **maintenir 1,5 s**'
+            - '**Sauvegarde** ta boucle dans le pattern 1–8'
+          - - '[btn:SAVE] + [p:13]'
+            - Bascule entre le mode **boucle** ↔ **morceau**
+          - - '[btn:SAVE] + [p:14]'
+            - '**Enregistre** l''ordre du morceau'
+          - - '[btn:SAVE] + [p:15]'
+            - Patterns pour **cette piste** ou **toutes** les pistes
+          - - '[btn:SAVE] + [p:16]'
+            - L'écran **SONG**
+  - h3: Fais des sections à partir de ton drop
+  - steps:
+    - hold: '[btn:SAVE] + [p:15] jusqu''à ce que l''écran affiche **ALL**. Maintenant une touche de pattern déplace toutes les pistes ensemble.'
+    - hold: '[btn:SAVE] + [p:3], garde appuyé 1,5 s : ta boucle complète est sauvegardée comme **3** (le drop). Un grand ✓ vert **SAVED** dit que c''est fait.'
+    - hold: 'Fais l''**intro** : choisis la piste 5 et efface la grosse caisse ([btn:EDIT] + [p:1]), et efface la basse (piste 1, maintiens [btn:REC]). Puis [btn:SAVE] + [p:1] pendant 1,5 s la sauvegarde comme **1**.'
+    - hold: '[btn:SAVE] + [p:3] (tap) recharge le drop. Transforme-le en **montée** et sauvegarde-le comme **2**.'
+    - hold: Recharge le 3, efface la batterie (piste 5, maintiens [btn:REC]). Sauvegarde-le comme **4**.
+  - oops:
+      title: ÉCRASER UN PATTERN
+      body: 'Si un pattern contient déjà quelque chose, le SMK-37 te demande de confirmer ([scr:AGAIN: SAVE INTO n]) : maintiens le même pad **encore une fois** pour écraser.'
+- title: Change un pattern sauvegardé
+  lead: Tu as déjà sauvegardé le pattern 2 mais tu veux le corriger ? Charge-le, change-le, sauvegarde-le de nouveau.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: SAVE HELD
+          pad_numbers: true
+          marks:
+          - 1 PLAY tap
+          - 2 SAVE hold
+          - 2 P2 press
+          lit:
+            P2: green
+      right:
+      - steps:
+        - tap: '[btn:PLAY] pour **arrêter**.'
+        - hold: '[btn:SAVE] + [p:2]. Le pattern 2 est maintenant ce qui joue.'
+        - press: 'Change ce que tu veux : batterie, basse, sons, effets, tempo.'
+        - hold: '[btn:SAVE] + [p:2] pendant 1,5 s, puis encore une fois quand il le demande. Le pattern 2 est mis à jour !'
+  - h3: Changer de boucle en direct
+  - p: Pendant que la musique joue, [btn:SAVE] + [p:1]–[p:8] saute à un autre pattern. Il attend la fin de la mesure, donc c'est toujours en rythme. C'est ainsi que tu **joues** un morceau.
+  - tip:
+      title: CHAÎNE RAPIDE
+      body: 'Garde [btn:SAVE] maintenu et tape plusieurs pads, comme [p:1] [p:1] [p:2] [p:3]. Relâche. Le SMK-37 les joue dans cet ordre, en boucle : 1 1 2 3 1 1 2 3…'
+  - oops:
+      title: TU JOUES UN VIEUX PATTERN ?
+      body: Un pattern que tu joues revient **tel que tu l'as sauvegardé**, avec son son, même si tu l'as modifié après. Sauvegarde-le de nouveau quand les changements te plaisent.
+- title: Mets ton morceau en ordre
+  lead: Deux façons de fixer l'ordre de ton morceau. Utilise celle que tu préfères.
+  blocks:
+  - cols:
+      left:
+      - bigcard:
+          title: 'FAÇON 1 : JOUE-LE'
+          colour: yellow
+          blocks:
+          - steps:
+              small: true
+              items:
+              - tap: '[btn:PLAY] ta musique.'
+              - hold: '[btn:SAVE] + [p:14]. À partir de la mesure suivante, le SMK-37 note les patterns que tu joues.'
+              - hold: Change de pattern avec [btn:SAVE] + [p:1]–[p:8], quand tu veux.
+              - tap: '[btn:PLAY] pour arrêter. Ton morceau est écrit.'
+      right:
+      - bigcard:
+          title: 'FAÇON 2 : ÉCRIS-LE'
+          colour: yellow
+          blocks:
+          - steps:
+              small: true
+              items:
+              - tap: '[btn:PLAY] pour arrêter. Va sur [scr:TRACKS] ([btn:HOME]), puis tape [btn:SAVE]. Pages : SONG 1/3, **SONG 2/3**, PROJECT 3/3.'
+              - turn: '[knob:SELECT] passe à la page suivante. **SONG 2/3** est le morceau ligne par ligne.'
+              - say: Chaque ligne indique à partir de quelle mesure, quel pattern joue chaque piste et quelles pistes sont coupées. Les cadrans de l'écran nomment chaque réglage.
+              - tap: '[btn:HOME] pour sortir.'
+  - h3: Joue ton morceau
+  - panel:
+      width: 78%
+      tags: true
+      pad_numbers: true
+      marks:
+      - 1 SAVE hold
+      - 2 P13 press
+      - 3 PLAY tap
+      lit:
+        P13: yellow
+  - p: 'Maintiens [btn:SAVE], appuie sur [p:13] : l''écran passe en mode **morceau**. Appuie sur [btn:PLAY] : tout ton morceau joue du début à la fin ! Refais [btn:SAVE] + [p:13] pour revenir au mode **boucle**.'
+- title: Sauvegarde ton projet
+  lead: Ta musique se sauvegarde toute seule. Mais pour garder un projet terminé en sécurité, sauvegarde-le exprès.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: PROJECT 3/3
+          marks:
+          - 1 SAVE tap
+          - 2 SAVE tap
+          - 3 K5 turn
+      right:
+      - steps:
+        - tap: '[btn:SAVE] sur l''écran [scr:TRACKS].'
+        - tap: '[btn:SAVE] encore : la page **PROJECT 3/3**.'
+        - turn: '[knob:KNOB 1] (SAVE) d''un clic. Une fenêtre verte dit que c''est sauvegardé.'
+      - tip:
+          title: UNE FAÇON RAPIDE
+          body: 'Maintiens [btn:HOME] et appuie sur la touche blanche 5 ([w:5]) : c''est aussi SAVE. La touche blanche 1 est OPEN et la touche blanche 3 est NEW.'
+- title: Repartir de zéro
+  lead: Tu veux un projet tout neuf et vide ? Voici comment faire. Ton projet **sauvegardé** reste en sécurité.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: PROJECT 3/3
+          marks:
+          - 1 PLAY tap
+          - 2 SAVE tap
+          - 3 SAVE tap
+          - 4 K6 turn
+      right:
+      - steps:
+        - tap: '[btn:PLAY] pour arrêter la musique.'
+        - tap: '[btn:SAVE] sur l''écran [scr:TRACKS], puis [btn:SAVE] encore pour **PROJECT 3/3**.'
+        - turn: '[knob:KNOB 2] (NEW) d''un clic. L''écran te demande de confirmer. Tourne-le **d''un clic de plus** tout de suite.'
+      - p: Terminé ! Des pistes vides avec les sons de départ.
+  - cards:
+    - title: Juste une piste ?
+      body: Maintiens [btn:REC] pendant 2 secondes. Seule la piste choisie est effacée.
+    - title: Juste une batterie ?
+      body: 'À l''arrêt : maintiens [btn:EDIT] et appuie sur le pad de la batterie. Elle disparaît de tout le rythme.'
+    - title: Oups, la mauvaise !
+      body: '[btn:EDIT] + [btn:OCT-] l''annule. Fais-le tout de suite.'
+  - oops:
+      title: ATTENTION
+      body: 'Avant de repartir de zéro, sauvegarde tout ce que tu aimes : un pattern ou le projet entier. Si tu veux seulement **revenir** à ce que tu as sauvegardé, utilise LOAD sur la même page.'
+- kicker: MISSION FINALE
+  title: Fais un morceau entier
+  lead: Tu sais tout ce qu'il te faut. Prépare ton morceau ici, puis fais-le. Remplis cette page au crayon !
+  blocks:
+  - plan:
+    - 'Nom du morceau :'
+    - - 'Style :'
+      - 'Tempo :'
+    - 'Kit de batterie :'
+    - 'Son de basse (1) :'
+    - 'Son d''accords (2) :'
+    - 'Son de mélodie (3) :'
+  - h3: Ordre du morceau (écris un pattern et des mesures dans chaque case)
+  - slots:
+      count: 8
+      label: mesures
+  - mission:
+      title: Le grand défi
+      items:
+      - Construis la boucle du DROP et sauvegarde-la comme pattern 3.
+      - Fais le 1, le 2 et le 4 en retirant des choses.
+      - Mets le morceau en ordre et sauvegarde le projet.
+      - Joue-le en mode morceau du début à la fin.
+      - Joue-le pour ta famille. Salue !
+  - cert:
+      title: ★ PRODUCTEUR CERTIFIÉ ★
+      line: 'Signé : ______________________ &nbsp;&nbsp; Date : ____________'

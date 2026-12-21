@@ -1,0 +1,425 @@
+part: 1
+pages:
+- layout: opener
+  title: SMK-37を<br>知ろう
+  sub: 37 鍵、16 パッド、4 フェーダーの小さな音楽スタジオ。
+  learn:
+  - 電源を入れて、すべてのコントロールを見つけよう
+  - 5 つの色つきトラックを覚えよう
+  - 大きな秘密を発見：TAP と HOLD
+  - パッド、フェーダー、ホイールを使おう
+  - はじめてドラムとシンセを弾こう
+- title: SMK-37 を知ろう
+  lead: これがすべてのコントロールです。全部おぼえようとしなくて大丈夫。ひとつずつ覚えていきます。
+  blocks:
+  - panel:
+      view: labels
+      screen: TRACKS
+      callouts:
+      - - PITCH
+        - ピッチホイール
+        - -20
+        - 70
+        - おわり
+      - - MOD
+        - モジュレーションホイール
+        - -20
+        - 160
+        - おわり
+      - - KNOBBANK
+        - バンク
+        - -20
+        - 262
+        - おわり
+      - - OCT-
+        - オクターブ
+        - -20
+        - 338
+        - おわり
+      - - F4
+        - 4 フェーダー
+        - 1640
+        - 120
+        - はじめ
+      - - GLO
+        - ボタン
+        - 1640
+        - 282
+        - はじめ
+      - - REC
+        - REC + PLAY
+        - 1640
+        - 340
+        - はじめ
+      - - P8
+        - 16 パッド
+        - 1640
+        - 200
+        - はじめ
+      - - C6
+        - 両端のキー
+        - 1640
+        - 480
+        - はじめ
+      - - W16
+        - まんなかのキー
+        - 1640
+        - 570
+        - はじめ
+  - cols:
+      left:
+      - h3: ノブ（丸いもの）
+      - text: '[knob:MASTER]（**K1**）は**音量**です。[knob:ALGORITHM]（K3）は弾く**トラック**を選びます。
+
+          [knob:PRESETS]（K4）は**音**を選びます。[knob:SELECT]（K2）は**テンポ**（速さ）を決めます。
+
+
+          [knob:KNOB 1] から [knob:KNOB 4]（K5 から K8）は、画面の下にある 4 つの小さなダイアルに書かれていることを変えます。
+
+          そのはたらきは画面ごとに変わります！
+
+          '
+      right:
+      - h3: パッド、フェーダー、ホイール
+      - p: '**16 個のパッド**はドラムや音を鳴らし、色で光ります。**4 本のフェーダー**はミキサーです。**ホイール**は音程を曲げたりビブラートをかけたりします。このパートで全部ためします。'
+      - h3: ボタン
+      - p: '[btn:PLAY] でスタート・ストップ。[btn:REC] で録音。[btn:HOME] はいつでもメイン画面にもどります。ほかのボタンは、この本で出会うツールを開きます。'
+- title: ボタンとその名前
+  lead: SMK-37 に印刷されている名前は、SLOOP が使う名前とちがいます。この本では **SLOOP の名前**を使います。対応はこちら。
+  blocks:
+  - panel:
+      view: top
+      screen: TRACKS
+      marks:
+      - 1 ARP look
+      - 2 LFO look
+      - 3 SEL look
+      - 4 ENV look
+      - 5 GLO look
+      - 6 SAVE look
+      - 7 HOME look
+      - 8 EDIT look
+      - 9 FX look
+      - 10 SEQ look
+      - 11 PLAY look
+      - 12 REC look
+  - cols:
+      left:
+      - table:
+          style: cs
+          rows:
+          - - 1 ARP
+            - 印刷：ARP
+          - - 2 LFO
+            - 印刷：NOTE REPEAT
+          - - 3 SEL
+            - 印刷：SCALE
+          - - 4 ENV
+            - 印刷：CHORD
+          - - 5 GLO
+            - 印刷：GLOBE
+          - - 6 SAVE
+            - 印刷：BT
+      right:
+      - table:
+          style: cs
+          rows:
+          - - 7 HOME
+            - 印刷：PATCH
+          - - 8 EDIT
+            - 印刷：PARA
+          - - 9 FX
+            - 印刷：FX
+          - - 10 SEQ
+            - 印刷：SEQ
+          - - 11 PLAY
+            - 印刷：SEQ PLAY
+          - - 12 REC
+            - 印刷：SEQ REC
+  - note: ノブも同じしくみです：**K1** = MASTER、**K2** = SELECT、**K3** = ALGORITHM、**K4** = PRESETS、**K5** から **K8** = KNOB 1 から KNOB 4。そして画面の下の 4 つの追加ボタンは [btn:KNOB BANK]、[btn:FADER BANK]、[btn:<]、[btn:>] です。
+- title: 鍵盤とパッドを知ろう
+  lead: この本では鍵盤とパッドを**番号**で呼びます。16 個のパッドは 1 から 16（上の段が 1 から 8）。まんなかの白鍵も左から右へ 1 から 16。黒鍵は B1 から B11 です。
+  blocks:
+  - panel:
+      view: keys
+      key_numbers: true
+      key_text: black-numbers
+  - panel:
+      view: pads
+      pad_numbers: true
+      width: 70%
+      caption: 16 個のパッド。パッド 1 と白鍵 1 は、レイヤーやグリッドで同じ役目をします。
+  - cols:
+      left:
+      - tip:
+          title: 両端のキー
+          body: 両端の 5 つずつのキー（あたたかい色のもの）は SMK-37 独自のものです。トラックの音を鳴らします。ドラムトラックでは、どの画面でもキック、スネア、ハット、カウベル、オープンハット、クラッシュ、ライドを鳴らします。
+      right:
+      - oops:
+          title: 印刷された言葉は気にしない
+          body: 鍵盤の下には別の言葉が書いてあるかもしれません。あなたの SMK-37 は **Sloop3-Smk37** で動いていて、鍵盤の使い方がちがいます。この本の番号を使えば大丈夫。
+- title: 電源を入れよう
+  blocks:
+  - cols:
+      ratio: w60
+      left:
+      - steps:
+        - press: SMK-37 の電源を入れます。SLOOP のボートのロゴのあと、メイン画面が出ます。これが [scr:TRACKS] 画面です。
+        - turn: '[knob:MASTER] を半分くらいまで回します。これが音量です。はじめから良いレベルです。'
+        - press: パッドをいくつか押してみよう。ドラムを演奏しています！
+        - press: 鍵盤をいくつか押してみよう。音楽を演奏しています！
+      - oops:
+          title: 何も起きない？
+          body: '電池切れかもしれません。USB-C ケーブルを充電器かパソコンにつないで、もう一度ためしてください。
+
+
+            音が出ない？ MASTER を上げて。ヘッドフォンがささっていない？ その場合、音はスピーカーではなくヘッドフォンから出ます。
+
+            '
+      right:
+      - panel:
+          marks:
+          - 1 SCREEN look
+          - 2 K1 turn
+          view: top
+          screen: SLOOP
+      - tip:
+          title: 覚えています
+          body: 演奏をやめると、数秒後に SMK-37 が自動で音楽を保存します。電源を切って入れなおしても、ぜんぶ残っています。
+- title: 5 つのトラック
+  lead: SMK-37 は **5 人のメンバー**がいるバンドのようなものです。ひとりずつが**トラック**で、それぞれ色があります。
+  blocks:
+  - tracks:
+    - name: 青
+      kind: a synth
+      hint: ベース向き
+    - name: 緑
+      kind: a synth
+      hint: コード向き
+    - name: 黄
+      kind: a synth
+      hint: メロディ向き
+    - name: ピンク
+      kind: one more synth
+      hint: パッドやリード
+    - name: オレンジ
+      kind: the drums!
+      hint: 16 のドラム音
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: TRACKS
+          lines:
+          - 1 BASS    ▮▮▯▯
+          - 2 CHORDS  ▮▮▮▯
+          - 3 LEAD    ▮▯▯▯
+          - 4 PAD     ▮▮▯▯
+          - 5 DRUMS   ▮▮▮▮
+          width: 56mm
+          caption: TRACKS 画面：1 行に 1 トラック。ハイライトされているのが、いま弾いているトラックです。
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] を回してトラックを選びます。画面の色もそれに合わせて変わります。'
+        - press: 鍵盤を弾きます。**そのトラック**の音が聞こえます。
+        - turn: '[knob:PRESETS] を回してトラックの音を変えます。たくさんあります！'
+      - panel:
+          marks:
+          - 1 ALGORITHM turn
+          - 3 PRESETS turn
+          view: top
+          screen: TRACKS
+  - note: はじめは、パッドはいつもドラムです。どのトラックを選んでも、パッドはドラムの音を鳴らします。くわしくは**パッド**のページで。
+- title: 大きな秘密：TAP か HOLD
+  lead: どのボタンも**2 つのちがう仕事**をします。押し方で決まります。
+  blocks:
+  - cols:
+      left:
+      - bigcard:
+          colour: tap
+          title: TAP
+          body: '押して、すぐ離します。
+
+
+            画面に設定の**ページ**が開きます。もう一度タップすると次のページ。
+
+
+            [btn:HOME] でもどります。
+
+            '
+      right:
+      - bigcard:
+          colour: hold
+          title: HOLD
+          body: '指をのせたままにします。
+
+
+            押している間、パッド、鍵盤、ノブが**新しい仕事**をします。これを**レイヤー**と呼びます。
+
+            離すと、ぜんぶ元どおり。
+
+            '
+  - h3: やってみよう：ミキサーレイヤー
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          marks:
+          - 1 GLO hold
+          - 2 P5 press
+          - 3 P5 press @596,168
+          screen: MIX
+          pad_numbers: true
+      right:
+      - steps:
+        - hold: '[btn:GLO]。パッドに**ミュート**タイル（上の段）と**ソロ**タイル（下の段）が出ます。'
+        - press: 押したまま、[p:5] を押します。ドラムがミュートされました！
+        - press: もう一度 [p:5] を押します。ドラムがもどりました。
+        - say: '[btn:GLO] を離します。元どおり！'
+      - tip:
+          title: レイヤーをロックしよう
+          body: 両手が必要？ レイヤーボタンを押したまま [btn:HOME] を**タップ**します。レイヤーが開いたままになります。もう一度 [btn:HOME] をタップすると解除。
+- title: はじめてのジャム
+  lead: 何か作る前に、まず弾いてみよう。SMK-37 のどの音も、見つけてもらうのを待っています。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - h3: ドラム
+      - steps:
+        - turn: '[knob:ALGORITHM] をトラック **5**（オレンジ）に。'
+        - press: パッドはそれぞれちがうドラムです。[p:1] はキック、[p:3] はスネア、[p:5] はハイハット。
+        - turn: '[knob:PRESETS] で別の**ドラムキット**を選べます。[scr:808]、[scr:TECHNO]、[scr:JUNGLE]、[scr:DUBSTEP] をためしてみよう。'
+        - press: パッドを**そっと**、そして**強く**たたこう。パッドは押す強さを感じとります！
+      - h3: シンセ
+      - steps:
+          start: 5
+          items:
+          - turn: '[knob:ALGORITHM] をトラック **1**、**2**、**3**、**4** に。'
+          - turn: '[knob:PRESETS]：ベース、ピアノ、パッド、リード、ベル、へんな音…'
+          - tap: '[btn:OCT-] / [btn:OCT+] で鍵盤の音域を下げたり上げたりします。両方いっしょにタップするとまんなかにもどります。'
+      right:
+      - panel:
+          marks:
+          - 1 ALGORITHM turn
+          - 2 P1 press
+          - 3 PRESETS turn
+          - 7 OCT+ tap
+          screen: TRACKS
+          pad_numbers: true
+      - tip:
+          title: ホイールで遊ぼう
+          body: 音を押さえている間に、**ピッチホイール**と**モジュレーションホイール**を動かします。ピッチホイールは音を曲げ、モジュレーションホイールはゆらゆらしたビブラートをかけます。
+  - mission:
+      title: 音さがし探検家
+      items:
+      - 気に入ったドラムキットを 3 つ見つけよう。ここに書こう：______________________
+      - スピーカーがぶるぶるふるえるベースの音を見つけよう。
+      - SMK-37 でいちばんヘンな音を見つけよう。（ヒント：SCRATCH、ROBOT、RISER をさがそう。）
+- title: ノブバンク
+  lead: 8 つのノブには**2 つのバンク**があります。バンク A がふつうのもの。バンク B は音のコントロールのセットです。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: 'B: CUT RES ATK REL'
+          marks:
+          - 1 KNOBBANK tap
+          - 2 K1 turn
+          - 3 K5 turn
+      right:
+      - steps:
+        - tap: '[btn:KNOB BANK]。画面に [scr:B: CUT RES ATK REL] と出ます。'
+        - turn: どれかのノブを回します。バンク B では 8 つのノブすべてが**いま選んでいるトラック**を変えます。
+        - tap: もう一度 [btn:KNOB BANK]。バンク A にもどります。
+  - table:
+      style: help
+      rows:
+      - - '**バンク A**'
+        - K1 音量 · K2 テンポとページ · K3 トラック · K4 音 · K5 から K8 画面の 4 つのダイアル
+      - - '**バンク B**'
+        - K1 **CUTOFF** · K2 **RESONANCE** · K3 **ATTACK** · K4 **RELEASE** · K5 **REVERB** · K6 **DELAY** · K7 **GLIDE** · K8 **LEVEL**
+  - tip:
+      title: フィルターをゆらそう
+      body: 長い音を弾きながら、バンク B で K1（CUTOFF）を回します。音が開いたり閉じたりするように聞こえます。これが有名なフィルタースイープです。
+  - oops:
+      title: ノブがメニューを動かさなくなった
+      body: バンク B ではノブはメニューを変えません。K2 に画面が反応しないときは、バンク A にもどるまで [btn:KNOB BANK] をタップします。
+- title: フェーダーとホイール
+  lead: 4 本のフェーダーはきみの**ミキサー**です。ホイールは表情ゆたかに弾くためのものです。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: BANK A
+          marks:
+          - 1 FADERBANK tap
+          - 2 F1 slide
+          - 3 F4 slide
+          - 4 PITCH slide
+          - 5 MOD slide
+      right:
+      - steps:
+        - slide: '[f:1] から [f:3] はトラック 1、2、3 の**レベル**。[f:4] は**ドラム**です。'
+        - tap: '[btn:FADER BANK] でフェーダーの役目が変わります（画面が教えてくれます）。'
+        - slide: ピッチホイール：音を上や下に曲げます。手を離すとまんなかにもどります。
+        - slide: モジュレーションホイール：ビブラート（ゆれる音程）。上げるほど強くなります。
+  - table:
+      style: help
+      rows:
+      - - '**バンク A**'
+        - トラック 1 から 3 とドラムの **LEVEL**（音量）
+      - - '**バンク B**'
+        - '**FILTER**：左で暗くこもった音、まんなかはオフ、右で細い音'
+      - - '**バンク C**'
+        - '**REVERB**（部屋の響きの量）'
+      - - '**バンク D**'
+        - '**DELAY**（エコー）'
+      - - '**バンク E**'
+        - いま選んでいるトラックの**エンベロープ**：**A**ttack、**D**ecay、**S**ustain、**R**elease
+  - tip:
+      title: フェーダーがやさしく引きつぐ
+      body: フェーダーは**動かす**までなにもしません。だから、バンクを変えてもなにも飛びません。音楽をスタートして、DJ みたいにフェーダーを操ろう！
+  - note: サステイン**ペダル**をペダル端子につなぐと、離した音をのばしてくれます。ピアノのペダルみたいに。
+- title: パッド、PANIC、RESET
+  lead: パッドの 2 つのモードと、困ったときの 2 つのボタン。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - h3: パッドのモード
+      - p: '**DRUM KIT**（はじめの状態）：パッドはどのトラックでもドラムの音。**KEYS**：16 個のパッドが 16 個の白鍵になり、グリッドではステップになります。'
+      - steps:
+          small: true
+          items:
+          - hold: '[btn:KNOB BANK] と [btn:FADER BANK] を**いっしょに**。パッドが DRUM KIT と KEYS で切りかわります。'
+          - press: パッドを弾いて、どちらのモードか聞いてみよう。
+      - note: TRACKS 以外の画面（グリッドやレイヤー）では、パッドはいつも 16 個の白鍵です。
+      right:
+      - bigcard:
+          colour: pink
+          title: PANIC
+          body: '音が止まらない？ [btn:<] と [btn:>] を**いっしょに**押します。
+
+
+            すべての音が止まり、ベンドとビブラートもリセットされます。ビートは続きます。
+
+            '
+      - bigcard:
+          colour: violet
+          title: RESET
+          body: 'フェーダーやノブがぐちゃぐちゃ？ [btn:FADER BANK] を 2 秒間**押し続け**ます。
+
+
+            バンクは A にもどり、パッドはドラムキットにもどり、すべてのトラックのレベルがリセットされます。
+
+            きみの音とパターンは残ります。
+
+            '
+  - tip:
+      title: パッドの色
+      body: パッドの色は、鳴らす音に合っています：赤はキック、白はスネアとクラップ、黄はハットとクラッシュ、青はタム、緑はライド、紫はカウベル。自分の色はウェブエディターで選べます。

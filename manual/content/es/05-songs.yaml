@@ -1,0 +1,236 @@
+part: 5
+pages:
+- layout: opener
+  title: Canciones
+  sub: Un bucle mola. Una CANCIÓN lleva a la gente de viaje.
+  learn:
+  - 'Entiende las secciones: intro, build, drop, break'
+  - Guarda bucles en los patrones 1 a 8
+  - Cambia y arregla un patrón guardado
+  - Toca tu canción en directo o graba el orden
+  - Empezar de cero
+- title: Cómo funcionan las canciones
+  lead: Una canción son unos cuantos bucles tocados en orden. Cada pista tiene **8 patrones**, numerados del **1 al 8**. Un patrón es un bucle. Si usas el mismo número en todas las pistas, es una **sección**.
+  blocks:
+  - sections:
+    - letter: '1'
+      name: INTRO
+      hint: solo batería y acordes
+    - letter: '2'
+      name: BUILD
+      hint: añade bajo, sube el filtro
+    - letter: '3'
+      name: DROP
+      hint: ¡todo!
+    - letter: '4'
+      name: BREAK
+      hint: sin batería, relajado
+  - h3: 'Luego una canción podría ir así:'
+  - songline:
+    - - '1'
+      - 4 compases
+    - - '2'
+      - '4'
+    - - '3'
+      - '8'
+    - - '4'
+      - '4'
+    - - '2'
+      - '4'
+    - - '3'
+      - '8'
+  - h3: 'El truco: construye primero el DROP'
+  - p: 'Haz primero tu bucle más grande y mejor: ritmo, bajo, acordes, melodía. Luego haz las demás secciones **quitando cosas**. Mucho más fácil que empezar de cero cada vez.'
+  - cols:
+      left:
+      - tip:
+          title: LO QUE SUENA AHORA
+          body: 'Lo que estás tocando y editando ahora puede cambiar libremente y se guarda solo. Los **8 patrones** son como casillas de guardado de un videojuego: solo cambian cuando **tú** guardas en ellos.'
+      right:
+      - oops:
+          title: UN PROYECTO A LA VEZ
+          body: El SMK-37 guarda un proyecto (todas tus pistas, patrones y tu canción). ¿Quieres conservar un proyecto terminado y empezar otro nuevo? Pide a un adulto que guarde una copia de seguridad en el ordenador (mira el final de este libro).
+- title: Guarda tus bucles
+  lead: Mantén [btn:SAVE] y los pads se convierten en tus botones de patrón.
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: SAVE HELD
+          lines:
+          - PAT 1 2 3 4 5 6 7 8
+          - LOOP SONGREC TRK/ALL SONG
+          width: 60mm
+          caption: 'Con SAVE pulsado: los pads 1 a 8 son los patrones. Los pads 13 a 16 son herramientas de canción.'
+      right:
+      - table:
+          style: mini big
+          rows:
+          - - '[btn:SAVE] + [p:1]–[p:8] **toque**'
+            - '**Toca** el patrón 1–8 (en el siguiente compás)'
+          - - '[btn:SAVE] + [p:1]–[p:8] **mantener 1,5 s**'
+            - '**Guarda** tu bucle en el patrón 1–8'
+          - - '[btn:SAVE] + [p:13]'
+            - Cambia entre modo **bucle** ↔ **canción**
+          - - '[btn:SAVE] + [p:14]'
+            - '**Graba** el orden de la canción'
+          - - '[btn:SAVE] + [p:15]'
+            - Patrones para **esta pista** o **todas** las pistas
+          - - '[btn:SAVE] + [p:16]'
+            - La pantalla **SONG**
+  - h3: Haz secciones a partir de tu drop
+  - steps:
+    - hold: '[btn:SAVE] + [p:15] hasta que la pantalla diga **ALL**. Ahora una tecla de patrón mueve todas las pistas juntas.'
+    - hold: '[btn:SAVE] + [p:3], mantenlo 1,5 s: tu bucle completo se guarda como **3** (el drop). Un gran ✓ verde **SAVED** dice que está hecho.'
+    - hold: 'Haz la **intro**: elige la pista 5 y borra el bombo ([btn:EDIT] + [p:1]), y borra el bajo (pista 1, mantén [btn:REC]). Luego [btn:SAVE] + [p:1] 1,5 s lo guarda como **1**.'
+    - hold: '[btn:SAVE] + [p:3] (toque) vuelve a cargar el drop. Conviértelo en un **build** y guárdalo como **2**.'
+    - hold: Carga otra vez el 3, borra la batería (pista 5, mantén [btn:REC]). Guárdalo como **4**.
+  - oops:
+      title: SOBRESCRIBIR UN PATRÓN
+      body: 'Si un patrón ya tiene algo, el SMK-37 te pide que estés seguro ([scr:AGAIN: SAVE INTO n]): mantén el mismo pad **una vez más** para sobrescribirlo.'
+- title: Cambia un patrón guardado
+  lead: ¿Ya guardaste el patrón 2, pero quieres arreglarlo? Cárgalo, cámbialo, guárdalo de nuevo.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: SAVE HELD
+          pad_numbers: true
+          marks:
+          - 1 PLAY tap
+          - 2 SAVE hold
+          - 2 P2 press
+          lit:
+            P2: green
+      right:
+      - steps:
+        - tap: '[btn:PLAY] para **parar**.'
+        - hold: '[btn:SAVE] + [p:2]. El patrón 2 es ahora lo que suena.'
+        - press: 'Cambia lo que quieras: batería, bajo, sonidos, efectos, tempo.'
+        - hold: '[btn:SAVE] + [p:2] 1,5 s y una vez más cuando lo pida. ¡El patrón 2 está actualizado!'
+  - h3: Cambiar de bucle en directo
+  - p: Mientras suena la música, [btn:SAVE] + [p:1]–[p:8] salta a otro patrón. Espera al final del compás, así siempre va a tiempo. Así es como **interpretas** una canción.
+  - tip:
+      title: CADENA RÁPIDA
+      body: 'Mantén [btn:SAVE] y toca varios pads, como [p:1] [p:1] [p:2] [p:3]. Suelta. El SMK-37 los toca en ese orden, una y otra vez: 1 1 2 3 1 1 2 3…'
+  - oops:
+      title: ¿TOCAS UN PATRÓN ANTIGUO?
+      body: Un patrón que tocas vuelve **tal como lo guardaste**, con su sonido, aunque lo cambiaras después. Guárdalo otra vez cuando te gusten los cambios.
+- title: Pon tu canción en orden
+  lead: Dos formas de fijar el orden de tu canción. Usa la que prefieras.
+  blocks:
+  - cols:
+      left:
+      - bigcard:
+          title: 'FORMA 1: TÓCALO'
+          colour: yellow
+          blocks:
+          - steps:
+              small: true
+              items:
+              - tap: '[btn:PLAY] tu música.'
+              - hold: '[btn:SAVE] + [p:14]. Desde el siguiente compás, el SMK-37 anota los patrones que tocas.'
+              - hold: Cambia de patrón con [btn:SAVE] + [p:1]–[p:8], cuando quieras.
+              - tap: '[btn:PLAY] para parar. Tu canción está escrita.'
+      right:
+      - bigcard:
+          title: 'FORMA 2: ESCRÍBELO'
+          colour: yellow
+          blocks:
+          - steps:
+              small: true
+              items:
+              - tap: '[btn:PLAY] para parar. Ve a [scr:TRACKS] ([btn:HOME]) y toca [btn:SAVE]. Páginas: SONG 1/3, **SONG 2/3**, PROJECT 3/3.'
+              - turn: '[knob:SELECT] pasa a la página siguiente. **SONG 2/3** es la canción línea a línea.'
+              - say: Cada línea dice desde qué compás, qué patrón toca cada pista y qué pistas están silenciadas. Los diales de la pantalla nombran cada ajuste.
+              - tap: '[btn:HOME] para salir.'
+  - h3: Toca tu canción
+  - panel:
+      width: 78%
+      tags: true
+      pad_numbers: true
+      marks:
+      - 1 SAVE hold
+      - 2 P13 press
+      - 3 PLAY tap
+      lit:
+        P13: yellow
+  - p: 'Mantén [btn:SAVE], pulsa [p:13]: la pantalla cambia a modo **canción**. Pulsa [btn:PLAY]: ¡toda tu canción suena de principio a fin! Haz [btn:SAVE] + [p:13] otra vez para volver al modo **bucle**.'
+- title: Guarda tu proyecto
+  lead: Tu música se guarda sola. Pero para dejar a salvo un proyecto terminado, guárdalo a propósito.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: PROJECT 3/3
+          marks:
+          - 1 SAVE tap
+          - 2 SAVE tap
+          - 3 K5 turn
+      right:
+      - steps:
+        - tap: '[btn:SAVE] en la pantalla [scr:TRACKS].'
+        - tap: '[btn:SAVE] otra vez: la página **PROJECT 3/3**.'
+        - turn: '[knob:KNOB 1] (SAVE) un clic. Una ventana verde dice que está guardado.'
+      - tip:
+          title: UNA FORMA RÁPIDA
+          body: 'Mantén [btn:HOME] y pulsa la tecla blanca 5 ([w:5]): eso también es SAVE. La tecla blanca 1 es OPEN y la tecla blanca 3 es NEW.'
+- title: Empezar de cero
+  lead: ¿Quieres un proyecto totalmente nuevo y vacío? Así se hace. Tu proyecto **guardado** queda a salvo.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: PROJECT 3/3
+          marks:
+          - 1 PLAY tap
+          - 2 SAVE tap
+          - 3 SAVE tap
+          - 4 K6 turn
+      right:
+      - steps:
+        - tap: '[btn:PLAY] para parar la música.'
+        - tap: '[btn:SAVE] en la pantalla [scr:TRACKS] y luego [btn:SAVE] otra vez para **PROJECT 3/3**.'
+        - turn: '[knob:KNOB 2] (NEW) un clic. La pantalla te pide que estés seguro. Gíralo **un clic más** enseguida.'
+      - p: ¡Listo! Pistas vacías con los sonidos iniciales.
+  - cards:
+    - title: ¿Solo una pista?
+      body: Mantén [btn:REC] 2 segundos. Solo se borra la pista que elegiste.
+    - title: ¿Solo una batería?
+      body: 'Parado: mantén [btn:EDIT] y pulsa el pad de la batería. Desaparece de todo el ritmo.'
+    - title: ¡Ups, la equivocada!
+      body: '[btn:EDIT] + [btn:OCT-] lo deshace. Hazlo enseguida.'
+  - oops:
+      title: CUIDADO
+      body: 'Antes de empezar de cero, guarda todo lo que te guste: un patrón o el proyecto entero. Si solo quieres **volver** a lo que guardaste, usa LOAD en la misma página.'
+- kicker: MISIÓN FINAL
+  title: Haz una pista entera
+  lead: Ya sabes todo lo que necesitas. Planifica aquí tu pista y luego hazla. ¡Rellena esta página con un lápiz!
+  blocks:
+  - plan:
+    - 'Nombre de la pista:'
+    - - 'Estilo:'
+      - 'Tempo:'
+    - 'Kit de batería:'
+    - 'Sonido de bajo (1):'
+    - 'Sonido de acordes (2):'
+    - 'Sonido de melodía (3):'
+  - h3: Orden de la canción (escribe un patrón y compases en cada casilla)
+  - slots:
+      count: 8
+      label: compases
+  - mission:
+      title: El gran reto
+      items:
+      - Construye el bucle del DROP y guárdalo como patrón 3.
+      - Haz el 1, el 2 y el 4 quitando cosas.
+      - Pon la canción en orden y guarda el proyecto.
+      - Tócala en modo canción de principio a fin.
+      - Tócasela a tu familia. Haz una reverencia.
+  - cert:
+      title: ★ PRODUCTOR CERTIFICADO ★
+      line: 'Firmado: ______________________ &nbsp;&nbsp; Fecha: ____________'

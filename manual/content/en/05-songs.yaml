@@ -1,0 +1,222 @@
+part: 5
+pages:
+
+- layout: opener
+  title: Songs
+  sub: A loop is cool. A SONG takes people on a journey.
+  learn:
+  - "Understand sections: intro, build, drop, break"
+  - Save loops into patterns 1 to 8
+  - Change and fix a saved pattern
+  - Play your song live or record the order
+  - Start fresh
+
+- title: How songs work
+  lead: >-
+    A song is a few loops played in order. Every track has **8 patterns**, numbered **1 to 8**.
+    A pattern is one loop. If you use the same number on all tracks, that's a **section**.
+  blocks:
+  - sections:
+    - {letter: "1", name: INTRO, hint: just drums & chords}
+    - {letter: "2", name: BUILD, hint: "add bass, filter up"}
+    - {letter: "3", name: DROP, hint: everything!}
+    - {letter: "4", name: BREAK, hint: "no drums, chill"}
+  - h3: "Then a song might go:"
+  - songline: [["1", 4 bars], ["2", "4"], ["3", "8"], ["4", "4"], ["2", "4"], ["3", "8"]]
+  - h3: "The trick: build the DROP first"
+  - p: >-
+      Make your biggest, best loop first: beat, bass, chords, melody. Then make the other sections
+      by **taking things away**. Way easier than starting from nothing each time.
+  - cols:
+      left:
+      - tip:
+          title: WHAT PLAYS NOW
+          body: >-
+            What you're playing and editing right now can change freely, and it is saved by itself.
+            The **8 patterns** are like save slots in a game: they only change when **you** save into them.
+      right:
+      - oops:
+          title: ONE PROJECT AT A TIME
+          body: >-
+            The SMK-37 keeps one project (all your tracks, patterns and your song). Want to keep a
+            finished project and start a new one? Ask a grown-up to save a backup on the computer
+            (see the back of this book).
+
+- title: Save your loops
+  lead: Hold [btn:SAVE] and the pads become your pattern buttons.
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: SAVE HELD
+          lines: ["PAT 1 2 3 4 5 6 7 8", "LOOP SONGREC TRK/ALL SONG"]
+          width: 60mm
+          caption: "Holding SAVE: pads 1 to 8 are the patterns. Pads 13 to 16 are song tools."
+      right:
+      - table:
+          style: mini big
+          rows:
+          - ["[btn:SAVE] + [p:1]–[p:8] **tap**", "**Play** pattern 1–8 (on the next bar)"]
+          - ["[btn:SAVE] + [p:1]–[p:8] **hold 1.5 s**", "**Save** your loop into pattern 1–8"]
+          - ["[btn:SAVE] + [p:13]", "Switch **loop** ↔ **song** mode"]
+          - ["[btn:SAVE] + [p:14]", "**Record** the song order"]
+          - ["[btn:SAVE] + [p:15]", "Patterns for **this track** or **all** tracks"]
+          - ["[btn:SAVE] + [p:16]", "The **SONG** screen"]
+  - h3: Make sections from your drop
+  - steps:
+    - hold: "[btn:SAVE] + [p:15] until the screen says **ALL**. Now a pattern key moves every track together."
+    - hold: "[btn:SAVE] + [p:3], keep it down for 1.5 s: your full loop is saved as **3** (the drop). A big green ✓ **SAVED** says it's done."
+    - hold: >-
+        Make the **intro**: pick track 5 and erase the kick ([btn:EDIT] + [p:1]), and clear the bass
+        (track 1, hold [btn:REC]). Then [btn:SAVE] + [p:1] for 1.5 s saves it as **1**.
+    - hold: "[btn:SAVE] + [p:3] (tap) loads the drop back. Change it into a **build** and save it as **2**."
+    - hold: "Load 3 again, clear the drums (track 5, hold [btn:REC]). Save it as **4**."
+  - oops:
+      title: SAVING OVER A PATTERN
+      body: >-
+        If a pattern already has something in it, the SMK-37 asks you to be sure
+        ([scr:AGAIN: SAVE INTO n]): hold the same pad **once more** to save over it.
+
+- title: Change a saved pattern
+  lead: Already saved pattern 2, but want to fix it? Load it, change it, save it back.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: SAVE HELD
+          pad_numbers: true
+          marks: ["1 PLAY tap", "2 SAVE hold", "2 P2 press"]
+          lit: {P2: green}
+      right:
+      - steps:
+        - tap: "[btn:PLAY] to **stop**."
+        - hold: "[btn:SAVE] + [p:2]. Pattern 2 is now what plays."
+        - press: "Change anything: drums, bass, sounds, effects, tempo."
+        - hold: "[btn:SAVE] + [p:2] for 1.5 s, then once more when it asks. Pattern 2 is updated!"
+  - h3: Switching loops live
+  - p: >-
+      While the music plays, [btn:SAVE] + [p:1]–[p:8] jumps to another pattern. It waits until the
+      end of the bar, so it's always in time. This is how you **perform** a song.
+  - tip:
+      title: QUICK CHAIN
+      body: >-
+        Keep [btn:SAVE] held and tap several pads, like [p:1] [p:1] [p:2] [p:3]. Let go.
+        The SMK-37 plays them in that order, round and round: 1 1 2 3 1 1 2 3…
+  - oops:
+      title: PLAYING AN OLD PATTERN?
+      body: >-
+        A pattern you play comes back **as you saved it**, with its sound, even if you changed it
+        afterwards. Save it again when you like the changes.
+
+- title: Put your song in order
+  lead: Two ways to set the order of your song. Use whichever you like.
+  blocks:
+  - cols:
+      left:
+      - bigcard:
+          title: "WAY 1: PLAY IT"
+          colour: yellow
+          blocks:
+          - steps:
+              small: true
+              items:
+              - tap: "[btn:PLAY] your music."
+              - hold: "[btn:SAVE] + [p:14]. From the next bar, the SMK-37 writes down the patterns you play."
+              - hold: "Switch patterns with [btn:SAVE] + [p:1]–[p:8], whenever you want."
+              - tap: "[btn:PLAY] to stop. Your song is written."
+      right:
+      - bigcard:
+          title: "WAY 2: WRITE IT"
+          colour: yellow
+          blocks:
+          - steps:
+              small: true
+              items:
+              - tap: "[btn:PLAY] to stop. Go to [scr:TRACKS] ([btn:HOME]), then tap [btn:SAVE]. Pages: SONG 1/3, **SONG 2/3**, PROJECT 3/3."
+              - turn: "[knob:SELECT] goes to the next page. **SONG 2/3** is the song line by line."
+              - say: "Each line says from which bar, which pattern each track plays, and which tracks are muted. The dials on the screen name each setting."
+              - tap: "[btn:HOME] to leave."
+  - h3: Play your song
+  - panel:
+      width: 78%
+      tags: true
+      pad_numbers: true
+      marks: ["1 SAVE hold", "2 P13 press", "3 PLAY tap"]
+      lit: {P13: yellow}
+  - p: >-
+      Hold [btn:SAVE], press [p:13]: the screen switches to **song** mode. Press [btn:PLAY]: your
+      whole song plays from start to end! Do [btn:SAVE] + [p:13] again to go back to **loop** mode.
+
+- title: Save your project
+  lead: Your music saves by itself. But to keep a finished project safe, save it on purpose.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel: {screen: "PROJECT 3/3", marks: ["1 SAVE tap", "2 SAVE tap", "3 K5 turn"]}
+      right:
+      - steps:
+        - tap: "[btn:SAVE] on the [scr:TRACKS] screen."
+        - tap: "[btn:SAVE] again: the **PROJECT 3/3** page."
+        - turn: "[knob:KNOB 1] (SAVE) one click. A green window says it's saved."
+      - tip:
+          title: A QUICK WAY
+          body: >-
+            Hold [btn:HOME] and press white key 5 ([w:5]): that's SAVE too. White key 1 is OPEN and
+            white key 3 is NEW.
+
+- title: Start fresh
+  lead: Want a brand new, empty project? Here's how. Your **saved** project stays safe.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel: {screen: "PROJECT 3/3", marks: ["1 PLAY tap", "2 SAVE tap", "3 SAVE tap", "4 K6 turn"]}
+      right:
+      - steps:
+        - tap: "[btn:PLAY] to stop the music."
+        - tap: "[btn:SAVE] on the [scr:TRACKS] screen, then [btn:SAVE] again for **PROJECT 3/3**."
+        - turn: >-
+            [knob:KNOB 2] (NEW) one click. The screen asks you to be sure. Turn it **one more
+            click** straight away.
+      - p: Done! Empty tracks with the starting sounds.
+  - cards:
+    - title: Just one track?
+      body: Hold [btn:REC] for 2 seconds. Only the track you picked is cleared.
+    - title: Just one drum?
+      body: "Stopped: hold [btn:EDIT] and press the drum's pad. Gone from the whole beat."
+    - title: Oops, wrong one!
+      body: "[btn:EDIT] + [btn:OCT-] undoes it. Do it straight away."
+  - oops:
+      title: BE CAREFUL
+      body: >-
+        Before starting fresh, save anything you love: a pattern, or the whole project. If you only
+        want to **go back** to what you saved, use LOAD on the same page.
+
+- kicker: FINAL MISSION
+  title: Make a whole track
+  lead: >-
+    You know everything you need. Plan your track here, then make it. Fill this page in with a pencil!
+  blocks:
+  - plan:
+    - "Track name:"
+    - ["Style:", "Tempo:"]
+    - "Drum kit:"
+    - "Bass sound (1):"
+    - "Chord sound (2):"
+    - "Melody sound (3):"
+  - h3: Song order (write a pattern and bars in each box)
+  - slots: {count: 8, label: bars}
+  - mission:
+      title: The big one
+      items:
+      - Build the DROP loop and save it as pattern 3.
+      - Make 1, 2 and 4 by taking things away.
+      - Put the song in order and save the project.
+      - Play it in song mode from start to finish.
+      - Play it for your family. Take a bow.
+  - cert:
+      title: ★ CERTIFIED PRODUCER ★
+      line: "Signed: ______________________ &nbsp;&nbsp; Date: ____________"

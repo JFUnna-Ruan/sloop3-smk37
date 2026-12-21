@@ -1,0 +1,236 @@
+part: 5
+pages:
+- layout: opener
+  title: Canzoni
+  sub: Un loop è bello. Una CANZONE porta le persone in viaggio.
+  learn:
+  - 'Capisci le sezioni: intro, build, drop, break'
+  - Salva i loop nei pattern da 1 a 8
+  - Cambia e sistema un pattern salvato
+  - Suona la tua canzone dal vivo o registra l'ordine
+  - Ricomincia da capo
+- title: Come funzionano le canzoni
+  lead: Una canzone è qualche loop suonato in ordine. Ogni traccia ha **8 pattern**, numerati da **1 a 8**. Un pattern è un loop. Se usi lo stesso numero su tutte le tracce, è una **sezione**.
+  blocks:
+  - sections:
+    - letter: '1'
+      name: INTRO
+      hint: solo batteria e accordi
+    - letter: '2'
+      name: BUILD
+      hint: aggiungi il basso, alza il filtro
+    - letter: '3'
+      name: DROP
+      hint: tutto!
+    - letter: '4'
+      name: BREAK
+      hint: niente batteria, relax
+  - h3: 'Poi una canzone potrebbe andare così:'
+  - songline:
+    - - '1'
+      - 4 battute
+    - - '2'
+      - '4'
+    - - '3'
+      - '8'
+    - - '4'
+      - '4'
+    - - '2'
+      - '4'
+    - - '3'
+      - '8'
+  - h3: 'Il trucco: costruisci prima il DROP'
+  - p: 'Fai prima il tuo loop più grande e migliore: ritmo, basso, accordi, melodia. Poi fai le altre sezioni **togliendo cose**. Molto più facile che ripartire da zero ogni volta.'
+  - cols:
+      left:
+      - tip:
+          title: COSA SUONA ORA
+          body: 'Ciò che stai suonando e modificando ora può cambiare liberamente e si salva da solo. I **8 pattern** sono come gli slot di salvataggio di un gioco: cambiano solo quando **tu** salvi al loro interno.'
+      right:
+      - oops:
+          title: UN PROGETTO ALLA VOLTA
+          body: L'SMK-37 tiene un progetto (tutte le tue tracce, i pattern e la tua canzone). Vuoi conservare un progetto finito e iniziarne uno nuovo? Chiedi a un adulto di salvare un backup sul computer (vedi la fine di questo libro).
+- title: Salva i tuoi loop
+  lead: Tieni premuto [btn:SAVE] e i pad diventano i tuoi pulsanti dei pattern.
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: SAVE HELD
+          lines:
+          - PAT 1 2 3 4 5 6 7 8
+          - LOOP SONGREC TRK/ALL SONG
+          width: 60mm
+          caption: 'Con SAVE premuto: i pad da 1 a 8 sono i pattern. I pad da 13 a 16 sono strumenti per la canzone.'
+      right:
+      - table:
+          style: mini big
+          rows:
+          - - '[btn:SAVE] + [p:1]–[p:8] **tocco**'
+            - '**Suona** il pattern 1–8 (alla battuta successiva)'
+          - - '[btn:SAVE] + [p:1]–[p:8] **tieni 1,5 s**'
+            - '**Salva** il tuo loop nel pattern 1–8'
+          - - '[btn:SAVE] + [p:13]'
+            - Passa tra modalità **loop** ↔ **canzone**
+          - - '[btn:SAVE] + [p:14]'
+            - '**Registra** l''ordine della canzone'
+          - - '[btn:SAVE] + [p:15]'
+            - Pattern per **questa traccia** o **tutte** le tracce
+          - - '[btn:SAVE] + [p:16]'
+            - La schermata **SONG**
+  - h3: Crea sezioni dal tuo drop
+  - steps:
+    - hold: '[btn:SAVE] + [p:15] finché lo schermo dice **ALL**. Ora un tasto pattern sposta tutte le tracce insieme.'
+    - hold: '[btn:SAVE] + [p:3], tieni premuto 1,5 s: il tuo loop completo è salvato come **3** (il drop). Un grande ✓ verde **SAVED** dice che è fatto.'
+    - hold: 'Fai l''**intro**: scegli la traccia 5 e cancella la cassa ([btn:EDIT] + [p:1]), e svuota il basso (traccia 1, tieni [btn:REC]). Poi [btn:SAVE] + [p:1] per 1,5 s lo salva come **1**.'
+    - hold: '[btn:SAVE] + [p:3] (tocco) ricarica il drop. Trasformalo in un **build** e salvalo come **2**.'
+    - hold: Ricarica il 3, svuota la batteria (traccia 5, tieni [btn:REC]). Salvalo come **4**.
+  - oops:
+      title: SOVRASCRIVERE UN PATTERN
+      body: 'Se un pattern contiene già qualcosa, l''SMK-37 ti chiede di essere sicuro ([scr:AGAIN: SAVE INTO n]): tieni lo stesso pad **ancora una volta** per sovrascrivere.'
+- title: Cambia un pattern salvato
+  lead: Hai già salvato il pattern 2 ma vuoi sistemarlo? Caricalo, cambialo, salvalo di nuovo.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: SAVE HELD
+          pad_numbers: true
+          marks:
+          - 1 PLAY tap
+          - 2 SAVE hold
+          - 2 P2 press
+          lit:
+            P2: green
+      right:
+      - steps:
+        - tap: '[btn:PLAY] per **fermare**.'
+        - hold: '[btn:SAVE] + [p:2]. Il pattern 2 è ora quello che suona.'
+        - press: 'Cambia qualsiasi cosa: batteria, basso, suoni, effetti, tempo.'
+        - hold: '[btn:SAVE] + [p:2] per 1,5 s, poi ancora una volta quando lo chiede. Il pattern 2 è aggiornato!'
+  - h3: Cambiare loop dal vivo
+  - p: Mentre la musica suona, [btn:SAVE] + [p:1]–[p:8] salta a un altro pattern. Aspetta la fine della battuta, quindi è sempre a tempo. È così che **esegui** una canzone.
+  - tip:
+      title: CATENA RAPIDA
+      body: 'Tieni premuto [btn:SAVE] e tocca più pad, come [p:1] [p:1] [p:2] [p:3]. Lascia. L''SMK-37 li suona in quest''ordine, in giro: 1 1 2 3 1 1 2 3…'
+  - oops:
+      title: SUONI UN VECCHIO PATTERN?
+      body: Un pattern che suoni torna **come l'hai salvato**, con il suo suono, anche se l'hai cambiato dopo. Salvalo di nuovo quando le modifiche ti piacciono.
+- title: Metti la tua canzone in ordine
+  lead: Due modi per impostare l'ordine della tua canzone. Usa quello che preferisci.
+  blocks:
+  - cols:
+      left:
+      - bigcard:
+          title: 'MODO 1: SUONALO'
+          colour: yellow
+          blocks:
+          - steps:
+              small: true
+              items:
+              - tap: '[btn:PLAY] la tua musica.'
+              - hold: '[btn:SAVE] + [p:14]. Dalla battuta successiva, l''SMK-37 annota i pattern che suoni.'
+              - hold: Cambia pattern con [btn:SAVE] + [p:1]–[p:8], quando vuoi.
+              - tap: '[btn:PLAY] per fermare. La tua canzone è scritta.'
+      right:
+      - bigcard:
+          title: 'MODO 2: SCRIVILO'
+          colour: yellow
+          blocks:
+          - steps:
+              small: true
+              items:
+              - tap: '[btn:PLAY] per fermare. Vai su [scr:TRACKS] ([btn:HOME]), poi tocca [btn:SAVE]. Pagine: SONG 1/3, **SONG 2/3**, PROJECT 3/3.'
+              - turn: '[knob:SELECT] passa alla pagina successiva. **SONG 2/3** è la canzone riga per riga.'
+              - say: Ogni riga dice da quale battuta, quale pattern suona ogni traccia e quali tracce sono silenziate. I quadranti sullo schermo nominano ogni impostazione.
+              - tap: '[btn:HOME] per uscire.'
+  - h3: Suona la tua canzone
+  - panel:
+      width: 78%
+      tags: true
+      pad_numbers: true
+      marks:
+      - 1 SAVE hold
+      - 2 P13 press
+      - 3 PLAY tap
+      lit:
+        P13: yellow
+  - p: 'Tieni premuto [btn:SAVE], premi [p:13]: lo schermo passa alla modalità **canzone**. Premi [btn:PLAY]: tutta la tua canzone suona dall''inizio alla fine! Rifai [btn:SAVE] + [p:13] per tornare alla modalità **loop**.'
+- title: Salva il tuo progetto
+  lead: La tua musica si salva da sola. Ma per tenere al sicuro un progetto finito, salvalo di proposito.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: PROJECT 3/3
+          marks:
+          - 1 SAVE tap
+          - 2 SAVE tap
+          - 3 K5 turn
+      right:
+      - steps:
+        - tap: '[btn:SAVE] nella schermata [scr:TRACKS].'
+        - tap: '[btn:SAVE] di nuovo: la pagina **PROJECT 3/3**.'
+        - turn: '[knob:KNOB 1] (SAVE) di un clic. Una finestra verde dice che è salvato.'
+      - tip:
+          title: UN MODO RAPIDO
+          body: 'Tieni premuto [btn:HOME] e premi il tasto bianco 5 ([w:5]): anche quello è SAVE. Il tasto bianco 1 è OPEN e il tasto bianco 3 è NEW.'
+- title: Ricomincia da capo
+  lead: Vuoi un progetto nuovo e vuoto? Ecco come. Il tuo progetto **salvato** resta al sicuro.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: PROJECT 3/3
+          marks:
+          - 1 PLAY tap
+          - 2 SAVE tap
+          - 3 SAVE tap
+          - 4 K6 turn
+      right:
+      - steps:
+        - tap: '[btn:PLAY] per fermare la musica.'
+        - tap: '[btn:SAVE] nella schermata [scr:TRACKS], poi [btn:SAVE] di nuovo per **PROJECT 3/3**.'
+        - turn: '[knob:KNOB 2] (NEW) di un clic. Lo schermo ti chiede di essere sicuro. Giralo **di un altro clic** subito.'
+      - p: Fatto! Tracce vuote con i suoni iniziali.
+  - cards:
+    - title: Solo una traccia?
+      body: Tieni premuto [btn:REC] per 2 secondi. Viene cancellata solo la traccia scelta.
+    - title: Solo una batteria?
+      body: 'Da fermo: tieni premuto [btn:EDIT] e premi il pad della batteria. Sparisce da tutto il ritmo.'
+    - title: Ops, quella sbagliata!
+      body: '[btn:EDIT] + [btn:OCT-] la annulla. Fallo subito.'
+  - oops:
+      title: ATTENZIONE
+      body: 'Prima di ricominciare, salva tutto ciò che ami: un pattern o l''intero progetto. Se vuoi solo **tornare** a ciò che hai salvato, usa LOAD nella stessa pagina.'
+- kicker: MISSIONE FINALE
+  title: Fai una traccia intera
+  lead: Sai tutto ciò che ti serve. Pianifica qui il tuo brano, poi fallo. Compila questa pagina a matita!
+  blocks:
+  - plan:
+    - 'Nome del brano:'
+    - - 'Stile:'
+      - 'Tempo:'
+    - 'Kit di batteria:'
+    - 'Suono di basso (1):'
+    - 'Suono di accordi (2):'
+    - 'Suono di melodia (3):'
+  - h3: Ordine della canzone (scrivi un pattern e le battute in ogni casella)
+  - slots:
+      count: 8
+      label: battute
+  - mission:
+      title: La grande sfida
+      items:
+      - Costruisci il loop del DROP e salvalo come pattern 3.
+      - Fai 1, 2 e 4 togliendo cose.
+      - Metti la canzone in ordine e salva il progetto.
+      - Suonala in modalità canzone dall'inizio alla fine.
+      - Suonala alla tua famiglia. Fai un inchino.
+  - cert:
+      title: ★ PRODUTTORE CERTIFICATO ★
+      line: 'Firmato: ______________________ &nbsp;&nbsp; Data: ____________'

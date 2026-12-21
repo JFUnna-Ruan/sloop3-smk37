@@ -1,0 +1,513 @@
+part: 2
+pages:
+- layout: opener
+  title: Ritmi
+  sub: La batteria è il battito di ogni traccia. Costruiamone un po'.
+  learn:
+  - Impara i 16 suoni di batteria
+  - Registra un ritmo suonandolo
+  - Costruisci ritmi sulla **griglia ritmica**, passo dopo passo
+  - Fai techno, dubstep, drum & bass e un amen break
+  - Correggi gli errori e ricomincia
+- title: I 16 suoni di batteria
+  lead: 'Sulla traccia 5, ogni pad è una batteria. Impara dove sono quelle grandi: **cassa**, **rullante** e **hi-hat**.'
+  blocks:
+  - panel:
+      view: pads
+      lit: drums
+      pad_numbers: true
+      width: 62%
+  - drumtable: true
+  - cols:
+      left:
+      - h3: I tre grandi
+      - text: 'La **CASSA** ([p:1]) è il BUM. Il **RULLANTE** ([p:3]) e il **CLAP** ([p:4]) sono il CRACK.
+
+          L''**HI-HAT** ([p:5]) è il tss-tss-tss che tiene il tempo.
+
+
+          Quasi ogni ritmo mai fatto è solo questi tre in posti diversi.
+
+          '
+      right:
+      - h3: Kit per il tuo stile
+      - table:
+          rows:
+          - - Techno
+            - '[scr:TECHNO] [scr:909] [scr:MINIMAL]'
+          - - Dubstep
+            - '[scr:DUBSTEP] [scr:TRAP]'
+          - - Drum & bass
+            - '[scr:JUNGLE] [scr:BOOMBAP]'
+          - - House
+            - '[scr:HOUSE] [scr:D.HOUSE]'
+          - - Strano
+            - '[scr:GLITCH] [scr:UNNADRUM] [scr:INDUSTR]'
+  - note: Gli stessi 16 suoni sono anche sui 16 tasti bianchi al centro della tastiera. Usa quelli che preferisci!
+- title: Registra un ritmo
+  lead: Tu suoni, l'SMK-37 registra, poi gira in loop all'infinito. Registriamo il tuo primo ritmo.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: REC READY
+          pad_numbers: true
+          marks:
+          - 1 ALGORITHM turn
+          - 2 SELECT turn
+          - 3 REC tap
+          - 4 PLAY tap
+          - 5 P1 press
+          - 6 REC tap
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] sulla traccia **5** (batteria).'
+        - turn: '[knob:SELECT] imposta il tempo. Prova **100** per cominciare. È più facile lento.'
+        - tap: '[btn:REC]. Lo schermo dice [scr:REC READY] e la luce REC è accesa.'
+        - tap: '[btn:PLAY]. Senti il conteggio del click… poi suona il tuo ritmo!'
+        - press: Suona i pad. Prova [p:1] e [p:3].
+        - tap: '[btn:REC] quando hai finito. Il tuo ritmo continua in loop. [btn:PLAY] lo ferma.'
+  - cols:
+      left:
+      - h3: 'Il tuo primo ritmo: "boots and cats"'
+      - text: 'Dillo ad alta voce: **BOOTS** and **CATS** and **BOOTS** and **CATS**.
+
+
+          BOOTS = cassa [p:1]. CATS = rullante [p:3]. Poi aggiungi hi-hat [p:5] su ogni "and".
+
+          '
+      right:
+      - tip:
+          title: NIENTE CONTEGGIO? SUONA E BASTA
+          body: 'In un progetto nuovo e vuoto, tocca [btn:REC] e poi **inizia a suonare**. La ripresa parte
+
+            dal tuo primo colpo. Tocca di nuovo [btn:REC] sull''"1" dopo l''ultima battuta e ottieni un loop.
+
+
+            L''SMK-37 può spostare i tuoi colpi a tempo per te, quindi non devono essere perfetti.
+
+            '
+- title: Aggiungi altro sopra
+  lead: Premi [btn:REC] mentre il tuo ritmo suona e tutto ciò che suoni viene **aggiunto**. I produttori lo chiamano **overdubbing**.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - tap: '[btn:PLAY] per far partire il tuo ritmo.'
+        - tap: '[btn:REC]. Stai registrando subito.'
+        - press: Suona qualche batteria in più. Un clap sui tempi 2 e 4? Un crash all'inizio?
+        - tap: '[btn:REC] di nuovo per smettere di registrare. Il ritmo continua a suonare.'
+      - h3: Rullate!
+      - steps:
+          start: 5
+          items:
+          - hold: '[btn:ARP] e tieni premuto l''hi-hat [p:5]. Rullata di hi-hat istantanea **brrrrrrt**, perfettamente a tempo.'
+          - turn: Tieni ancora [btn:ARP]? Gira [knob:KNOB 1] per rendere la rullata più veloce o più lenta.
+      - note: Fai i passi 5 e 6 mentre registri e la rullata viene registrata anche lei.
+      right:
+      - panel:
+          screen: REC
+          pad_numbers: true
+          marks:
+          - 1 PLAY tap
+          - 2 REC tap
+          - 5 ARP hold
+          - 5 P5 press
+          - 6 K5 turn
+      - tip:
+          title: COLPI PIANI E FORTI
+          body: I pad sentono quanto forte colpisci. Tocca piano per le ghost note (colpi silenziosi). Colpisci forte per quelle forti. I veri batteristi mescolano colpi piano e forte. È questo che dà **groove** a un ritmo.
+  - mission:
+      title: Registralo
+      items:
+      - Registra "boots and cats" a 100 BPM.
+      - Fai un overdub di un clap o di un hi-hat aperto sopra.
+      - Registra una rullata di hi-hat con ARP.
+- title: Ops! Correggere gli errori
+  lead: A tutti vengono male le registrazioni. Ai produttori professionisti tutto il giorno. Ecco come rimediare.
+  blocks:
+  - fixes:
+    - title: ANNULLA L'ULTIMA COSA
+      panel:
+        marks:
+        - 1 EDIT hold
+        - 2 OCT- press
+        view: top
+        tags: true
+      body: 'Tieni premuto [btn:EDIT], premi [btn:OCT-]. L''ultima cosa che hai fatto sparisce.<br>Hai cambiato idea?
+
+        Tieni premuto [btn:EDIT], premi [btn:OCT+] per **rifare**.
+
+
+        *Annulla ricorda le ultime **3** cose.*
+
+        '
+    - title: CANCELLA UN SUONO DI BATTERIA
+      panel:
+        marks:
+        - 1 EDIT hold
+        - 2 P5 press
+        view: pads
+        pad_numbers: true
+        tags: true
+      body: 'Tieni premuto [btn:EDIT], premi la batteria che vuoi togliere (qui l''hi-hat [p:5]).
+
+
+        **Fermo:** quella batteria viene cancellata da tutto il ritmo.<br>**In riproduzione:** cancella solo
+
+        finché tieni premuto il pad. Come una gomma!
+
+        '
+  - cols:
+      left:
+      - oops:
+          title: RICOMINCIA QUESTA TRACCIA
+          body: 'Tieni premuto [btn:REC] per circa 2 secondi. Sullo schermo si riempie un anello. Quando è pieno, la
+
+            traccia selezionata viene **cancellata**. Se lasci prima, non succede nulla.
+
+
+            Hai cambiato idea? Annulla la riporta indietro.
+
+            '
+      right:
+      - oops:
+          title: RICOMINCIA TUTTO
+          body: Vuoi un progetto completamente nuovo e vuoto? Si trova nella pagina **Ricomincia da capo** della Parte 5. Il tuo progetto salvato resta al sicuro.
+- title: La griglia ritmica
+  lead: Registrare è divertente. Ma la **griglia ritmica** è il modo per costruire ritmi PERFETTI. Una battuta di musica è divisa in **16 step**, e i 16 pad SONO quegli step.
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: DRUMS
+          lines:
+          - KICK    ▮▯▯▯▮▯▯▯▮▯▯▯▮▯▯▯
+          - SNARE   ▯▯▯▯▯▯▯▯▯▯▯▯▯▯▯▯
+          - HAT     ▯▯▯▯▯▯▯▯▯▯▯▯▯▯▯▯
+          width: 66mm
+          caption: La griglia DRUMS. Ogni riga è un suono di batteria, ogni colonna è uno step.
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] sulla traccia **5**.'
+        - tap: '[btn:SEQ]. Si apre la griglia ritmica.'
+        - press: Un **tasto nero** sceglie su quale batteria lavori. [b:1] = cassa. Il quadrante [scr:SOUND] mostra il suo nome.
+        - press: Ora ogni **pad** è uno step. Premi [p:1] per mettere una cassa sullo step 1. Premilo di nuovo per toglierla. Pad accesi = step che suonano.
+        - tap: '[btn:PLAY] per sentirlo. Puoi continuare ad aggiungere step mentre suona.'
+  - panel:
+      screen: DRUMS
+      width: 90%
+      pad_numbers: true
+      marks:
+      - 1 ALGORITHM turn
+      - 2 SEQ tap
+      - 3 B1 press
+      - 4 P1 press
+      - 4 P5 press
+      - 4 P9 press
+      - 4 P13 press
+      - 5 PLAY tap
+      lit:
+        P1: orange
+        P5: orange
+        P9: orange
+        P13: orange
+      caption: Quattro casse sugli step 1, 5, 9 e 13. È l'inizio di quasi ogni brano dance!
+- title: Scegliere le batterie con i tasti neri
+  lead: Sulla griglia ritmica i tasti neri scelgono la batteria **senza fare suono**. Ecco quale è quale.
+  blocks:
+  - panel:
+      view: keys
+      key_text: black-numbers
+      black_labels: grid
+      lit: grid
+  - cols:
+      left:
+      - h3: Coppie
+      - p: 'Alcuni tasti neri contengono **due** suoni. Premi una volta per il primo, di nuovo per il secondo:'
+      - p: '[b:1] KICK ↔ KICK 2 · [b:2] SNARE ↔ SNARE 2<br>[b:5] HAT ↔ PEDAL HAT · [b:7] LOW TOM ↔ HI TOM<br>[b:10] SHAKER ↔ CONGA'
+      right:
+      - oops:
+          title: CONTROLLA SEMPRE LO SCHERMO
+          body: Guarda il quadrante [scr:SOUND] prima di premere i pad. Se dice [scr:KICK 2] ma volevi [scr:KICK], premi di nuovo il tasto nero.
+  - h3: Leggere le schede delle ricette
+  - p: Le pagine seguenti hanno ricette di ritmi. Ogni riga è una batteria. I quadrati colorati sono step da attivare. Il numero nel quadrato è il pad da premere.
+  - grid:
+    - - KICK
+      - - 1
+        - 5
+        - 9
+        - 13
+  - p: 'Quindi questa riga significa: premi [b:1] per scegliere KICK, poi premi [p:1] [p:5] [p:9] [p:13]. Un quadrato **pallido** è un colpo **piano**. Guarda la pagina dell''Amen per vedere come.'
+- layout: recipe
+  title: TECHNO
+  sub: Quattro sul pavimento. La cassa non si ferma mai.
+  bpm: 130
+  kit: TECHNO
+  rows:
+  - - KICK
+    - - 1
+      - 5
+      - 9
+      - 13
+  - - CLAP
+    - - 5
+      - 13
+  - - OPEN HAT
+    - - 3
+      - 7
+      - 11
+      - 15
+  - - RIM
+    - - 4
+      - 11
+      - 14
+  vibe: 'La techno è tutta nella cassa che colpisce su ogni battito: **BUM BUM BUM BUM**. L''hi-hat aperto sui controtempi fa **bum-TSS bum-TSS**.'
+  level_up: Aggiungi uno **SHAKER** ([b:10]) su ogni step, da 1 a 16. Più avanti, quando aggiungi basso o accordi (Parte 4), tieni premuto [btn:FX] e gira [knob:KNOB 3] (DUCK) così i synth pompano con la cassa, come in un vero brano da club.
+  mission:
+    title: Techno
+    items:
+    - Inserisci la ricetta e premi PLAY.
+    - Prova i kit 909 e MINIMAL. Quale colpisce più forte?
+    - Sposta il RIM su altri step finché non suona saltellante.
+- layout: recipe
+  title: DUBSTEP
+  sub: Mezzo tempo. Lento e PESANTE.
+  bpm: 140
+  kit: DUBSTEP
+  rows:
+  - - KICK
+    - - 1
+      - 11
+  - - SNARE
+    - - 9
+  - - HAT
+    - - 1
+      - 3
+      - 5
+      - 7
+      - 9
+      - 11
+      - 13
+      - 15
+  - - OPEN HAT
+    - - 16
+  vibe: Il dubstep è veloce (140) ma **sembra** lento, perché il rullante colpisce solo una volta a battuta, proprio a metà sullo step 9. In tutto quello spazio va il gigantesco basso wobble (Parte 4).
+  level_up: Metti una seconda cassa sullo step **8** o **12** per farlo rimbalzare. Aggiungi anche un CLAP ([b:4]) sullo step 9, così rullante e clap colpiscono insieme. È un CRACK molto più grande.
+  mission:
+    title: Dubstep
+    items:
+    - Inserisci la ricetta.
+    - Prova il kit TRAP con lo stesso pattern.
+    - Registra una rullata di hi-hat con ARP sugli step da 13 a 16.
+- layout: recipe
+  title: DRUM & BASS
+  sub: Il two-step. Veloce e rotolante.
+  bpm: 174
+  kit: JUNGLE
+  rows:
+  - - KICK
+    - - 1
+      - 11
+  - - SNARE
+    - - 5
+      - 13
+  - - HAT
+    - - 1
+      - 3
+      - 5
+      - 7
+      - 9
+      - 11
+      - 13
+      - 15
+  - - SHAKER
+    - - 2
+      - 4
+      - 6
+      - 8
+      - 10
+      - 12
+      - 14
+      - 16
+  vibe: 'La drum & bass corre a circa **174**. Cassa e rullante ballano uno intorno all''altro: **BUM - CRACK - - BUM - CRACK**. Questo pattern si chiama **two-step**.'
+  level_up: 'Alza un po'' lo swing: nella schermata [scr:TRACKS], gira [knob:KNOB 1] (swing) fino a circa il **20%**. Fa strascicare gli hi-hat. Poi prova un RIDE ([b:9]) al posto dell''HAT.'
+  mission:
+    title: DnB
+    items:
+    - Inserisci il two-step a 174.
+    - Rallenta a 140, poi accelera a 180. Dove suona meglio?
+    - Aggiungi una cassa fantasma sullo step 14.
+- class: rec
+  blocks:
+  - recipe_head:
+      kicker: RICETTA DI RITMO · LEGGENDARIA
+      title: L'AMEN BREAK
+      sub: Il ritmo di batteria più famoso della storia (la nostra versione).
+      bpm: 170
+      kit: JUNGLE
+  - lead: Nel 1969 un batterista di nome Gregory Coleman suonò un assolo di batteria di 6 secondi. Decenni dopo i produttori lo tagliarono a pezzi e con quello inventarono la **jungle** e la **drum & bass**. Ecco una versione da inserire.
+  - grid: &id001
+    - - KICK
+      - - 1
+        - 3
+        - 11
+        - 12
+    - - SNARE
+      - - 5
+        - 8
+        - 10
+        - 13
+        - 16
+      - - 8
+        - 10
+        - 16
+    - - RIDE
+      - - 1
+        - 3
+        - 5
+        - 7
+        - 9
+        - 11
+        - 13
+        - 15
+    - - CRASH
+      - - 1
+  - keylist: *id001
+  - cols:
+      ratio: w55
+      left:
+      - h3: Fare i rullanti piano
+      - p: 'I rullanti pallidi (8, 10, 16) sono **ghost note**: piccoli tocchi silenziosi. Sulla griglia:'
+      - steps:
+          small: true
+          items:
+          - turn: '[knob:KNOB 1] to [scr:SNARE].'
+          - turn: '[knob:KNOB 2] sullo step **8**.'
+          - turn: '[knob:KNOB 4] (LEVEL) su [scr:SOFT] o [scr:GHOST].'
+          - say: Fai lo stesso per gli step 10 e 16.
+      right:
+      - panel:
+          marks:
+          - 1 K5 turn
+          - 2 K6 turn
+          - 3 K8 turn
+          view: top
+          screen: DRUMS
+      - tip:
+          title: FALLO DI DUE BATTUTE
+          body: 'Tieni premuto [btn:EDIT] e gira [knob:KNOB 2] a destra di un clic: il ritmo raddoppia a 32 step (una copia di sé stesso). Sulla griglia tocca [btn:OCT+] per vedere gli step 17–32. In quella pagina scegli KICK ([b:1]) e premi [p:12] per toglierla. Poi scegli SNARE ([b:2]): premi [p:13] (togli) e [p:15] (metti). Ora non si ripete così tanto.'
+- class: rec
+  kicker: ALTRE RICETTE
+  title: Ritmi bonus
+  lead: Stessa idea, stili diversi. Scegli il kit, imposta il tempo, inseriscilo.
+  blocks:
+  - minirec:
+      title: HOUSE
+      bpm: 124
+      kit: HOUSE
+      rows:
+      - - KICK
+        - - 1
+          - 5
+          - 9
+          - 13
+      - - CLAP
+        - - 5
+          - 13
+      - - OPEN HAT
+        - - 3
+          - 7
+          - 11
+          - 15
+      - - SHAKER
+        - - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          - 8
+          - 9
+          - 10
+          - 11
+          - 12
+          - 13
+          - 14
+          - 15
+          - 16
+  - minirec:
+      title: TRAP
+      bpm: 140
+      kit: TRAP
+      rows:
+      - - KICK
+        - - 1
+          - 7
+          - 11
+      - - CLAP
+        - - 9
+      - - HAT
+        - - 1
+          - 3
+          - 5
+          - 7
+          - 9
+          - 11
+          - 13
+          - 14
+          - 15
+          - 16
+      note: 'Gli hi-hat trap sono tutti rullate: registra una rullata ARP ([btn:ARP] + [p:5]) sugli step 13–16.'
+  - minirec:
+      title: BREAKBEAT
+      bpm: 132
+      kit: BOOMBAP
+      rows:
+      - - KICK
+        - - 1
+          - 8
+          - 11
+      - - SNARE
+        - - 5
+          - 13
+      - - HAT
+        - - 1
+          - 3
+          - 5
+          - 7
+          - 9
+          - 11
+          - 13
+          - 15
+      - - OPEN HAT
+        - - 16
+- title: Strumenti di groove
+  lead: Il tuo ritmo funziona. Ora fallo **suonare** bene.
+  blocks:
+  - cards:
+    - title: Tempo
+      body: Nella schermata [scr:TRACKS], gira [knob:SELECT]. Oppure tieni premuto [btn:GLO] e tocca [p:14] a tempo, 4 volte. È il **tap tempo**.
+    - title: Swing
+      body: Su [scr:TRACKS], [knob:KNOB 1] è lo swing. 0 è dritto come un robot. Alzalo e il ritmo si strascica. L'hip hop lo adora. La techno di solito no.
+    - title: Sposta il ritmo
+      body: Tieni premuto [btn:EDIT] e gira [knob:KNOB 1]. Ogni colpo scivola di uno step più tardi o più presto. Sembra un ritmo completamente nuovo!
+    - title: Fill
+      body: 'Tieni premuto [btn:GLO] + tieni premuto [p:15]: la batteria suona un **fill** finché tieni. [btn:GLO] + [p:16]: tutta la battuta successiva è un fill.'
+    - title: Raddoppialo
+      body: 'Tieni premuto [btn:EDIT] e gira [knob:KNOB 2] a destra: il ritmo diventa lungo il doppio (copiato). A sinistra: la metà.'
+    - title: Ritocchi al suono
+      body: Sulla griglia tocca [btn:SEQ] fino alla pagina [scr:SOUND]. Premi un pad per scegliere una batteria, poi [knob:KNOB 2] TUNE la rende più acuta o più grave, [knob:KNOB 3] DECAY più corta o più lunga.
+  - tip:
+      title: UN FILL CHE SUONA SOLO A VOLTE
+      body: Vuoi una rullata di rullante che suona solo quando la chiedi? Tieni premuto [btn:SEQ], tieni lo step e tocca [btn:OCT+] finché non mostra una piccola [scr:F]. Quello step ora è **FILL ONLY**. Suona solo quando tieni [btn:GLO] + [p:15]. Mossa da pro!
+  - mission:
+      title: Groove
+      items:
+      - Fai un ritmo a 90 BPM con tanto swing.
+      - Usa EDIT + KNOB 1 per spostare un ritmo e decidi se suona meglio.
+      - Accorda la cassa più in basso finché non suona ENORME.

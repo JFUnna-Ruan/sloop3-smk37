@@ -1,0 +1,236 @@
+part: 5
+pages:
+- layout: opener
+  title: 歌曲
+  sub: 循环很酷。歌曲才能带人们踏上旅程。
+  learn:
+  - 理解段落：前奏、渐强、Drop、间奏
+  - 把循环保存到节奏型 1 到 8
+  - 修改和修复已保存的节奏型
+  - 现场演奏你的歌曲，或录下顺序
+  - 重新开始
+- title: 歌曲是怎么运作的
+  lead: 一首歌就是按顺序播放的几个循环。每条音轨有 **8 个节奏型**，编号 **1 到 8**。一个节奏型就是一个循环。如果你在所有音轨上使用同一个编号，那就是一个**段落**。
+  blocks:
+  - sections:
+    - letter: '1'
+      name: INTRO
+      hint: 只有鼓和和弦
+    - letter: '2'
+      name: BUILD
+      hint: 加入贝斯，滤波器打开
+    - letter: '3'
+      name: DROP
+      hint: 全部都上！
+    - letter: '4'
+      name: BREAK
+      hint: 没有鼓，放松
+  - h3: 然后一首歌可以这样走：
+  - songline:
+    - - '1'
+      - 4 小节
+    - - '2'
+      - '4'
+    - - '3'
+      - '8'
+    - - '4'
+      - '4'
+    - - '2'
+      - '4'
+    - - '3'
+      - '8'
+  - h3: 窍门：先做 DROP
+  - p: 先做你最大最棒的循环：节拍、贝斯、和弦、旋律。然后通过**拿掉东西**来做其他段落。比每次从零开始容易得多。
+  - cols:
+      left:
+      - tip:
+          title: 现在播放的是什么
+          body: 你现在正在演奏和编辑的内容可以随意改变，并且会自动保存。**8 个节奏型**就像游戏里的存档位：只有在**你**保存进去时才会改变。
+      right:
+      - oops:
+          title: 一次一个项目
+          body: SMK-37 保存一个项目（你所有的音轨、节奏型和你的歌曲）。想保留一个完成的项目并开始新的？请大人在电脑上保存一份备份（见本书最后）。
+- title: 保存你的循环
+  lead: 按住 [btn:SAVE]，打击垫就变成你的节奏型按钮。
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: SAVE HELD
+          lines:
+          - PAT 1 2 3 4 5 6 7 8
+          - LOOP SONGREC TRK/ALL SONG
+          width: 60mm
+          caption: 按住 SAVE：打击垫 1 到 8 是节奏型。打击垫 13 到 16 是歌曲工具。
+      right:
+      - table:
+          style: mini big
+          rows:
+          - - '[btn:SAVE] + [p:1]–[p:8] **点按**'
+            - '**播放**节奏型 1–8（在下一小节）'
+          - - '[btn:SAVE] + [p:1]–[p:8] **按住 1.5 秒**'
+            - 把你的循环**保存**到节奏型 1–8
+          - - '[btn:SAVE] + [p:13]'
+            - 切换**循环** ↔ **歌曲**模式
+          - - '[btn:SAVE] + [p:14]'
+            - '**录制**歌曲顺序'
+          - - '[btn:SAVE] + [p:15]'
+            - '**这条音轨**或**所有**音轨的节奏型'
+          - - '[btn:SAVE] + [p:16]'
+            - '**SONG** 屏幕'
+  - h3: 用你的 Drop 做出段落
+  - steps:
+    - hold: '[btn:SAVE] + [p:15]，直到屏幕显示 **ALL**。现在一个节奏型键会同时带动所有音轨。'
+    - hold: '[btn:SAVE] + [p:3]，按住 1.5 秒：你完整的循环被保存为 **3**（Drop）。一个大大的绿色 ✓ **SAVED** 说明完成了。'
+    - hold: 做**前奏**：选音轨 5 并擦掉底鼓（[btn:EDIT] + [p:1]），再清除贝斯（音轨 1，按住 [btn:REC]）。然后 [btn:SAVE] + [p:1] 按住 1.5 秒，把它保存为 **1**。
+    - hold: '[btn:SAVE] + [p:3]（点按）把 Drop 载入回来。把它改成**渐强**，保存为 **2**。'
+    - hold: 再载入 3，清除鼓（音轨 5，按住 [btn:REC]）。保存为 **4**。
+  - oops:
+      title: 覆盖一个节奏型
+      body: '如果一个节奏型里已经有东西，SMK-37 会让你确认（[scr:AGAIN: SAVE INTO n]）：**再按住一次**同一个打击垫来覆盖。'
+- title: 修改已保存的节奏型
+  lead: 已经保存了节奏型 2，但想修好它？载入它，修改它，再保存回去。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: SAVE HELD
+          pad_numbers: true
+          marks:
+          - 1 PLAY tap
+          - 2 SAVE hold
+          - 2 P2 press
+          lit:
+            P2: green
+      right:
+      - steps:
+        - tap: '[btn:PLAY] **停止**。'
+        - hold: '[btn:SAVE] + [p:2]。现在播放的就是节奏型 2。'
+        - press: 改任何东西：鼓、贝斯、音色、效果、速度。
+        - hold: '[btn:SAVE] + [p:2] 按住 1.5 秒，在它询问时再来一次。节奏型 2 就更新了！'
+  - h3: 现场切换循环
+  - p: 音乐播放时，[btn:SAVE] + [p:1]–[p:8] 会跳到另一个节奏型。它会等到小节结束，所以总是合拍。这就是你**演出**一首歌的方式。
+  - tip:
+      title: 快速串联
+      body: 按住 [btn:SAVE]，点按几个打击垫，比如 [p:1] [p:1] [p:2] [p:3]。松开。SMK-37 会按这个顺序循环播放：1 1 2 3 1 1 2 3……
+  - oops:
+      title: 在播放旧的节奏型？
+      body: 你播放的节奏型会**按你保存时的样子**回来，包括它的音色，即使你后来改过。喜欢这些改动时再保存一次。
+- title: 把你的歌曲排好顺序
+  lead: 设置歌曲顺序有两种方法。用你喜欢的那种。
+  blocks:
+  - cols:
+      left:
+      - bigcard:
+          title: 方法 1：演奏它
+          colour: yellow
+          blocks:
+          - steps:
+              small: true
+              items:
+              - tap: '[btn:PLAY] 你的音乐。'
+              - hold: '[btn:SAVE] + [p:14]。从下一小节开始，SMK-37 会记下你播放的节奏型。'
+              - hold: 随时用 [btn:SAVE] + [p:1]–[p:8] 切换节奏型。
+              - tap: '[btn:PLAY] 停止。你的歌曲写好了。'
+      right:
+      - bigcard:
+          title: 方法 2：写下它
+          colour: yellow
+          blocks:
+          - steps:
+              small: true
+              items:
+              - tap: '[btn:PLAY] 停止。进入 [scr:TRACKS]（[btn:HOME]），然后点按 [btn:SAVE]。页面：SONG 1/3、**SONG 2/3**、PROJECT 3/3。'
+              - turn: '[knob:SELECT] 进入下一页。**SONG 2/3** 是逐行显示的歌曲。'
+              - say: 每一行说明从哪一小节开始，每条音轨播放哪个节奏型，以及哪些音轨被静音。屏幕上的圆盘显示每个设置的名称。
+              - tap: '[btn:HOME] 退出。'
+  - h3: 演奏你的歌曲
+  - panel:
+      width: 78%
+      tags: true
+      pad_numbers: true
+      marks:
+      - 1 SAVE hold
+      - 2 P13 press
+      - 3 PLAY tap
+      lit:
+        P13: yellow
+  - p: 按住 [btn:SAVE]，按 [p:13]：屏幕切换到**歌曲**模式。按 [btn:PLAY]：你的整首歌从头播放到尾！再做一次 [btn:SAVE] + [p:13] 回到**循环**模式。
+- title: 保存你的项目
+  lead: 你的音乐会自动保存。但要让一个完成的项目安全，就主动保存一次。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: PROJECT 3/3
+          marks:
+          - 1 SAVE tap
+          - 2 SAVE tap
+          - 3 K5 turn
+      right:
+      - steps:
+        - tap: 在 [scr:TRACKS] 屏幕上按 [btn:SAVE]。
+        - tap: 再按 [btn:SAVE]：**PROJECT 3/3** 页面。
+        - turn: '[knob:KNOB 1]（SAVE）一格。一个绿色窗口说明已保存。'
+      - tip:
+          title: 一个快捷方法
+          body: 按住 [btn:HOME] 并按白键 5（[w:5]）：这也是 SAVE。白键 1 是 OPEN，白键 3 是 NEW。
+- title: 重新开始
+  lead: 想要一个全新的空项目？方法如下。你**已保存**的项目依然安全。
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          screen: PROJECT 3/3
+          marks:
+          - 1 PLAY tap
+          - 2 SAVE tap
+          - 3 SAVE tap
+          - 4 K6 turn
+      right:
+      - steps:
+        - tap: '[btn:PLAY] 停止音乐。'
+        - tap: 在 [scr:TRACKS] 屏幕上按 [btn:SAVE]，然后再按 [btn:SAVE] 进入 **PROJECT 3/3**。
+        - turn: '[knob:KNOB 2]（NEW）一格。屏幕会让你确认。马上**再转一格**。'
+      - p: 完成！音轨是空的，带着初始音色。
+  - cards:
+    - title: 只清一条音轨？
+      body: 按住 [btn:REC] 2 秒钟。只会清除你所选的音轨。
+    - title: 只去掉一个鼓？
+      body: 停止时：按住 [btn:EDIT] 并按该鼓的打击垫。它会从整段节拍中消失。
+    - title: 哎呀，选错了！
+      body: '[btn:EDIT] + [btn:OCT-] 可以撤销。马上做。'
+  - oops:
+      title: 小心
+      body: 重新开始之前，把你喜欢的东西保存下来：一个节奏型，或整个项目。如果你只想**回到**你保存的状态，在同一页使用 LOAD。
+- kicker: 终极任务
+  title: 做一首完整的曲子
+  lead: 你已经知道所需的一切。先在这里规划你的曲子，再去做。用铅笔填这一页！
+  blocks:
+  - plan:
+    - 曲名：
+    - - 风格：
+      - 速度：
+    - 鼓组：
+    - 贝斯音色（1）：
+    - 和弦音色（2）：
+    - 旋律音色（3）：
+  - h3: 歌曲顺序（在每个框里写下节奏型和小节数）
+  - slots:
+      count: 8
+      label: 小节
+  - mission:
+      title: 终极挑战
+      items:
+      - 做出 DROP 循环并保存为节奏型 3。
+      - 通过拿掉东西做出 1、2 和 4。
+      - 把歌曲排好顺序并保存项目。
+      - 用歌曲模式从头到尾播放。
+      - 演奏给你的家人听。鞠个躬。
+  - cert:
+      title: ★ 认证制作人 ★
+      line: 签名：______________________ &nbsp;&nbsp; 日期：____________

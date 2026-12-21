@@ -1,0 +1,187 @@
+part: 3
+pages:
+- layout: opener
+  title: Son<br>et FX
+  sub: Tords, écrase, écho, inverse. Fais sonner comme personne d'autre.
+  learn:
+  - Utilise 27 effets instantanés pendant que le rythme joue
+  - Balaye le filtre comme un DJ
+  - Ajoute de l'écho et de la réverb
+  - Mute, solo et fais un drop
+  - Trouve n'importe quel son vite avec les pads
+- title: Effets instantanés
+  lead: Maintiens [btn:FX] et chaque touche devient un **effet**. Il ne dure que tant que tu tiens la touche. Relâche et tout redevient normal. Rien n'est enregistré, donc tu ne peux rien casser !
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: FX
+          lines:
+          - 1 LOOP 1/4   9 LOW SWEEP
+          - 5 STUTTER   13 GATE
+          - 7 TAPE STOP 15 ECHO
+          width: 60mm
+          caption: 'FX maintenu : les 16 touches blanches ont chacune un effet, et les touches noires en ont 11 de plus.'
+      right:
+      - panel:
+          marks:
+          - 1 PLAY tap
+          - 2 FX hold
+          - 3 W7 press
+          view: keys
+      - steps:
+          small: true
+          items:
+          - tap: '[btn:PLAY] ton rythme.'
+          - hold: '[btn:FX].'
+          - press: 'Maintiens [w:7] : **tape stop** ! Toute la piste ralentit et meurt.'
+  - fxkeys: true
+  - tip:
+      title: LES TOUCHES NOIRES AUSSI
+      body: 'Avec [btn:FX] maintenu, les touches noires en ont 11 de plus. Les meilleurs : [b:1] **kill low** (la basse disparaît, puis revient d''un coup !), [b:4] **rewind**, [b:8] **freeze**, [b:11] **fade out**.'
+- title: Potards de DJ
+  lead: Tant que tu maintiens [btn:FX], les quatre cadrans deviennent des commandes de DJ pour toute la piste.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: FX HELD
+          marks:
+          - 1 FX hold
+          - 2 K5 turn
+          - 3 K6 turn
+          - 4 K7 turn
+          - 5 K8 turn
+      right:
+      - steps:
+        - hold: '[btn:FX] (ou verrouille-le : maintiens [btn:FX] et tape [btn:HOME]).'
+        - turn: '[knob:KNOB 1] **FILTER**. Gauche = étouffé, comme sous l''eau. Droite = fin et métallique. Milieu = désactivé. Balaye-le doucement pour une montée !'
+        - turn: '[knob:KNOB 2] **DUST**. Donne l''impression d''un vieux disque poussiéreux.'
+        - turn: '[knob:KNOB 3] **DUCK**. Tes pistes de synthé pompent avec la grosse caisse. Très techno.'
+        - turn: '[knob:KNOB 4] **TRACK FILTER**. Comme KNOB 1, mais seulement pour la piste choisie.'
+  - cols:
+      left:
+      - tip:
+          title: JETS
+          body: 'Maintiens [btn:FX] + [btn:OCT-] : tout est noyé dans la **réverb** tant que tu maintiens. [btn:FX] + [btn:OCT+] : un **écho** géant. Fais-le sur le dernier temps avant le drop.'
+      right:
+      - mission:
+          title: DJ
+          items:
+          - Balaye le filtre de la gauche vers le milieu sur 4 mesures.
+          - Fais un tape stop à la fin d'une mesure.
+          - Coupe les graves, puis ramène-les sur le 1.
+- title: Écho et réverb
+  lead: 'La réverb donne l''impression que le son est dans une immense salle. L''écho (delay) le répète : hé… hé… hé…'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: 'FX: DST CHO DLY REV'
+          marks:
+          - 1 ALGORITHM turn
+          - 2 FX tap
+          - 3 K7 turn
+          - 4 K8 turn
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] : choisis une piste de synthé (1 à 4).'
+        - tap: '[btn:FX]. La page FX s''ouvre.'
+        - turn: '[knob:KNOB 3] **DLY** : plus d''écho.'
+        - turn: '[knob:KNOB 4] **REV** : plus de réverb.'
+      - p: '[knob:KNOB 1] DST ajoute de la **distorsion** (craquante !). [knob:KNOB 2] CHO ajoute du chorus (large et scintillant).'
+  - tip:
+      title: LES FADERS AUSSI
+      body: Appuie sur [btn:FADER BANK] jusqu'à ce que les faders soient **REVERB** (banque C) ou **DELAY** (banque D). Maintenant [f:1] à [f:3] règlent la réverb ou l'écho des pistes 1 à 3, et [f:4] la batterie. Fais-les glisser pendant que la musique joue !
+  - tip:
+      title: PLUS DE PAGES FX
+      body: 'Appuie encore et encore sur [btn:FX] pour feuilleter d''autres pages : **FILTER**, **SLICER** (découpe le son en rythmes), **INSERT** (fuzz, crush, phaser…) et les réglages d''écho et de réverb. Tourne [knob:SELECT] pour revenir d''une page.'
+  - oops:
+      title: LES BATTERIES SONT DIFFÉRENTES
+      body: 'La réverb de batterie est dans les pages de batterie : appuie sur [btn:SEQ] sur la piste 5 jusqu''à la page **kit**, ou utilise le fader 4.'
+- title: Le mixeur et le DROP
+  lead: Maintiens [btn:GLO] pour obtenir le **mixeur**. Couper et rétablir les pistes, c'est comme ça que DJ et producteurs créent l'excitation.
+  blocks:
+  - cols:
+      ratio: w45
+      left:
+      - screen:
+          title: MIX
+          lines:
+          - MUTE  1 2 3 4 5
+          - SOLO  1 2 3 4 5
+          - TAP  FILL  BAR
+          width: 60mm
+          caption: 'La couche MIX : la rangée du haut des pads coupe, celle du bas met en solo.'
+      right:
+      - table:
+          style: mini big
+          rows:
+          - - '[btn:GLO] + [p:1]–[p:5]'
+            - '**Mute** pistes 1–5'
+          - - '[btn:GLO] + [p:9]–[p:13]'
+            - '**Solo** pistes 1–5 (seule celle-là joue)'
+          - - '[btn:GLO] + [knob:KNOB 1]–[knob:KNOB 4]'
+            - '**Niveau**, **pan**, **écho** et **réverb** de la piste'
+          - - '[btn:GLO] + [p:15]'
+            - '**Fill** de batterie'
+          - - '[btn:GLO] + [p:14]'
+            - '**Tap** tempo'
+  - h3: Comment faire un DROP
+  - steps:
+    - hold: '[btn:GLO] et coupe la batterie ([p:5]) et la basse ([p:1]). Seuls les accords ou la mélodie continuent.'
+    - hold: '[btn:FX] et tourne doucement [knob:KNOB 1] à droite pendant quelques mesures. Tension…'
+    - hold: 'Sur le dernier temps : [btn:FX] + [btn:OCT-] pour un jet de réverb.'
+    - press: 'Pile sur le **1** : remets le filtre au milieu et rétablis batterie et basse. **DROP !**'
+  - mission:
+      title: Lâche le drop
+      items:
+      - Fais un drop avec ton rythme techno ou dubstep.
+      - Montre-le à quelqu'un. Regarde son visage.
+- title: Trouve n'importe quel son avec les pads
+  lead: Plus de 150 sons, c'est beaucoup à faire défiler. La page **SOUNDS** met **16 sons sur les 16 pads**. Appuie sur un pad et tu l'entends tout de suite.
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - panel:
+          view: top
+          screen: SOUNDS
+          pad_numbers: true
+          marks:
+          - 1 EDIT tap
+          - 2 K5 turn
+          - 3 P3 press
+      right:
+      - steps:
+        - turn: '[knob:ALGORITHM] sur une piste de synthé.'
+        - tap: '[btn:EDIT] encore et encore jusqu''à ce que l''écran affiche [scr:SOUNDS]. (Ou tourne [knob:PRESETS] et appuie une fois sur [btn:EDIT].)'
+        - turn: '[knob:KNOB 1] (CAT) choisit le **type** de son. [knob:KNOB 2] (PAGE) choisit les 16 suivants.'
+        - press: Appuie sur un pad. Ce son **va sur ta piste** et joue !
+  - table:
+      style: help
+      rows:
+      - - '**FAVS**'
+        - tes 16 favoris
+      - - '**BASS KEYS ORGAN PAD LEAD PLUCK STAB FX**'
+        - les sons d'usine, triés par type
+      - - '**YOURS**'
+        - les 32 sons que tu as sauvegardés
+      - - '**DX7**'
+        - 27 voix **DX7**, intégrées. Tes propres banques vont aussi ici.
+      - - '**KIT** (piste de batterie)'
+        - les kits de batterie, dont **UNNADRUM**, un vrai kit échantillonné
+  - tip:
+      title: FAIS-EN UN FAVORI
+      body: Sur un son que tu adores, tourne [knob:KNOB 4] (FAV) à droite. Un point jaune apparaît. Il est maintenant dans **FAVS**, la première catégorie. Tourne à gauche pour l'enlever.
+  - mission:
+      title: Chasseur de sons
+      items:
+      - Trouve 3 favoris et mets-les dans FAVS.
+      - Trouve un son de cloche DX7.
+      - Joue le kit UNNADRUM et choisis ta batterie préférée.
