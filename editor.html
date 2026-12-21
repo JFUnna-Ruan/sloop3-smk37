@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SLOOP 3 editor</title>
+<html lang="en" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SLOOP 3 - SMK-37</title>
 <style>
 :root{--bg:#0b0a10;--bg2:#100e17;--panel:#16131f;--panel2:#1f1b2b;--panel3:#2a2439;--line:#2f2940;--ink:#efeaf7;--dim:#9a92ad;--dim2:#6d6680;
   --acc:#ffd23c;--ok:#5ef08a;--bad:#ff6b6b;--warn:#ffb03c;--t1:#50a0ff;--t2:#50e678;--t3:#ffdc3c;--t4:#f078dc;--t5:#ff9628;--r:10px}
@@ -97,10 +97,54 @@ table.tb{border-collapse:collapse;font-size:12px;width:100%}table.tb td,table.tb
 body.full #tabs,body.full #log{display:none}
 body.simple .adv{display:none}
 @media (max-width:760px){#tabs{width:56px}#tabs button span{display:none}.cards{grid-template-columns:1fr}}
+/* SLOOP 3 - SMK-37 editor: a clean look after the ship's displays of Star Trek: Discovery (laid over editor.css; the FM-1 editor keeps its own look).
+   Translucent blue glass panels, thin bright outlines, rounded corners, gold for what is active. */
+:root{--bg:#050d18;--bg2:#08162a;--panel:#0b2036;--panel2:#103050;--panel3:#164266;--line:#2a6a9e;--ink:#e6f6ff;--dim:#86aecb;--dim2:#5d85a3;
+  --acc:#5fd4ff;--acc2:#f2b441;--ok:#5fe6a8;--bad:#ff6b6b;--warn:#f2b441;--r:12px;--glass:linear-gradient(160deg,#12395c88,#0a2036aa)}
+body{font-family:"Segoe UI","Helvetica Neue","Eurostile",system-ui,-apple-system,Arial,sans-serif;
+  background:radial-gradient(1100px 600px at 80% -10%,#1b5a8a55,transparent 60%),radial-gradient(900px 500px at -10% 110%,#0f4a7a44,transparent 60%),linear-gradient(180deg,#07162a,#040a14)}
+#top{background:linear-gradient(180deg,#0e2c4a,#08182c);border-bottom:1px solid var(--line);box-shadow:0 1px 0 #5fd4ff33}
+#logo{font-weight:300;font-size:21px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink)}
+#logo span{color:var(--acc);font-weight:600}#logo .smkb{color:var(--acc2);font-weight:400;letter-spacing:.24em}
+.chip{background:#0b2036aa;border:1px solid #2a6a9e88;border-radius:999px;padding:3px 14px;color:var(--dim)}.chip b{color:var(--acc);font-weight:600}
+#devmsg{color:var(--ok)}
+#tabs{background:linear-gradient(180deg,#08182c,#06101f);border-right:1px solid var(--line)}
+#tabs button{border-radius:999px 0 0 999px;text-transform:uppercase;letter-spacing:.12em;font-size:11.5px;font-weight:500;color:var(--dim);margin:3px 0}
+#tabs button:hover{background:#12395c66;color:var(--ink)}
+#tabs button.on{background:linear-gradient(90deg,#1c6aa0aa,#1c6aa022);color:#fff;box-shadow:inset 3px 0 0 var(--acc2)}
+h2{font-weight:300;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid #2a6a9e66;padding-bottom:6px}
+h3{color:var(--acc);font-weight:600;letter-spacing:.16em}
+.card{background:var(--glass);border:1px solid #4fb6ff55;border-radius:14px;box-shadow:inset 0 0 40px #5fd4ff12,0 6px 24px #0008;position:relative}
+.card::before{content:"";position:absolute;left:14px;right:14px;top:0;height:2px;background:linear-gradient(90deg,transparent,#5fd4ff,transparent);opacity:.8}
+.card:hover{border-color:#5fd4ffaa}
+.btn{background:#0f3253aa;border:1px solid #3d8fc9;border-radius:999px;text-transform:uppercase;letter-spacing:.08em;font-size:11.5px;font-weight:600;color:var(--ink);transition:.15s}
+.btn:hover{background:#1a5483;border-color:var(--acc);box-shadow:0 0 12px #5fd4ff55}
+.btn.on,.btn.pri{background:var(--acc);color:#04202f;border-color:var(--acc);box-shadow:0 0 14px #5fd4ff66}
+.btn.pri:hover{background:#9be6ff;color:#04202f}
+.btn.red{background:#3b1620;border-color:#d4505f;color:#ffb3bb}.btn.red.on{background:var(--bad);color:#2a0008}
+.btn.grn.on{background:var(--ok);color:#02241a}
+.sel,.num,.txt{background:#06182b;border:1px solid #3d8fc9;border-radius:8px;color:var(--ink)}
+.sel:focus,.num:focus,.txt:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 2px #5fd4ff33}
+.helpbox{border-radius:10px;border:1px solid #2a6a9e88;border-left:3px solid var(--acc2);background:#07192e}
+.help{border-radius:50%;border-color:var(--acc);color:var(--acc)}
+.fader{background:#06182b;border:1px solid #2a6a9e;border-radius:8px}.fader .cap{background:var(--acc);border-radius:4px;box-shadow:0 0 10px #5fd4ff88}
+.meter{border-radius:6px;border:1px solid #2a6a9e}
+.strip{border-radius:12px;border:1px solid #2a6a9e88;border-top:3px solid var(--c,#888);background:var(--glass)}
+.pad{border-radius:8px;background:#0f3253aa;border:1px solid #2a6a9e}.pad.has{background:color-mix(in srgb,var(--c,#888) 30%,#0a2036)}
+.pad.cur{background:var(--c,#888);color:#04121e;box-shadow:0 0 12px var(--c,#888)}.pad.lit{background:var(--acc);color:#04202f;box-shadow:0 0 12px #5fd4ff88}
+.scene,.slot,.pgroup{border-radius:10px;background:#0b2a47aa;border:1px solid #2a6a9e66}.slot.on{outline:2px solid var(--acc2)}
+.list{border-radius:10px;background:#07192e;border:1px solid #2a6a9e88}.list div.on{background:#164266;color:#fff}.list div.hd{color:var(--acc2);background:#0b2036}
+canvas.roll{border-radius:10px;border:1px solid #2a6a9e;background:#04111f}
+#kb .w{background:#e8f4ff}#kb .w.down{background:var(--acc)}#kb .b.down{background:#2a86b0}
+.pop{border-radius:14px;border:1px solid var(--acc);box-shadow:0 10px 40px #000a,0 0 20px #5fd4ff33;background:#0b2036}
+#log{background:#040d19;border-top:1px solid var(--line);color:#7fd0ff}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2a6a9e;border-radius:6px;border:2px solid #050d18}::-webkit-scrollbar-track{background:#050d18}
+progress{accent-color:var(--acc)}
+body.full #tabs{display:block}   /* full screen keeps the side bar (the FM-1 editor hides it) */
 </style></head>
 <body>
 <div id="top">
-  <div id="logo">SLOOP <span>3</span> <small class="dim" data-t="editor"></small></div>
+  <div id="logo">SLOOP <span>3</span> <b class="smkb">- SMK-37</b> <small class="dim" data-t="editor"></small></div>
   <button class="btn pri" id="con" data-t="connect"></button>
   <div id="stat">
     <span class="chip"><span data-t="fw"></span> <b id="s_ver">-</b></span>
@@ -113,7 +157,7 @@ body.simple .adv{display:none}
   <span class="grow"></span>
   <button class="btn sm" id="b_view"></button>
   <button class="btn sm" id="b_full"></button>
-  <button class="btn sm" id="b_lang">FR</button>
+  <select class="sel" id="b_lang" title="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option></select>
 </div>
 <div id="app">
   <nav id="tabs"></nav>
@@ -126,6 +170,7 @@ body.simple .adv{display:none}
     <section class="tab" id="tab_library"></section>
     <section class="tab" id="tab_samples"></section>
     <section class="tab" id="tab_mkkit"></section>
+    <section class="tab" id="tab_padcol"></section>
     <section class="tab" id="tab_kits"></section>
     <section class="tab" id="tab_drumsynth"></section>
     <section class="tab" id="tab_fm6"></section>
@@ -144,10 +189,13 @@ body.simple .adv{display:none}
  * protocol of app/edproto.h (SysEx F0 7D 53 33 cmd, 8-to-7 bytes, F7). Written for this project.
  * core: the words, the frames, one request at a time, the device's state, the controls (knobs, faders, pads),
  * MIDI learn, the log. */
-const T = { en: {}, fr: {} };
-const words = (en, fr) => { Object.assign(T.en, en); Object.assign(T.fr, fr); };
-let lang = typeof navigator !== 'undefined' && /^fr/i.test(navigator.language || '') ? 'fr' : 'en';
-const L = k => (T[lang][k] !== undefined ? T[lang][k] : T.en[k] !== undefined ? T.en[k] : k);
+const T = { en: {}, fr: {}, es: {}, de: {}, it: {}, ru: {}, zh: {}, ja: {} };
+const words = (en, fr, es) => { Object.assign(T.en, en); Object.assign(T.fr, fr); Object.assign(T.es, es || {}); };
+const LANGS = ['en', 'fr', 'es', 'de', 'it', 'ru', 'zh', 'ja'];
+let lang = (() => { try { const s = localStorage.getItem('sloop3.lang'); if (LANGS.includes(s)) return s; } catch (e) {} const n = (typeof navigator !== 'undefined' && navigator.language || '').slice(0, 2).toLowerCase(); return LANGS.includes(n) ? n : 'en'; })();
+let lang0 = typeof navigator !== 'undefined' && /^fr/i.test(navigator.language || '') ? 'fr' : typeof navigator !== 'undefined' && /^es/i.test(navigator.language || '') ? 'es' : 'en';
+const L0 = k => (T[lang][k] !== undefined ? T[lang][k] : T.en[k] !== undefined ? T.en[k] : k);
+const L = k => { const v = L0(k); return typeof v === 'string' ? v.replace(/FM-1/g, 'SMK-37') : v; };   /* (the SMK-37 editor: the FM-1's words say SMK-37) */
 const $ = id => document.getElementById(id);
 const log = (t, c) => { const d = document.createElement('div'); d.textContent = t; if (c) d.className = c; $('log').appendChild(d); $('log').scrollTop = 1e9; };
 words({
@@ -170,7 +218,7 @@ words({
   tab_live: 'LIVE', tab_sound: 'Son', tab_seq: 'Séquenceur', tab_mixer: 'Mixage', tab_song: 'Song', tab_library: 'Bibliothèque', tab_samples: 'Échantillons',
   tab_kits: 'Kit batterie', tab_drumsynth: 'Synthé batterie', tab_fm6: 'Banque FM6', tab_projects: 'Projets', tab_settings: 'Réglages', tab_theme: 'Thème',
   learnHint: 'MIDI learn : touche un contrôle de la page, puis bouge un knob ou frappe un pad de ton contrôleur. Clic droit sur un contrôle : l\'oublier.', learned: 'Appris : ', learnWait: 'bouge maintenant un knob ou frappe un pad du contrôleur…'
-});
+}, {"editor": "editor", "connect": "Conectar", "connected": "Conectado", "noport": "No hay puerto MIDI «SLOOP 3». Puertos vistos: ", "nomidi": "Este navegador no tiene Web MIDI: usa Chrome o Edge.", "found": "Conectado: SLOOP ", "proto": ", protocolo ", "oldfw": "Este FM-1 tiene un SLOOP 3 más antiguo (protocolo 1): instala la 3.1.5 o más reciente para LIVE, el secuenciador, la song y los ajustes.", "err": ["", "petición no válida", "ocupado (se está guardando): reinténtalo en un momento", "nada en ese lugar", "comprobación fallida", "no es un archivo SLOOP 3", "error de flash"], "bad": "Rechazado: ", "timeout": "sin respuesta", "viewAll": "vista: todo", "viewSimple": "vista: lo esencial", "full": "pantalla completa", "fullOff": "salir de pantalla completa", "track": "Pista ", "drums": "BATERÍA", "empty": "vacío", "save": "Guardar", "load": "Cargar", "open": "Abrir", "yes": "sí", "no": "no", "unlock": "Bloqueado: mantén pulsado para desbloquear", "tab_sound": "Sonido", "tab_seq": "Secuenciador", "tab_mixer": "Mezcla", "tab_library": "Biblioteca", "tab_samples": "Muestras", "tab_kits": "Kit de batería", "tab_drumsynth": "Sintetizador de batería", "tab_fm6": "Banco FM6", "tab_projects": "Proyectos", "tab_settings": "Ajustes", "tab_theme": "Tema", "learnHint": "MIDI learn: toca un control de la página y luego mueve un knob o golpea un pad de tu controlador. Clic derecho en un control: olvidarlo.", "learned": "Aprendido: ", "learnWait": "ahora mueve un knob o golpea un pad del controlador…"});
 /* ---------------------------------------------------------------- frames and requests */
 function frame(cmd, raw) {
   const o = [0xF0, 0x7D, 0x53, 0x33, cmd]; let acc = 0, bits = 0;
@@ -184,7 +232,7 @@ const str = (a, i, n) => { let s = ''; for (let k = 0; k < n && a[i + k]; k++) s
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 function crc32(d) { let c = 0xFFFFFFFF; for (const b of d) { c ^= b; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xEDB88320 : c >>> 1; } return (c ^ 0xFFFFFFFF) >>> 0; }
 const ED = { INFO: 1, SOUND: 2, SET: 3, DESC: 4, READ: 5, WBEGIN: 6, WDATA: 7, WEND: 8, LOAD: 9, PATTERN: 10, THEME: 11, NOTES: 12, SAMPLE: 13, BANK: 14,
-  LIVE: 15, NOTES2: 16, LOCKS: 17, SONG: 18, HOME: 19, NAMES: 20 };
+  LIVE: 15, NOTES2: 16, LOCKS: 17, SONG: 18, HOME: 19, NAMES: 20, PADCOL: 21 };
 let out = null, inp = null, waiting = null, queue = Promise.resolve();
 function onMsg(e) {
   const d = e.data; if (d.length < 6 || d[0] !== 0xF0 || d[1] !== 0x7D || d[2] !== 0x53 || d[3] !== 0x33) return;
@@ -428,7 +476,7 @@ function condName(c) {
   return '?';
 }
 const CONDS = [0, 1, 2, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x80 + 16, 0x80 + 17, 0x80 + 24, 0x80 + 25, 0x80 + 26, 0x80 + 32, 0x80 + 33, 0x80 + 34, 0x80 + 35];
-words({ always: 'always' }, { always: 'toujours' });
+words({ always: 'always' }, { always: 'toujours' }, {"always": "siempre"});
 
 /* LIVE: the FM-1 played from here, as SLOOP 2.8.5's editor did: the transport, the patterns (and a chain), the
  * scenes (and their morph), the mix, the keys and the pads, the punch-ins, the master, a set list of projects,
@@ -471,7 +519,7 @@ words({
   record: 'Enregistrer le set', recHelp: 'L\'audio USB du FM-1 (ou une autre entrée) enregistré ici, en fichier WAV. Choisis l\'entrée, puis ● REC ; ■ enregistre le fichier.', recStart: '● REC', recStop: '■ WAV', input: 'entrée : ',
   tools: 'Outils', learn: 'MIDI LEARN', lock: 'VERROU', panic: 'PANIC', track: 'Piste ', locked: 'Verrouillé', recording: 'enregistrement ',
   shortcuts: 'Espace PLAY/STOP · Maj+R REC · Maj+1-8 un pattern pour toutes les pistes · ←→ piste · ↑↓ octave · Échap PANIC · F fill (tenu)'
-});
+}, {"fillNext": "FILL COMPÁS SIG.", "transportHelp": "PLAY / STOP (Espacio), REC (Mayús+R) como en el FM-1. FILL toca los fills mientras se mantiene; FILL COMPÁS SIG., un compás.\nSONG pasa del bucle a la song (SAVE + tecla 13 en el FM-1); SONG REC graba en la song los patrones que tocas.\nBPM: arrastra, la rueda, o TAP cuatro veces.", "all": "TODOS", "patHelp": "Un pad: ese patrón a continuación, en esa pista (parpadea hasta que entra). TODOS: todas las pistas. El nombre de una pista: la pista elegida en el FM-1.\nLa cadena: + añade el patrón que suena, a continuación; cuando está activa, cada cambio de patrón pone el siguiente en cola.", "chain": "Cadena", "chainOn": "cadena activa", "chainAdd": "+ patrón que suena", "chainClear": "vaciar", "scenes": "Escenas", "sceneHelp": "Una escena guarda la mezcla (niveles, pans, envíos, filtros, mutes) y el master (filtro DJ, dust, duck). Clic: recuperarla. Mayús-clic (o STORE y luego una escena): guardar la mezcla actual.\nMORPH: de la escena A a la escena B con el crossfader. Las escenas se quedan en este navegador.", "mixHelp": "Cada pista: nivel (doble clic: 100), pan, filtro (en el centro: ninguno), envíos chorus, delay, reverb; M mute, S solo. El vúmetro es el nivel de la pista en el FM-1.", "keys": "Teclado", "keysHelp": "Las 27 teclas del FM-1 (F3-G5) en la pista elegida: tocan y graban como las del FM-1 (su octava, su escala, su acorde).\nTeclado del ordenador: Q 2 W 3 E… y Z S X D C V G B (en QWERTY). Flechas: ← → la pista, ↑ ↓ la octava.", "pads": "Pads de batería", "padsHelp": "Los 16 sonidos de la pista de batería, tocados por MIDI (canal 10): abajo en el pad, más suave; arriba, más fuerte.\nROLL: el pad se repite mientras se mantiene, a la velocidad elegida. ERASE: un pad mantenido quita sus golpes del patrón que suena.", "playMode": "TOCAR", "punch": "Efectos punch-in", "punchHelp": "Mantenido: el efecto en el master mientras se mantiene (las teclas de FX mantenidas en el FM-1). LATCH: un clic lo activa, otro lo para.", "masterHelp": "VOLUMEN: el master desde aquí (KNOB: otra vez el knob MASTER del FM-1). FILTRO DJ: paso bajo a la izquierda, paso alto a la derecha. DUST: el ruido de vinilo. DUCK: los sintetizadores se apartan bajo el kick.\nTHROW: el delay o la reverb a fondo mientras se mantiene.", "djf": "FILTRO DJ", "setHelp": "Tus archivos de proyecto (.s3p) en el orden del set. CUE: se escribe en el FM-1 en lugar de su proyecto, abierto, a su tempo (si se indica), listo; GO: y luego tocado.\nGuarda antes tu proyecto (Proyectos). La lista del set se queda aquí mientras la página esté abierta.", "addFiles": "+ archivos", "cued": "Listo: ", "record": "Grabar el set", "recHelp": "El audio USB del FM-1 (u otra entrada) grabado aquí, como archivo WAV. Elige la entrada y luego ● REC; ■ guarda el archivo.", "input": "entrada: ", "tools": "Herramientas", "lock": "BLOQUEO", "track": "Pista ", "locked": "Bloqueado", "recording": "grabando ", "shortcuts": "Espacio PLAY/STOP · Mayús+R REC · Mayús+1-8 un patrón para todas las pistas · ←→ pista · ↑↓ octava · Esc PANIC · F fill (mantenido)", "thrDly": "THROW DLY", "thrRev": "THROW REV", "recStop": "■ GUARDAR WAV"});
 const LIVE = { strips: [], scenes: [], sceneA: 0, sceneB: 1, xf: 0, storeArm: false, chain: [], chainOn: false, chainPos: 0, lastCur: -1, latch: false, punchOn: -1,
   padMode: 0, rollRate: 4, set: [], taps: [] };
 try { LIVE.scenes = JSON.parse(localStorage.getItem('sloop3.scenes') || '[]'); } catch (e) { LIVE.scenes = []; }
@@ -794,7 +842,7 @@ words({
   keep: 'Garder parmi tes sons', keepHelp: 'Le son tel qu\'il est (ses 48 valeurs, ses envois) dans une de tes 32 places, avec un nom et une catégorie. Il est ensuite dans PRESETS après les sons d\'usine, et dans EDIT 5 (USER SOUNDS). Les autres places ne changent pas.',
   place: 'place ', name: 'nom', kind: 'catégorie', keepBtn: 'Garder', kept: 'Gardé dans tes sons : ', otherEng: 'Pas le même moteur : choisis d\'abord un son de ce moteur.', drumNo: 'Le son de la piste de batterie est son kit : voir Kit batterie.',
   g: ['Moteur', 'Enveloppe', 'LFO', 'Voix', 'Insert', 'Slicer'], hear: 'Écouter'
-});
+}, {"snd": "Sonido", "sndHelp": "Cada valor se oye enseguida en el FM-1 (arrastra un knob; Mayús: más fino; doble clic: el valor leído).\nA / B: dos versiones para comparar (la que se muestra es la que se oye). COPY / PASTE: entre pistas del mismo motor. RANDOM: cada valor se mueve al azar según la cantidad, en los grupos marcados.", "browse": "Sonidos del FM-1", "browseHelp": "Clic: ese sonido en la pista (la pista de batería solo admite kits). Tus sonidos van después de los de fábrica.", "search": "buscar…", "allKinds": "todas las categorías", "factory": "Fábrica", "yours": "Los tuyos", "amount": "cantidad", "keep": "Guardar entre tus sonidos", "keepHelp": "El sonido tal como está (sus 48 valores, sus envíos) en uno de tus 32 sitios, con un nombre y una categoría. Después está en PRESETS tras los sonidos de fábrica, y en EDIT 5 (USER SOUNDS). Los demás sitios no cambian.", "name": "nombre", "kind": "categoría", "keepBtn": "Guardar", "kept": "Guardado en tus sonidos: ", "otherEng": "No es el mismo motor: elige primero un sonido de ese motor.", "drumNo": "El sonido de la pista de batería es su kit: ve a Kit de batería.", "g": ["Motor", "Envolvente", "LFO", "Voz", "Insert", "Slicer"], "hear": "Escuchar"});
 const GROUPS = [[0, 8], [8, 16], [16, 27], [27, 36], [36, 41], [41, 45]];
 const desc = {};
 async function getDesc(e) {
@@ -940,7 +988,7 @@ words({
   midiPat: 'patterns ', midiBad: 'Pas un fichier MIDI (ou pas de notes dedans).', midiGot: ' notes lues dans ', tooMany: ' (128 au plus : le reste laissé)',
   song: 'Song', songHelp: 'Chaque ligne : à partir de cette mesure, ces patterns, ces pistes muettes. LONGUEUR : les mesures de la song (puis elle boucle). LIRE prend la song du FM-1 ; ENVOYER l\'y écrit (gardée avec le projet une fois sauvé).\nSONG la joue (ou de nouveau la boucle) ; SONG REC y enregistre les patterns que tu joues, à partir de la mesure suivante.',
   songRead: 'LIRE', songSend: 'ENVOYER', songLen: 'LONGUEUR (mesures)', addLine: '+ ligne', bar: 'mesure', songSent: 'Song envoyée : ', lines: ' lignes'
-});
+}, {"seqHelp": "Clic en un lugar vacío: una nota (batería: un golpe). Arrastra una nota: moverla; su borde derecho: su duración. Mayús-clic: añadir a la selección; arrastrar en vacío con Mayús: un recuadro. Clic derecho o doble clic en una nota: borrarla. Supr: la selección eliminada.\nLa banda bajo las notas: la velocidad (arrastra las barras). Debajo: los bloqueos del valor elegido (arrastrar: poner; clic derecho: quitar).\nTodo se envía al FM-1 sobre la marcha; ↶ deshace aquí (en el FM-1, EDIT + OCT−).", "playing": "sonando", "follow": "seguir", "steps": "pasos", "grid": "rejilla", "len": "duración", "vel": "velocidad", "lockOf": "bloqueos de", "nudge": "desplazamiento", "sel": " seleccionada(s)", "noSel": "nada seleccionado", "clear": "VACIAR", "copyP": "COPIAR", "pasteP": "PEGAR", "left": "◀ paso", "right": "paso ▶", "double": "DUPLICAR", "quant": "CUANTIZAR", "human": "HUMANIZAR", "all": "TODO", "trkSet": "Pista", "trkHelp": "DIV: la duración de un paso, para esta pista. GATE: la duración de las notas (100 %: tal como están escritas). SWING: el de la pista. QUANT: cuánto de lo que tocas se coloca en los pasos.", "midiIn": "Archivo MIDI de entrada", "midiOut": "Archivo MIDI de salida", "midiHelp": "ENTRADA: las notas de un archivo .mid en este patrón (la primera pista que tiene notas; la batería desde el canal 10 por sus notas GM). SALIDA: los patrones de todas las pistas en un archivo .mid (la batería en el canal 10).", "midiBad": "No es un archivo MIDI (o no tiene notas).", "midiGot": " notas leídas de ", "tooMany": " (128 como máximo: el resto se ha dejado)", "songHelp": "Cada línea: a partir de ese compás, estos patrones, estas pistas silenciadas. LONGITUD: los compases de la song (después vuelve a empezar). LEER toma la song del FM-1; ENVIAR la escribe allí (se guarda con el proyecto una vez guardado).\nSONG la toca (o vuelve a ponerla en bucle); SONG REC graba en ella los patrones que tocas, a partir del compás siguiente.", "songRead": "LEER", "songSend": "ENVIAR", "songLen": "LONGITUD (compases)", "addLine": "+ línea", "bar": "compás", "songSent": "Song enviada: ", "lines": " líneas"});
 const R = { t: 0, pt: 255, follow: true, P: null, lo: 48, rows: 30, sel: new Set(), grid: 96, len: 96, vel: 100, lockP: 48, drag: null, hist: [], fut: [], clip: null, d: null };
 const RH = () => R.t === DRUM_T ? 22 : 15, VH = 64, KH = 64, X0 = 58;
 const drumT = () => R.t === DRUM_T;
@@ -1294,7 +1342,7 @@ words({
   mIn: 'MIDI IN', mSync: 'SYNC', mOut: 'MIDI OUT', mClk: 'CLOCK OUT', mDmap: 'DRUM MAP', mRmch: 'CANAL REMOTE', mFxch: 'CANAL FX', mBend: 'BEND', rMode: 'MODE REC', rBars: 'MESURES REC', rCount: 'DÉCOMPTE', rKeep: 'Piste changée en enregistrant', rKeepHelp: 'STOP : le REC s\'arrête (par défaut). KEEP : la prise continue, sur la nouvelle piste. Sur le FM-1 : GLO, REC 6/6.',
   mHelp: 'IN : les notes reçues jouent les pistes sur leurs canaux (TRACKS) ou la piste choisie (SEL). SYNC : le tempo du FM-1, ou une horloge MIDI externe. OUT : les touches, ou le séquenceur aussi. DRUM MAP : les notes de la batterie, GM ou les pads dans l\'ordre. CANAL REMOTE / FX : un canal qui pilote le FM-1 (0 : aucun). BEND : en demi-tons.',
   rHelp: 'MODE REC : FREE (la première prise donne le tempo) ou au TEMPO réglé. MESURES REC : la longueur de la prise. DÉCOMPTE : une mesure de clics avant.'
-});
+}, {"fxShared": "Efectos compartidos", "fxHelp": "El delay, la reverb y el chorus adonde envían las pistas (FX pulsado en el FM-1: DELAY, REV · CHO). TIME sigue el tempo.", "setTitle": "Ajustes del FM-1", "setHelp": "Como en HOME mantenido + SELECT y GLO (MIDI). Cada cambio se hace enseguida y se guarda con los ajustes del FM-1.", "sScreen": "Pantalla", "sLights": "Luces y teclas", "sRec": "Grabación", "sInfo": "El FM-1", "color": "COLOR", "yours": "EL TUYO", "calOk": "calibración: ", "learnt": "MIDI LEARN: ", "ccs": " CC aprendidos", "hsHelp": ["El movimiento de la pantalla suavizado (ACCEL).", "El brillo de las luces.", "Qué teclas se iluminan: OFF, los do, las blancas, todas.", "El nombre de las notas en las teclas.", "SPEAKER: para el altavoz del FM-1 (los graves de la batería hechos audibles). OFF con auriculares.", "Audio USB: solo el master, o FULL (cada pista).", "Frecuencia del audio USB: la del ordenador, o solo esta.", "El límite de resonancia del filtro (OFF: ninguno).", "PREVIEW: un sonido que se oye al elegirlo.", "CORE 2: el segundo núcleo toca la mitad de las voces."], "mRmch": "CANAL REMOTE", "mFxch": "CANAL FX", "rMode": "MODO REC", "rBars": "COMPASES REC", "rCount": "CUENTA ATRÁS", "rKeep": "Pista cambiada al grabar", "rKeepHelp": "STOP: el REC se detiene (por defecto). KEEP: la toma continúa, en la nueva pista. En el FM-1: GLO, REC 6/6.", "mHelp": "IN: las notas recibidas tocan las pistas en sus canales (TRACKS) o la pista elegida (SEL). SYNC: el tempo del FM-1, o un reloj MIDI externo. OUT: las teclas, o también el secuenciador. DRUM MAP: las notas de la batería, GM o los pads en orden. CANAL REMOTE / FX: un canal que controla el FM-1 (0: ninguno). BEND: en semitonos.", "rHelp": "MODO REC: FREE (la primera toma da el tempo) o al TEMPO ajustado. COMPASES REC: la duración de la toma. CUENTA ATRÁS: un compás de clics antes."});
 const HOME = { r: null };
 async function homeRead() { const b = await ask(ED.HOME, []); HOME.r = b; return b; }
 async function homeSet(id, v) { try { HOME.r = await ask(ED.HOME, [id, v]); drawHomeVals(); } catch (e) { fail(e); } }
@@ -1377,7 +1425,7 @@ words({
   lists: 'Les listes du FM-1', listsHelp: 'Ses sons d\'usine (par catégorie, avec leur moteur) et ses kits de batterie. ▶ : sur la piste choisie. ★ : dans tes favoris.',
   yourKits: 'Tes kits :', kitsTitle: 'Kit batterie', kitsHelp: 'Clic sur un kit : la piste de batterie le joue. TES KITS : une case d\'échantillons comme kit (un break envoyé à la batterie : ses tranches sur les pads), au nom de son échantillon, et tes kits SYN ; sur le FM-1, SOUNDS > YOUR KITS. Les pads : TUNE (−8..+7) et DECAY (−4..+3) de chaque son, entendus tout de suite ; ▶ le joue. Ils sont gardés avec le projet (et le pattern) comme sur le FM-1.',
   tune: 'TUNE', dec: 'DECAY', resetPads: 'tout à 0'
-});
+}, {"libTitle": "Tus sonidos", "libHelp": "Tus 32 sitios (EDIT 5 en el FM-1). Renombrar, elegir la categoría, mover (↑), borrar, poner en la pista elegida (▶). Nada cambia en el FM-1 antes de ENVIAR.\nA UN ARCHIVO / DE UN ARCHIVO: los 32 (con tus favoritos y tu tema), como los guarda SLOOP 3.", "read": "LEER", "send": "ENVIAR AL FM-1", "toFile": "A UN ARCHIVO", "fromFile": "DE UN ARCHIVO", "erase": "borrar", "onTrack": "▶ pista", "empty": "(vacío)", "sent": "Tus sonidos enviados: el FM-1 los guarda.", "notUs": "No es un archivo de tus sonidos (.s3u).", "sureUs": "¿Reemplazar tus 32 sonidos, tus favoritos y tu tema en el FM-1 por estos?", "favs": "Tus favoritos", "favHelp": "Los 16 sonidos que PRESETS muestra primero (EDIT 6 en el FM-1). Añade desde las listas; ↑ lo mueve, × lo quita. Se envían con tus sonidos (ENVIAR).", "addFav": "+ favorito", "favFull": "Ya hay 16 favoritos.", "lists": "Las listas del FM-1", "listsHelp": "Sus sonidos de fábrica (por categoría, con su motor) y sus kits de batería. ▶: en la pista elegida. ★: en tus favoritos.", "yourKits": "Tus kits:", "kitsTitle": "Kit de batería", "kitsHelp": "Clic en un kit: la pista de batería lo toca. TUS KITS: una casilla de muestras como kit (un break enviado a la batería: sus trozos en los pads), con el nombre de su muestra, y tus kits SYN; en el FM-1, SOUNDS > YOUR KITS. Los pads: TUNE (−8..+7) y DECAY (−4..+3) de cada sonido, que se oyen enseguida; ▶ lo toca. Se guardan con el proyecto (y el patrón) como en el FM-1.", "resetPads": "todo a 0"});
 const US_N = 32, US_REC = 80, US_LEN = 8 + US_N * US_REC, US_FV = US_LEN + 2 + 32, US_FILE = US_FV + 40;
 const LIB = { f: null, recs: [], fav: [] };
 function usParse(f) {
@@ -1459,8 +1507,9 @@ function drawKits() {
   const ul = el('div', 'row'); ul.style.marginTop = '8px'; ul.append(el('span', 'dim', L('yourKits'))); c.appendChild(ul);
   const ukBtn = (kit, name, ok) => { const v = UK_BASE + kit, b = button(name, () => act(10, DRUM_T, v & 255, v >> 8), 'sm'); b.dataset.i = v; b.disabled = !ok; ul.appendChild(b); KIT.btns.push(b); };
   (async () => { let sl = null; try { const b = await ask(ED.SAMPLE, [0]); sl = []; for (let i = 0; i < b[1]; i++) { const o = 3 + 11 * i; sl.push({ nz: b[o], name: str(b, o + 1, 8) }); } } catch (e) {}
-    for (let k = 0; k < 4; k++) { const s = sl && sl[k]; ukBtn(KIT_USR + k, s && s.nz ? s.name + ' (USR' + (k + 1) + ')' : 'USR' + (k + 1) + ' · ' + L('empty'), !!(s && s.nz)); }
-    { const a3 = sl && sl[2] && sl[2].nz, a4 = sl && sl[3] && sl[3].nz; ukBtn(KIT_USR + 4, 'USR3+4' + (a3 || a4 ? '' : ' · ' + L('empty')), !!(a3 || a4)); }   /* (4.0.3: one kit over two slots) */
+    const nu = sl && sl.length ? sl.length : 4;
+    for (let k = 0; k < nu; k++) { const s = sl && sl[k]; ukBtn(KIT_USR + k, s && s.nz ? s.name + ' (USR' + (k + 1) + ')' : 'USR' + (k + 1) + ' · ' + L('empty'), !!(s && s.nz)); }
+    { const p0 = nu <= 2 ? 0 : 2, a3 = sl && sl[p0] && sl[p0].nz, a4 = sl && sl[p0 + 1] && sl[p0 + 1].nz; ukBtn(KIT_USR + 4, 'USR' + (p0 + 1) + '+' + (p0 + 2) + (a3 || a4 ? '' : ' · ' + L('empty')), !!(a3 || a4)); }   /* (4.0.3: one kit over two slots) */
     for (let k = 0; k < 4; k++) ukBtn(KIT_SYN + k, 'SYN' + (k + 1), true);
     if (LV) KIT.upd(LV); })();
   const g = el('div', 'drumpads'); g.style.marginTop = '12px'; c.appendChild(g); KIT.knobs = [];
@@ -1510,14 +1559,14 @@ words({
   sureP: 'Remplacer le projet du FM-1 par ce fichier ? Garde-le d\'abord en fichier (⇩) si tu le veux encore.', got: 'Enregistré : ', wrote: 'Envoyé : le FM-1 l\'a sauvé et ouvert.', opened: 'Ouvert : le projet sauvé', bkDone: 'Sauvegarde : ', bkBad: 'Pas une sauvegarde SLOOP 3 (.s3b).',
   sureBk: 'Écrire cette sauvegarde sur le FM-1 : son projet et tes sons ? Ce qui y est maintenant est remplacé.', restored: 'Restauré : ',
   oldBk: 'Une sauvegarde d\'avant 3.3.5, avec {n} projets : {list}. Le FM-1 n\'en garde plus qu\'un. Lequel y va ? (les autres restent dans le fichier)', oneP: 'PROJET'
-});
+}, {"smpTitle": "Tus muestras (USR1-4)", "smpHelp": "Un instrumento (un sonido en todas las teclas, con su nota base), un kit (hasta 16 archivos, uno por pad, en el orden de los pads) o un BREAK cortado en trozos para SLICE. Una casilla guarda 80 KB: unos 7 s a 22 kHz, 10 s a 16 kHz, 14 s a 11 kHz (CALIDAD AUTO: la mejor que cabe).\nInstrumento: arrastra START y END (y LOOP) sobre el sonido; ▶ hace oír la parte que se conserva.\nBREAK: START y END alrededor de los compases, luego AUTO (un trozo por golpe), REJILLA (trozos iguales) o a mano: doble clic añade un corte o lo quita, arrástralo para moverlo, haz clic en un trozo (o en su número) para oírlo; AJUSTAR pone los cortes en las semicorcheas de los compases. Hasta 16 trozos. Una vez enviado, a la pista que elijas: una pista de sintetizador lo toca con SLICE (su SRC esta casilla; el trozo 1 en la tecla más grave), la pista de batería como uno de TUS KITS, con el nombre de la muestra (el trozo 1 en el primer pad, hasta 16; en el FM-1: SOUNDS > YOUR KITS, para encontrarlo): el break como patrón actual, el tempo del break. En SLOOP 2.8 también, los trozos son los 16 pads.\n● GRABAR toma la entrada de audio del ordenador. La casilla se escribe donde SLOOP 2.8 la guarda: también la lee (SLOOP 3 toca todas las calidades; para SLOOP 2.8, deja 22 kHz).", "smpChoose": "Elegir archivos de audio…", "smpSend": "Enviar al FM-1", "smpErase": "Vaciar la casilla", "slot": "casilla", "mode": "como", "modes": ["un instrumento", "un kit (16 pads)", "un BREAK (trozos)"], "loop": "bucle", "loops": ["sin bucle", "en bucle"], "quality": "calidad", "quals": ["AUTO", "22 kHz", "16 kHz", "11 kHz"], "smpRec": "● GRABAR", "noMic": "No hay entrada de audio: ", "rev": "INVERTIR", "brkUpTo": "hasta", "brkGrid": "REJILLA", "brkSnap": "AJUSTAR 1/16", "brkClear": "BORRAR", "bars": "compases", "slicesN": " trozos", "max16": "16 trozos como máximo.", "after": "Una vez enviado:", "onTrk": "ponerlo en", "patOn": "el break como patrón", "tempoOn": "su tempo", "surePat": "¿Y reemplazar las notas del patrón actual en {t}?", "brkDone": "Listo: {t} toca el break ({how}, USR{k}): pulsa PLAY.", "root": "nota base", "sname": "nombre", "norm": "normalizar", "smpSure": "¿Reemplazar la casilla USR{k} del FM-1?", "smpDone": "Muestra enviada: USR", "tooLong": "Demasiado largo: cortado a ", "emptySlot": "vacía", "hearIt": "▶ escuchar", "files": " archivo(s)", "noAudio": "No se ha podido leer este archivo como audio: ", "projTitle": "Tu proyecto", "projHelp": "El FM-1 guarda un proyecto, como máximo lleno (8 patrones de hasta 128 pasos en cada pista, cada uno con su sonido). Guarda los demás aquí, como archivos.\n⇩ ARCHIVO: el proyecto guardado en el FM-1. ⇧ ARCHIVO: un archivo en su lugar (lo que había se reemplaza), y luego abierto. ABRIR: el proyecto guardado de nuevo (lo que no está guardado se pierde).\nEL PROYECTO AHORA: tal como está, aunque no esté guardado. COPIA: el proyecto y tus sonidos en un archivo; RESTAURAR los reescribe.", "cur": "guardado", "used": "guardado", "emptyP": "todavía no hay nada guardado", "dl": "⇩ archivo", "up": "⇧ archivo", "openP": "ABRIR", "now": "⇩ EL PROYECTO AHORA", "backup": "GUARDAR TODO", "restore": "RESTAURAR…", "sureP": "¿Reemplazar el proyecto del FM-1 por este archivo? Guárdalo antes como archivo (⇩) si todavía lo quieres.", "got": "Guardado: ", "wrote": "Enviado: el FM-1 lo ha guardado y abierto.", "opened": "Abierto: el proyecto guardado", "bkDone": "Copia: ", "bkBad": "No es una copia de SLOOP 3 (.s3b).", "sureBk": "¿Escribir esta copia en el FM-1: su proyecto y tus sonidos? Lo que hay ahora se reemplaza.", "restored": "Restaurado: ", "oldBk": "Una copia anterior a la 3.3.5, con {n} proyectos: {list}. El FM-1 ya solo guarda uno. ¿Cuál va? (los demás se quedan en el archivo)", "oneP": "PROYECTO"});
 /* ---------------------------------------------------------------- samples */
 const SM = { slots: null, slot: 0, mode: 0, loop: 0, root: 60, name: 'SAMPLE', norm: true, files: [], x: null, a: 0, b: 0, ls: 0, src: null,
   cuts: [], bars: 1, auto: 16, grid: 16, quality: 0, tgt: 0, doTrack: true, doPat: true, doTempo: true, playing: -1, ctx: null, rec: null };
 async function readSlots() { try { const b = await ask(ED.SAMPLE, [0]); SM.slots = []; for (let i = 0; i < b[1]; i++) { const o = 3 + 11 * i; SM.slots.push({ nz: b[o], name: str(b, o + 1, 8), kb: u16(b, o + 9) }); } drawSlots(); } catch (e) { fail(e); } }
 function drawSlots() {
   const E = SM.slotsEl; if (!E) return; E.innerHTML = '';
-  for (let k = 0; k < 4; k++) { const s = SM.slots && SM.slots[k], d = el('div', 'slot' + (k === SM.slot ? ' on' : '')); d.style.cursor = 'pointer';
+  for (let k = 0; k < (SM.slots && SM.slots.length ? SM.slots.length : 4); k++) { const s = SM.slots && SM.slots[k], d = el('div', 'slot' + (k === SM.slot ? ' on' : '')); d.style.cursor = 'pointer';
     d.append(el('b', '', 'USR' + (k + 1) + ' '), el('span', 'dim', s && s.nz ? s.name + ' · ' + s.nz + L('zones') + ' · ' + s.kb + ' KB' : L('emptySlot'))); d.onclick = () => { SM.slot = k; drawSlots(); }; E.appendChild(d); }
 }
 const STEP = [7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767];
@@ -1594,7 +1643,7 @@ function showInfo() {
 function redraw() { drawWave(); drawPads(); showInfo(); }
 function drawSamples() {
   const P = $('tab_samples'); P.innerHTML = '';
-  const c = card(P, L('smpTitle'), '', L('smpHelp'), 'wide');
+  const c = card(P, L('smpTitle').replace('USR1-4', 'USR1-' + (SM.slots && SM.slots.length ? SM.slots.length : 4)), '', L('smpHelp'), 'wide');
   SM.slotsEl = el('div', 'slots'); c.appendChild(SM.slotsEl); drawSlots();
   const r = el('div', 'tools');
   const md = select(L('modes').map((t, i) => [i, t]), SM.mode, v => { SM.mode = +v; if (SM.mode === 2 && SM.x && !SM.cuts.length) { SM.bars = SM.bars || barsFor(partDur()); autoCuts(SM.auto); } drawSamples(); });
@@ -1858,13 +1907,15 @@ words({
   mkSend: 'Envoyer dans {x}', mkUse: 'La batterie sur {x}', mkUsed: '{s} s sur {t} s', mkOver: 'trop long', mkBig: 'deux cases, environ 15 s', mkOne: 'une case, environ 7 s',
   mkReplaces: 'Un envoi remplace : {x}.', mkSure: 'Écrire le kit dans {x} sur le FM-1 ? Ce qui y est maintenant est remplacé.', mkSent: 'Kit envoyé : {x}.', mkUsing: 'La piste de batterie joue {x}.',
   mkPlaced: 'Sur les pads : ', mkFull: 'tous les pads sont pris', mkMatched: 'Niveaux égalisés : ajuste à l\'oreille.', mkNone: 'Aucun son sur les pads.', mkOld: 'Ce FM-1 ne joue pas USR3+4 : installe la 4.0.3.'
-});
+}, {"tab_mkkit": "Kit de muestras", "mkTitle": "Un kit de batería con tus muestras (como SLOOP 2.8.5)", "mkHelp": "1. Suelta un WAV en un pad, o ELEGIR ARCHIVOS (o un ZIP): los archivos van a los pads según su nombre (kick, bd, snare, hh, open, crash... ; un 2.º kick va a KICK 2). Haz clic en una forma de onda para oírla. PITCH lo toca más rápido o más lento, GAIN lo baja, LENGTH lo corta (con un fundido corto). IGUALAR NIVELES ajusta cada GAIN para que el kit suene parejo; luego afina de oído.\n2. Adónde va: USR3+4 (unos 15 s en dos casillas: el editor reparte los pads) o una casilla (unos 7 s). ¿Demasiado largo? Acorta los sonidos largos o pulsa AJUSTAR A LA CASILLA.\n3. Ponle nombre, ENVÍA y luego LA PISTA DE BATERÍA SOBRE ÉL (en el FM-1: SOUNDS > YOUR KITS). El charles cerrado corta el abierto. GUARDAR COMO ZIP conserva los 16 WAV.", "mkStep1": "1 · tus sonidos", "mkStep2": "2 · adónde va", "mkStep3": "3 · enviarlo", "mkAdd": "Elegir archivos…", "mkClear": "Borrar todo", "mkZip": "⇩ Guardar como ZIP", "mkOpenZip": "⇧ Abrir un ZIP", "mkMatch": "Igualar los niveles", "mkFit": "Ajustar a la casilla", "mkEmpty": "suelta un WAV\no haz clic", "mkLen": "duración", "mkName": "nombre", "mkSend": "Enviar a {x}", "mkUse": "La batería sobre {x}", "mkUsed": "{s} s de {t} s", "mkOver": "demasiado largo", "mkBig": "dos casillas, unos 15 s", "mkOne": "una casilla, unos 7 s", "mkReplaces": "Un envío reemplaza: {x}.", "mkSure": "¿Escribir el kit en {x} del FM-1? Lo que hay ahora se reemplaza.", "mkSent": "Kit enviado: {x}.", "mkUsing": "La pista de batería toca {x}.", "mkPlaced": "En los pads: ", "mkFull": "todos los pads están ocupados", "mkMatched": "Niveles igualados: afina de oído.", "mkNone": "No hay ningún sonido en los pads.", "mkOld": "Este FM-1 no toca USR3+4: instala la 4.0.3."});
 const KN = ['KICK', 'KICK 2', 'SNARE', 'CLAP', 'HAT', 'OPEN HAT', 'PEDAL', 'RIM', 'SNARE 2', 'LOW TOM', 'HI TOM', 'CRASH', 'RIDE', 'SHAKER', 'CONGA', 'COWBELL'];
 const KKEY = ['F3', 'G3', 'A3', 'B3', 'C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5', 'D5', 'E5', 'F5', 'G5'];
 const KR = 22050, KFADE = Math.round(KR * 0.004), KROOM = 0x14000 - 512 - 64, KPAIR = 4, KGMIN = -24;
 const KD = { name: 'KIT', dest: KPAIR, pads: Array(16).fill(null), slots: null, ctx: null, src: null, ui: null };
-const kSlots = (d = KD.dest) => (d === KPAIR ? [2, 3] : [d]);
-const kDest = (d = KD.dest) => (d === KPAIR ? 'USR3+4' : 'USR' + (d + 1));
+const kN = () => 2;   /* the keyboard's sample slots: 4 (FM-1), 2 (SMK-37) */
+const kPair = () => (kN() <= 2 ? [0, 1] : [2, 3]);
+const kSlots = (d = KD.dest) => (d === KPAIR ? kPair() : [d]);
+const kDest = (d = KD.dest) => (d === 5 ? 'USR3+4' : d === KPAIR ? 'USR' + (kPair()[0] + 1) + '+' + (kPair()[1] + 1) : 'USR' + (d + 1));
 const kRate = p => Math.pow(2, (p.tune || 0) / 12);
 /* the samples a pad keeps after its pitch and its cut (len: samples after the pitch, 0 all) */
 const kLen = p => { const full = p.tune ? Math.floor((p.x.length - 1) / kRate(p)) : p.x.length; return Math.max(1, Math.min(full, p.len > 0 ? Math.round(p.len) : full)); };
@@ -2102,10 +2153,12 @@ function drawMkKit() {
   /* 2: where it goes */
   c.appendChild(el('h3', '', L('mkStep2')));
   const ds = el('div', 'slots');
-  for (const d of [KPAIR, 0, 1, 2, 3]) {
-    const s = el('div', 'slot' + (d === KD.dest ? ' on' : '')); s.style.cursor = 'pointer'; s.onclick = () => { KD.dest = d; drawMkKit(); };
+  for (const d of [0, 1, KPAIR, 2, 3, 5]) {
+    const lock = d === 2 || d === 3 || d === 5;
+    const s = el('div', 'slot' + (d === KD.dest ? ' on' : '')); s.style.cursor = 'pointer'; s.onclick = () => { if (lock) return; KD.dest = d; drawMkKit(); };
+    if (lock) s.style.cssText = 'cursor:not-allowed;border:1px solid #ff3355;background:#2a0710;opacity:.8';
     const now = kSlots(d).map(k => KD.slots && KD.slots[k]).filter(x => x && x.nz).map(x => x.name), un = [...new Set(now)];
-    s.append(el('b', '', kDest(d) + ' '), el('span', 'dim', d === KPAIR ? L('mkBig') : L('mkOne')), el('br'), el('span', un.length ? 'warn' : 'dim', un.length ? un.join(' + ') : (KD.slots ? L('emptySlot') : '')));
+    s.append(el('b', lock ? 'bad' : '', kDest(d) + ' '), el('span', lock ? 'bad' : 'dim', lock ? '' : d === KPAIR ? L('mkBig') : L('mkOne')), el('br'), el('span', lock ? 'bad' : un.length ? 'warn' : 'dim', lock ? L('smkLocked') : un.length ? un.join(' + ') : (KD.slots ? L('emptySlot') : '')));
     ds.appendChild(s);
   }
   c.appendChild(ds);
@@ -2132,6 +2185,49 @@ function kInfo() {
   u.mt.textContent = (over ? L('mkOver') + ' · ' : '') + L('mkUsed').replace('{s}', secs.toFixed(1)).replace('{t}', (KROOM * u.nb * 2 / KR).toFixed(1));
   u.fb.disabled = !over; u.sb.disabled = !KD.pads.some(Boolean) || over;
 }
+
+/* SPDX-License-Identifier: GPL-3.0-only
+ * SLOOP 3 - SMK-37 editor only (tools/mkeditor.py --smk37): the kit page's words as the SMK-37 has it: two sample slots
+ * (USR1, USR2, about 7 s each, or both as USR1+2 about 15 s); USR3, USR4 and USR3+4 are shown locked. */
+words({
+  mkHelp: '1. Drop a WAV on a pad, or CHOOSE FILES (or a ZIP): the files go onto the pads by their names (kick, bd, snare, hh, open, crash...; a second kick to KICK 2). Click a wave to hear it. PITCH plays it faster or slower, GAIN turns it down, LENGTH cuts it (a short fade). MATCH LEVELS sets every GAIN so the kit is heard even, then adjust by ear.\n2. Where it goes: USR1+2 (about 15 s over two slots: the editor shares the pads out) or one slot, USR1 or USR2 (about 7 s each). USR3, USR4 and USR3+4 (red) do not exist on the SMK-37. Too long? Shorten the long sounds or press FIT THE SLOT.\n3. Name it, SEND, then THE DRUM TRACK ON IT (on the SMK-37: SOUNDS > YOUR KITS). The closed hat cuts the open one. SAVE AS ZIP keeps the 16 WAVs.',
+  mkSure: 'Write the kit in {x} on the SMK-37? What is there now is replaced.', mkOld: 'This keyboard cannot play USR1+2: install the latest Sloop3-Smk37.',
+  smkLocked: 'NOT ON THE SMK-37', mkBig: 'two slots, about 15 s', mkOne: 'one slot, about 7 s'
+}, {
+  mkHelp: '1. Dépose un WAV sur un pad, ou CHOISIR DES FICHIERS (ou un ZIP) : les fichiers vont sur les pads d\'après leur nom (kick, bd, snare, hh, open, crash... ; un 2e kick sur KICK 2). Clique une forme d\'onde pour l\'écouter. PITCH la joue plus vite ou plus lentement, GAIN la baisse, LONGUEUR la coupe (un court fondu). ÉGALISER cale chaque GAIN pour que le kit s\'entende à niveau égal, puis ajuste à l\'oreille.\n2. Destination : USR1+2 (environ 15 s sur deux emplacements : l\'éditeur répartit les pads) ou un emplacement, USR1 ou USR2 (environ 7 s chacun). USR3, USR4 et USR3+4 (en rouge) n\'existent pas sur le SMK-37. Trop long ? Raccourcis les longs sons ou appuie sur AJUSTER À L\'EMPLACEMENT.\n3. Donne un nom, ENVOIE, puis LA PISTE BATTERIE DESSUS (sur le SMK-37 : SOUNDS > YOUR KITS). Le charleston fermé coupe l\'ouvert. ENREGISTRER EN ZIP garde les 16 WAV.',
+  mkSure: 'Écrire le kit dans {x} sur le SMK-37 ? Ce qui s\'y trouve est remplacé.', mkOld: 'Ce clavier ne joue pas USR1+2 : installe le dernier Sloop3-Smk37.',
+  smkLocked: 'ABSENT DU SMK-37', mkBig: 'deux emplacements, environ 15 s', mkOne: 'un emplacement, environ 7 s'
+}, {
+  mkHelp: '1. Suelta un WAV en un pad, o ELEGIR ARCHIVOS (o un ZIP): los archivos van a los pads según su nombre (kick, bd, snare, hh, open, crash...; un 2.º kick a KICK 2). Pulsa una onda para oírla. PITCH la toca más rápida o más lenta, GAIN la baja, LONGITUD la corta (un fundido breve). IGUALAR NIVELES ajusta cada GAIN para que el kit suene parejo; luego ajusta de oído.\n2. Destino: USR1+2 (unos 15 s en dos casillas: el editor reparte los pads) o una casilla, USR1 o USR2 (unos 7 s cada una). USR3, USR4 y USR3+4 (en rojo) no existen en el SMK-37. ¿Demasiado largo? Acorta los sonidos largos o pulsa AJUSTAR A LA CASILLA.\n3. Ponle nombre, ENVÍA y luego LA PISTA DE BATERÍA SOBRE ÉL (en el SMK-37: SOUNDS > YOUR KITS). El charles cerrado corta el abierto. GUARDAR COMO ZIP conserva los 16 WAV.',
+  mkSure: '¿Escribir el kit en {x} del SMK-37? Lo que hay ahora se reemplaza.', mkOld: 'Este teclado no toca USR1+2: instala el último Sloop3-Smk37.',
+  smkLocked: 'NO EXISTE EN EL SMK-37', mkBig: 'dos casillas, unos 15 s', mkOne: 'una casilla, unos 7 s'
+});
+/* PAD COLOURS (SMK-37): the 16 drum pads' colours in the drum kit mode, sent to the keyboard (ED.PADCOL, kept until power off) and kept here: sent again at each connection */
+words({ tab_padcol: 'Pad colours', pcTitle: 'Drum pad colours', pcHelp: 'The colour of each of the 16 drum pads (the drum kit mode of the SMK-37). Pick a colour, it goes to the keyboard at once. The keyboard forgets them at power off; this page keeps them and sends them again when it connects. RESET puts the factory colours back.', pcReset: 'Reset', pcSent: 'sent to the keyboard', pcNeed: 'connect the keyboard to send' },
+  { tab_padcol: 'Couleurs des pads', pcTitle: 'Couleurs des pads de batterie', pcHelp: 'La couleur de chacun des 16 pads de batterie (le mode kit du SMK-37). Choisis une couleur : elle part au clavier aussitôt. Le clavier les oublie à l\'extinction ; cette page les garde et les renvoie à la connexion. RÉINITIALISER remet les couleurs d\'origine.', pcReset: 'Réinitialiser', pcSent: 'envoyé au clavier', pcNeed: 'connecte le clavier pour envoyer' },
+  { tab_padcol: 'Colores de pads', pcTitle: 'Colores de los pads de batería', pcHelp: 'El color de cada uno de los 16 pads de batería (el modo kit del SMK-37). Elige un color y va al teclado al instante. El teclado los olvida al apagarse; esta página los guarda y los envía de nuevo al conectar. RESTABLECER devuelve los colores de fábrica.', pcReset: 'Restablecer', pcSent: 'enviado al teclado', pcNeed: 'conecta el teclado para enviar' });
+const PC_DEF = ['#ff2828', '#ff2828', '#ffffff', '#ffffff', '#ffc618', '#ffc618', '#ffc618', '#287cff', '#ffffff', '#287cff', '#287cff', '#ffc618', '#1ecc70', '#ffc618', '#1ecc70', '#aa5aff'];
+let PC = (() => { try { const v = JSON.parse(localStorage.getItem('smk.padcol') || 'null'); if (Array.isArray(v) && v.length === 16) return v; } catch (e) {} return PC_DEF.slice(); })();
+const pcBytes = () => PC.flatMap(h => { const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16), v = (r >> 3 << 11) | (g >> 2 << 5) | (b >> 3); return [v & 255, v >> 8]; });
+async function pcSend() { try { localStorage.setItem('smk.padcol', JSON.stringify(PC)); } catch (e) {} if (!info) return false; try { await ask(ED.PADCOL, pcBytes()); return true; } catch (e) { return false; } }
+function drawPadCol() {
+  const P = $('tab_padcol'); P.innerHTML = '';
+  const c = card(P, L('pcTitle'), '', L('pcHelp'), 'wide'), st = el('span', 'dim', info ? '' : L('pcNeed'));
+  const g = el('div', ''); g.style.cssText = 'display:grid;grid-template-columns:repeat(4,minmax(110px,1fr));gap:8px;max-width:620px';
+  const order = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+  for (const l of order) {
+    const b = el('div', 'pgroup'); b.style.borderTop = '3px solid ' + PC[l];
+    const i = el('input'); i.type = 'color'; i.value = PC[l]; i.style.cssText = 'width:100%;height:38px;border:0;background:none;cursor:pointer';
+    i.oninput = () => { PC[l] = i.value; b.style.borderTopColor = i.value; };
+    i.onchange = async () => { PC[l] = i.value; st.textContent = (await pcSend()) ? L('pcSent') : L('pcNeed'); };
+    b.append(el('div', 'row'), i); b.firstChild.append(el('b', '', KN[l]), el('span', 'dim', KKEY[l])); b.firstChild.lastChild.style.marginLeft = 'auto';
+    g.appendChild(b);
+  }
+  c.appendChild(g);
+  const r = el('div', 'tools'); r.append(button(L('pcReset'), async () => { PC = PC_DEF.slice(); st.textContent = (await pcSend()) ? L('pcSent') : L('pcNeed'); drawPadCol(); }, 'red sm'), st); c.appendChild(r);
+}
+let pcDone = false;
+setInterval(async () => { if (info && !pcDone) { pcDone = true; try { if (localStorage.getItem('smk.padcol')) await pcSend(); } catch (e) {} } else if (!info) pcDone = false; }, 1500);
 
 /* Your FM6 bank (B1-B27: DX7 voices) and your SYN kits (the drum synth's 4 kits), app/xbank.h, ED_BANK; your
  * colour theme (ED_THEME). As in the editor of 3.1.4, laid out again. */
@@ -2163,7 +2259,7 @@ words({
   tTracks: 'Les pistes (comme le FM-1 les montre)', tTrk: ['piste 1', 'piste 2', 'piste 3', 'piste 4', 'batterie (5)'], tScreen: 'L\'écran', tOther: 'Autre',
   tShadeUse: ['traits, séparations', 'ce qui est éteint, pas vides', 'étiquettes', 'texte secondaire', 'valeurs, courbes'], tHiUse: 'gardé avec le thème (SLOOP 2.8.5 l\'utilisait)',
   tPrevHome: 'Aperçu : l\'écran principal', tPrevPage: 'Aperçu : une page de son (ENV)'
-});
+}, {"fm6": "Tu banco FM6 (B1-B27)", "syn": "Tus kits SYN (SYN1-4)", "bread": "Leer del FM-1", "bload": "Cargar voces DX7 (.syx)", "fsave": "Guardar el banco en el FM-1", "fsyx": "Guardar como .syx", "put": "En la casilla elegida", "fillall": "Rellenar las casillas desde la elegida", "bempty": "vacía", "bclear": "Vaciar esta casilla", "bhear": "Escuchar", "bsrc": ["todavía nada", "el de SLOOP 2.8", "el tuyo"], "ysrc": ["los de origen", "los de SLOOP 2.8", "los tuyos"], "fsaved": "Banco FM6 guardado en el FM-1. Allí: gira PRESETS hasta la categoría DX7 (o EDIT 6/6, SOUNDS): las voces por su nombre.", "bplaced": " voces puestas en B1 y siguientes. Ahora: Guardar el banco en el FM-1.", "bmore": " (El archivo tiene más voces que las 27 casillas: el resto está en la lista, para colocarlo a mano.)", "bunsaved": "● todavía no guardado en el FM-1", "ysaved": "Kits SYN guardados en el FM-1.", "ysave": "Guardar los kits en el FM-1", "btracks": " pista(s) lo tocan", "fhelp": "Carga un .syx: en un banco vacío sus voces van a B1-B27 de golpe; después, Guardar. En el FM-1 están en SOUNDS (gira PRESETS, o EDIT 6/6), categoría DX7, por su nombre. Los cambios se oyen enseguida en las pistas que tocan esa casilla (FM6, PTCH B1-B27); se quedan una vez guardados. El banco de SLOOP 2.8 nunca se escribe: guardar crea el de SLOOP 3.", "yhelp": "Cada cambio se oye enseguida (la pista de batería con ese kit SYN); ▶ toca el sonido. Se quedan una vez guardados. Los kits de SLOOP 2.8 nunca se escriben.", "nosyx": "No son voces DX7: un banco de 32 voces (4104 bytes) o una voz suelta (163 bytes).", "bgot": " voces en el archivo", "voices": "voces del archivo", "theme": "Tu tema de colores", "themeHelp": "Cinco tonos, el fondo, el acento, un color para cada una de las 5 pistas: luego HOME > SCREEN > COLOR (YOURS) en el FM-1, o COLOR en Ajustes.\nLas vistas previas muestran la pantalla principal y una página de sonido como las dibuja el FM-1.", "tget": "Leer del FM-1", "tsend": "Enviar al FM-1", "tok": "Tema enviado: COLOR > YOURS.", "tname": "nombre", "tlab": ["tono 1", "tono 2", "tono 3", "tono 4", "texto", "fondo", "acento", "pista 1", "pista 2", "pista 3", "pista 4"], "tTracks": "Las pistas (como las muestra el FM-1)", "tTrk": ["pista 1", "pista 2", "pista 3", "pista 4", "batería (5)"], "tScreen": "La pantalla", "tOther": "Otro", "tShadeUse": ["líneas, separadores", "lo apagado, pasos vacíos", "etiquetas", "texto secundario", "valores, curvas"], "tHiUse": "se conserva con el tema (SLOOP 2.8.5 lo usaba)", "tPrevHome": "Vista previa: la pantalla principal", "tPrevPage": "Vista previa: una página de sonido (ENV)"});
 const L2 = L;
 const XB = { FM6: 16 + 27 * 128, KIT: 4 + 16 * 22, SYN: 16 + 4 * (4 + 16 * 22) };
 async function bankRead(which) {
@@ -2416,9 +2512,461 @@ function drawTheme() {
   row.append(cols, pv); prev();
 }
 
+/* SLOOP 3 - SMK-37 editor: Deutsch (SMK-37 editor only; tools/mkeditor.py --smk37). Missing keys fall back to English. */
+Object.assign(T.de, {
+  editor: 'Editor', connect: 'Verbinden', connected: 'Verbunden', noport: 'Kein MIDI-Port „SLOOP 3“. Gesehene Ports: ', nomidi: 'Dieser Browser hat kein Web MIDI: nimm Chrome oder Edge.',
+  found: 'Verbunden: SLOOP ', proto: ', Protokoll ', oldfw: 'Dieses FM-1 hat ein älteres SLOOP 3 (Protokoll 1): installiere 3.1.5 oder neuer für LIVE, Sequencer, Song und Einstellungen.',
+  err: ['', 'ungültige Anfrage', 'beschäftigt (es wird gespeichert): gleich nochmal', 'nichts vorhanden', 'Prüfung fehlgeschlagen', 'keine SLOOP-3-Datei', 'Flash-Fehler'],
+  bad: 'Abgelehnt: ', timeout: 'keine Antwort', viewAll: 'Ansicht: alles', viewSimple: 'Ansicht: das Wesentliche', full: 'Vollbild', fullOff: 'Vollbild beenden',
+  track: 'Spur ', drums: 'DRUMS', pat: 'Pattern ', empty: '(leer)', save: 'Speichern', load: 'Laden', open: 'Öffnen', yes: 'ja', no: 'nein',
+  unlock: 'Gesperrt: zum Entsperren halten', off: 'AUS', on: 'AN',
+  tab_live: 'LIVE', tab_sound: 'Sound', tab_seq: 'Sequencer', tab_mixer: 'Mixer', tab_song: 'Song', tab_library: 'Bibliothek', tab_samples: 'Samples',
+  tab_kits: 'Drumkit', tab_drumsynth: 'Drum-Synth', tab_fm6: 'FM6-Bank', tab_projects: 'Projekte', tab_settings: 'Einstellungen', tab_theme: 'Thema',
+  learnHint: 'MIDI-Learn: tippe auf ein Bedienelement der Seite, dann drehe einen Regler oder drücke ein Pad deines Controllers. Rechtsklick auf ein Element: vergessen.', learned: 'Gelernt: ', learnWait: 'jetzt einen Regler drehen oder ein Pad am Controller drücken…',
+  always: 'immer', transport: 'Transport', play: 'PLAY', stop: 'STOP', rec: 'REC', fill: 'FILL', fillNext: 'FILL NÄCHSTER TAKT', tap: 'TAP', swing: 'SWING', bpm: 'BPM', songMode: 'SONG', songRec: 'SONG REC', chainDev: 'CHAIN (FM-1)',
+  transportHelp: 'PLAY / STOP (Leertaste), REC (Shift+R) wie am FM-1. FILL spielt die Fills, solange es gehalten wird; FILL NÄCHSTER TAKT: einen Takt davon.\nSONG schaltet zwischen Loop und Song um (SAVE + Taste 13 am FM-1); SONG REC nimmt die gespielten Patterns in den Song auf.\nBPM: ziehen, Mausrad oder viermal TAP.',
+  patterns: 'Patterns', all: 'ALLE', patHelp: 'Ein Pad: dieses Pattern als nächstes auf dieser Spur (es blinkt bis zum Start). ALLE: jede Spur. Ein Spurname: diese Spur am FM-1 gewählt.\nDie Kette: + fügt das laufende Pattern der Reihe nach hinzu; solange sie an ist, reiht jeder Patternwechsel das nächste ein.',
+  chain: 'Kette', chainOn: 'Kette an', chainAdd: '+ laufendes Pattern', chainClear: 'löschen', scenes: 'Szenen',
+  sceneHelp: 'Eine Szene merkt sich den Mix (Pegel, Pan, Sends, Filter, Mutes) und den Master (DJ-Filter, Dust, Duck). Klick: abrufen. Shift-Klick (oder STORE, dann eine Szene): den aktuellen Mix speichern.\nMORPH: von Szene A zu Szene B mit dem Crossfader. Szenen bleiben in diesem Browser.',
+  store: 'STORE', morph: 'MORPH', mix: 'Mix', mixHelp: 'Jede Spur: Pegel (Doppelklick: 100), Pan, Filter (Mitte: aus), Sends zu Chorus, Delay, Reverb; M Mute, S Solo. Die Anzeige ist der Spurpegel am FM-1.',
+  keys: 'Tasten', keysHelp: 'Die Tasten des FM-1 (F3–G5) auf der gewählten Spur: sie spielen und nehmen auf wie die Tasten des FM-1 (Oktave, Skala, Akkord).\nComputertasten: Q 2 W 3 E… und Z S X D C V G B. Pfeile: ← → die Spur, ↑ ↓ die Oktave.',
+  pads: 'Drum-Pads', padsHelp: 'Die 16 Sounds der Drumspur, per MIDI gespielt (Kanal 10): tief auf einem Pad leiser, hoch lauter.\nROLL: das Pad wiederholt sich beim Halten in der gewählten Rate. ERASE: ein gehaltenes Pad entfernt seine Schläge aus dem laufenden Pattern.',
+  roll: 'ROLL', erase: 'löschen', playMode: 'PLAY', punch: 'Punch-in-Effekte', punchHelp: 'Gehalten: der Effekt liegt auf dem Master, solange er gehalten wird (die FX-Tasten am FM-1). LATCH: ein Klick startet ihn, ein weiterer stoppt ihn.',
+  latch: 'LATCH', master: 'Master', masterHelp: 'VOLUME: der Master von hier (KNOB: wieder der MASTER-Regler des FM-1). DJ FILTER: links Tiefpass, rechts Hochpass. DUST: das Vinylrauschen. DUCK: die Synths ducken unter der Kick.\nTHROW: Delay oder Reverb voll gespeist, solange es gehalten wird.',
+  volume: 'VOLUME', knobBtn: 'KNOB', djf: 'DJ FILT', dust: 'DUST', duck: 'DUCK', thrDly: 'DLY THROW', thrRev: 'REV THROW',
+  setlist: 'Setliste', setHelp: 'Wie bei HOME gehalten + SELECT und GLO (MIDI). Jede Änderung wirkt sofort und wird mit den Einstellungen des FM-1 gespeichert.', addFiles: '+ Dateien', cue: 'CUE', go: 'GO', cued: 'Bereit: ',
+  record: 'Das Set aufnehmen', recHelp: 'Das USB-Audio des FM-1 (oder ein beliebiger Eingang) wird hier als WAV-Datei aufgenommen. Eingang wählen, dann ● REC; ■ speichert die Datei.', recStart: '● REC', recStop: '■ WAV SPEICHERN', input: 'Eingang: ',
+  tools: 'Werkzeuge', learn: 'MIDI LEARN', lock: 'SPERRE', panic: 'PANIC', locked: 'Gesperrt', recording: 'Aufnahme ',
+  shortcuts: 'Leertaste PLAY/STOP · Shift+R REC · Shift+1-8 ein Pattern für jede Spur · ←→ Spur · ↑↓ Oktave · Esc PANIC · F Fill (gehalten)',
+  snd: 'Sound', sndHelp: 'Jeder Wert ist sofort am FM-1 zu hören (Regler ziehen; Shift: feiner; Doppelklick: zurück auf den gelesenen Wert).\nA / B: zwei Versionen zum Vergleichen (die angezeigte ist die gehörte). COPY / PASTE: zwischen Spuren derselben Engine. RANDOM: jeder Wert wird zufällig um den Betrag verschoben, in den angehakten Gruppen.',
+  browse: 'Sounds des FM-1', browseHelp: 'Klick: dieser Sound auf der Spur (die Drumspur nimmt nur Kits). Deine Sounds kommen nach den Werkssounds.', search: 'suchen…', allKinds: 'alle Arten', factory: 'Werk', yours: 'DEINE',
+  copy: 'KOPIEREN', paste: 'EINFÜGEN', random: 'ZUFALL', amount: 'Betrag', keep: 'Unter deinen Sounds ablegen',
+  keepHelp: 'Der Sound, wie er jetzt ist (seine 48 Werte, seine Sends), auf einen deiner 32 Plätze, mit Name und Art. Dann steht er in PRESETS nach den Werkssounds und in EDIT 5 (USER SOUNDS). Die anderen Plätze bleiben unverändert.',
+  place: 'Platz ', name: 'Name', kind: 'Art', keepBtn: 'Ablegen', kept: 'In deinen Sounds abgelegt: ', otherEng: 'Nicht dieselbe Engine: wähle zuerst einen Sound dieser Engine.', drumNo: 'Der Sound der Drumspur ist ihr Kit: siehe Drumkit.',
+  g: ['Engine', 'Hüllkurve', 'LFO', 'Stimme', 'Insert', 'Slicer'], hear: 'Hören',
+  seqHelp: 'Klick auf eine leere Stelle: eine Note (Drums: ein Schlag). Note ziehen: verschieben; ihr rechter Rand: ihre Länge. Shift-Klick: zur Auswahl hinzufügen; mit Shift auf leerem Grund ziehen: ein Rahmen. Rechtsklick oder Doppelklick auf eine Note: löschen. Entf: die Auswahl entfernen.\nDie Spur unter den Noten: Velocity (Balken ziehen). Darunter: die Locks des gewählten Werts (ziehen: setzen; Rechtsklick: entfernen).\nAlles wird beim Arbeiten an das FM-1 gesendet; ↶ macht hier rückgängig (am FM-1: EDIT + OCT−).',
+  playing: 'läuft', follow: 'folgen', steps: 'Steps', grid: 'Raster', len: 'Länge', vel: 'Velocity', lockOf: 'Locks von', note: 'Note', cond: 'Bedingung', ratchet: 'Ratchet', accent: 'AKZENT', slide: 'SLIDE', nudge: 'verschieben',
+  sel: ' ausgewählt', noSel: 'nichts ausgewählt', clear: 'LEEREN', copyP: 'KOPIEREN', pasteP: 'EINFÜGEN', left: '◀ Step', right: 'Step ▶', double: 'DOPPELN', quant: 'QUANTISIEREN', human: 'HUMANISIEREN',
+  trkSet: 'Spur', trkHelp: 'DIV: wie lang ein Step ist, für diese Spur. GATE: die Länge der Noten (100 %: wie geschrieben). SWING: der eigene dieser Spur. QUANT: wie stark das Gespielte auf die Steps gelegt wird.',
+  midiIn: 'MIDI-Datei rein', midiOut: 'MIDI-Datei raus', midiHelp: 'IN: die Noten einer .mid-Datei in dieses Pattern (die erste Spur mit Noten; die Drums ab Kanal 10 nach ihren GM-Noten). OUT: die Patterns jeder Spur als .mid-Datei (die Drums auf Kanal 10).',
+  midiPat: 'Patterns ', midiBad: 'Keine MIDI-Datei (oder keine Noten darin).', midiGot: ' Noten gelesen in ', tooMany: ' (höchstens 128: der Rest bleibt draußen)',
+  song: 'Song', songHelp: 'Jede Zeile: ab diesem Takt diese Patterns, diese Spuren stumm. LÄNGE: die Takte des Songs (dann wiederholt er). LESEN holt den Song des FM-1; SENDEN schreibt ihn dorthin (mit dem Projekt gespeichert, sobald gesichert).\nSONG spielt ihn (oder wieder den Loop); SONG REC nimmt die gespielten Patterns ab dem nächsten Takt auf.',
+  songRead: 'LESEN', songSend: 'SENDEN', songLen: 'LÄNGE (Takte)', addLine: '+ Zeile', bar: 'Takt', songSent: 'Song gesendet: ', lines: ' Zeilen',
+  fxShared: 'Gemeinsame Effekte', fxHelp: 'Delay, Reverb und Chorus, zu denen die Spuren senden (FX am FM-1 getippt: DELAY, REV · CHO). TIME folgt dem Tempo.',
+  setTitle: 'Einstellungen des FM-1', sScreen: 'Bildschirm', sLights: 'Lichter und Tasten', sAudio: 'Audio', sMidi: 'MIDI', sRec: 'Aufnahme', sInfo: 'Das FM-1', color: 'FARBE', calOk: 'Kalibrierung: ', learnt: 'MIDI LEARN: ', ccs: ' CC gelernt',
+  hsHelp: ['Die Bewegung des Bildschirms gedämpft (ACCEL).', 'Wie hell die Lichter sind.', 'Welche Tasten leuchten: AUS, die C-Tasten, die weißen Tasten, alle.', 'Die Notennamen auf den Tasten.', 'SPEAKER: für den eigenen Lautsprecher des FM-1 (die Tiefen der Drums hörbar gemacht). AUS am Kopfhörer.', 'USB-Audio: nur der Master, oder FULL (jede Spur).', 'USB-Audio-Rate: die des Computers, oder nur diese.', 'Die Resonanzgrenze des Filters (AUS: keine).', 'PREVIEW: ein Sound, der beim Wählen zu hören ist.', 'CORE 2: der zweite Kern spielt die Hälfte der Stimmen.'],
+  mIn: 'MIDI IN', mSync: 'SYNC', mOut: 'MIDI OUT', mClk: 'CLOCK OUT', mDmap: 'DRUM MAP', mRmch: 'REMOTE CH', mFxch: 'FX CH', mBend: 'BEND', rMode: 'REC MODE', rBars: 'REC BARS', rCount: 'COUNT-IN',
+  rKeep: 'Spur während der Aufnahme gewechselt', rKeepHelp: 'STOP: REC stoppt (Standard). KEEP: die Aufnahme geht weiter, auf der neuen Spur. Am FM-1: GLO, REC 6/6.',
+  mHelp: 'IN: die empfangenen Noten spielen die Spuren auf ihren Kanälen (TRACKS) oder die gewählte Spur (SEL). SYNC: das Tempo des FM-1 oder ein externer MIDI-Takt. OUT: die Tasten, oder auch der Sequencer. DRUM MAP: die Drumnoten, GM oder die Pads der Reihe nach. REMOTE CH / FX CH: ein Kanal, der das FM-1 fernsteuert (0: aus). BEND: in Halbtönen.',
+  rHelp: 'REC MODE: FREE (die erste Aufnahme bestimmt das Tempo) oder auf dem eingestellten TEMPO. REC BARS: die Länge der Aufnahme. COUNT-IN: ein Takt Klicks davor.',
+  libTitle: 'Deine Sounds', libHelp: 'Deine 32 Plätze (EDIT 5 am FM-1). Umbenennen, Art wählen, verschieben (↑), löschen, auf die gewählte Spur legen (▶). Am FM-1 ändert sich nichts bis SENDEN.\nIN EINE DATEI / AUS EINER DATEI: alle 32 (mit deinen Favoriten und deinem Thema), so wie SLOOP 3 sie hält.',
+  read: 'LESEN', send: 'AN DAS FM-1 SENDEN', toFile: 'IN EINE DATEI', fromFile: 'AUS EINER DATEI', onTrack: '▶ Spur', sent: 'Deine Sounds gesendet: das FM-1 speichert sie.', notUs: 'Keine Datei deiner Sounds (.s3u).',
+  sureUs: 'Deine 32 Sounds, deine Favoriten und dein Thema am FM-1 durch diese ersetzen?', favs: 'Deine Favoriten', favHelp: 'Die 16 Sounds, die PRESETS zuerst zeigt (EDIT 6 am FM-1). Füge einen aus den Listen hinzu; ↑ verschiebt ihn, × nimmt ihn heraus. Wird mit deinen Sounds gesendet (SENDEN).',
+  addFav: '+ Favorit', favFull: 'Schon 16 Favoriten.', lists: 'Die Listen des FM-1', listsHelp: 'Seine Werkssounds (nach Art, mit ihrer Engine) und seine Drumkits. ▶: auf die gewählte Spur. ★: in deine Favoriten.', yourKits: 'Deine Kits:',
+  kitsTitle: 'Drumkit', kitsHelp: 'Klick auf ein Kit: die Drumspur spielt es. DEINE KITS: ein Sample-Slot als Kit (ein Break an die Drums gesendet: seine Slices auf den Pads), nach dem Namen seines Samples, und deine SYN-Kits; am FM-1: SOUNDS > YOUR KITS. Die Pads: TUNE (−8..+7) und DECAY (−4..+3) jedes Sounds, sofort hörbar; ▶ spielt ihn. Sie werden mit dem Projekt (und dem Pattern) gespeichert wie am FM-1.',
+  tune: 'TUNE', dec: 'DECAY', resetPads: 'alle auf 0', smpTitle: 'Deine Samples (USR1-4)',
+  smpHelp: 'Ein Instrument (ein Sound auf jeder Taste, seine Grundnote), ein Kit (bis zu 16 Dateien, eine pro Pad, in der Reihenfolge der Pads) oder ein BREAK, in Slices für SLICE geschnitten. Ein Slot fasst 80 KB: etwa 7 s bei 22 kHz, 10 s bei 16 kHz, 14 s bei 11 kHz (QUALITÄT AUTO: das Beste, was passt).\nInstrument: START und ENDE (und LOOP) auf dem Sound ziehen; ▶ spielt den behaltenen Teil.\nBREAK: START und ENDE um die Takte, dann AUTO (ein Slice pro Schlag), RASTER (gleiche Slices) oder von Hand: Doppelklick setzt oder entfernt einen Schnitt, ziehen verschiebt ihn, Klick auf einen Slice (oder seine Nummer) spielt ihn; SNAP legt die Schnitte auf die 16tel der Takte. Bis zu 16 Slices. Nach dem Senden, auf der Spur deiner Wahl: eine Synth-Spur spielt ihn mit SLICE (ihr SRC dieser Slot; Slice 1 auf der tiefsten Taste), die Drumspur als eines DEINER KITS, nach dem Sample benannt (Slice 1 auf dem ersten Pad, bis zu 16; am FM-1: SOUNDS > YOUR KITS, zum Wiederfinden): der Break als laufendes Pattern, im Tempo des Breaks. Auch in SLOOP 2.8 sind die Slices die 16 Pads.\n● AUFNAHME nimmt den Audioeingang des Computers. Der Slot wird dort geschrieben, wo SLOOP 2.8 ihn ablegt: es liest ihn auch (SLOOP 3 spielt jede Qualität; für SLOOP 2.8 bleib bei 22 kHz).',
+  smpChoose: 'Audiodateien wählen…', smpSend: 'An das FM-1 senden', smpErase: 'Slot leeren', slot: 'Slot', mode: 'als', modes: ['ein Instrument', 'ein Kit (16 Pads)', 'ein BREAK (Slices)'],
+  loop: 'Loop', loops: ['kein Loop', 'Loop'], quality: 'Qualität', quals: ['AUTO', '22 kHz', '16 kHz', '11 kHz'], smpRec: '● AUFNAHME', smpRecStop: '■ STOP', noMic: 'Kein Audioeingang: ', rev: 'UMKEHREN',
+  brkAuto: 'AUTO', brkUpTo: 'bis zu', brkGrid: 'RASTER', brkSnap: 'SNAP 1/16', brkClear: 'LEEREN', bars: 'Takte', slicesN: ' Slices', max16: 'Höchstens 16 Slices.', after: 'Nach dem Senden:',
+  onTrk: 'legen auf', slcTag: ' · SLICE', padTag: ' · Pads (Kit)', kitWord: 'Kit', patOn: 'der Break als sein Pattern', tempoOn: 'sein Tempo', surePat: 'Und die Noten des laufenden Patterns auf {t} ersetzen?',
+  brkDone: 'Bereit: {t} spielt den Break ({how}, USR{k}): drücke PLAY.', root: 'Grundnote', sname: 'Name', norm: 'normalisieren', smpSure: 'Slot USR{k} am FM-1 ersetzen?', smpDone: 'Sample gesendet: USR', tooLong: 'Zu lang: abgeschnitten bei ',
+  emptySlot: 'leer', zones: ' Zone(n)', start: 'START', end: 'ENDE', lstart: 'LOOP', hearIt: '▶ hören', files: ' Datei(en)', noAudio: 'Diese Datei konnte nicht als Audio gelesen werden: ',
+  projTitle: 'Dein Projekt', projHelp: 'Das FM-1 hält ein Projekt, voll ausgebaut (8 Patterns mit bis zu 128 Steps auf jeder Spur, jedes mit eigenem Sound). Die anderen bewahrst du hier auf, als Dateien.\n⇩ DATEI: das am FM-1 gespeicherte Projekt. ⇧ DATEI: eine Datei an seiner Stelle (das Vorhandene wird ersetzt), dann geöffnet. ÖFFNEN: das gespeicherte wieder (Ungespeichertes geht verloren).\nDAS PROJEKT JETZT: wie es ist, auch ungespeichert. BACKUP: das Projekt und deine Sounds in einer Datei; WIEDERHERSTELLEN schreibt sie zurück.',
+  cur: 'gespeichert', used: 'gespeichert', emptyP: 'noch nichts gespeichert', dl: '⇩ Datei', up: '⇧ Datei', openP: 'ÖFFNEN', now: '⇩ DAS PROJEKT JETZT', backup: 'ALLES SICHERN', restore: 'WIEDERHERSTELLEN…',
+  sureP: 'Das Projekt am FM-1 durch diese Datei ersetzen? Sichere es vorher als Datei (⇩), falls du es wieder brauchst.', got: 'Gespeichert: ', wrote: 'Gesendet: das FM-1 hat es gespeichert und geöffnet.', opened: 'Geöffnet: das gespeicherte Projekt',
+  bkDone: 'Backup: ', bkBad: 'Kein SLOOP-3-Backup (.s3b).', sureBk: 'Dieses Backup auf das FM-1 schreiben: sein Projekt und deine Sounds? Das Vorhandene wird ersetzt.', restored: 'Wiederhergestellt: ',
+  oldBk: 'Ein Backup von vor 3.3.5, mit {n} Projekten: {list}. Das FM-1 hält jetzt eines. Welches kommt darauf? (die anderen bleiben in der Datei)', oneP: 'PROJEKT',
+  tab_mkkit: 'Kit aus Samples', mkTitle: 'Ein Drumkit aus deinen Samples (wie SLOOP 2.8.5)', mkStep1: '1 · deine Sounds', mkStep2: '2 · wohin es geht', mkStep3: '3 · senden',
+  mkAdd: 'Dateien wählen…', mkClear: 'Alles löschen', mkZip: '⇩ Als ZIP speichern', mkOpenZip: '⇧ ZIP öffnen', mkMatch: 'Pegel angleichen', mkFit: 'In den Slot einpassen', mkEmpty: 'WAV hier ablegen\noder klicken',
+  mkPitch: 'Tonhöhe', mkGain: 'Gain', mkLen: 'Länge', mkName: 'Name', mkSend: 'An {x} senden', mkUse: 'Die Drumspur auf {x}', mkUsed: '{s} s von {t} s', mkOver: 'zu lang', mkReplaces: 'Ein Senden ersetzt: {x}.',
+  mkSent: 'Kit gesendet: {x}.', mkUsing: 'Die Drumspur spielt {x}.', mkPlaced: 'Auf den Pads: ', mkFull: 'jedes Pad ist belegt', mkMatched: 'Pegel angeglichen: nach Gehör nachjustieren.', mkNone: 'Kein Sound auf den Pads.',
+  fm6: 'Deine FM6-Bank (B1-B27)', syn: 'Deine SYN-Kits (SYN1-4)', bread: 'Vom FM-1 lesen', bload: 'DX7-Stimmen laden (.syx)', fsave: 'Die Bank im FM-1 speichern', fsyx: 'Als .syx speichern', put: 'In den gewählten Slot', fillall: 'Die Slots ab dem gewählten füllen',
+  bempty: 'leer', bclear: 'Diesen Slot leeren', bhear: 'Hören', bsrc: ['noch nichts', 'von SLOOP 2.8', 'deine'], ysrc: ['die Vorgaben', 'von SLOOP 2.8', 'deine'],
+  fsaved: 'FM6-Bank am FM-1 gespeichert. Dort: PRESETS auf die Kategorie DX7 drehen (oder EDIT 6/6, SOUNDS): die Stimmen nach Namen.', bplaced: ' Stimmen in B1 ff. abgelegt. Jetzt: die Bank im FM-1 speichern.',
+  bmore: ' (Die Datei hat mehr Stimmen als die 27 Slots: der Rest steht in der Liste, zum Ablegen von Hand.)', bunsaved: '● am FM-1 noch nicht gespeichert', ysaved: 'SYN-Kits am FM-1 gespeichert.', ysave: 'Die Kits im FM-1 speichern', crush: 'Crush', btracks: ' Spur(en) spielen sie',
+  fhelp: 'Lade eine .syx: in eine leere Bank gehen ihre Stimmen sofort nach B1-B27; dann speichern. Am FM-1 stehen sie in SOUNDS (PRESETS drehen oder EDIT 6/6), Kategorie DX7, nach Namen. Änderungen sind sofort auf den Spuren zu hören, die diesen Slot spielen (FM6, PTCH B1-B27); sie bleiben erst nach dem Speichern. Die Bank von SLOOP 2.8 wird nie beschrieben: Speichern erzeugt eine eigene von SLOOP 3.',
+  yhelp: 'Jede Änderung ist sofort zu hören (die Drumspur auf diesem SYN-Kit); ▶ spielt den Sound. Sie bleiben erst nach dem Speichern. Die Kits von SLOOP 2.8 werden nie beschrieben.',
+  nosyx: 'Keine DX7-Stimmen: eine 32-Stimmen-Bank (4104 Bytes) oder eine einzelne Stimme (163 Bytes).', bgot: ' Stimmen in der Datei', voices: 'Stimmen der Datei',
+  theme: 'Dein Farbthema', themeHelp: 'Fünf Schattierungen, der Hintergrund, der Akzent, eine Farbe für jede der 5 Spuren: dann HOME > SCREEN > COLOR (YOURS) am FM-1 oder COLOR in den Einstellungen.\nDie Vorschauen zeigen den Hauptbildschirm und eine Soundseite, wie das FM-1 sie zeichnet.',
+  tget: 'Vom FM-1 lesen', tsend: 'An das FM-1 senden', tok: 'Thema gesendet: COLOR > YOURS.', tname: 'Name',
+  tlab: ['Schattierung 1', 'Schattierung 2', 'Schattierung 3', 'Schattierung 4', 'Text', 'Hintergrund', 'Akzent', 'Spur 1', 'Spur 2', 'Spur 3', 'Spur 4'], tTracks: 'Die Spuren (wie das FM-1 sie zeigt)', tTrk: ['Spur 1', 'Spur 2', 'Spur 3', 'Spur 4', 'Drums (5)'],
+  tScreen: 'Der Bildschirm', tOther: 'Anderes', tShadeUse: ['Linien, Trenner', 'was aus ist, leere Steps', 'Beschriftungen', 'Nebentext', 'Werte, Kurven'], tHiUse: 'mit dem Thema gespeichert (SLOOP 2.8.5 nutzte es)', tPrevHome: 'Vorschau: der Hauptbildschirm', tPrevPage: 'Vorschau: eine Soundseite (ENV)'
+});
+
+/* SLOOP 3 - SMK-37 editor: Italiano (SMK-37 editor only; tools/mkeditor.py --smk37). Missing keys fall back to English. */
+Object.assign(T.it, {
+  editor: 'editor', connect: 'Connetti', connected: 'Connesso', noport: 'Nessuna porta MIDI «SLOOP 3». Porte viste: ', nomidi: 'Questo browser non ha Web MIDI: usa Chrome o Edge.',
+  found: 'Connesso: SLOOP ', proto: ', protocollo ', oldfw: 'Questo FM-1 ha uno SLOOP 3 più vecchio (protocollo 1): installa la 3.1.5 o successiva per LIVE, sequencer, song e impostazioni.',
+  err: ['', 'richiesta non valida', 'occupato (salvataggio in corso): riprova tra un attimo', 'niente qui', 'verifica fallita', 'non è un file SLOOP 3', 'errore di flash'],
+  bad: 'Rifiutato: ', timeout: 'nessuna risposta', viewAll: 'vista: tutto', viewSimple: 'vista: essenziale', full: 'schermo intero', fullOff: 'esci da schermo intero',
+  track: 'Traccia ', drums: 'BATTERIA', pat: 'pattern ', empty: '(vuoto)', save: 'Salva', load: 'Carica', open: 'Apri', yes: 'sì', no: 'no',
+  unlock: 'Bloccato: tieni premuto per sbloccare', off: 'OFF', on: 'ON',
+  tab_live: 'LIVE', tab_sound: 'Suono', tab_seq: 'Sequencer', tab_mixer: 'Mixer', tab_song: 'Song', tab_library: 'Libreria', tab_samples: 'Campioni',
+  tab_kits: 'Kit batteria', tab_drumsynth: 'Synth batteria', tab_fm6: 'Banco FM6', tab_projects: 'Progetti', tab_settings: 'Impostazioni', tab_theme: 'Tema',
+  learnHint: 'MIDI learn: tocca un controllo della pagina, poi muovi una manopola o premi un pad del tuo controller. Clic destro su un controllo: dimenticalo.', learned: 'Appreso: ', learnWait: 'ora muovi una manopola o premi un pad del controller…',
+  always: 'sempre', transport: 'Trasporto', play: 'PLAY', stop: 'STOP', rec: 'REC', fill: 'FILL', fillNext: 'FILL BATTUTA SUCC.', tap: 'TAP', swing: 'SWING', bpm: 'BPM', songMode: 'SONG', songRec: 'SONG REC', chainDev: 'CHAIN (FM-1)',
+  transportHelp: 'PLAY / STOP (Spazio), REC (Shift+R) come sul FM-1. FILL suona i fill finché è premuto; FILL BATTUTA SUCC.: una battuta di fill.\nSONG passa dal loop alla song (SAVE + tasto 13 sul FM-1); SONG REC registra nella song i pattern che suoni.\nBPM: trascina, rotellina o TAP quattro volte.',
+  patterns: 'Pattern', all: 'TUTTE', patHelp: 'Un pad: quel pattern subito dopo, su quella traccia (lampeggia finché non parte). TUTTE: ogni traccia. Il nome di una traccia: quella traccia scelta sul FM-1.\nLa catena: + aggiunge il pattern in riproduzione, in sequenza; finché è attiva, ogni cambio di pattern mette in coda il successivo.',
+  chain: 'Catena', chainOn: 'catena on', chainAdd: '+ pattern in riproduzione', chainClear: 'cancella', scenes: 'Scene',
+  sceneHelp: 'Una scena conserva il mix (livelli, pan, send, filtri, mute) e il master (filtro DJ, dust, duck). Clic: richiama. Shift-clic (o STORE e poi una scena): conserva il mix attuale.\nMORPH: dalla scena A alla scena B con il crossfader. Le scene restano in questo browser.',
+  store: 'STORE', morph: 'MORPH', mix: 'Mix', mixHelp: 'Ogni traccia: livello (doppio clic: 100), pan, filtro (centro: spento), send a chorus, delay, reverb; M mute, S solo. Il meter è il livello della traccia sul FM-1.',
+  keys: 'Tasti', keysHelp: 'I tasti del FM-1 (F3-G5) sulla traccia scelta: suonano e registrano come i tasti del FM-1 (ottava, scala, accordo).\nTasti del computer: Q 2 W 3 E… e Z S X D C V G B. Frecce: ← → la traccia, ↑ ↓ l\'ottava.',
+  pads: 'Pad batteria', padsHelp: 'I 16 suoni della traccia batteria, suonati via MIDI (canale 10): basso su un pad, più piano; alto, più forte.\nROLL: il pad si ripete finché è tenuto, alla frequenza scelta. ERASE: un pad tenuto rimuove i suoi colpi dal pattern in riproduzione.',
+  roll: 'ROLL', erase: 'cancella', playMode: 'PLAY', punch: 'Effetti punch-in', punchHelp: 'Tenuto: l\'effetto sul master finché è tenuto (i tasti FX sul FM-1). LATCH: un clic lo avvia, un altro lo ferma.',
+  latch: 'LATCH', master: 'Master', masterHelp: 'VOLUME: il master da qui (KNOB: di nuovo la manopola MASTER del FM-1). DJ FILTER: passa-basso a sinistra, passa-alto a destra. DUST: il rumore del vinile. DUCK: i synth si abbassano sotto la cassa.\nTHROW: delay o reverb al massimo finché è tenuto.',
+  volume: 'VOLUME', knobBtn: 'KNOB', djf: 'DJ FILT', dust: 'DUST', duck: 'DUCK', thrDly: 'DLY THROW', thrRev: 'REV THROW',
+  setlist: 'Scaletta', setHelp: 'Come in HOME tenuto + SELECT e GLO (MIDI). Ogni modifica è immediata e conservata con le impostazioni del FM-1.', addFiles: '+ file', cue: 'CUE', go: 'GO', cued: 'Pronto: ',
+  record: 'Registra il set', recHelp: 'L\'audio USB del FM-1 (o qualsiasi ingresso) registrato qui, come file WAV. Scegli l\'ingresso, poi ● REC; ■ salva il file.', recStart: '● REC', recStop: '■ SALVA WAV', input: 'ingresso: ',
+  tools: 'Strumenti', learn: 'MIDI LEARN', lock: 'BLOCCO', panic: 'PANIC', locked: 'Bloccato', recording: 'registrazione ',
+  shortcuts: 'Spazio PLAY/STOP · Shift+R REC · Shift+1-8 un pattern per ogni traccia · ←→ traccia · ↑↓ ottava · Esc PANIC · F fill (tenuto)',
+  snd: 'Suono', sndHelp: 'Ogni valore si sente subito sul FM-1 (trascina una manopola; Shift: più fine; doppio clic: torna al valore letto).\nA / B: due versioni da confrontare (quella mostrata è quella che senti). COPY / PASTE: tra tracce dello stesso motore. RANDOM: ogni valore spostato a caso della quantità scelta, nei gruppi spuntati.',
+  browse: 'Suoni del FM-1', browseHelp: 'Clic: quel suono sulla traccia (la traccia batteria accetta solo kit). I tuoi suoni vengono dopo quelli di fabbrica.', search: 'cerca…', allKinds: 'ogni tipo', factory: 'Fabbrica', yours: 'TUOI',
+  copy: 'COPIA', paste: 'INCOLLA', random: 'CASUALE', amount: 'quantità', keep: 'Conserva tra i tuoi suoni',
+  keepHelp: 'Il suono così com\'è ora (i suoi 48 valori, i suoi send) in uno dei tuoi 32 posti, con nome e tipo. Poi compare in PRESETS dopo i suoni di fabbrica e in EDIT 5 (USER SOUNDS). Gli altri posti restano com\'erano.',
+  place: 'posto ', name: 'nome', kind: 'tipo', keepBtn: 'Conserva', kept: 'Conservato tra i tuoi suoni: ', otherEng: 'Non è lo stesso motore: scegli prima un suono di quel motore.', drumNo: 'Il suono della traccia batteria è il suo kit: vedi Kit batteria.',
+  g: ['Motore', 'Inviluppo', 'LFO', 'Voce', 'Insert', 'Slicer'], hear: 'Ascolta',
+  seqHelp: 'Clic su un punto vuoto: una nota (batteria: un colpo). Trascina una nota: la sposti; il suo bordo destro: la durata. Shift-clic: aggiunge alla selezione; trascina su uno spazio vuoto con Shift: un riquadro. Clic destro o doppio clic su una nota: elimina. Canc: elimina la selezione.\nLa corsia sotto le note: velocity (trascina le barre). Sotto: i lock del valore scelto (trascina: imposta; clic destro: rimuovi).\nTutto viene inviato al FM-1 mentre lavori; ↶ annulla qui (sul FM-1, EDIT + OCT−).',
+  playing: 'in riproduzione', follow: 'segui', steps: 'step', grid: 'griglia', len: 'durata', vel: 'velocity', lockOf: 'lock di', note: 'Nota', cond: 'condizione', ratchet: 'ratchet', accent: 'ACCENTO', slide: 'SLIDE', nudge: 'sposta',
+  sel: ' selezionate', noSel: 'nessuna selezione', clear: 'CANCELLA', copyP: 'COPIA', pasteP: 'INCOLLA', left: '◀ step', right: 'step ▶', double: 'RADDOPPIA', quant: 'QUANTIZZA', human: 'UMANIZZA',
+  trkSet: 'Traccia', trkHelp: 'DIV: quanto dura uno step, per questa traccia. GATE: la durata delle note (100 %: come scritta). SWING: quello proprio di questa traccia. QUANT: quanto ciò che suoni viene portato sugli step.',
+  midiIn: 'File MIDI in', midiOut: 'File MIDI out', midiHelp: 'IN: le note di un file .mid in questo pattern (la prima traccia con note; la batteria dal canale 10 con le sue note GM). OUT: i pattern di ogni traccia come file .mid (la batteria sul canale 10).',
+  midiPat: 'pattern ', midiBad: 'Non è un file MIDI (o non contiene note).', midiGot: ' note lette in ', tooMany: ' (128 al massimo: il resto è escluso)',
+  song: 'Song', songHelp: 'Ogni riga: da quella battuta, questi pattern, queste tracce in mute. LUNGHEZZA: le battute della song (poi ricomincia). LEGGI prende la song del FM-1; INVIA la scrive lì (conservata col progetto una volta salvato).\nSONG la suona (o di nuovo il loop); SONG REC registra i pattern che suoni dalla battuta successiva.',
+  songRead: 'LEGGI', songSend: 'INVIA', songLen: 'LUNGHEZZA (battute)', addLine: '+ riga', bar: 'battuta', songSent: 'Song inviata: ', lines: ' righe',
+  fxShared: 'Effetti condivisi', fxHelp: 'Il delay, il reverb e il chorus a cui le tracce mandano (FX toccato sul FM-1: DELAY, REV · CHO). TIME segue il tempo.',
+  setTitle: 'Impostazioni del FM-1', sScreen: 'Schermo', sLights: 'Luci e tasti', sAudio: 'Audio', sMidi: 'MIDI', sRec: 'Registrazione', sInfo: 'Il FM-1', color: 'COLORE', calOk: 'calibrazione: ', learnt: 'MIDI LEARN: ', ccs: ' CC appresi',
+  hsHelp: ['Il movimento dello schermo addolcito (ACCEL).', 'Quanto sono luminose le luci.', 'Quali tasti si illuminano: OFF, i tasti C, i tasti bianchi, tutti.', 'I nomi delle note sui tasti.', 'SPEAKER: per l\'altoparlante del FM-1 (i bassi della batteria resi udibili). OFF con le cuffie.', 'Audio USB: solo il master, o FULL (ogni traccia).', 'Frequenza audio USB: quella del computer, o solo questa.', 'Il limite di risonanza del filtro (OFF: nessuno).', 'PREVIEW: un suono che si sente quando lo scegli.', 'CORE 2: il secondo core suona metà delle voci.'],
+  mIn: 'MIDI IN', mSync: 'SYNC', mOut: 'MIDI OUT', mClk: 'CLOCK OUT', mDmap: 'DRUM MAP', mRmch: 'REMOTE CH', mFxch: 'FX CH', mBend: 'BEND', rMode: 'REC MODE', rBars: 'REC BARS', rCount: 'COUNT-IN',
+  rKeep: 'Traccia cambiata durante la registrazione', rKeepHelp: 'STOP: REC si ferma (predefinito). KEEP: la ripresa continua, sulla nuova traccia. Sul FM-1: GLO, REC 6/6.',
+  mHelp: 'IN: le note ricevute suonano le tracce sui loro canali (TRACKS) o la traccia scelta (SEL). SYNC: il tempo del FM-1, o un clock MIDI esterno. OUT: i tasti, o anche il sequencer. DRUM MAP: le note della batteria, GM o i pad in ordine. REMOTE CH / FX CH: un canale che comanda a distanza il FM-1 (0: off). BEND: in semitoni.',
+  rHelp: 'REC MODE: FREE (la prima ripresa fissa il tempo) o al TEMPO impostato. REC BARS: la durata della ripresa. COUNT-IN: una battuta di click prima.',
+  libTitle: 'I tuoi suoni', libHelp: 'I tuoi 32 posti (EDIT 5 sul FM-1). Rinomina, scegli il tipo, sposta (↑), cancella, metti sulla traccia scelta (▶). Sul FM-1 non cambia nulla finché non INVII.\nSU FILE / DA FILE: tutti e 32 (con i tuoi preferiti e il tuo tema), come li conserva SLOOP 3.',
+  read: 'LEGGI', send: 'INVIA AL FM-1', toFile: 'SU FILE', fromFile: 'DA FILE', onTrack: '▶ traccia', sent: 'I tuoi suoni inviati: il FM-1 li salva.', notUs: 'Non è un file dei tuoi suoni (.s3u).',
+  sureUs: 'Sostituire sul FM-1 i tuoi 32 suoni, i preferiti e il tema con questi?', favs: 'I tuoi preferiti', favHelp: 'I 16 suoni che PRESETS mostra per primi (EDIT 6 sul FM-1). Aggiungine uno dalle liste; ↑ lo sposta, × lo toglie. Inviati con i tuoi suoni (INVIA).',
+  addFav: '+ preferito', favFull: 'Già 16 preferiti.', lists: 'Le liste del FM-1', listsHelp: 'I suoi suoni di fabbrica (per tipo, con il loro motore) e i suoi kit batteria. ▶: sulla traccia scelta. ★: nei tuoi preferiti.', yourKits: 'I tuoi kit:',
+  kitsTitle: 'Kit batteria', kitsHelp: 'Clic su un kit: la traccia batteria lo suona. I TUOI KIT: uno slot di campioni come kit (un break inviato alla batteria: le sue slice sui pad), col nome del suo campione, e i tuoi kit SYN; sul FM-1, SOUNDS > YOUR KITS. I pad: TUNE (−8..+7) e DECAY (−4..+3) di ogni suono, udibili subito; ▶ lo suona. Sono conservati col progetto (e il pattern) come sul FM-1.',
+  tune: 'TUNE', dec: 'DECAY', resetPads: 'tutti a 0', smpTitle: 'I tuoi campioni (USR1-4)',
+  smpHelp: 'Uno strumento (un suono su ogni tasto, la sua nota base), un kit (fino a 16 file, uno per pad, nell\'ordine dei pad) o un BREAK tagliato in slice per SLICE. Uno slot contiene 80 KB: circa 7 s a 22 kHz, 10 s a 16 kHz, 14 s a 11 kHz (QUALITÀ AUTO: la migliore che entra).\nStrumento: trascina START e END (e LOOP) sul suono; ▶ ascolta la parte tenuta.\nBREAK: START e END attorno alle battute, poi AUTO (una slice per colpo), GRIGLIA (slice uguali) o a mano: il doppio clic aggiunge o toglie un taglio, trascina per spostarlo, clic su una slice (o sul suo numero) per ascoltarla; SNAP mette i tagli sui sedicesimi delle battute. Fino a 16 slice. Una volta inviato, sulla traccia che scegli: una traccia synth lo suona con SLICE (il suo SRC è questo slot; slice 1 sul tasto più basso), la traccia batteria come uno dei TUOI KIT, col nome del campione (slice 1 sul primo pad, fino a 16; sul FM-1: SOUNDS > YOUR KITS, per ritrovarlo): il break come pattern in riproduzione, al tempo del break. Anche in SLOOP 2.8 le slice sono i 16 pad.\n● REGISTRA prende l\'ingresso audio del computer. Lo slot è scritto dove lo tiene SLOOP 2.8: lo legge anche lui (SLOOP 3 suona ogni qualità; per SLOOP 2.8 resta a 22 kHz).',
+  smpChoose: 'Scegli file audio…', smpSend: 'Invia al FM-1', smpErase: 'Svuota lo slot', slot: 'slot', mode: 'come', modes: ['uno strumento', 'un kit (16 pad)', 'un BREAK (slice)'],
+  loop: 'loop', loops: ['senza loop', 'loop'], quality: 'qualità', quals: ['AUTO', '22 kHz', '16 kHz', '11 kHz'], smpRec: '● REGISTRA', smpRecStop: '■ STOP', noMic: 'Nessun ingresso audio: ', rev: 'INVERTI',
+  brkAuto: 'AUTO', brkUpTo: 'fino a', brkGrid: 'GRIGLIA', brkSnap: 'SNAP 1/16', brkClear: 'CANCELLA', bars: 'battute', slicesN: ' slice', max16: 'Al massimo 16 slice.', after: 'Una volta inviato:',
+  onTrk: 'mettilo su', slcTag: ' · SLICE', padTag: ' · pad (kit)', kitWord: 'kit', patOn: 'il break come suo pattern', tempoOn: 'il suo tempo', surePat: 'E sostituire le note del pattern in riproduzione su {t}?',
+  brkDone: 'Pronto: {t} suona il break ({how}, USR{k}): premi PLAY.', root: 'nota base', sname: 'nome', norm: 'normalizza', smpSure: 'Sostituire lo slot USR{k} sul FM-1?', smpDone: 'Campione inviato: USR', tooLong: 'Troppo lungo: tagliato a ',
+  emptySlot: 'vuoto', zones: ' zona/e', start: 'START', end: 'END', lstart: 'LOOP', hearIt: '▶ ascolta', files: ' file', noAudio: 'Impossibile leggere questo file come audio: ',
+  projTitle: 'Il tuo progetto', projHelp: 'Il FM-1 conserva un progetto, al massimo (8 pattern fino a 128 step su ogni traccia, ognuno col proprio suono). Tieni gli altri qui, come file.\n⇩ FILE: il progetto salvato sul FM-1. ⇧ FILE: un file al suo posto (quello che c\'era viene sostituito), poi aperto. APRI: di nuovo quello salvato (ciò che non è salvato si perde).\nIL PROGETTO ORA: così com\'è, anche non salvato. BACKUP: il progetto e i tuoi suoni in un file; RIPRISTINA li riscrive.',
+  cur: 'salvato', used: 'salvato', emptyP: 'ancora nulla di salvato', dl: '⇩ file', up: '⇧ file', openP: 'APRI', now: '⇩ IL PROGETTO ORA', backup: 'BACKUP TOTALE', restore: 'RIPRISTINA…',
+  sureP: 'Sostituire il progetto sul FM-1 con questo file? Conservalo prima come file (⇩) se vuoi riaverlo.', got: 'Salvato: ', wrote: 'Inviato: il FM-1 l\'ha salvato e aperto.', opened: 'Aperto: il progetto salvato',
+  bkDone: 'Backup: ', bkBad: 'Non è un backup SLOOP 3 (.s3b).', sureBk: 'Scrivere questo backup sul FM-1: il suo progetto e i tuoi suoni? Quello che c\'è ora viene sostituito.', restored: 'Ripristinato: ',
+  oldBk: 'Un backup precedente alla 3.3.5, con {n} progetti: {list}. Il FM-1 ne conserva uno ora. Quale ci va? (gli altri restano nel file)', oneP: 'PROGETTO',
+  tab_mkkit: 'Kit da campioni', mkTitle: 'Un kit batteria dai tuoi campioni (come SLOOP 2.8.5)', mkStep1: '1 · i tuoi suoni', mkStep2: '2 · dove va', mkStep3: '3 · invialo',
+  mkAdd: 'Scegli file…', mkClear: 'Cancella tutto', mkZip: '⇩ Salva come ZIP', mkOpenZip: '⇧ Apri ZIP', mkMatch: 'Pareggia i livelli', mkFit: 'Adatta allo slot', mkEmpty: 'trascina un WAV\no clicca',
+  mkPitch: 'intonazione', mkGain: 'gain', mkLen: 'durata', mkName: 'nome', mkSend: 'Invia a {x}', mkUse: 'La traccia batteria su {x}', mkUsed: '{s} s di {t} s', mkOver: 'troppo lungo', mkReplaces: 'Un invio sostituisce: {x}.',
+  mkSent: 'Kit inviato: {x}.', mkUsing: 'La traccia batteria suona {x}.', mkPlaced: 'Sui pad: ', mkFull: 'ogni pad è occupato', mkMatched: 'Livelli pareggiati: regola a orecchio.', mkNone: 'Nessun suono sui pad.',
+  fm6: 'Il tuo banco FM6 (B1-B27)', syn: 'I tuoi kit SYN (SYN1-4)', bread: 'Leggi dal FM-1', bload: 'Carica voci DX7 (.syx)', fsave: 'Salva il banco sul FM-1', fsyx: 'Salva come .syx', put: 'Nello slot selezionato', fillall: 'Riempi gli slot da quello selezionato',
+  bempty: 'vuoto', bclear: 'Svuota questo slot', bhear: 'Ascolta', bsrc: ['ancora nulla', 'di SLOOP 2.8', 'tuo'], ysrc: ['i predefiniti', 'di SLOOP 2.8', 'tuoi'],
+  fsaved: 'Banco FM6 salvato sul FM-1. Lì: gira PRESETS sulla categoria DX7 (o EDIT 6/6, SOUNDS): le voci per nome.', bplaced: ' voci messe da B1 in poi. Ora: salva il banco sul FM-1.',
+  bmore: ' (Il file ha più voci dei 27 slot: il resto è nell\'elenco, da mettere a mano.)', bunsaved: '● non ancora salvato sul FM-1', ysaved: 'Kit SYN salvati sul FM-1.', ysave: 'Salva i kit sul FM-1', crush: 'crush', btracks: ' traccia/e lo suonano',
+  fhelp: 'Carica un .syx: in un banco vuoto le sue voci vanno subito in B1-B27; poi salva. Sul FM-1 sono in SOUNDS (gira PRESETS, o EDIT 6/6), categoria DX7, per nome. Le modifiche si sentono subito sulle tracce che suonano quello slot (FM6, PTCH B1-B27); restano solo una volta salvate. Il banco di SLOOP 2.8 non viene mai scritto: salvando se ne crea uno proprio di SLOOP 3.',
+  yhelp: 'Ogni modifica si sente subito (la traccia batteria su quel kit SYN); ▶ suona il suono. Restano solo una volta salvate. I kit di SLOOP 2.8 non vengono mai scritti.',
+  nosyx: 'Non sono voci DX7: un banco da 32 voci (4104 byte) o una voce singola (163 byte).', bgot: ' voci nel file', voices: 'voci del file',
+  theme: 'Il tuo tema colore', themeHelp: 'Cinque sfumature, lo sfondo, l\'accento, un colore per ognuna delle 5 tracce: poi HOME > SCREEN > COLOR (YOURS) sul FM-1, o COLOR nelle impostazioni.\nLe anteprime mostrano la schermata principale e una pagina suono come le disegna il FM-1.',
+  tget: 'Leggi dal FM-1', tsend: 'Invia al FM-1', tok: 'Tema inviato: COLOR > YOURS.', tname: 'nome',
+  tlab: ['sfumatura 1', 'sfumatura 2', 'sfumatura 3', 'sfumatura 4', 'testo', 'sfondo', 'accento', 'traccia 1', 'traccia 2', 'traccia 3', 'traccia 4'], tTracks: 'Le tracce (come le mostra il FM-1)', tTrk: ['traccia 1', 'traccia 2', 'traccia 3', 'traccia 4', 'batteria (5)'],
+  tScreen: 'Lo schermo', tOther: 'Altro', tShadeUse: ['linee, separatori', 'ciò che è spento, step vuoti', 'etichette', 'testo secondario', 'valori, curve'], tHiUse: 'conservato col tema (SLOOP 2.8.5 lo usava)', tPrevHome: 'Anteprima: la schermata principale', tPrevPage: 'Anteprima: una pagina suono (ENV)'
+});
+
+/* SLOOP 3 - SMK-37 editor: Русский (SMK-37 editor only; tools/mkeditor.py --smk37). Missing keys fall back to English. */
+Object.assign(T.ru, {
+  editor: 'редактор', connect: 'Подключить', connected: 'Подключено', noport: 'Нет MIDI-порта «SLOOP 3». Найденные порты: ', nomidi: 'В этом браузере нет Web MIDI: используйте Chrome или Edge.',
+  found: 'Подключено: SLOOP ', proto: ', протокол ', oldfw: 'В этом FM-1 более старая версия SLOOP 3 (протокол 1): установите 3.1.5 или новее для LIVE, секвенсора, песни и настроек.',
+  err: ['', 'неверный запрос', 'занято (идёт сохранение): повторите через мгновение', 'здесь ничего нет', 'проверка не пройдена', 'не файл SLOOP 3', 'ошибка флеш-памяти'],
+  bad: 'Отклонено: ', timeout: 'нет ответа', viewAll: 'вид: всё', viewSimple: 'вид: главное', full: 'полный экран', fullOff: 'выйти из полного экрана',
+  track: 'Трек ', drums: 'УДАРНЫЕ', pat: 'паттерн ', empty: '(пусто)', save: 'Сохранить', load: 'Загрузить', open: 'Открыть', yes: 'да', no: 'нет',
+  unlock: 'Заблокировано: удерживайте для разблокировки', off: 'ВЫКЛ', on: 'ВКЛ',
+  tab_live: 'LIVE', tab_sound: 'Звук', tab_seq: 'Секвенсор', tab_mixer: 'Микшер', tab_song: 'Песня', tab_library: 'Библиотека', tab_samples: 'Сэмплы',
+  tab_kits: 'Ударный кит', tab_drumsynth: 'Синтез ударных', tab_fm6: 'Банк FM6', tab_projects: 'Проекты', tab_settings: 'Настройки', tab_theme: 'Тема',
+  learnHint: 'MIDI learn: коснитесь элемента на странице, затем покрутите ручку или нажмите пэд на контроллере. Правый клик по элементу: забыть.', learned: 'Выучено: ', learnWait: 'теперь покрутите ручку или нажмите пэд на контроллере…',
+  always: 'всегда', transport: 'Транспорт', play: 'PLAY', stop: 'STOP', rec: 'REC', fill: 'FILL', fillNext: 'FILL СЛЕД. ТАКТ', tap: 'TAP', swing: 'SWING', bpm: 'BPM', songMode: 'SONG', songRec: 'SONG REC', chainDev: 'CHAIN (FM-1)',
+  transportHelp: 'PLAY / STOP (пробел), REC (Shift+R) как на FM-1. FILL играет филлы, пока удерживается; FILL СЛЕД. ТАКТ: один такт филла.\nSONG переключает луп и песню (SAVE + клавиша 13 на FM-1); SONG REC записывает в песню паттерны, которые вы играете.\nBPM: перетаскивайте, колесо мыши или четыре раза TAP.',
+  patterns: 'Паттерны', all: 'ВСЕ', patHelp: 'Пэд: этот паттерн следующим на этом треке (мигает до старта). ВСЕ: каждый трек. Имя трека: этот трек выбран на FM-1.\nЦепочка: + добавляет играющий паттерн по очереди; пока она включена, каждая смена паттерна ставит в очередь следующий.',
+  chain: 'Цепочка', chainOn: 'цепочка вкл', chainAdd: '+ играющий паттерн', chainClear: 'очистить', scenes: 'Сцены',
+  sceneHelp: 'Сцена хранит микс (уровни, панорамы, посылы, фильтры, муты) и мастер (DJ-фильтр, dust, duck). Клик: вызвать. Shift-клик (или STORE, затем сцена): сохранить текущий микс.\nMORPH: от сцены A к сцене B кроссфейдером. Сцены хранятся в этом браузере.',
+  store: 'STORE', morph: 'MORPH', mix: 'Микс', mixHelp: 'Каждый трек: уровень (двойной клик: 100), панорама, фильтр (центр: выкл), посылы на хорус, дилей, ревербератор; M мьют, S соло. Индикатор показывает уровень трека на FM-1.',
+  keys: 'Клавиши', keysHelp: 'Клавиши FM-1 (F3-G5) на выбранном треке: играют и записываются, как клавиши FM-1 (октава, строй, аккорд).\nКлавиши компьютера: Q 2 W 3 E… и Z S X D C V G B. Стрелки: ← → трек, ↑ ↓ октава.',
+  pads: 'Пэды ударных', padsHelp: '16 звуков трека ударных, играются по MIDI (канал 10): низко на пэде: тише; высоко: сильнее.\nROLL: пэд повторяется, пока удерживается, с выбранной частотой. ERASE: удерживаемый пэд убирает свои удары из играющего паттерна.',
+  roll: 'ROLL', erase: 'стереть', playMode: 'PLAY', punch: 'Эффекты punch-in', punchHelp: 'Удержание: эффект на мастере, пока удерживается (клавиши FX на FM-1). LATCH: клик включает, второй выключает.',
+  latch: 'LATCH', master: 'Мастер', masterHelp: 'VOLUME: мастер отсюда (KNOB: снова ручка MASTER на FM-1). DJ FILTER: слева ФНЧ, справа ФВЧ. DUST: шум винила. DUCK: синтезаторы приседают под бочку.\nTHROW: дилей или реверберация на полную, пока удерживается.',
+  volume: 'VOLUME', knobBtn: 'KNOB', djf: 'DJ FILT', dust: 'DUST', duck: 'DUCK', thrDly: 'DLY THROW', thrRev: 'REV THROW',
+  setlist: 'Сет-лист', setHelp: 'Как в HOME удержан + SELECT и GLO (MIDI). Каждое изменение применяется сразу и сохраняется с настройками FM-1.', addFiles: '+ файлы', cue: 'CUE', go: 'GO', cued: 'Готово: ',
+  record: 'Запись сета', recHelp: 'USB-аудио FM-1 (или любой вход) записывается здесь в файл WAV. Выберите вход, затем ● REC; ■ сохраняет файл.', recStart: '● REC', recStop: '■ СОХРАНИТЬ WAV', input: 'вход: ',
+  tools: 'Инструменты', learn: 'MIDI LEARN', lock: 'БЛОКИРОВКА', panic: 'PANIC', locked: 'Заблокировано', recording: 'запись ',
+  shortcuts: 'Пробел PLAY/STOP · Shift+R REC · Shift+1-8 паттерн для всех треков · ←→ трек · ↑↓ октава · Esc PANIC · F филл (удержание)',
+  snd: 'Звук', sndHelp: 'Каждое значение слышно сразу на FM-1 (тяните ручку; Shift: точнее; двойной клик: вернуть прочитанное значение).\nA / B: две версии для сравнения (показанная и слышна). COPY / PASTE: между треками одного движка. RANDOM: каждое значение случайно сдвигается на заданную величину в отмеченных группах.',
+  browse: 'Звуки FM-1', browseHelp: 'Клик: этот звук на треке (трек ударных принимает только киты). Ваши звуки идут после заводских.', search: 'поиск…', allKinds: 'все виды', factory: 'Заводские', yours: 'ВАШИ',
+  copy: 'КОПИРОВАТЬ', paste: 'ВСТАВИТЬ', random: 'СЛУЧАЙНО', amount: 'величина', keep: 'Сохранить среди ваших звуков',
+  keepHelp: 'Звук таким, как сейчас (его 48 значений, его посылы), в одну из ваших 32 ячеек, с именем и видом. Затем он в PRESETS после заводских звуков и в EDIT 5 (USER SOUNDS). Остальные ячейки не меняются.',
+  place: 'ячейка ', name: 'имя', kind: 'вид', keepBtn: 'Сохранить', kept: 'Сохранено среди ваших звуков: ', otherEng: 'Другой движок: сначала выберите звук этого движка.', drumNo: 'Звук трека ударных — его кит: см. Ударный кит.',
+  g: ['Движок', 'Огибающая', 'LFO', 'Голос', 'Инсерт', 'Слайсер'], hear: 'Слушать',
+  seqHelp: 'Клик по пустому месту: нота (ударные: удар). Перетащите ноту: переместить; её правый край: длина. Shift-клик: добавить к выделению; перетаскивание по пустому месту с Shift: рамка. Правый или двойной клик по ноте: удалить. Delete: убрать выделенное.\nДорожка под нотами: velocity (тяните столбики). Под ней: локи выбранного значения (тяните: задать; правый клик: убрать).\nВсё отправляется на FM-1 по ходу работы; ↶ отменяет здесь (на FM-1: EDIT + OCT−).',
+  playing: 'играет', follow: 'следовать', steps: 'шаги', grid: 'сетка', len: 'длина', vel: 'velocity', lockOf: 'локи для', note: 'Нота', cond: 'условие', ratchet: 'ратчет', accent: 'АКЦЕНТ', slide: 'SLIDE', nudge: 'сдвиг',
+  sel: ' выбрано', noSel: 'ничего не выбрано', clear: 'ОЧИСТИТЬ', copyP: 'КОПИРОВАТЬ', pasteP: 'ВСТАВИТЬ', left: '◀ шаг', right: 'шаг ▶', double: 'УДВОИТЬ', quant: 'КВАНТОВАТЬ', human: 'ОЧЕЛОВЕЧИТЬ',
+  trkSet: 'Трек', trkHelp: 'DIV: длительность шага для этого трека. GATE: длина нот (100 %: как записано). SWING: собственный свинг трека. QUANT: насколько то, что вы играете, подтягивается к шагам.',
+  midiIn: 'MIDI-файл вход', midiOut: 'MIDI-файл выход', midiHelp: 'IN: ноты из .mid-файла в этот паттерн (первый трек с нотами; ударные с канала 10 по нотам GM). OUT: паттерны каждого трека в .mid-файл (ударные на канале 10).',
+  midiPat: 'паттерны ', midiBad: 'Не MIDI-файл (или в нём нет нот).', midiGot: ' нот прочитано в ', tooMany: ' (не больше 128: остальное отброшено)',
+  song: 'Песня', songHelp: 'Каждая строка: с этого такта эти паттерны, эти треки заглушены. ДЛИНА: такты песни (потом она зацикливается). ЧИТАТЬ берёт песню с FM-1; ОТПРАВИТЬ записывает её туда (сохраняется с проектом после сохранения).\nSONG играет её (или снова луп); SONG REC записывает играемые вами паттерны со следующего такта.',
+  songRead: 'ЧИТАТЬ', songSend: 'ОТПРАВИТЬ', songLen: 'ДЛИНА (такты)', addLine: '+ строка', bar: 'такт', songSent: 'Песня отправлена: ', lines: ' строк',
+  fxShared: 'Общие эффекты', fxHelp: 'Дилей, реверберация и хорус, на которые посылают треки (FX на FM-1: DELAY, REV · CHO). TIME следует за темпом.',
+  setTitle: 'Настройки FM-1', sScreen: 'Экран', sLights: 'Подсветка и клавиши', sAudio: 'Аудио', sMidi: 'MIDI', sRec: 'Запись', sInfo: 'FM-1', color: 'ЦВЕТ', calOk: 'калибровка: ', learnt: 'MIDI LEARN: ', ccs: ' CC выучено',
+  hsHelp: ['Плавность движения экрана (ACCEL).', 'Яркость подсветки.', 'Какие клавиши светятся: ВЫКЛ, клавиши C, белые клавиши, все.', 'Названия нот на клавишах.', 'SPEAKER: для собственного динамика FM-1 (низы ударных становятся слышны). ВЫКЛ в наушниках.', 'USB-аудио: только мастер или FULL (каждый трек).', 'Частота USB-аудио: компьютера или только эта.', 'Предел резонанса фильтра (ВЫКЛ: нет).', 'PREVIEW: звук слышен при выборе.', 'CORE 2: второе ядро играет половину голосов.'],
+  mIn: 'MIDI IN', mSync: 'SYNC', mOut: 'MIDI OUT', mClk: 'CLOCK OUT', mDmap: 'DRUM MAP', mRmch: 'REMOTE CH', mFxch: 'FX CH', mBend: 'BEND', rMode: 'REC MODE', rBars: 'REC BARS', rCount: 'COUNT-IN',
+  rKeep: 'Смена трека во время записи', rKeepHelp: 'STOP: REC останавливается (по умолчанию). KEEP: запись продолжается на новом треке. На FM-1: GLO, REC 6/6.',
+  mHelp: 'IN: принятые ноты играют треки на их каналах (TRACKS) или выбранный трек (SEL). SYNC: темп FM-1 или внешний MIDI-клок. OUT: клавиши или ещё и секвенсор. DRUM MAP: ноты ударных, GM или пэды по порядку. REMOTE CH / FX CH: канал, управляющий FM-1 дистанционно (0: выкл). BEND: в полутонах.',
+  rHelp: 'REC MODE: FREE (первый дубль задаёт темп) или заданный TEMPO. REC BARS: длина дубля. COUNT-IN: такт щелчков перед ним.',
+  libTitle: 'Ваши звуки', libHelp: 'Ваши 32 ячейки (EDIT 5 на FM-1). Переименовать, выбрать вид, переместить (↑), стереть, поставить на выбранный трек (▶). На FM-1 ничего не меняется до ОТПРАВИТЬ.\nВ ФАЙЛ / ИЗ ФАЙЛА: все 32 (с избранным и темой), как их хранит SLOOP 3.',
+  read: 'ЧИТАТЬ', send: 'ОТПРАВИТЬ НА FM-1', toFile: 'В ФАЙЛ', fromFile: 'ИЗ ФАЙЛА', onTrack: '▶ трек', sent: 'Ваши звуки отправлены: FM-1 их сохраняет.', notUs: 'Не файл ваших звуков (.s3u).',
+  sureUs: 'Заменить на FM-1 ваши 32 звука, избранное и тему этими?', favs: 'Ваше избранное', favHelp: '16 звуков, которые PRESETS показывает первыми (EDIT 6 на FM-1). Добавьте из списков; ↑ сдвигает, × убирает. Отправляется с вашими звуками (ОТПРАВИТЬ).',
+  addFav: '+ избранное', favFull: 'Уже 16 избранных.', lists: 'Списки FM-1', listsHelp: 'Его заводские звуки (по видам, с их движком) и его ударные киты. ▶: на выбранный трек. ★: в избранное.', yourKits: 'Ваши киты:',
+  kitsTitle: 'Ударный кит', kitsHelp: 'Клик по киту: трек ударных играет его. ВАШИ КИТЫ: слот сэмплов как кит (брейк, отправленный на ударные: его слайсы на пэдах) по имени его сэмпла и ваши SYN-киты; на FM-1: SOUNDS > YOUR KITS. Пэды: TUNE (−8..+7) и DECAY (−4..+3) каждого звука, слышно сразу; ▶ играет его. Они хранятся с проектом (и паттерном), как на FM-1.',
+  tune: 'TUNE', dec: 'DECAY', resetPads: 'все в 0', smpTitle: 'Ваши сэмплы (USR1-4)',
+  smpHelp: 'Инструмент (один звук на каждой клавише, его основная нота), кит (до 16 файлов, по одному на пэд, в порядке пэдов) или БРЕЙК, нарезанный на слайсы для SLICE. Слот вмещает 80 КБ: около 7 с при 22 кГц, 10 с при 16 кГц, 14 с при 11 кГц (КАЧЕСТВО AUTO: лучшее из подходящих).\nИнструмент: тяните START и END (и LOOP) по звуку; ▶ слушает оставленную часть.\nБРЕЙК: START и END вокруг тактов, затем AUTO (слайс на удар), СЕТКА (равные слайсы) или вручную: двойной клик добавляет или убирает разрез, перетаскивание сдвигает его, клик по слайсу (или его номеру) проигрывает его; SNAP ставит разрезы на 16-е доли тактов. До 16 слайсов. После отправки, на выбранный трек: синтезаторный трек играет его через SLICE (его SRC — этот слот; слайс 1 на самой низкой клавише), трек ударных как один из ВАШИХ КИТОВ с именем сэмпла (слайс 1 на первом пэде, до 16; на FM-1: SOUNDS > YOUR KITS, чтобы найти снова): брейк как играющий паттерн, в темпе брейка. В SLOOP 2.8 слайсы тоже — 16 пэдов.\n● ЗАПИСЬ берёт аудиовход компьютера. Слот записывается там, где его хранит SLOOP 2.8: он его тоже читает (SLOOP 3 играет любое качество; для SLOOP 2.8 оставьте 22 кГц).',
+  smpChoose: 'Выбрать аудиофайлы…', smpSend: 'Отправить на FM-1', smpErase: 'Очистить слот', slot: 'слот', mode: 'как', modes: ['инструмент', 'кит (16 пэдов)', 'БРЕЙК (слайсы)'],
+  loop: 'луп', loops: ['без лупа', 'луп'], quality: 'качество', quals: ['AUTO', '22 кГц', '16 кГц', '11 кГц'], smpRec: '● ЗАПИСЬ', smpRecStop: '■ СТОП', noMic: 'Нет аудиовхода: ', rev: 'РЕВЕРС',
+  brkAuto: 'AUTO', brkUpTo: 'до', brkGrid: 'СЕТКА', brkSnap: 'SNAP 1/16', brkClear: 'ОЧИСТИТЬ', bars: 'такты', slicesN: ' слайсов', max16: 'Не больше 16 слайсов.', after: 'После отправки:',
+  onTrk: 'поставить на', slcTag: ' · SLICE', padTag: ' · пэды (кит)', kitWord: 'кит', patOn: 'брейк как его паттерн', tempoOn: 'его темп', surePat: 'И заменить ноты играющего паттерна на {t}?',
+  brkDone: 'Готово: {t} играет брейк ({how}, USR{k}): нажмите PLAY.', root: 'основная нота', sname: 'имя', norm: 'нормализовать', smpSure: 'Заменить слот USR{k} на FM-1?', smpDone: 'Сэмпл отправлен: USR', tooLong: 'Слишком длинно: обрезано на ',
+  emptySlot: 'пусто', zones: ' зон', start: 'START', end: 'END', lstart: 'LOOP', hearIt: '▶ слушать', files: ' файл(ов)', noAudio: 'Не удалось прочитать этот файл как аудио: ',
+  projTitle: 'Ваш проект', projHelp: 'FM-1 хранит один проект, в полном объёме (8 паттернов до 128 шагов на каждом треке, у каждого свой звук). Остальные храните здесь, файлами.\n⇩ ФАЙЛ: проект, сохранённый на FM-1. ⇧ ФАЙЛ: файл на его место (прежнее заменяется), затем открывается. ОТКРЫТЬ: снова сохранённый (несохранённое теряется).\nПРОЕКТ СЕЙЧАС: как есть, даже несохранённый. РЕЗЕРВ: проект и ваши звуки в одном файле; ВОССТАНОВИТЬ записывает их обратно.',
+  cur: 'сохранён', used: 'сохранён', emptyP: 'пока ничего не сохранено', dl: '⇩ файл', up: '⇧ файл', openP: 'ОТКРЫТЬ', now: '⇩ ПРОЕКТ СЕЙЧАС', backup: 'РЕЗЕРВ ВСЕГО', restore: 'ВОССТАНОВИТЬ…',
+  sureP: 'Заменить проект на FM-1 этим файлом? Сначала сохраните его файлом (⇩), если он ещё нужен.', got: 'Сохранено: ', wrote: 'Отправлено: FM-1 сохранил и открыл его.', opened: 'Открыт: сохранённый проект',
+  bkDone: 'Резерв: ', bkBad: 'Не резервная копия SLOOP 3 (.s3b).', sureBk: 'Записать эту копию на FM-1: проект и ваши звуки? Текущее будет заменено.', restored: 'Восстановлено: ',
+  oldBk: 'Копия до 3.3.5, с проектами ({n}): {list}. Теперь FM-1 хранит один. Какой записать? (остальные останутся в файле)', oneP: 'ПРОЕКТ',
+  tab_mkkit: 'Кит из сэмплов', mkTitle: 'Ударный кит из ваших сэмплов (как в SLOOP 2.8.5)', mkStep1: '1 · ваши звуки', mkStep2: '2 · куда', mkStep3: '3 · отправить',
+  mkAdd: 'Выбрать файлы…', mkClear: 'Очистить всё', mkZip: '⇩ Сохранить как ZIP', mkOpenZip: '⇧ Открыть ZIP', mkMatch: 'Выровнять уровни', mkFit: 'Уместить в слот', mkEmpty: 'перетащите WAV\nили кликните',
+  mkPitch: 'высота', mkGain: 'gain', mkLen: 'длина', mkName: 'имя', mkSend: 'Отправить в {x}', mkUse: 'Трек ударных на {x}', mkUsed: '{s} с из {t} с', mkOver: 'слишком длинно', mkReplaces: 'Отправка заменит: {x}.',
+  mkSent: 'Кит отправлен: {x}.', mkUsing: 'Трек ударных играет {x}.', mkPlaced: 'На пэдах: ', mkFull: 'все пэды заняты', mkMatched: 'Уровни выровнены: подстройте на слух.', mkNone: 'Нет звуков на пэдах.',
+  fm6: 'Ваш банк FM6 (B1-B27)', syn: 'Ваши SYN-киты (SYN1-4)', bread: 'Прочитать с FM-1', bload: 'Загрузить голоса DX7 (.syx)', fsave: 'Сохранить банк на FM-1', fsyx: 'Сохранить как .syx', put: 'В выбранный слот', fillall: 'Заполнить слоты начиная с выбранного',
+  bempty: 'пусто', bclear: 'Очистить этот слот', bhear: 'Слушать', bsrc: ['пока ничего', 'от SLOOP 2.8', 'ваш'], ysrc: ['по умолчанию', 'от SLOOP 2.8', 'ваши'],
+  fsaved: 'Банк FM6 сохранён на FM-1. Там: поверните PRESETS до категории DX7 (или EDIT 6/6, SOUNDS): голоса по именам.', bplaced: ' голосов помещено с B1. Теперь: сохраните банк на FM-1.',
+  bmore: ' (В файле больше голосов, чем 27 слотов: остальные в списке, для ручной вставки.)', bunsaved: '● ещё не сохранено на FM-1', ysaved: 'SYN-киты сохранены на FM-1.', ysave: 'Сохранить киты на FM-1', crush: 'crush', btracks: ' трек(ов) играют его',
+  fhelp: 'Загрузите .syx: в пустой банк голоса сразу попадают в B1-B27; затем сохраните. На FM-1 они в SOUNDS (поверните PRESETS или EDIT 6/6), категория DX7, по именам. Изменения слышны сразу на треках, играющих этот слот (FM6, PTCH B1-B27); сохраняются только после сохранения. Банк SLOOP 2.8 никогда не перезаписывается: сохранение создаёт собственный банк SLOOP 3.',
+  yhelp: 'Каждое изменение слышно сразу (трек ударных на этом SYN-ките); ▶ играет звук. Сохраняются только после сохранения. Киты SLOOP 2.8 никогда не перезаписываются.',
+  nosyx: 'Не голоса DX7: банк из 32 голосов (4104 байта) или один голос (163 байта).', bgot: ' голосов в файле', voices: 'голоса файла',
+  theme: 'Ваша цветовая тема', themeHelp: 'Пять оттенков, фон, акцент, цвет для каждого из 5 треков: затем HOME > SCREEN > COLOR (YOURS) на FM-1 или COLOR в настройках.\nПредпросмотры показывают главный экран и страницу звука так, как их рисует FM-1.',
+  tget: 'Прочитать с FM-1', tsend: 'Отправить на FM-1', tok: 'Тема отправлена: COLOR > YOURS.', tname: 'имя',
+  tlab: ['оттенок 1', 'оттенок 2', 'оттенок 3', 'оттенок 4', 'текст', 'фон', 'акцент', 'трек 1', 'трек 2', 'трек 3', 'трек 4'], tTracks: 'Треки (как их показывает FM-1)', tTrk: ['трек 1', 'трек 2', 'трек 3', 'трек 4', 'ударные (5)'],
+  tScreen: 'Экран', tOther: 'Прочее', tShadeUse: ['линии, разделители', 'что выключено, пустые шаги', 'подписи', 'второстепенный текст', 'значения, кривые'], tHiUse: 'хранится с темой (SLOOP 2.8.5 использовал его)', tPrevHome: 'Предпросмотр: главный экран', tPrevPage: 'Предпросмотр: страница звука (ENV)'
+});
+
+/* SLOOP 3 - SMK-37 editor: 简体中文 (SMK-37 editor only; tools/mkeditor.py --smk37). Missing keys fall back to English. */
+Object.assign(T.zh, {
+  editor: '编辑器', connect: '连接', connected: '已连接', noport: '没有“SLOOP 3”MIDI 端口。检测到的端口：', nomidi: '此浏览器不支持 Web MIDI：请使用 Chrome 或 Edge。',
+  found: '已连接：SLOOP ', proto: '，协议 ', oldfw: '此 FM-1 运行较旧的 SLOOP 3（协议 1）：请安装 3.1.5 或更高版本，以使用 LIVE、音序器、歌曲和设置。',
+  err: ['', '请求无效', '忙碌（正在保存）：请稍后再试', '此处没有内容', '校验失败', '不是 SLOOP 3 文件', '闪存错误'],
+  bad: '被拒绝：', timeout: '无响应', viewAll: '视图：全部', viewSimple: '视图：精简', full: '全屏', fullOff: '退出全屏',
+  track: '轨道 ', drums: '鼓', pat: '段落 ', empty: '（空）', save: '保存', load: '加载', open: '打开', yes: '是', no: '否',
+  unlock: '已锁定：按住解锁', off: '关', on: '开',
+  tab_live: 'LIVE', tab_sound: '音色', tab_seq: '音序器', tab_mixer: '调音台', tab_song: '歌曲', tab_library: '资料库', tab_samples: '采样',
+  tab_kits: '鼓组', tab_drumsynth: '鼓合成器', tab_fm6: 'FM6 音色库', tab_projects: '工程', tab_settings: '设置', tab_theme: '主题',
+  learnHint: 'MIDI 学习：点击页面上的控件，然后转动控制器上的旋钮或按下打击垫。右键单击控件：忘记。', learned: '已学习：', learnWait: '现在请转动旋钮或按下控制器上的打击垫……',
+  always: '始终', transport: '走带', play: '播放', stop: '停止', rec: '录音', fill: 'FILL', fillNext: '下一小节 FILL', tap: 'TAP', swing: '摇摆', bpm: 'BPM', songMode: 'SONG', songRec: 'SONG REC', chainDev: 'CHAIN (FM-1)',
+  transportHelp: '播放 / 停止（空格）、录音（Shift+R），与 FM-1 相同。按住 FILL 播放过门；“下一小节 FILL”播放一个小节的过门。\nSONG 在循环与歌曲之间切换（FM-1 上为 SAVE + 键 13）；SONG REC 把你演奏的段落录入歌曲。\nBPM：拖动、滚轮，或点击 TAP 四次。',
+  patterns: '段落', all: '全部', patHelp: '一个打击垫：该轨道接下来播放该段落（闪烁直到开始）。全部：所有轨道。轨道名称：在 FM-1 上选中该轨道。\n链：+ 依次添加正在播放的段落；开启时，每次切换段落都会排入下一个。',
+  chain: '链', chainOn: '链已开', chainAdd: '+ 正在播放的段落', chainClear: '清除', scenes: '场景',
+  sceneHelp: '场景保存混音（音量、声像、发送、滤波、静音）和总线（DJ 滤波、尘埃、闪避）。单击：调用。Shift+单击（或先 STORE 再点场景）：保存当前混音。\nMORPH：用渐变推子从场景 A 过渡到场景 B。场景保存在此浏览器中。',
+  store: 'STORE', morph: 'MORPH', mix: '混音', mixHelp: '每个轨道：音量（双击：100）、声像、滤波（中间：关）、发送到合唱、延迟、混响；M 静音，S 独奏。电平表为 FM-1 上该轨道的电平。',
+  keys: '琴键', keysHelp: '所选轨道上的 FM-1 琴键（F3-G5）：演奏与录音方式与 FM-1 的琴键相同（八度、音阶、和弦）。\n电脑键盘：Q 2 W 3 E… 以及 Z S X D C V G B。方向键：← → 切换轨道，↑ ↓ 切换八度。',
+  pads: '鼓垫', padsHelp: '鼓轨道的 16 个声音，通过 MIDI（通道 10）演奏：在打击垫下部敲击更轻，上部更重。\nROLL：按住时打击垫按所选速率重复。ERASE：按住打击垫可从正在播放的段落中删除其击打。',
+  roll: 'ROLL', erase: '擦除', playMode: '播放', punch: 'Punch-in 效果', punchHelp: '按住：按住期间效果加在总线上（FM-1 上的 FX 键）。LATCH：单击开启，再单击关闭。',
+  latch: 'LATCH', master: '总线', masterHelp: 'VOLUME：由此调整总音量（KNOB：再次使用 FM-1 的 MASTER 旋钮）。DJ FILTER：左为低通，右为高通。DUST：黑胶噪声。DUCK：合成器在底鼓下闪避。\nTHROW：按住时将延迟或混响全开。',
+  volume: 'VOLUME', knobBtn: 'KNOB', djf: 'DJ 滤波', dust: 'DUST', duck: 'DUCK', thrDly: 'DLY THROW', thrRev: 'REV THROW',
+  setlist: '演出列表', setHelp: '等同于按住 HOME + SELECT 和 GLO（MIDI）。每次更改立即生效，并随 FM-1 的设置保存。', addFiles: '+ 文件', cue: 'CUE', go: 'GO', cued: '就绪：',
+  record: '录制演出', recHelp: '在此将 FM-1 的 USB 音频（或任意输入）录制为 WAV 文件。选择输入，然后点 ● 录音；■ 保存文件。', recStart: '● 录音', recStop: '■ 保存 WAV', input: '输入：',
+  tools: '工具', learn: 'MIDI 学习', lock: '锁定', panic: 'PANIC', locked: '已锁定', recording: '录音中 ',
+  shortcuts: '空格 播放/停止 · Shift+R 录音 · Shift+1-8 为所有轨道选段落 · ←→ 轨道 · ↑↓ 八度 · Esc PANIC · F 过门（按住）',
+  snd: '音色', sndHelp: '每个数值都能立即在 FM-1 上听到（拖动旋钮；Shift：更精细；双击：恢复读取时的值）。\nA / B：两个版本用于对比（显示的即听到的）。COPY / PASTE：在同一引擎的轨道之间。RANDOM：在勾选的组内把每个值随机偏移指定幅度。',
+  browse: 'FM-1 的音色', browseHelp: '单击：把该音色放到轨道上（鼓轨道只接受鼓组）。你的音色排在出厂音色之后。', search: '搜索……', allKinds: '所有类型', factory: '出厂', yours: '我的',
+  copy: '复制', paste: '粘贴', random: '随机', amount: '幅度', keep: '保存到我的音色',
+  keepHelp: '把当前音色（它的 48 个值和发送）存入你的 32 个位置之一，并命名、选类型。之后它会出现在 PRESETS 的出厂音色之后，以及 EDIT 5（USER SOUNDS）中。其他位置保持不变。',
+  place: '位置 ', name: '名称', kind: '类型', keepBtn: '保存', kept: '已保存到我的音色：', otherEng: '不是同一引擎：请先选择该引擎的音色。', drumNo: '鼓轨道的音色就是它的鼓组：见“鼓组”。',
+  g: ['引擎', '包络', 'LFO', '声部', '插入', '切片器'], hear: '试听',
+  seqHelp: '单击空白处：添加音符（鼓：一次击打）。拖动音符：移动；拖其右边缘：调整长度。Shift+单击：加入选择；按住 Shift 在空白处拖动：框选。右键或双击音符：删除。Delete：删除选中项。\n音符下方的轨：力度（拖动柱条）。再下方：所选参数的 lock（拖动：设置；右键：移除）。\n操作随时发送到 FM-1；↶ 在此撤销（FM-1 上为 EDIT + OCT−）。',
+  playing: '播放中', follow: '跟随', steps: '步数', grid: '网格', len: '长度', vel: '力度', lockOf: 'lock：', note: '音符', cond: '条件', ratchet: '连击', accent: '重音', slide: '滑音', nudge: '微移',
+  sel: ' 已选', noSel: '未选择', clear: '清除', copyP: '复制', pasteP: '粘贴', left: '◀ 步', right: '步 ▶', double: '加倍', quant: '量化', human: '人性化',
+  trkSet: '轨道', trkHelp: 'DIV：此轨道每一步的长短。GATE：音符长度（100 %：按原样）。SWING：此轨道自己的摇摆。QUANT：把你的演奏吸附到步上的程度。',
+  midiIn: '导入 MIDI 文件', midiOut: '导出 MIDI 文件', midiHelp: 'IN：把 .mid 文件的音符导入此段落（第一个有音符的轨道；通道 10 的鼓按 GM 音符）。OUT：把每个轨道的段落导出为 .mid 文件（鼓在通道 10）。',
+  midiPat: '段落 ', midiBad: '不是 MIDI 文件（或其中没有音符）。', midiGot: ' 个音符已读入 ', tooMany: '（最多 128 个：其余已忽略）',
+  song: '歌曲', songHelp: '每一行：从该小节起，播放这些段落，静音这些轨道。长度：歌曲的小节数（之后循环）。读取：取得 FM-1 的歌曲；发送：写入其中（保存后随工程保存）。\nSONG 播放歌曲（或回到循环）；SONG REC 从下一小节起把你演奏的段落录入歌曲。',
+  songRead: '读取', songSend: '发送', songLen: '长度（小节）', addLine: '+ 行', bar: '小节', songSent: '歌曲已发送：', lines: ' 行',
+  fxShared: '共享效果', fxHelp: '各轨道发送到的延迟、混响和合唱（FM-1 上点按 FX：DELAY、REV · CHO）。TIME 跟随速度。',
+  setTitle: 'FM-1 设置', sScreen: '屏幕', sLights: '灯光与琴键', sAudio: '音频', sMidi: 'MIDI', sRec: '录音', sInfo: 'FM-1', color: '颜色', calOk: '校准：', learnt: 'MIDI 学习：', ccs: ' 个 CC 已学习',
+  hsHelp: ['屏幕动作的缓动（ACCEL）。', '灯光的亮度。', '哪些琴键点亮：关、C 键、白键、全部。', '琴键上的音名。', 'SPEAKER：用于 FM-1 自带扬声器（让鼓的低频可闻）。耳机下请关闭。', 'USB 音频：仅总线，或 FULL（每个轨道）。', 'USB 音频采样率：跟随电脑，或仅此一种。', '滤波共振上限（关：无）。', 'PREVIEW：选择时试听音色。', 'CORE 2：第二个内核播放一半的声部。'],
+  mIn: 'MIDI IN', mSync: 'SYNC', mOut: 'MIDI OUT', mClk: 'CLOCK OUT', mDmap: 'DRUM MAP', mRmch: 'REMOTE CH', mFxch: 'FX CH', mBend: 'BEND', rMode: 'REC MODE', rBars: 'REC BARS', rCount: 'COUNT-IN',
+  rKeep: '录音时切换轨道', rKeepHelp: 'STOP：REC 停止（默认）。KEEP：录音继续，在新轨道上。FM-1 上：GLO，REC 6/6。',
+  mHelp: 'IN：收到的音符按各自通道播放轨道（TRACKS）或所选轨道（SEL）。SYNC：FM-1 的速度，或外部 MIDI 时钟。OUT：琴键，或连同音序器。DRUM MAP：鼓的音符，GM 或按顺序的打击垫。REMOTE CH / FX CH：遥控 FM-1 的通道（0：关）。BEND：以半音为单位。',
+  rHelp: 'REC MODE：FREE（第一遍录音决定速度）或按设定的 TEMPO。REC BARS：录音长度。COUNT-IN：录音前一小节的节拍声。',
+  libTitle: '我的音色', libHelp: '你的 32 个位置（FM-1 上的 EDIT 5）。可重命名、选择类型、移动（↑）、清除、放到所选轨道（▶）。在发送之前，FM-1 上不会有任何变化。\n到文件 / 从文件：全部 32 个（含收藏和主题），按 SLOOP 3 的保存方式。',
+  read: '读取', send: '发送到 FM-1', toFile: '到文件', fromFile: '从文件', onTrack: '▶ 轨道', sent: '你的音色已发送：FM-1 会保存它们。', notUs: '不是你的音色文件（.s3u）。',
+  sureUs: '用这些替换 FM-1 上你的 32 个音色、收藏和主题？', favs: '我的收藏', favHelp: 'PRESETS 最先显示的 16 个音色（FM-1 上的 EDIT 6）。从列表中添加；↑ 移动，× 移除。随你的音色一起发送（发送）。',
+  addFav: '+ 收藏', favFull: '已有 16 个收藏。', lists: 'FM-1 的列表', listsHelp: '它的出厂音色（按类型，附引擎）和鼓组。▶：放到所选轨道。★：加入收藏。', yourKits: '我的鼓组：',
+  kitsTitle: '鼓组', kitsHelp: '单击一个鼓组：鼓轨道播放它。我的鼓组：把采样槽作为鼓组（发送给鼓的一段 break：其切片分布在打击垫上），以其采样名称显示，以及你的 SYN 鼓组；FM-1 上：SOUNDS > YOUR KITS。打击垫：每个声音的 TUNE（−8..+7）和 DECAY（−4..+3），立即可听；▶ 播放。它们随工程（和段落）保存，与 FM-1 相同。',
+  tune: 'TUNE', dec: 'DECAY', resetPads: '全部归 0', smpTitle: '我的采样（USR1-4）',
+  smpHelp: '乐器（每个琴键一个声音，含其根音）、鼓组（最多 16 个文件，每个打击垫一个，按打击垫顺序）或为 SLICE 切成片的 BREAK。每个槽容量 80 KB：22 kHz 约 7 秒，16 kHz 约 10 秒，11 kHz 约 14 秒（质量 AUTO：能放下的最佳质量）。\n乐器：在声音上拖动 START 和 END（以及 LOOP）；▶ 试听保留的部分。\nBREAK：把 START 和 END 对准小节，然后 AUTO（每次击打一片）、网格（等长切片）或手动：双击添加或删除切点，拖动移动，单击切片（或其编号）试听；SNAP 把切点吸附到小节的 16 分音符上。最多 16 片。发送后，放到你选的轨道上：合成器轨道通过 SLICE 播放（其 SRC 为此槽；切片 1 在最低的琴键上），鼓轨道则作为“我的鼓组”之一，以采样名称命名（切片 1 在第一个打击垫，最多 16；FM-1 上：SOUNDS > YOUR KITS，便于再次找到）：break 作为正在播放的段落，使用 break 的速度。在 SLOOP 2.8 中，切片同样是 16 个打击垫。\n● 录制 使用电脑的音频输入。槽按 SLOOP 2.8 的存放方式写入：它也能读取（SLOOP 3 可播放任何质量；对 SLOOP 2.8 请保持 22 kHz）。',
+  smpChoose: '选择音频文件……', smpSend: '发送到 FM-1', smpErase: '清空此槽', slot: '槽', mode: '作为', modes: ['乐器', '鼓组（16 个打击垫）', 'BREAK（切片）'],
+  loop: '循环', loops: ['不循环', '循环'], quality: '质量', quals: ['AUTO', '22 kHz', '16 kHz', '11 kHz'], smpRec: '● 录制', smpRecStop: '■ 停止', noMic: '没有音频输入：', rev: '反向',
+  brkAuto: 'AUTO', brkUpTo: '最多', brkGrid: '网格', brkSnap: 'SNAP 1/16', brkClear: '清除', bars: '小节', slicesN: ' 片', max16: '最多 16 片。', after: '发送后：',
+  onTrk: '放到', slcTag: ' · SLICE', padTag: ' · 打击垫（鼓组）', kitWord: '鼓组', patOn: '以 break 作为它的段落', tempoOn: '使用它的速度', surePat: '并替换 {t} 上正在播放的段落的音符？',
+  brkDone: '就绪：{t} 播放 break（{how}，USR{k}）：按播放。', root: '根音', sname: '名称', norm: '标准化', smpSure: '替换 FM-1 上的槽 USR{k}？', smpDone: '采样已发送：USR', tooLong: '太长：已在此处截断 ',
+  emptySlot: '空', zones: ' 个区域', start: 'START', end: 'END', lstart: 'LOOP', hearIt: '▶ 试听', files: ' 个文件', noAudio: '无法将此文件作为音频读取：',
+  projTitle: '我的工程', projHelp: 'FM-1 保存一个工程，满规格（每个轨道 8 个段落、最多 128 步，各有自己的音色）。其他工程请在此以文件保存。\n⇩ 文件：FM-1 上已保存的工程。⇧ 文件：用文件取代它（原有内容被替换），然后打开。打开：再次打开已保存的（未保存的会丢失）。\n当前工程：按现状，即使未保存。备份：工程和你的音色合为一个文件；恢复会把它们写回。',
+  cur: '已保存', used: '已保存', emptyP: '尚未保存任何内容', dl: '⇩ 文件', up: '⇧ 文件', openP: '打开', now: '⇩ 当前工程', backup: '全部备份', restore: '恢复……',
+  sureP: '用此文件替换 FM-1 上的工程？如果以后还要，请先保存为文件（⇩）。', got: '已保存：', wrote: '已发送：FM-1 已保存并打开。', opened: '已打开：已保存的工程',
+  bkDone: '备份：', bkBad: '不是 SLOOP 3 备份（.s3b）。', sureBk: '把此备份写入 FM-1：它的工程和你的音色？现有内容将被替换。', restored: '已恢复：',
+  oldBk: '3.3.5 之前的备份，含 {n} 个工程：{list}。FM-1 现在只保存一个。哪个放上去？（其余仍留在文件中）', oneP: '工程',
+  tab_mkkit: '采样鼓组', mkTitle: '用你的采样制作鼓组（同 SLOOP 2.8.5）', mkStep1: '1 · 你的声音', mkStep2: '2 · 放到哪里', mkStep3: '3 · 发送',
+  mkAdd: '选择文件……', mkClear: '全部清除', mkZip: '⇩ 保存为 ZIP', mkOpenZip: '⇧ 打开 ZIP', mkMatch: '匹配电平', mkFit: '适配槽容量', mkEmpty: '拖入 WAV\n或点击',
+  mkPitch: '音高', mkGain: '增益', mkLen: '长度', mkName: '名称', mkSend: '发送到 {x}', mkUse: '鼓轨道使用 {x}', mkUsed: '{s} 秒 / {t} 秒', mkOver: '太长', mkReplaces: '发送将替换：{x}。',
+  mkSent: '鼓组已发送：{x}。', mkUsing: '鼓轨道正在播放 {x}。', mkPlaced: '已放在打击垫上：', mkFull: '所有打击垫都已占用', mkMatched: '电平已匹配：请用耳朵微调。', mkNone: '打击垫上没有声音。',
+  fm6: '我的 FM6 音色库（B1-B27）', syn: '我的 SYN 鼓组（SYN1-4）', bread: '从 FM-1 读取', bload: '加载 DX7 音色（.syx）', fsave: '把音色库保存到 FM-1', fsyx: '另存为 .syx', put: '放入所选槽', fillall: '从所选槽起填充各槽',
+  bempty: '空', bclear: '清空此槽', bhear: '试听', bsrc: ['暂无', '来自 SLOOP 2.8', '我的'], ysrc: ['默认', '来自 SLOOP 2.8', '我的'],
+  fsaved: 'FM6 音色库已保存到 FM-1。在那里：把 PRESETS 转到 DX7 类别（或 EDIT 6/6，SOUNDS）：按名称查看音色。', bplaced: ' 个音色已从 B1 起放入。现在：把音色库保存到 FM-1。',
+  bmore: '（文件中的音色多于 27 个槽：其余在列表中，可手动放入。）', bunsaved: '● 尚未保存到 FM-1', ysaved: 'SYN 鼓组已保存到 FM-1。', ysave: '把鼓组保存到 FM-1', crush: '压碎', btracks: ' 个轨道在播放它',
+  fhelp: '加载 .syx：放入空音色库时，其音色立即进入 B1-B27；然后保存。在 FM-1 上它们位于 SOUNDS（转动 PRESETS，或 EDIT 6/6），DX7 类别，按名称。更改会立即在播放该槽的轨道上听到（FM6，PTCH B1-B27）；只有保存后才会保留。SLOOP 2.8 的音色库绝不会被写入：保存会生成 SLOOP 3 自己的音色库。',
+  yhelp: '每次更改都立即可听（鼓轨道使用该 SYN 鼓组）；▶ 播放声音。只有保存后才会保留。SLOOP 2.8 的鼓组绝不会被写入。',
+  nosyx: '不是 DX7 音色：应为 32 音色音色库（4104 字节）或单个音色（163 字节）。', bgot: ' 个音色在文件中', voices: '文件中的音色',
+  theme: '我的配色主题', themeHelp: '五种色阶、背景、强调色，以及 5 个轨道各自的颜色：然后在 FM-1 上选 HOME > SCREEN > COLOR (YOURS)，或在设置中选 COLOR。\n预览显示主界面和一个音色页面，与 FM-1 绘制的一致。',
+  tget: '从 FM-1 读取', tsend: '发送到 FM-1', tok: '主题已发送：COLOR > YOURS。', tname: '名称',
+  tlab: ['色阶 1', '色阶 2', '色阶 3', '色阶 4', '文字', '背景', '强调色', '轨道 1', '轨道 2', '轨道 3', '轨道 4'], tTracks: '各轨道（FM-1 显示的样子）', tTrk: ['轨道 1', '轨道 2', '轨道 3', '轨道 4', '鼓 (5)'],
+  tScreen: '屏幕', tOther: '其他', tShadeUse: ['线条、分隔符', '关闭的内容、空步', '标签', '次要文字', '数值、曲线'], tHiUse: '随主题保存（SLOOP 2.8.5 使用它）', tPrevHome: '预览：主界面', tPrevPage: '预览：音色页面（ENV）'
+});
+
+/* SLOOP 3 - SMK-37 editor: 日本語 (SMK-37 editor only; tools/mkeditor.py --smk37). Missing keys fall back to English. */
+Object.assign(T.ja, {
+  editor: 'エディター', connect: '接続', connected: '接続済み', noport: '「SLOOP 3」MIDI ポートがありません。検出されたポート：', nomidi: 'このブラウザーは Web MIDI に対応していません。Chrome または Edge を使ってください。',
+  found: '接続しました：SLOOP ', proto: '、プロトコル ', oldfw: 'この FM-1 は古い SLOOP 3（プロトコル 1）です。LIVE、シーケンサー、ソング、設定を使うには 3.1.5 以降をインストールしてください。',
+  err: ['', '不正なリクエスト', 'ビジー（保存中）：少し待ってからもう一度', 'ここには何もありません', 'チェックに失敗', 'SLOOP 3 のファイルではありません', 'フラッシュエラー'],
+  bad: '拒否されました：', timeout: '応答なし', viewAll: '表示：すべて', viewSimple: '表示：基本', full: '全画面', fullOff: '全画面を終了',
+  track: 'トラック ', drums: 'ドラム', pat: 'パターン ', empty: '（空）', save: '保存', load: '読み込み', open: '開く', yes: 'はい', no: 'いいえ',
+  unlock: 'ロック中：長押しで解除', off: 'OFF', on: 'ON',
+  tab_live: 'LIVE', tab_sound: 'サウンド', tab_seq: 'シーケンサー', tab_mixer: 'ミキサー', tab_song: 'ソング', tab_library: 'ライブラリ', tab_samples: 'サンプル',
+  tab_kits: 'ドラムキット', tab_drumsynth: 'ドラムシンセ', tab_fm6: 'FM6 バンク', tab_projects: 'プロジェクト', tab_settings: '設定', tab_theme: 'テーマ',
+  learnHint: 'MIDI ラーン：ページ上のコントロールをタップし、コントローラーのノブを回すかパッドを押します。コントロールを右クリック：解除。', learned: '学習しました：', learnWait: 'コントローラーのノブを回すかパッドを押してください…',
+  always: '常に', transport: 'トランスポート', play: '再生', stop: '停止', rec: '録音', fill: 'FILL', fillNext: '次の小節で FILL', tap: 'TAP', swing: 'スウィング', bpm: 'BPM', songMode: 'SONG', songRec: 'SONG REC', chainDev: 'CHAIN (FM-1)',
+  transportHelp: '再生 / 停止（スペース）、録音（Shift+R）は FM-1 と同じです。FILL は押している間フィルを再生し、「次の小節で FILL」は 1 小節分だけ再生します。\nSONG はループとソングを切り替えます（FM-1 では SAVE + キー 13）。SONG REC は演奏したパターンをソングに録音します。\nBPM：ドラッグ、ホイール、または TAP を 4 回。',
+  patterns: 'パターン', all: 'すべて', patHelp: 'パッド：そのトラックで次にそのパターンを再生（始まるまで点滅）。すべて：全トラック。トラック名：FM-1 でそのトラックを選択。\nチェーン：+ で再生中のパターンを順に追加。オンの間は、パターンを切り替えるたびに次のものが予約されます。',
+  chain: 'チェーン', chainOn: 'チェーン ON', chainAdd: '+ 再生中のパターン', chainClear: 'クリア', scenes: 'シーン',
+  sceneHelp: 'シーンはミックス（レベル、パン、センド、フィルター、ミュート）とマスター（DJ フィルター、ダスト、ダック）を記憶します。クリック：呼び出し。Shift+クリック（または STORE の後にシーン）：現在のミックスを保存。\nMORPH：クロスフェーダーでシーン A からシーン B へ。シーンはこのブラウザーに保存されます。',
+  store: 'STORE', morph: 'MORPH', mix: 'ミックス', mixHelp: '各トラック：レベル（ダブルクリック：100）、パン、フィルター（中央：オフ）、コーラス・ディレイ・リバーブへのセンド、M ミュート、S ソロ。メーターは FM-1 上のトラックレベルです。',
+  keys: '鍵盤', keysHelp: '選択したトラックの FM-1 の鍵盤（F3-G5）：FM-1 の鍵盤と同じように演奏・録音できます（オクターブ、スケール、コード）。\nコンピューターのキー：Q 2 W 3 E… と Z S X D C V G B。矢印：← → トラック、↑ ↓ オクターブ。',
+  pads: 'ドラムパッド', padsHelp: 'ドラムトラックの 16 音を MIDI（チャンネル 10）で演奏します。パッドの下側を叩くと弱く、上側は強くなります。\nROLL：押している間、選んだレートでパッドを連打。ERASE：パッドを押すと、再生中のパターンからそのヒットを削除します。',
+  roll: 'ROLL', erase: '消去', playMode: '再生', punch: 'パンチインエフェクト', punchHelp: 'ホールド：押している間マスターにエフェクトがかかります（FM-1 の FX キー）。LATCH：クリックで開始、もう一度で停止。',
+  latch: 'LATCH', master: 'マスター', masterHelp: 'VOLUME：ここからマスターを操作（KNOB：再び FM-1 の MASTER ノブ）。DJ FILTER：左がローパス、右がハイパス。DUST：レコードノイズ。DUCK：キックでシンセが引っ込みます。\nTHROW：押している間、ディレイまたはリバーブを全開で送ります。',
+  volume: 'VOLUME', knobBtn: 'KNOB', djf: 'DJ FILT', dust: 'DUST', duck: 'DUCK', thrDly: 'DLY THROW', thrRev: 'REV THROW',
+  setlist: 'セットリスト', setHelp: 'HOME を押しながら SELECT と GLO（MIDI）で行うのと同じです。変更はすぐに反映され、FM-1 の設定と共に保存されます。', addFiles: '+ ファイル', cue: 'CUE', go: 'GO', cued: '準備完了：',
+  record: 'セットを録音', recHelp: 'FM-1 の USB オーディオ（または任意の入力）をここで WAV ファイルとして録音します。入力を選び、● 録音。■ でファイルを保存。', recStart: '● 録音', recStop: '■ WAV を保存', input: '入力：',
+  tools: 'ツール', learn: 'MIDI LEARN', lock: 'ロック', panic: 'PANIC', locked: 'ロック中', recording: '録音中 ',
+  shortcuts: 'スペース 再生/停止 · Shift+R 録音 · Shift+1-8 全トラックのパターン · ←→ トラック · ↑↓ オクターブ · Esc PANIC · F フィル（押している間）',
+  snd: 'サウンド', sndHelp: 'すべての値が FM-1 ですぐ聞こえます（ノブをドラッグ。Shift：細かく。ダブルクリック：読み込み時の値に戻す）。\nA / B：比較用の 2 つのバージョン（表示中のものが聞こえます）。COPY / PASTE：同じエンジンのトラック間。RANDOM：チェックしたグループの各値を指定量だけランダムに動かします。',
+  browse: 'FM-1 のサウンド', browseHelp: 'クリック：そのサウンドをトラックに設定（ドラムトラックはキットのみ）。自分のサウンドはファクトリー音の後に並びます。', search: '検索…', allKinds: 'すべての種類', factory: 'ファクトリー', yours: '自分の',
+  copy: 'コピー', paste: 'ペースト', random: 'ランダム', amount: '量', keep: '自分のサウンドに保存',
+  keepHelp: '現在のサウンド（48 個の値とセンド）を、名前と種類を付けて 32 か所のいずれかに保存します。保存後は PRESETS のファクトリー音の後と EDIT 5（USER SOUNDS）に表示されます。他の場所はそのままです。',
+  place: '場所 ', name: '名前', kind: '種類', keepBtn: '保存する', kept: '自分のサウンドに保存しました：', otherEng: '同じエンジンではありません。先にそのエンジンのサウンドを選んでください。', drumNo: 'ドラムトラックのサウンドはそのキットです。「ドラムキット」を参照。',
+  g: ['エンジン', 'エンベロープ', 'LFO', 'ボイス', 'インサート', 'スライサー'], hear: '試聴',
+  seqHelp: '空いている場所をクリック：ノート（ドラム：ヒット）を追加。ノートをドラッグ：移動、右端：長さ。Shift+クリック：選択に追加、Shift を押しながら空白をドラッグ：範囲選択。ノートを右クリックまたはダブルクリック：削除。Delete：選択を削除。\nノートの下のレーン：ベロシティ（バーをドラッグ）。その下：選んだ値のロック（ドラッグ：設定、右クリック：削除）。\n操作はすべて随時 FM-1 に送られます。↶ でここで元に戻します（FM-1 では EDIT + OCT−）。',
+  playing: '再生中', follow: '追従', steps: 'ステップ', grid: 'グリッド', len: '長さ', vel: 'ベロシティ', lockOf: 'ロック：', note: 'ノート', cond: '条件', ratchet: 'ラチェット', accent: 'アクセント', slide: 'スライド', nudge: 'ずらし',
+  sel: ' 個選択', noSel: '選択なし', clear: 'クリア', copyP: 'コピー', pasteP: 'ペースト', left: '◀ ステップ', right: 'ステップ ▶', double: '倍にする', quant: 'クオンタイズ', human: 'ヒューマナイズ',
+  trkSet: 'トラック', trkHelp: 'DIV：このトラックの 1 ステップの長さ。GATE：ノートの長さ（100 %：書いた通り）。SWING：このトラック専用。QUANT：演奏をステップに合わせる度合い。',
+  midiIn: 'MIDI ファイル読み込み', midiOut: 'MIDI ファイル書き出し', midiHelp: 'IN：.mid ファイルのノートをこのパターンに読み込みます（ノートのある最初のトラック。チャンネル 10 のドラムは GM ノート）。OUT：各トラックのパターンを .mid ファイルに書き出します（ドラムはチャンネル 10）。',
+  midiPat: 'パターン ', midiBad: 'MIDI ファイルではありません（またはノートがありません）。', midiGot: ' 個のノートを読み込みました：', tooMany: '（最大 128：残りは除外）',
+  song: 'ソング', songHelp: '各行：その小節から、これらのパターンを再生し、これらのトラックをミュート。長さ：ソングの小節数（その後ループ）。読み込みは FM-1 のソングを取得、送信はそこへ書き込みます（保存するとプロジェクトと共に保持）。\nSONG で再生（またはループに戻る）。SONG REC は次の小節から演奏したパターンを録音します。',
+  songRead: '読み込み', songSend: '送信', songLen: '長さ（小節）', addLine: '+ 行', bar: '小節', songSent: 'ソングを送信しました：', lines: ' 行',
+  fxShared: '共有エフェクト', fxHelp: '各トラックが送るディレイ、リバーブ、コーラス（FM-1 で FX をタップ：DELAY、REV · CHO）。TIME はテンポに追従します。',
+  setTitle: 'FM-1 の設定', sScreen: '画面', sLights: 'ライトと鍵盤', sAudio: 'オーディオ', sMidi: 'MIDI', sRec: '録音', sInfo: 'FM-1', color: 'カラー', calOk: 'キャリブレーション：', learnt: 'MIDI LEARN：', ccs: ' 個の CC を学習',
+  hsHelp: ['画面の動きをなめらかに（ACCEL）。', 'ライトの明るさ。', '点灯する鍵：OFF、C の鍵、白鍵、すべて。', '鍵盤上の音名。', 'SPEAKER：FM-1 内蔵スピーカー用（ドラムの低音を聞きやすく）。ヘッドホンでは OFF。', 'USB オーディオ：マスターのみ、または FULL（各トラック）。', 'USB オーディオのレート：コンピューターに合わせる、またはこれのみ。', 'フィルターのレゾナンス上限（OFF：なし）。', 'PREVIEW：選んだときにサウンドを試聴。', 'CORE 2：第 2 コアがボイスの半分を担当。'],
+  mIn: 'MIDI IN', mSync: 'SYNC', mOut: 'MIDI OUT', mClk: 'CLOCK OUT', mDmap: 'DRUM MAP', mRmch: 'REMOTE CH', mFxch: 'FX CH', mBend: 'BEND', rMode: 'REC MODE', rBars: 'REC BARS', rCount: 'COUNT-IN',
+  rKeep: '録音中にトラックを変更', rKeepHelp: 'STOP：REC が止まります（既定）。KEEP：新しいトラックで録音を続けます。FM-1 では GLO、REC 6/6。',
+  mHelp: 'IN：受信したノートが各チャンネルのトラック（TRACKS）または選択中のトラック（SEL）を鳴らします。SYNC：FM-1 のテンポ、または外部 MIDI クロック。OUT：鍵盤、またはシーケンサーも。DRUM MAP：ドラムのノート（GM または順番のパッド）。REMOTE CH / FX CH：FM-1 をリモート操作するチャンネル（0：オフ）。BEND：半音単位。',
+  rHelp: 'REC MODE：FREE（最初のテイクがテンポを決める）または設定した TEMPO。REC BARS：テイクの長さ。COUNT-IN：録音前の 1 小節のクリック。',
+  libTitle: '自分のサウンド', libHelp: '32 か所の保存場所（FM-1 では EDIT 5）。名前の変更、種類の選択、移動（↑）、消去、選択中のトラックへ設定（▶）。送信するまで FM-1 は変わりません。\nファイルへ / ファイルから：32 個すべて（お気に入りとテーマを含む）を SLOOP 3 の形式で。',
+  read: '読み込み', send: 'FM-1 に送信', toFile: 'ファイルへ', fromFile: 'ファイルから', onTrack: '▶ トラック', sent: 'サウンドを送信しました：FM-1 が保存します。', notUs: '自分のサウンドのファイル（.s3u）ではありません。',
+  sureUs: 'FM-1 の 32 個のサウンド、お気に入り、テーマをこれで置き換えますか？', favs: 'お気に入り', favHelp: 'PRESETS が最初に表示する 16 個のサウンド（FM-1 では EDIT 6）。リストから追加、↑ で移動、× で削除。サウンドと共に送信されます（送信）。',
+  addFav: '+ お気に入り', favFull: 'お気に入りは既に 16 個です。', lists: 'FM-1 のリスト', listsHelp: 'ファクトリーサウンド（種類別、エンジン付き）とドラムキット。▶：選択中のトラックへ。★：お気に入りへ。', yourKits: '自分のキット：',
+  kitsTitle: 'ドラムキット', kitsHelp: 'キットをクリック：ドラムトラックがそれを演奏します。自分のキット：サンプルスロットをキットとして（ドラムに送ったブレイク：スライスがパッドに並びます）サンプル名で、そして SYN キット。FM-1 では SOUNDS > YOUR KITS。パッド：各サウンドの TUNE（−8..+7）と DECAY（−4..+3）がすぐ聞こえ、▶ で再生。プロジェクト（とパターン）と共に FM-1 と同様に保存されます。',
+  tune: 'TUNE', dec: 'DECAY', resetPads: 'すべて 0 に', smpTitle: '自分のサンプル（USR1-4）',
+  smpHelp: '楽器（すべての鍵に 1 つの音、ルートノート付き）、キット（最大 16 ファイル、パッドごとに 1 つ、パッド順）、または SLICE 用にスライスした BREAK。1 スロットは 80 KB：22 kHz で約 7 秒、16 kHz で 10 秒、11 kHz で 14 秒（品質 AUTO：収まる最良のもの）。\n楽器：サウンド上で START と END（と LOOP）をドラッグ。▶ で残した部分を試聴。\nBREAK：小節に合わせて START と END を設定し、AUTO（ヒットごとに 1 スライス）、グリッド（等間隔）、または手動：ダブルクリックでカットを追加・削除、ドラッグで移動、スライス（または番号）をクリックで試聴。SNAP でカットを小節の 16 分音符に合わせます。最大 16 スライス。送信後、選んだトラックへ：シンセトラックは SLICE で再生（その SRC がこのスロット、スライス 1 は最低音の鍵）、ドラムトラックは「自分のキット」の 1 つとしてサンプル名で（スライス 1 は最初のパッド、最大 16。FM-1 では SOUNDS > YOUR KITS で再発見）：ブレイクが再生中のパターンとなり、ブレイクのテンポになります。SLOOP 2.8 でもスライスは 16 パッドです。\n● 録音はコンピューターのオーディオ入力を使います。スロットは SLOOP 2.8 が保存する場所に書き込まれ、SLOOP 2.8 も読めます（SLOOP 3 はどの品質でも再生可能。SLOOP 2.8 用には 22 kHz のままに）。',
+  smpChoose: 'オーディオファイルを選択…', smpSend: 'FM-1 に送信', smpErase: 'スロットを空にする', slot: 'スロット', mode: '種類', modes: ['楽器', 'キット（16 パッド）', 'BREAK（スライス）'],
+  loop: 'ループ', loops: ['ループなし', 'ループ'], quality: '品質', quals: ['AUTO', '22 kHz', '16 kHz', '11 kHz'], smpRec: '● 録音', smpRecStop: '■ 停止', noMic: 'オーディオ入力がありません：', rev: '逆再生',
+  brkAuto: 'AUTO', brkUpTo: '最大', brkGrid: 'グリッド', brkSnap: 'SNAP 1/16', brkClear: 'クリア', bars: '小節', slicesN: ' スライス', max16: 'スライスは最大 16 です。', after: '送信後：',
+  onTrk: '設定先', slcTag: ' · SLICE', padTag: ' · パッド（キット）', kitWord: 'キット', patOn: 'ブレイクをパターンに', tempoOn: 'そのテンポ', surePat: '{t} の再生中のパターンのノートも置き換えますか？',
+  brkDone: '準備完了：{t} がブレイク（{how}、USR{k}）を再生します。再生を押してください。', root: 'ルートノート', sname: '名前', norm: 'ノーマライズ', smpSure: 'FM-1 のスロット USR{k} を置き換えますか？', smpDone: 'サンプルを送信しました：USR', tooLong: '長すぎます：ここでカット ',
+  emptySlot: '空', zones: ' ゾーン', start: 'START', end: 'END', lstart: 'LOOP', hearIt: '▶ 試聴', files: ' ファイル', noAudio: 'このファイルをオーディオとして読めませんでした：',
+  projTitle: 'プロジェクト', projHelp: 'FM-1 は 1 つのプロジェクトを最大規模で保持します（各トラック 8 パターン、最大 128 ステップ、それぞれ独自のサウンド）。他のものはここにファイルとして保管してください。\n⇩ ファイル：FM-1 に保存されたプロジェクト。⇧ ファイル：ファイルをその場所に（元のものは置き換え）、その後開きます。開く：保存済みのものを再度開く（保存していない内容は失われます）。\n現在のプロジェクト：未保存でもそのまま。バックアップ：プロジェクトとサウンドを 1 ファイルに。復元で書き戻します。',
+  cur: '保存済み', used: '保存済み', emptyP: 'まだ何も保存されていません', dl: '⇩ ファイル', up: '⇧ ファイル', openP: '開く', now: '⇩ 現在のプロジェクト', backup: 'すべてバックアップ', restore: '復元…',
+  sureP: 'FM-1 のプロジェクトをこのファイルで置き換えますか？また使いたい場合は、先にファイル（⇩）として保存してください。', got: '保存しました：', wrote: '送信しました：FM-1 が保存して開きました。', opened: '開きました：保存済みのプロジェクト',
+  bkDone: 'バックアップ：', bkBad: 'SLOOP 3 のバックアップ（.s3b）ではありません。', sureBk: 'このバックアップを FM-1 に書き込みますか？プロジェクトとサウンドが対象です。現在の内容は置き換えられます。', restored: '復元しました：',
+  oldBk: '3.3.5 より前のバックアップで、{n} 個のプロジェクトがあります：{list}。FM-1 は現在 1 つだけ保持します。どれを書き込みますか？（他はファイルに残ります）', oneP: 'プロジェクト',
+  tab_mkkit: 'サンプルからキット', mkTitle: '自分のサンプルでドラムキットを作る（SLOOP 2.8.5 と同様）', mkStep1: '1 · サウンド', mkStep2: '2 · 保存先', mkStep3: '3 · 送信',
+  mkAdd: 'ファイルを選択…', mkClear: 'すべてクリア', mkZip: '⇩ ZIP で保存', mkOpenZip: '⇧ ZIP を開く', mkMatch: 'レベルを揃える', mkFit: 'スロットに収める', mkEmpty: 'WAV をドロップ\nまたはクリック',
+  mkPitch: 'ピッチ', mkGain: 'ゲイン', mkLen: '長さ', mkName: '名前', mkSend: '{x} に送信', mkUse: 'ドラムトラックを {x} に', mkUsed: '{t} 秒中 {s} 秒', mkOver: '長すぎます', mkReplaces: '送信すると置き換わります：{x}。',
+  mkSent: 'キットを送信しました：{x}。', mkUsing: 'ドラムトラックは {x} を演奏しています。', mkPlaced: 'パッドに配置：', mkFull: 'すべてのパッドが埋まっています', mkMatched: 'レベルを揃えました：耳で調整してください。', mkNone: 'パッドにサウンドがありません。',
+  fm6: '自分の FM6 バンク（B1-B27）', syn: '自分の SYN キット（SYN1-4）', bread: 'FM-1 から読み込み', bload: 'DX7 ボイスを読み込む（.syx）', fsave: 'バンクを FM-1 に保存', fsyx: '.syx として保存', put: '選択中のスロットへ', fillall: '選択中のスロットから順に埋める',
+  bempty: '空', bclear: 'このスロットを空にする', bhear: '試聴', bsrc: ['まだなし', 'SLOOP 2.8 の', '自分の'], ysrc: ['既定', 'SLOOP 2.8 の', '自分の'],
+  fsaved: 'FM6 バンクを FM-1 に保存しました。FM-1 で：PRESETS を DX7 カテゴリーに回す（または EDIT 6/6、SOUNDS）：ボイスが名前で並びます。', bplaced: ' 個のボイスを B1 から配置しました。次：バンクを FM-1 に保存してください。',
+  bmore: '（ファイルには 27 スロットより多くのボイスがあります。残りはリストにあり、手動で配置できます。）', bunsaved: '● FM-1 にまだ保存していません', ysaved: 'SYN キットを FM-1 に保存しました。', ysave: 'キットを FM-1 に保存', crush: 'クラッシュ', btracks: ' 個のトラックが演奏中',
+  fhelp: '.syx を読み込むと、空のバンクではボイスがすぐ B1-B27 に入ります。その後で保存してください。FM-1 では SOUNDS（PRESETS を回すか EDIT 6/6）の DX7 カテゴリーに名前で並びます。変更はそのスロットを使うトラックですぐ聞こえます（FM6、PTCH B1-B27）。保存して初めて残ります。SLOOP 2.8 のバンクは書き換えません。保存すると SLOOP 3 独自のバンクが作られます。',
+  yhelp: '変更はすぐ聞こえます（その SYN キットを使うドラムトラック）。▶ でサウンドを再生。保存して初めて残ります。SLOOP 2.8 のキットは書き換えません。',
+  nosyx: 'DX7 のボイスではありません：32 ボイスのバンク（4104 バイト）か単一ボイス（163 バイト）が必要です。', bgot: ' 個のボイスがファイルにあります', voices: 'ファイルのボイス',
+  theme: '自分のカラーテーマ', themeHelp: '5 つの濃淡、背景、アクセント、5 つのトラックそれぞれの色：その後 FM-1 で HOME > SCREEN > COLOR (YOURS)、または設定の COLOR。\nプレビューは FM-1 が描画するのと同じメイン画面とサウンドページを表示します。',
+  tget: 'FM-1 から読み込み', tsend: 'FM-1 に送信', tok: 'テーマを送信しました：COLOR > YOURS。', tname: '名前',
+  tlab: ['濃淡 1', '濃淡 2', '濃淡 3', '濃淡 4', 'テキスト', '背景', 'アクセント', 'トラック 1', 'トラック 2', 'トラック 3', 'トラック 4'], tTracks: 'トラック（FM-1 の表示どおり）', tTrk: ['トラック 1', 'トラック 2', 'トラック 3', 'トラック 4', 'ドラム (5)'],
+  tScreen: '画面', tOther: 'その他', tShadeUse: ['罫線、区切り', 'オフのもの、空のステップ', 'ラベル', '補助テキスト', '値、カーブ'], tHiUse: 'テーマと共に保存（SLOOP 2.8.5 が使用）', tPrevHome: 'プレビュー：メイン画面', tPrevPage: 'プレビュー：サウンドページ（ENV）'
+});
+
+/* SLOOP 3 - SMK-37 editor: the SMK-37's own words (kit page with two slots, the pad colours page) in de, it, ru, zh, ja */
+Object.assign(T.de, {
+  mkHelp: '1. Lege eine WAV auf ein Pad oder wähle DATEIEN (oder eine ZIP): die Dateien gehen nach ihren Namen auf die Pads (kick, bd, snare, hh, open, crash...; ein zweiter Kick auf KICK 2). Klicke eine Welle zum Hören. TONHÖHE spielt sie schneller oder langsamer, GAIN senkt sie, LÄNGE schneidet sie ab (kurzes Ausblenden). PEGEL ANGLEICHEN stellt jedes GAIN so ein, dass das Kit gleichmäßig klingt; dann nach Gehör nachjustieren.\n2. Wohin es geht: USR1+2 (etwa 15 s über zwei Slots: der Editor verteilt die Pads) oder ein Slot, USR1 oder USR2 (etwa 7 s je). USR3, USR4 und USR3+4 (rot) gibt es am SMK-37 nicht. Zu lang? Kürze die langen Sounds oder drücke IN DEN SLOT EINPASSEN.\n3. Benenne es, SENDEN, dann DIE DRUMSPUR DARAUF (am SMK-37: SOUNDS > YOUR KITS). Die geschlossene Hi-Hat schneidet die offene ab. ALS ZIP SPEICHERN behält die 16 WAVs.',
+  mkSure: 'Das Kit in {x} am SMK-37 schreiben? Was jetzt dort ist, wird ersetzt.', mkOld: 'Dieses Keyboard kann USR1+2 nicht spielen: installiere das neueste Sloop3-Smk37.',
+  smkLocked: 'NICHT AM SMK-37', mkBig: 'zwei Slots, etwa 15 s', mkOne: 'ein Slot, etwa 7 s',
+  tab_padcol: 'Padfarben', pcTitle: 'Farben der Drum-Pads', pcHelp: 'Die Farbe jedes der 16 Drum-Pads (der Drumkit-Modus des SMK-37). Wähle eine Farbe, sie geht sofort ans Keyboard. Das Keyboard vergisst sie beim Ausschalten; diese Seite merkt sie sich und sendet sie beim Verbinden erneut. ZURÜCKSETZEN stellt die Werksfarben wieder her.', pcReset: 'Zurücksetzen', pcSent: 'ans Keyboard gesendet', pcNeed: 'Keyboard verbinden zum Senden'
+});
+Object.assign(T.it, {
+  mkHelp: '1. Trascina un WAV su un pad, oppure SCEGLI FILE (o uno ZIP): i file vanno sui pad in base al nome (kick, bd, snare, hh, open, crash...; un secondo kick su KICK 2). Clicca un\'onda per ascoltarla. PITCH la suona più veloce o più lenta, GAIN la abbassa, DURATA la taglia (breve dissolvenza). PAREGGIA I LIVELLI imposta ogni GAIN perché il kit suoni uniforme; poi regola a orecchio.\n2. Dove va: USR1+2 (circa 15 s su due slot: l\'editor distribuisce i pad) oppure uno slot, USR1 o USR2 (circa 7 s ciascuno). USR3, USR4 e USR3+4 (in rosso) non esistono sull\'SMK-37. Troppo lungo? Accorcia i suoni lunghi o premi ADATTA ALLO SLOT.\n3. Dagli un nome, INVIA, poi LA TRACCIA BATTERIA SU DI ESSO (sull\'SMK-37: SOUNDS > YOUR KITS). L\'hi-hat chiuso taglia quello aperto. SALVA COME ZIP conserva i 16 WAV.',
+  mkSure: 'Scrivere il kit in {x} sull\'SMK-37? Quello che c\'è ora viene sostituito.', mkOld: 'Questa tastiera non suona USR1+2: installa l\'ultimo Sloop3-Smk37.',
+  smkLocked: 'NON SULL\'SMK-37', mkBig: 'due slot, circa 15 s', mkOne: 'uno slot, circa 7 s',
+  tab_padcol: 'Colori pad', pcTitle: 'Colori dei pad batteria', pcHelp: 'Il colore di ciascuno dei 16 pad batteria (la modalità kit dell\'SMK-37). Scegli un colore: va subito alla tastiera. La tastiera li dimentica allo spegnimento; questa pagina li conserva e li reinvia alla connessione. RIPRISTINA rimette i colori di fabbrica.', pcReset: 'Ripristina', pcSent: 'inviato alla tastiera', pcNeed: 'collega la tastiera per inviare'
+});
+Object.assign(T.ru, {
+  mkHelp: '1. Перетащите WAV на пэд или нажмите ВЫБРАТЬ ФАЙЛЫ (или ZIP): файлы раскладываются по пэдам по именам (kick, bd, snare, hh, open, crash...; второй кик на KICK 2). Нажмите на волну, чтобы послушать. PITCH играет быстрее или медленнее, GAIN уменьшает громкость, ДЛИНА обрезает (короткое затухание). ВЫРОВНЯТЬ УРОВНИ подбирает каждый GAIN, чтобы кит звучал ровно; затем подстройте на слух.\n2. Куда: USR1+2 (около 15 с на два слота: редактор распределяет пэды) или один слот, USR1 или USR2 (около 7 с каждый). USR3, USR4 и USR3+4 (красные) на SMK-37 не существуют. Слишком длинно? Сократите длинные звуки или нажмите УМЕСТИТЬ В СЛОТ.\n3. Дайте имя, ОТПРАВИТЬ, затем ТРЕК УДАРНЫХ НА НЁМ (на SMK-37: SOUNDS > YOUR KITS). Закрытый хет обрывает открытый. СОХРАНИТЬ КАК ZIP сохраняет 16 WAV.',
+  mkSure: 'Записать кит в {x} на SMK-37? Текущее содержимое будет заменено.', mkOld: 'Эта клавиатура не играет USR1+2: установите последнюю Sloop3-Smk37.',
+  smkLocked: 'НЕТ НА SMK-37', mkBig: 'два слота, около 15 с', mkOne: 'один слот, около 7 с',
+  tab_padcol: 'Цвета пэдов', pcTitle: 'Цвета пэдов ударных', pcHelp: 'Цвет каждого из 16 пэдов ударных (режим кита SMK-37). Выберите цвет: он сразу уйдёт на клавиатуру. Клавиатура забывает цвета при выключении; эта страница хранит их и отправляет снова при подключении. СБРОС возвращает заводские цвета.', pcReset: 'Сброс', pcSent: 'отправлено на клавиатуру', pcNeed: 'подключите клавиатуру для отправки'
+});
+Object.assign(T.zh, {
+  mkHelp: '1. 把 WAV 拖到打击垫上，或点击“选择文件”（或 ZIP）：文件会按名称放到打击垫上（kick、bd、snare、hh、open、crash……；第二个底鼓放到 KICK 2）。单击波形试听。音高可加快或放慢播放，增益可降低音量，长度可截短（带短淡出）。“匹配电平”会调整每个增益使整套鼓组听起来均衡，然后再用耳朵微调。\n2. 放到哪里：USR1+2（两个槽约 15 秒：编辑器会分配打击垫）或单个槽 USR1 / USR2（各约 7 秒）。SMK-37 上没有 USR3、USR4 和 USR3+4（红色）。太长？缩短较长的声音，或点击“适配槽容量”。\n3. 命名，发送，然后点“鼓轨道使用它”（SMK-37 上：SOUNDS > YOUR KITS）。闭合踩镲会切断开放踩镲。“保存为 ZIP”会保留 16 个 WAV。',
+  mkSure: '把鼓组写入 SMK-37 的 {x}？现有内容将被替换。', mkOld: '此键盘无法播放 USR1+2：请安装最新的 Sloop3-Smk37。',
+  smkLocked: 'SMK-37 上没有', mkBig: '两个槽，约 15 秒', mkOne: '一个槽，约 7 秒',
+  tab_padcol: '打击垫颜色', pcTitle: '鼓垫颜色', pcHelp: '16 个鼓垫各自的颜色（SMK-37 的鼓组模式）。选择颜色后会立即发送到键盘。键盘断电后会忘记颜色；此页面会保存它们，并在连接时重新发送。“重置”恢复出厂颜色。', pcReset: '重置', pcSent: '已发送到键盘', pcNeed: '请连接键盘以发送'
+});
+Object.assign(T.ja, {
+  mkHelp: '1. パッドに WAV をドロップするか、「ファイルを選択」（または ZIP）：ファイルは名前に従ってパッドに割り当てられます（kick、bd、snare、hh、open、crash…。2 つ目のキックは KICK 2）。波形をクリックで試聴。ピッチは速く・遅く再生、ゲインは音量を下げ、長さでカットします（短いフェード付き）。「レベルを揃える」は各ゲインを調整してキット全体を均一に聞こえさせます。その後は耳で調整してください。\n2. 保存先：USR1+2（2 スロットで約 15 秒：エディターがパッドを振り分けます）または 1 スロット、USR1 か USR2（各約 7 秒）。USR3、USR4、USR3+4（赤）は SMK-37 にはありません。長すぎる場合は長い音を短くするか「スロットに収める」を押してください。\n3. 名前を付けて送信し、「ドラムトラックをそれに」（SMK-37 では SOUNDS > YOUR KITS）。クローズドハットはオープンハットを止めます。「ZIP で保存」で 16 個の WAV を保持できます。',
+  mkSure: 'SMK-37 の {x} にキットを書き込みますか？現在の内容は置き換えられます。', mkOld: 'このキーボードは USR1+2 を演奏できません。最新の Sloop3-Smk37 をインストールしてください。',
+  smkLocked: 'SMK-37 にはありません', mkBig: '2 スロット、約 15 秒', mkOne: '1 スロット、約 7 秒',
+  tab_padcol: 'パッドの色', pcTitle: 'ドラムパッドの色', pcHelp: '16 個のドラムパッドそれぞれの色（SMK-37 のドラムキットモード）。色を選ぶとすぐキーボードに送られます。キーボードは電源を切ると忘れますが、このページが保存し、接続時に再送します。「リセット」で出荷時の色に戻ります。', pcReset: 'リセット', pcSent: 'キーボードに送信しました', pcNeed: '送信するにはキーボードを接続してください'
+});
+/* the keys: the SMK-37 has 37 (the page's keyboard shows the 27 inner ones, F3-G5; the outer ones play the track's instrument on the keyboard) */
+words({ keysHelp: 'The SMK-37\'s 37 keys on the track chosen: they play and record as its keys do (its octave, its scale, its chord). The page\'s keyboard shows the 27 inner keys (F3-G5); the outer keys of the SMK-37 play the track\'s instrument on the keyboard itself.\nComputer keys: Q 2 W 3 E… and Z S X D C V G B. Arrows: ← → the track, ↑ ↓ the octave.' },
+  { keysHelp: 'Les 37 touches du SMK-37 sur la piste choisie : elles jouent et enregistrent comme les siennes (octave, gamme, accord). Le clavier de la page montre les 27 touches centrales (F3-G5) ; les touches extérieures du SMK-37 jouent l\'instrument de la piste sur le clavier lui-même.\nTouches de l\'ordinateur : Q 2 W 3 E… et Z S X D C V G B. Flèches : ← → la piste, ↑ ↓ l\'octave.' },
+  { keysHelp: 'Las 37 teclas del SMK-37 en la pista elegida: tocan y graban como las suyas (octava, escala, acorde). El teclado de la página muestra las 27 teclas centrales (F3-G5); las teclas exteriores del SMK-37 tocan el instrumento de la pista en el propio teclado.\nTeclas del ordenador: Q 2 W 3 E… y Z S X D C V G B. Flechas: ← → la pista, ↑ ↓ la octava.' });
+Object.assign(T.de, { keysHelp: 'Die 37 Tasten des SMK-37 auf der gewählten Spur: sie spielen und nehmen auf wie ihre eigenen (Oktave, Skala, Akkord). Die Tastatur der Seite zeigt die 27 inneren Tasten (F3–G5); die äußeren Tasten des SMK-37 spielen das Instrument der Spur am Keyboard selbst.\nComputertasten: Q 2 W 3 E… und Z S X D C V G B. Pfeile: ← → die Spur, ↑ ↓ die Oktave.' });
+Object.assign(T.it, { keysHelp: 'I 37 tasti dell\'SMK-37 sulla traccia scelta: suonano e registrano come i propri (ottava, scala, accordo). La tastiera della pagina mostra i 27 tasti centrali (F3-G5); i tasti esterni dell\'SMK-37 suonano lo strumento della traccia sulla tastiera stessa.\nTasti del computer: Q 2 W 3 E… e Z S X D C V G B. Frecce: ← → la traccia, ↑ ↓ l\'ottava.' });
+Object.assign(T.ru, { keysHelp: '37 клавиш SMK-37 на выбранном треке: играют и записываются как его собственные (октава, строй, аккорд). Клавиатура на странице показывает 27 внутренних клавиш (F3-G5); внешние клавиши SMK-37 играют инструмент трека на самой клавиатуре.\nКлавиши компьютера: Q 2 W 3 E… и Z S X D C V G B. Стрелки: ← → трек, ↑ ↓ октава.' });
+Object.assign(T.zh, { keysHelp: 'SMK-37 的 37 个琴键作用于所选轨道：演奏与录音方式与其自身琴键相同（八度、音阶、和弦）。页面上的键盘显示中间的 27 个琴键（F3-G5）；SMK-37 外侧的琴键在键盘本身上演奏该轨道的乐器。\n电脑键盘：Q 2 W 3 E… 以及 Z S X D C V G B。方向键：← → 切换轨道，↑ ↓ 切换八度。' });
+Object.assign(T.ja, { keysHelp: '選択したトラックで SMK-37 の 37 鍵を使います：SMK-37 自身の鍵と同じように演奏・録音できます（オクターブ、スケール、コード）。ページの鍵盤には内側の 27 鍵（F3-G5）が表示されます。SMK-37 の外側の鍵は、キーボード本体でそのトラックの楽器を演奏します。\nコンピューターのキー：Q 2 W 3 E… と Z S X D C V G B。矢印：← → トラック、↑ ↓ オクターブ。' });
+document.documentElement.lang = lang;   /* (the page says its own language: the browser must not translate it by itself) */
+
 /* main: the tabs, the connection, the state polled, the top bar, the language, the views, the lock. */
 const TABS = [['live', '◉', drawLive], ['sound', '♫', drawSound], ['seq', '▦', drawSeq], ['mixer', '☰', drawMixer], ['song', '≡', drawSong], ['library', '★', drawLibrary],
-  ['samples', '∿', drawSamples], ['mkkit', '▣', drawMkKit], ['kits', '◎', drawKits], ['drumsynth', '◍', drawSyn], ['fm6', '⌁', drawFm6], ['projects', '▤', drawProjects], ['settings', '⚙', drawSettings], ['theme', '◐', drawTheme]];
+  ['samples', '∿', drawSamples], ['mkkit', '▣', drawMkKit], ['padcol', '◈', drawPadCol], ['kits', '◎', drawKits], ['drumsynth', '◍', drawSyn], ['fm6', '⌁', drawFm6], ['projects', '▤', drawProjects], ['settings', '⚙', drawSettings], ['theme', '◐', drawTheme]];
 const NEEDS2 = ['live', 'seq', 'mixer', 'song', 'library', 'kits', 'settings'];
 let tab = 'live';
 try { tab = localStorage.getItem('sloop3.tab') || 'live'; } catch (e) {}
@@ -2442,7 +2990,7 @@ function drawTabs() {
 function words2() {
   document.documentElement.lang = lang;
   for (const e of document.querySelectorAll('[data-t]')) e.textContent = L(e.dataset.t);
-  $('b_lang').textContent = lang === 'fr' ? 'EN' : 'FR';
+  $('b_lang').value = lang;
   $('b_view').textContent = document.body.classList.contains('simple') ? L('viewAll') : L('viewSimple');
   $('b_full').textContent = document.body.classList.contains('full') ? L('fullOff') : L('full');
   $('b_unlock').textContent = L('unlock');
@@ -2474,7 +3022,7 @@ async function connect() {
     const pair = n => [[...midi.outputs.values()].find(p => p.name === n && p.state !== 'disconnected') || null, [...midi.inputs.values()].find(p => p.name === n && p.state !== 'disconnected') || null];
     const find = () => { [out, inp] = want ? pair(want) : [null, null]; };
     const names = [...new Set([...midi.outputs.values()].map(p => p.name))];
-    const cand = names.filter(n => /SLOOP 3/i.test(n)).concat(names.filter(n => !/SLOOP 3/i.test(n) && /SLOOP|Felucca|FM-1|H[üu]gelton/i.test(n) && !/Update|ota-/i.test(n)));
+    const cand = names.filter(n => /SLOOP ?3/i.test(n)).concat(names.filter(n => !/SLOOP ?3/i.test(n) && /SLOOP|Felucca|FM-1|H[üu]gelton/i.test(n) && !/Update|ota-/i.test(n)));
     for (const n of cand) {
       [out, inp] = pair(n); if (!out || !inp) continue;
       inp.onmidimessage = onMsg;
@@ -2494,9 +3042,9 @@ async function connect() {
   } catch (err) { fail(err); }
 }
 if (typeof window !== 'undefined' && typeof document !== 'undefined' && document.body && document.body.classList) {
-  try { if (localStorage.getItem('sloop3.view') === 'simple') document.body.classList.add('simple'); const l = localStorage.getItem('sloop3.lang'); if (l) lang = l; } catch (e) {}
+  try { if (localStorage.getItem('sloop3.view') === 'simple') document.body.classList.add('simple'); const l = localStorage.getItem('sloop3.lang'); if (l === 'en' || l === 'fr' || l === 'es') lang = l; } catch (e) {}
   $('con').onclick = connect;
-  $('b_lang').onclick = () => { lang = lang === 'fr' ? 'en' : 'fr'; try { localStorage.setItem('sloop3.lang', lang); } catch (e) {} words2(); };
+  $('b_lang').onchange = () => { lang = $('b_lang').value; document.documentElement.lang = lang; try { localStorage.setItem('sloop3.lang', lang); } catch (e) {} words2(); };
   $('b_view').onclick = () => { document.body.classList.toggle('simple'); try { localStorage.setItem('sloop3.view', document.body.classList.contains('simple') ? 'simple' : 'all'); } catch (e) {} words2(); };
   $('b_full').onclick = () => { const on = !document.body.classList.contains('full'); document.body.classList.toggle('full', on);
     try { if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); else if (!on && document.fullscreenElement) document.exitFullscreen(); } catch (e) {} words2(); };
