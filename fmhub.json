@@ -9,5 +9,9 @@
   "image": "hub-image.jpg",
   "color": "#4fb6ff",
   "sounds": "licensed: Famous patches DX7 bank by Vivolator from the Rekkerd patches page, licence not stated; the UNNADRUM drum kit is my own work",
-  "verify": "hub-6d62845b"
+  "verify": "hub-6d62845b",
+  "devices": [
+    "m-vave-smk-37-pro",
+    "m-vave-smk-37-elite"
+  ]
 }
