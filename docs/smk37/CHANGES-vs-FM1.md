@@ -1,0 +1,58 @@
+# Sloop3-Smk37: every change from the FM-1 firmware
+
+Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro and Elite). This page lists what differs from the FM-1 build. Everything is at your own risk; nothing here has been tested on more than one unit.
+
+**The FM-1 build is unchanged.** Every change to shared code is guarded by `BOARD_SMK37` or is macro-identical for the FM-1: the FM-1 firmware's `build/fw/fw.area` SHA-256 prefix stays `b791c8673e01a80d`.
+
+## 1. The two models
+- Two packages from one source: **SMK-37 Pro** and **SMK-37 Elite** (`-DSMK_ELITE`). The splash shows the logo with "SMK-37 PRO" or "SMK-37 ELITE" under it.
+- Use a package only on its own model (Pro on Pro, Elite on Elite). Never an FM-1 package on an SMK or the reverse.
+- The firmware is named **Sloop3-Smk37** (menu: VERSION 3.4.4-SMK37; USB-MIDI port). The product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
+
+## 2. Hardware (hal/smk37)
+- Panel: 37 velocity keys, 16 RGB pads (WS2812 over SPI1 DMA), 8 knobs, 4 faders, pitch wheel, mod wheel, sustain pedal, 19 button LEDs, the LCD (no backlight pin), battery.
+- WS2812 reset lengthened (7 × 36 zero bytes before each frame): fixes the pad palette alternating at each pad press.
+- Button LEDs: KNOB BANK, FADER BANK, `<` and `>` are lit (LEDs 0-3). LED 18 is REC's text and follows REC. Any button lights while it is held. HOME is normal.
+- TRS MIDI out, the pedal (CC 64 out), battery reading and a low-battery warning.
+- PB1 never driven; PH6/PH8/PH9/PA9 are matrix inputs (never outputs); the FM-1's TRS MIDI IN (PH8) stays disabled.
+
+## 3. Flash and memory
+- App area `[0x4000:0x9D000)` = 626,688 bytes. Sample bank moved 16 KB later on the SMK only (`FM_BANK_REL` 0x49400; FM-1 0x45400), to make room for the DX7 table.
+- Factory kit **UNNADRUM** (sampled, 16 zones, 81,562 bytes) stored in the app area at 0x78000 (`FM_KIT_REL`). It takes the place of the **CHIP** kit; it is read in place and does not use a USR slot.
+- FM6 bank sector 0x9D000; a built-in bank of 27 DX7 voices (from `sloop3-fm6-bank_1.syx`) is used when the unit has no bank of its own. Your own saved bank, or SLOOP 2.8's, takes priority.
+- Sample slots: **USR1 and USR2** (80 KB each, about 7 s). USR1+2 as one kit. USR3, USR4 and USR3+4 are shown in red and cannot be chosen.
+- Write guards (compile time and driver): the SMK's windows are 0x9D000-0xBB000 and 0xC2000-0xEA000. Never written: 0x00000-0x03FFF (boot), 0xC0000-0xC0FFF (BTIF), 0xC1000-0xC1FFF (factory calibration), 0xF4000-0xFDFFF (stock resources), 0xFF000-0xFFFFF (key_mac).
+- Update route: the M-VAVE updater cannot update a running Sloop3-Smk37; use the mask-ROM route of the installer (OCTAVE− held at power-on, then REC, disk "WL82 UBOOT").
+
+## 4. Playing
+- Drum kit on the pads by default: 16 pads = the 16 kit sounds. **KNOB BANK + FADER BANK** together switch the pads between DRUM KIT and KEYS.
+- Pad colours by kind of sound (editable in the editor): kick red, snare and clap white, hats and crash yellow, toms and rim blue, ride and conga green, cowbell purple.
+- Pad layers: SAVE held shows the patterns (pads 0-7), loop (12), song rec (13), track (14), song (15). GLO held shows mutes (0-4), solos (8-12), tap tempo (13), FILL (14), BAR (15) laid out like the screen. FX, HOME and EDIT layers are as on the FM-1.
+- The outer keys play the track's instrument; `<` `>` are one SELECT click back and forward.
+- Pitch wheel bends all tracks; the mod wheel is vibrato (CC 1); the pedal is sustain.
+- **Faders**: FADER BANK steps A LEVEL, B FILTER, C REVERB, D DELAY, E ENV A D S R. In A-D faders 1-3 are the first three tracks and fader 4 the drums; E acts on the track shown. A fader takes over where it stands.
+- **Knob bank B** (KNOB BANK alone): K1 CUTOFF, K2 RESONANCE, K3 ATTACK, K4 RELEASE, K5 REVERB, K6 DELAY, K7 GLIDE, K8 LEVEL of the track shown. Bank A is the FM-1's layout.
+- **PANIC**: `<` and `>` together: every sound released, pedal, keyboard hold, bend and vibrato cleared; the sequencer goes on.
+- **RESET of the controls**: FADER BANK held 2 s: fader and knob banks A, pads to drum kit, knob values 64, every track's level 0.45, filter off. It does not restore a sound's own values.
+- K4 opens SOUNDS: engine, group, page and the FAV wheel (DX7 category included). USR3 and USR4 show in red in the kit picker.
+
+## 5. Sound and behaviour
+- Instruments +9 dB (not the drums) so they sit with the drums.
+- FX sends start at 0.
+- The arp tempo and track 3 bug fixed (PROB=0).
+- TRACKS page: the engine tag is shortened to fit instead of dropped.
+- Save: the project CRC now masks each byte (`v & 255`); before, every autosave ended in SAVE FAILED.
+
+## 6. Web editor and installer
+- **SLOOP 3 - SMK-37** is its own file (`tools/mkeditor.py --smk37` -> `Sloop3-Smk37-editor.html`); the FM-1 editor is untouched. Cyberpunk look, languages EN FR ES DE IT RU 中文 日本語 (editor only; the keyboard's screen is English only).
+- Kit page: destinations USR1, USR2, USR1+2; USR3, USR4, USR3+4 locked in red; about 7 s per slot. Keys description: 37 keys.
+- Pad colours tab: the 16 colours; sent with a new command `ED_PADCOL` (SMK only, RAM; the editor keeps them and sends them at each connection).
+- Installer page: cyberpunk look, EN FR ES, model check Pro/Elite, one package per model. `instalar.bat` installs through the mask-ROM route with a SHA-256 read-back.
+
+## 7. Diagnostics left in (off by default)
+`SX_DIAG_WHEELS`, `SX_DIAG_NOMOD`, `SX_DIAG_NOSAVE`, `SX_DIAG_PADS`, `SX_DIAG_LEDS`, and the SYSTEM page's `P.. M..` text.
+
+## 8. Not done / unknown
+- Pad colours are not kept on the unit across power-off (the editor resends them).
+- Measuring the volume of the SAMPLE and FM6 engines on hardware.
+- Bank B of the knobs stays active inside submenus (the knobs then do not navigate them).

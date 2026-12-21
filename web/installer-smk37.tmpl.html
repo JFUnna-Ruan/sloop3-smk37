@@ -1,0 +1,283 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Sloop3-Smk37 installer for the M-VAVE SMK-37 (Pro and Elite). The update protocol code (fm1pkg.js, fm1ota.js) is SLOOP Pro's,
+     itself from Felucca: Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments, and M. Geisler (genkigenki/makkuro), GPL-3.0.
+     The page and the firmware port: this project (isod89/sloop3-fm1), GPL-3.0. Built by tools/mkpage_smk37.py. -->
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sloop3-Smk37</title>
+<style>
+  :root { --bg:#050d18; --fg:#e6f6ff; --dim:#86aecb; --tile:#0b2036; --line:#2a6a9e; --blue:#5fd4ff; --green:#5fe6a8; --yellow:#f2b441; --orange:#f2b441; --red:#ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin:0; color:var(--fg); font:16px/1.6 "Segoe UI","Helvetica Neue","Eurostile",system-ui,-apple-system,Arial,sans-serif; min-height:100vh;
+    background:radial-gradient(1000px 560px at 85% -8%,#1b5a8a66,transparent 60%),radial-gradient(800px 480px at -8% 105%,#0f4a7a55,transparent 60%),linear-gradient(180deg,#07162a,#040a14); }
+  main { max-width:680px; margin:0 auto; padding:28px 16px 56px; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .brand { font-weight:300; font-size:24px; letter-spacing:.3em; text-transform:uppercase; color:var(--fg); } .brand span { color:var(--yellow); font-weight:400; }
+  .lang button { background:#0b2036aa; border:1px solid #3d8fc9; color:var(--dim); border-radius:999px; padding:4px 14px; font:inherit; font-size:13px; cursor:pointer; letter-spacing:.08em; }
+  .lang button[aria-pressed="true"] { color:#04202f; background:var(--blue); border-color:var(--blue); box-shadow:0 0 12px #5fd4ff66; }
+  .strip { display:flex; height:2px; margin:18px 0 22px; background:linear-gradient(90deg,transparent,#5fd4ff,#f2b441,#5fd4ff,transparent); } .strip i { display:none; }
+  h1 { font-size:28px; font-weight:300; line-height:1.25; margin:0 0 10px; letter-spacing:.04em; color:var(--fg); }
+  h2 { font-size:15px; margin:28px 0 8px; font-weight:600; text-transform:uppercase; letter-spacing:.2em; color:var(--blue); border-bottom:1px solid #2a6a9e66; padding-bottom:5px; }
+  p, li { color:#cfe4f4; } .small { font-size:13px; color:var(--dim); } .lead { font-size:17px; color:var(--fg); }
+  ul { padding-left:20px; } li::marker { color:var(--yellow); }
+  code { background:#0b2a47; border:1px solid #2a6a9e88; padding:1px 7px; border-radius:6px; font-size:.92em; color:var(--blue); }
+  .box { background:linear-gradient(160deg,#12395c88,#0a2036aa); border:1px solid #4fb6ff55; border-radius:14px; padding:14px 18px; margin:14px 0; box-shadow:inset 0 0 40px #5fd4ff10,0 6px 24px #0008; }
+  .warn { border-color:var(--yellow); background:linear-gradient(160deg,#4a381888,#0a2036aa); }
+  label { display:block; margin:6px 0; cursor:pointer; } input { accent-color:var(--blue); }
+  button.go { background:var(--blue); color:#04202f; border:0; border-radius:999px; padding:14px 30px; font:inherit; font-weight:700; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; box-shadow:0 0 18px #5fd4ff66; transition:.15s; }
+  button.go:hover:not(:disabled) { background:#9be6ff; box-shadow:0 0 28px #5fd4ffaa; }
+  button.go:disabled { opacity:.35; cursor:default; box-shadow:none; }
+  progress { width:100%; height:10px; margin:14px 0 4px; accent-color:var(--blue); }
+  #status { min-height:1.6em; font-weight:600; } #status.bad { color:var(--red); } #status.good { color:var(--green); }
+  pre { background:#030a14; border:1px solid #2a6a9e88; border-left:3px solid var(--blue); border-radius:10px; padding:10px; max-height:180px; overflow:auto; font-size:12px; color:#7fd0ff; white-space:pre-wrap; }
+  .hero { display:block; width:100%; max-height:340px; object-fit:contain; border:1px solid #4fb6ff66; border-radius:14px; margin:6px 0 16px; background:var(--tile); box-shadow:0 0 24px #5fd4ff33; }
+  hr { border:0; border-top:1px solid #2a6a9e66; margin:30px 0 16px; }
+  a { color:var(--blue); }
+</style>
+</head>
+<body>
+<main>
+<div class="top"><div class="brand">Sloop3-<span>Smk37</span></div>
+<div class="lang" role="group" aria-label="Language"><button id="lang-es" aria-pressed="true">ES</button><button id="lang-en" aria-pressed="false">EN</button></div></div>
+<div class="strip"><i></i><i></i><i></i><i></i></div>
+<h1 data-t="h1"></h1>
+<!--HERO-->
+<p class="lead" data-t="lead"></p>
+<div class="box warn"><b data-t="betaT"></b><p data-t="beta"></p></div>
+<h2 data-t="before"></h2>
+<ul><li data-t="b1"></li><li data-t="b2"></li><li data-t="b3"></li><li data-t="b4"></li></ul>
+<h2 data-t="modelL"></h2>
+<div class="box">
+<label><input type="radio" name="model" value="auto" checked> <span data-t="auto"></span></label>
+<label><input type="radio" name="model" value="SMK-37 Pro"> SMK-37 Pro</label>
+<label><input type="radio" name="model" value="SMK-37 Elite"> SMK-37 Elite</label>
+<p class="small" data-t="modelHelp"></p>
+</div>
+<label class="box"><input type="checkbox" id="risk"> <span data-t="risk"></span></label>
+<p><button class="go" id="go" disabled data-t="install"></button></p>
+<progress id="bar" max="100" value="0"></progress>
+<p id="status"></p>
+<p class="small" id="device"></p>
+<pre id="log"></pre>
+<h2 data-t="rescueT"></h2>
+<p data-t="rescue"></p>
+<h2 data-t="backT"></h2>
+<p data-t="back"></p>
+<hr>
+<p class="small" data-t="fm1note"></p>
+<p class="small" data-t="credits"></p>
+<p class="small"><span data-t="license"></span> <a href="https://github.com/isod89/sloop3-fm1" style="color:var(--blue)">github.com/isod89/sloop3-fm1</a></p>
+</main>
+<script type="module">
+/*LIB*/
+const $ = (id) => document.getElementById(id);
+const TEXT = {
+  en: {
+    h1: "Sloop3-Smk37: SLOOP 3 for the M-VAVE SMK-37",
+    lead: "SLOOP 3, written from scratch for the FM-1, ported to the SMK-37 (Pro and Elite): five tracks, the sound engines, the sequencer and the effects, played from the 37 velocity keys, the 16 RGB pads, the 4 faders, the wheels, the pedal and the 8 knobs.",
+    betaT: "Public beta, not tested on a keyboard yet",
+    beta: "This port has run on a PC and in an emulator, but not on a real SMK-37. Unofficial, no warranty, at your own risk. Make the flash backup below before installing.",
+    before: "Before you install",
+    b1: "Connect the keyboard straight to the computer with a USB data cable. Chrome or Edge on a computer (Web MIDI with SysEx).",
+    b2: "Close the other apps and tabs that use MIDI (DAWs, editors, M-UPGRADE).",
+    b3: "Recommended: a full 1 MiB flash backup, read twice and compared (the kit's docs/02). The firmware never writes the factory calibration (USRTRIM, 0xC1000) or the stock area.",
+    b4: "This page installs over the M-VAVE firmware (V016) or over SLOOP Pro. To change a keyboard that already runs Sloop3-Smk37, see \"If something goes wrong\".",
+    modelL: "Model",
+    auto: "Automatic (recommended): the package for the connected keyboard",
+    modelHelp: "Use each package only on its own model. Automatic reads the keyboard's name and picks Pro or Elite; a ticked model is checked against the keyboard before anything is written.",
+    risk: "I understand: unofficial firmware, no warranty, at my own risk. I have made a flash backup and I will not unplug the cable while it writes.",
+    install: "Install Sloop3-Smk37",
+    rescueT: "If something goes wrong",
+    rescue: "If the write stops: replug the cable and press Install again; the keyboard stays in update mode and the write resumes. If Sloop3-Smk37 does not start, or you want to change its firmware: hold OCTAVE− alone while switching on (RESCUE). REC there restarts the chip into its USB download mode (a disk appears; write a package or your backup with the JieLi tools, see the kit's docs/02 sections 4 and 5); PLAY starts with an empty project. Sloop3-Smk37 does not answer M-VAVE's updater or this page while it runs: it has to be put into download mode first.",
+    backT: "Back to the M-VAVE firmware",
+    back: "Put the keyboard into download mode (RESCUE, then REC) and write your own flash backup, or the official package of your model with the JieLi tools. M-UPGRADE cannot see a running Sloop3-Smk37.",
+    fm1note: "This page is for the SMK-37. The FM-1 version of SLOOP 3 has its own installer: isod89.github.io/sloop3-fm1.",
+    credits: "The update protocol code comes from SLOOP Pro and Felucca (Leo Kuroshita, Hügelton Instruments; M. Geisler), GPL-3.0. M-VAVE and SMK-37 are trademarks of their owners; this project is not affiliated with them.",
+    license: "GPL-3.0, no warranty. Source:",
+    nomidi: "This browser cannot do it. Open the page in Chrome or Edge.", loadfail: "Could not load: ",
+    ready: "Ready: Sloop3-Smk37 ", start: "Starting", verify: "Verifying", loader: "Switching to update mode", write: "Writing",
+    waitota: "The keyboard restarts into update mode (unplug nothing)… s: ", noreq: "The update mode has not asked for anything yet… s: ", backwait: "Restarting… s: ",
+    reboot: "Restarting", done: "Done: the keyboard runs ", stopped: "Stopped. Replug the USB cable and press Install again.",
+    error: "Error: ", needRisk: "Tick the box above first.",
+    denied: "MIDI (SysEx) access was not allowed. Allow MIDI in the site settings (address bar) and try again.",
+    notfound: "Keyboard not found. Check the USB cable (a data cable), close other apps that use MIDI, and try again. A keyboard already running Sloop3-Smk37 does not answer: see \"If something goes wrong\".",
+    other: "This keyboard runs one of ChanceTheMaker's SMK firmwares, which take only their own packages. Nothing was written.",
+    fm1: "The connected device is an FM-1. This page is for the SMK-37. Nothing was written.",
+    nopkg: "No package for this device: ", model: "The model does not match: ",
+    lost: "The USB connection was lost. Replug it and try again.",
+    noloader: "Chrome does not see the keyboard in update mode. Do not switch the keyboard off: close Chrome completely (every window), open this page again and press Install again: it goes on where it stopped.",
+    noreturn: "The keyboard did not come back. Switch it off and on.",
+    mismatch: "Written, but the keyboard reports another version: ",
+    foreign: "The keyboard is in the update mode of another firmware. Finish that update with its own updater (M-UPGRADE), then try again: ",
+    oldstock: "This keyboard runs an M-VAVE firmware older than V016: update it to V016 with M-UPGRADE first. Nothing was sent: ",
+    timeout: "The keyboard's check of the package did not finish in time: nothing was written. Switch it off and on, then try again.",
+    norequest: "The update mode appeared but asked for nothing: nothing was written. Replug the cable and try again.",
+    toomany: "The keyboard kept asking: stopped. Replug the cable and try again.",
+    badreq: "The keyboard asked for data outside the package: stopped. Reload the page and try again: ",
+    fm1confirm: "This package is for the FM-1: nothing was written.", fm1pkg: "This package is for the FM-1: nothing was written.",
+    board: "This package is not for this board: nothing was written.",
+    badpkg: "The file to install is damaged. Reload the page.", leave: "Writing. Do not close the page.",
+    device: "Device: ", pkgFor: " → package ",
+  },
+  es: {
+    h1: "Sloop3-Smk37: SLOOP 3 para el M-VAVE SMK-37",
+    lead: "SLOOP 3, escrito desde cero para el FM-1, portado al SMK-37 (Pro y Elite): cinco pistas, los motores de sonido, el secuenciador y los efectos, tocados desde las 37 teclas con velocidad, los 16 pads RGB, los 4 faders, las ruedas, el pedal y los 8 knobs.",
+    betaT: "Beta pública, todavía sin probar en un teclado",
+    beta: "Este port se ha ejecutado en un PC y en un emulador, pero no en un SMK-37 real. No oficial, sin garantía, bajo tu responsabilidad. Haz antes la copia de seguridad de la flash que se explica abajo.",
+    before: "Antes de instalar",
+    b1: "Conecta el teclado directamente al ordenador con un cable USB de datos. Chrome o Edge en un ordenador (Web MIDI con SysEx).",
+    b2: "Cierra las demás aplicaciones y pestañas que usen MIDI (DAW, editores, M-UPGRADE).",
+    b3: "Recomendado: una copia de seguridad completa de la flash (1 MiB), leída dos veces y comparada (docs/02 del kit). El firmware nunca escribe la calibración de fábrica (USRTRIM, 0xC1000) ni la zona de serie.",
+    b4: "Esta página instala sobre el firmware de M-VAVE (V016) o sobre SLOOP Pro. Para cambiar un teclado que ya ejecuta Sloop3-Smk37, mira «Si algo sale mal».",
+    modelL: "Modelo",
+    auto: "Automático (recomendado): el paquete del teclado conectado",
+    modelHelp: "Usa cada paquete solo en su propio modelo. Automático lee el nombre del teclado y elige Pro o Elite; un modelo marcado se comprueba con el teclado antes de escribir nada.",
+    risk: "Entiendo: firmware no oficial, sin garantía, bajo mi responsabilidad. He hecho una copia de seguridad de la flash y no desconectaré el cable mientras escribe.",
+    install: "Instalar Sloop3-Smk37",
+    rescueT: "Si algo sale mal",
+    rescue: "Si la escritura se detiene: vuelve a conectar el cable y pulsa Instalar otra vez; el teclado sigue en modo de actualización y la escritura continúa. Si Sloop3-Smk37 no arranca, o quieres cambiar su firmware: mantén OCTAVE− solo al encender (RESCUE). REC ahí reinicia el chip en su modo de descarga USB (aparece un disco; escribe un paquete o tu copia con las herramientas de JieLi, mira las secciones 4 y 5 de docs/02 del kit); PLAY arranca con un proyecto vacío. Sloop3-Smk37 no responde al actualizador de M-VAVE ni a esta página mientras funciona: hay que ponerlo antes en modo de descarga.",
+    backT: "Volver al firmware de M-VAVE",
+    back: "Pon el teclado en modo de descarga (RESCUE y luego REC) y escribe tu propia copia de la flash, o el paquete oficial de tu modelo, con las herramientas de JieLi. M-UPGRADE no puede ver un Sloop3-Smk37 en marcha.",
+    fm1note: "Esta página es para el SMK-37. La versión de SLOOP 3 para el FM-1 tiene su propio instalador: isod89.github.io/sloop3-fm1.",
+    credits: "El código del protocolo de actualización viene de SLOOP Pro y Felucca (Leo Kuroshita, Hügelton Instruments; M. Geisler), GPL-3.0. M-VAVE y SMK-37 son marcas de sus propietarios; este proyecto no tiene relación con ellos.",
+    license: "GPL-3.0, sin garantía. Código:",
+    nomidi: "Este navegador no puede hacerlo. Abre la página en Chrome o Edge.", loadfail: "No se pudo cargar: ",
+    ready: "Listo: Sloop3-Smk37 ", start: "Empezando", verify: "Comprobando", loader: "Pasando al modo de actualización", write: "Escribiendo",
+    waitota: "El teclado se reinicia en modo de actualización (no desconectes nada)… s: ", noreq: "El modo de actualización todavía no ha pedido nada… s: ", backwait: "Reiniciando… s: ",
+    reboot: "Reiniciando", done: "Hecho: el teclado ejecuta ", stopped: "Detenido. Vuelve a conectar el cable USB y pulsa Instalar otra vez.",
+    error: "Error: ", needRisk: "Marca antes la casilla de arriba.",
+    denied: "No se permitió el acceso MIDI (SysEx). Permite MIDI en los ajustes del sitio (barra de direcciones) y vuelve a intentarlo.",
+    notfound: "No se encuentra el teclado. Comprueba el cable USB (de datos), cierra las demás aplicaciones que usen MIDI y vuelve a intentarlo. Un teclado que ya ejecuta Sloop3-Smk37 no responde: mira «Si algo sale mal».",
+    other: "Este teclado ejecuta uno de los firmwares SMK de ChanceTheMaker, que solo aceptan sus propios paquetes. No se ha escrito nada.",
+    fm1: "El dispositivo conectado es un FM-1. Esta página es para el SMK-37. No se ha escrito nada.",
+    nopkg: "No hay paquete para este dispositivo: ", model: "El modelo no coincide: ",
+    lost: "Se perdió la conexión USB. Vuelve a conectarlo y a intentarlo.",
+    noloader: "Chrome no ve el teclado en modo de actualización. No apagues el teclado: cierra Chrome por completo (todas las ventanas), abre esta página otra vez y pulsa Instalar otra vez: continúa donde se quedó.",
+    noreturn: "El teclado no ha vuelto. Apágalo y enciéndelo.",
+    mismatch: "Escrito, pero el teclado informa de otra versión: ",
+    foreign: "El teclado está en el modo de actualización de otro firmware. Termina esa actualización con su propio actualizador (M-UPGRADE) y vuelve a intentarlo: ",
+    oldstock: "Este teclado ejecuta un firmware de M-VAVE anterior a V016: actualízalo antes a V016 con M-UPGRADE. No se ha enviado nada: ",
+    timeout: "La comprobación del paquete por parte del teclado no terminó a tiempo: no se ha escrito nada. Apágalo y enciéndelo y vuelve a intentarlo.",
+    norequest: "Apareció el modo de actualización pero no pidió nada: no se ha escrito nada. Vuelve a conectar el cable y a intentarlo.",
+    toomany: "El teclado siguió pidiendo: detenido. Vuelve a conectar el cable y a intentarlo.",
+    badreq: "El teclado pidió datos fuera del paquete: detenido. Recarga la página y vuelve a intentarlo: ",
+    fm1confirm: "Este paquete es para el FM-1: no se ha escrito nada.", fm1pkg: "Este paquete es para el FM-1: no se ha escrito nada.",
+    board: "Este paquete no es para esta placa: no se ha escrito nada.",
+    badpkg: "El archivo a instalar está dañado. Recarga la página.", leave: "Escribiendo. No cierres la página.",
+    device: "Dispositivo: ", pkgFor: " → paquete ",
+  },
+};
+let lang = (navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en";
+try { const s = localStorage.getItem("sloop3smk-lang"); if (s === "es" || s === "en") lang = s; } catch (e) {}
+const t = (k) => TEXT[lang][k] !== undefined ? TEXT[lang][k] : TEXT.en[k];
+let lastKey = null, lastArg = "", lastCls = "";
+const setStatus = (s, cls) => { $("status").textContent = s; $("status").className = cls || ""; };
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.dataset.t); });
+  for (const b of ["es", "en"]) $("lang-" + b).setAttribute("aria-pressed", String(b === lang));
+  if (lastKey) setStatus(t(lastKey) + lastArg, lastCls);
+  try { localStorage.setItem("sloop3smk-lang", lang); } catch (e) {}
+}
+$("lang-es").onclick = () => { lang = "es"; applyLang(); };
+$("lang-en").onclick = () => { lang = "en"; applyLang(); };
+applyLang();
+const sayK = (k, arg = "", cls = "") => { lastKey = k; lastArg = arg; lastCls = cls; setStatus(t(k) + arg, cls); };
+const log = (s) => { $("log").textContent += s + "\n"; $("log").scrollTop = 1e9; };
+const meta = /*META*/;   // { version, pkgs: [{ product, b64, sha256 }] }: one package per model, inside this page
+const images = new Map();
+let writing = false;
+const lockAll = (on) => {
+  writing = on;
+  $("go").disabled = on || !images.size;
+  document.querySelectorAll("input").forEach((i) => { i.disabled = on; });
+};
+window.addEventListener("beforeunload", (e) => { if (writing) { e.preventDefault(); e.returnValue = t("leave"); } });
+
+(async () => {
+  if (!navigator.requestMIDIAccess) { sayK("nomidi", "", "bad"); return; }
+  try {
+    const sha = async (b) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].map((x) => x.toString(16).padStart(2, "0")).join("");
+    const check = self.crypto && crypto.subtle;
+    for (const p of meta.pkgs) {
+      const pkg = Uint8Array.from(atob(p.b64), (c) => c.charCodeAt(0));
+      if (productOf(pkg) !== p.product) { sayK("badpkg", ` (${p.product})`, "bad"); return; }
+      if (check) {
+        const h = await sha(pkg);
+        if (h !== p.sha256) { sayK("badpkg", ` (${p.product})`, "bad"); log(`${p.product}: sha256 ${h}, expected ${p.sha256}`); return; }
+      }
+      images.set(p.product, logicalImage(pkg));
+    }
+    sayK("ready", `${meta.version} (${[...images.keys()].map((k) => k.split("_")[0]).join(", ")})`);
+    lockAll(writing);
+  } catch (e) { sayK("loadfail", e.message, "bad"); }
+})();
+
+let total = 74 + 1256;
+const step = (k, a) => {
+  log(`${k} ${a ?? ""}`);
+  if (k === "start") sayK("start");
+  if (k === "verify") { sayK("verify"); $("bar").value = Math.min(100, (a / total) * 100); }
+  if (k === "loader") sayK("loader");
+  if (k === "write") { sayK("write"); $("bar").value = Math.min(100, ((74 + a) / total) * 100); }
+  if (k === "wait") sayK("waitota", a);
+  if (k === "noreq") sayK("noreq", a);
+  if (k === "reboot") sayK("reboot");
+  if (k === "back") sayK("backwait", a);
+  if (k === "done") { $("bar").value = 100; sayK("done", a || "", "good"); }
+};
+const failed = (e) => {
+  if (e && e.code && TEXT.en[e.code]) sayK(e.code, e.code === "other" || e.code === "fm1" ? "" : e.detail || "", "bad");
+  else sayK("error", e && e.message, "bad");
+  log(String(e && e.stack || e));
+};
+const pfail = (code, detail = "") => { const e = new Error(code); e.code = code; e.detail = detail; return e; };
+const model = () => document.querySelector('input[name="model"]:checked').value;
+function choose(idText) {
+  if (OTHER_SMK({ text: idText })) throw pfail("other");
+  const dm = idText.split("_")[0].replace(/^ota-/i, "");
+  if (/^FM-1$/i.test(dm)) throw pfail("fm1");
+  const products = [...images.keys()];
+  if (model() !== "auto") {
+    const p = products.find((x) => x.split("_")[0] === model());
+    if (!p) throw pfail("nopkg", model());
+    return { product: p, anyModel: true };
+  }
+  const c = pickPackage(idText, products);
+  if (!c) throw pfail("nopkg", idText);
+  return c;
+}
+const session = new MidiSession(document, navigator);
+window.addEventListener("pagehide", () => { session.release(); });
+$("go").addEventListener("click", async () => {
+  if (writing) return;
+  if (!$("risk").checked) { sayK("needRisk", "", "bad"); return; }
+  lockAll(true);
+  $("bar").value = 0;
+  let midi;
+  try { midi = await session.open(); }
+  catch (e) { sayK("denied", "", "bad"); log(String(e && e.message || e)); await session.release(); lockAll(false); return; }
+  try {
+    const up = new Updater(midi, log, { session });
+    const dev = (await up.find(null)) || (await up.find((id) => /^ota-/i.test(id.model), true));
+    const ota = dev && /^ota-/i.test(dev.id.model) ? dev : null;
+    if (!dev) throw pfail("notfound", up.seen());
+    dev.link.close();
+    const c = choose(dev.id.text);
+    const image = images.get(c.product);
+    total = 74 + Math.ceil(image.length / 512);
+    $("device").textContent = t("device") + dev.id.text + t("pkgFor") + c.product;
+    if (ota) {
+      if (!(await up.resume(image, step, { package: c.product, anyModel: c.anyModel, verify: true }))) throw pfail("stopped");
+    } else await up.install(image, c.product, step, c.anyModel, { refuseOldStock: true });
+  } catch (e) { failed(e); }
+  await session.release();
+  lockAll(false);
+});
+</script>
+</body>
+</html>
