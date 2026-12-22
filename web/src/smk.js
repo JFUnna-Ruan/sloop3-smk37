@@ -110,3 +110,11 @@ Object.assign(T.pt, { bugBtn: "Erro / ideia" });
 Object.assign(T.ru, { bugBtn: "Ошибка / идея" });
 Object.assign(T.zh, { bugBtn: "问题 / 想法" });
 Object.assign(T.ja, { bugBtn: "不具合 / 案" });
+
+/* the engine filter of the sound browser */
+Object.assign(T.de, { allEng: 'alle Engines' });
+Object.assign(T.it, { allEng: 'tutti i motori' });
+Object.assign(T.pt, { allEng: 'todos os motores' });
+Object.assign(T.ru, { allEng: 'все движки' });
+Object.assign(T.zh, { allEng: '所有引擎' });
+Object.assign(T.ja, { allEng: 'すべてのエンジン' });

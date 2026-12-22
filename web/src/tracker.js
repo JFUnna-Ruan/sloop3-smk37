@@ -161,3 +161,8 @@ liveHooks.push(st => {
     const e = cell[0].parentElement; e.classList.add('ph'); TR.ph.push(e); if (first === null) first = e; });
   if (TR.follow && first) { const b = TR.box, y = first.parentElement.offsetTop; if (y < b.scrollTop + 24 || y + 40 > b.scrollTop + b.clientHeight) b.scrollTop = Math.max(0, y - 80); }
 });
+/* the sound page and the lists of names: if they came back empty (a read that failed or was cut short), read them again now */
+async function namesEnsure() {
+  if (!info || !P2() || (NAMES.presets.length && NAMES.kinds.length && NAMES.presets[0].name && NAMES.kinds[0].name)) return;   /* (empty, or listed without their names) */
+  try { await retryBusy(() => readNames(), 20); if (NAMES.presets.length && NAMES.presets[0].name && tab === 'sound') { drawSound(); soundLoad(); } } catch (e) { fail(e); }
+}

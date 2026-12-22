@@ -9,6 +9,7 @@ SMK_PATCH = [
     ("['seq', '▦', drawSeq], ", "['seq', '▦', drawSeq], ['tracker', '☷', drawTracker], "),
     ("const NEEDS2 = ['live', 'seq',", "const NEEDS2 = ['live', 'seq', 'tracker',"),
     ("else if (t === 'seq') rollLoad();", "else if (t === 'seq') rollLoad(); else if (t === 'tracker') trLoad();"),
+    ("if (t === 'sound') soundLoad();", "if (t === 'sound') { soundLoad(); namesEnsure(); }"),
     ("$('b_lang').textContent = lang === 'en' ? 'FR' : lang === 'fr' ? 'ES' : 'EN';", "$('b_lang').value = lang;"),
     ("$('b_lang').onclick = () => { lang = lang === 'en' ? 'fr' : lang === 'fr' ? 'es' : 'en';", "$('b_lang').onchange = () => { lang = $('b_lang').value; document.documentElement.lang = lang;"),
     ("const T = { en: {}, fr: {}, es: {} };", "const T = { en: {}, fr: {}, es: {}, de: {}, it: {}, ru: {}, zh: {}, ja: {}, pt: {} };"),
