@@ -55,9 +55,13 @@ body.full #tabs{display:block}   /* full screen keeps the side bar (the FM-1 edi
 .kft:not(.on) i u{background:#5fd4ff55}
 /* the tracker page */
 .trk{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#09080e;border:1px solid #2a2538;border-radius:8px;max-height:68vh;overflow:auto;margin-top:10px;outline:none;position:relative}
-.trk .trr{display:flex;white-space:pre;padding:0 10px}.trk .trh{position:sticky;top:0;background:#14111d;z-index:2;border-bottom:1px solid #3a3450;font-weight:700}
-.trk .trn{width:3ch;margin-right:2ch;color:#6c6580}.trk .trr.beat{background:#12101a}.trk .trr.bar{background:#1a1626}
-.trk .trc{width:12ch;margin-right:2ch;padding:0 4px;border-radius:3px}.trk .trh .trc{width:auto;min-width:12ch}
-.trk .e,.trk .x{color:#4a4560}.trk .s{color:#6a6285}.trk .n .f0{color:#e8e3f5}.trk .n .f1{color:#7fd4a8}
+.trk .trr{display:flex;white-space:pre;padding:0 10px;width:max-content;min-width:100%}.trk .trh{position:sticky;top:0;background:#14111d;z-index:2;border-bottom:1px solid #3a3450;font-weight:700}
+.trk .trn{width:3ch;margin-right:1ch;color:#6c6580;flex:none}.trk .trr.beat{background:#12101a}.trk .trr.bar{background:#1a1626}
+.trk .trt{display:inline-flex;gap:1ch;flex:none;box-sizing:border-box;width:30ch;padding:0 1ch;border-left:1px solid #4a4466}
+.trk .trh .trt{display:inline-block;overflow:hidden}
+.trk .trt span{display:inline-block;border-radius:2px}.trk .f0{width:5ch}.trk .f1{width:2ch}.trk .f2,.trk .f3,.trk .f4{width:4ch}
+.trk .e,.trk .x{color:#4a4560}.trk .s{color:#6a6285}.trk .n .f0{color:#e8e3f5}.trk .n .f1{color:#7fd4a8}.trk .n .f2,.trk .n .f3,.trk .n .f4{color:#c9b8ff}
+.trk .f2,.trk .f3,.trk .f4{background:#0d0b13}
+.trk .rep{opacity:.5}.trk .top{border-top:1px dashed #8a7fb0}
 .trk .ph{background:#ffffff26}.trk .cur{background:#ffd23c;color:#14111d !important;border-radius:2px;cursor:default}
 .trk [data-r]{cursor:pointer}

@@ -5,7 +5,7 @@
 words({
   tab_tracker: 'Tracker', trSrc: 'Show', trPlay: '▶ playing', trLine: 'line', trOct: 'Octave', trStep: 'Step', trLen: 'Length', trVel: 'Vel',
   trFollow: 'follow', trNeed: 'Connect the keyboard to see the song as a tracker.', trSteps: 'steps',
-  trHelp: 'Click a cell, then type. NOTE column: the keys Z S X D C V G B H N J M are C to B (the row above, Q 2 W 3 E R 5 T 6 Y 7 U, one octave up); on the drums the keys 0-9 A-F pick the pad. VEL column: two hex digits (01-7F). DELETE clears, the arrows and Tab move, PageUp / PageDown jump 16 rows, NumPad + and − change the octave, Ctrl+Z undoes. A ~ marks a note off the step grid, a + more than one note in the step: these stay as they are. The page and the sequencer are the same patterns.'
+  trHelp: 'Click a cell, then type. NOTE column: the keys Z S X D C V G B H N J M are C to B (the row above, Q 2 W 3 E R 5 T 6 Y 7 U, one octave up); on the drums the keys 0-9 A-F pick the pad. VEL column: two hex digits (01-7F). DELETE clears, the arrows and Tab move, PageUp / PageDown jump 16 rows, NumPad + and − change the octave, Ctrl+Z undoes. The three small fields at the right of each track hold the other notes of a chord (up to four per step). A track shorter than the longest repeats under it, dimmed, after a dashed line (these rows are not editable). A ~ marks a note off the step grid, a + more than four notes in the step: these stay as they are. The page and the sequencer are the same patterns.'
 }, {
   tab_tracker: 'Tracker', trSrc: 'Voir', trPlay: '▶ en cours', trLine: 'ligne', trOct: 'Octave', trStep: 'Pas', trLen: 'Longueur', trVel: 'Vél',
   trFollow: 'suivre', trNeed: 'Connecte le clavier pour voir la song en tracker.', trSteps: 'pas',
@@ -59,30 +59,34 @@ function drawTracker() {
   TR.box.addEventListener('pointerdown', ev => { const d = ev.target.closest('[data-r]'); if (!d) return; TR.r = +d.dataset.r; TR.c = +d.dataset.c; TR.f = +d.dataset.f; TR.buf = -1; trSel(); TR.box.focus({ preventScroll: true }); });
   trDraw();
 }
-/* what the cell of track column c, row r shows: [note text, velocity text, class] */
+/* the notes of the step (row r) of track column c, the lowest first; a track shorter than the longest repeats (rep) */
+const TR_NF = 5;                                        /* the fields of a track: note, velocity, three more notes (a chord) */
+function trHere(c, r) { const P = TR.P[SHOWN[c]]; if (!P) return []; const rr = r % P.steps; return P.notes.filter(n => Math.floor(n.at / 96) === rr).sort((a, b) => a.at - b.at || a.note - b.note); }
+function trTxt(c, n) { return trDrum(c) ? PADS[n.note & 15].replace(' ', '').slice(0, 4) : trNote(n.note); }
+/* what the cell shows: [5 texts, class, repeated?, first row of a repetition?] */
 function trCell(c, r) {
-  const t = SHOWN[c], P = TR.P[t]; if (!P) return ['---', '--', 'e'];
-  if (r >= P.steps) return ['   ', '  ', 'x'];
-  const here = P.notes.filter(n => Math.floor(n.at / 96) === r).sort((a, b) => a.at - b.at);
+  const t = SHOWN[c], P = TR.P[t]; if (!P) return [['---', '--', '', '', ''], 'e', false, false];
+  const rep = r >= P.steps, rr = r % P.steps, top = rep && rr === 0, here = trHere(c, r);
   if (!here.length) {
-    for (const n of P.notes) { const s = Math.floor(n.at / 96); if (!trDrum(c) && s < r && n.at + n.len > r * 96 + 1) return ['···', '  ', 's']; }
-    return ['---', '--', 'e'];
+    let sus = false; if (!trDrum(c)) for (const n of P.notes) { const s0 = Math.floor(n.at / 96); if (s0 < rr && n.at + n.len > rr * 96 + 1) { sus = true; break; } }
+    return [sus ? ['···', '', '', '', ''] : ['---', '--', '', '', ''], sus ? 's' : 'e', rep, top];
   }
-  const n = here[0], flag = here.length > 1 ? '+' : n.at % 96 ? '~' : ' ';
-  return [(trDrum(c) ? PADS[n.note & 15].replace(' ', '').slice(0, 4).padEnd(4) : trNote(n.note)) + flag, trHex(n.vel), 'n'];
+  const m = here[0], flag = here.length > 4 ? '+' : here.some(n => n.at % 96) ? '~' : '';
+  return [[trTxt(c, m) + flag, trHex(m.vel), here[1] ? trTxt(c, here[1]) : '', here[2] ? trTxt(c, here[2]) : '', here[3] ? trTxt(c, here[3]) : ''], 'n', rep, top];
 }
 function trDraw() {
   const box = TR.box; if (!box) return; const keep = box.scrollTop; box.innerHTML = ''; TR.cells = []; TR.ph = [];
   const rows = trRows(), hd = el('div', 'trr trh'); hd.appendChild(el('span', 'trn', ' '));
-  SHOWN.forEach((t, c) => { const P = TR.P[t], s = el('span', 'trc'); s.style.color = TCOL[t]; const line = TR.src === 'play' ? null : SONG.e[TR.src], mu = line && (line.mute >> t & 1);
-    s.textContent = (trkName(t) + (P ? ' ' + (P.pt + 1 <= 8 ? 'P' + (P.pt + 1) : '') : '')).padEnd(11).slice(0, 11) + (mu ? ' M' : ''); s.style.opacity = mu ? 0.5 : 1; hd.appendChild(s); });
+  SHOWN.forEach((t, c) => { const P = TR.P[t], s = el('span', 'trt'); s.style.color = TCOL[t]; const line = TR.src === 'play' ? null : SONG.e[TR.src], mu = line && (line.mute >> t & 1);
+    s.textContent = trkName(t) + (P ? ' P' + (P.pt + 1) + ' · ' + P.steps : '') + (mu ? ' M' : ''); s.style.opacity = mu ? 0.5 : 1; hd.appendChild(s); });
   box.appendChild(hd);
   for (let r = 0; r < rows; r++) {
     const rw = el('div', 'trr' + (r % 16 === 0 ? ' bar' : r % 4 === 0 ? ' beat' : '')); rw.appendChild(el('span', 'trn', trHex(r)));
     TR.cells[r] = [];
     for (let c = 0; c < SHOWN.length; c++) {
-      const [a, b, k] = trCell(c, r), cell = el('span', 'trc ' + k), x = el('span', 'f0', a), y = el('span', 'f1', b);
-      x.dataset.r = r; x.dataset.c = c; x.dataset.f = 0; y.dataset.r = r; y.dataset.c = c; y.dataset.f = 1; cell.append(x, ' ', y); rw.appendChild(cell); TR.cells[r][c] = [x, y];
+      const [tx, k, rep, top] = trCell(c, r), cell = el('span', 'trt ' + k + (rep ? ' rep' : '') + (top ? ' top' : '')), fs = [];
+      for (let f = 0; f < TR_NF; f++) { const x = el('span', 'f' + f, tx[f]); x.dataset.r = r; x.dataset.c = c; x.dataset.f = f; cell.appendChild(x); fs.push(x); }
+      rw.appendChild(cell); TR.cells[r][c] = fs;
     }
     box.appendChild(rw);
   }
@@ -94,48 +98,61 @@ function trSel() {
   e.classList.add('cur'); const b = TR.box, y = e.parentElement.parentElement.offsetTop;
   if (y < b.scrollTop + 24) b.scrollTop = y - 24; else if (y + 24 > b.scrollTop + b.clientHeight) b.scrollTop = y + 24 - b.clientHeight + 18;
 }
-function trRefresh(c, r) { const [a, b, k] = trCell(c, r), [x, y] = TR.cells[r][c]; x.textContent = a; y.textContent = b; x.parentElement.className = 'trc ' + k; }
+function trRefresh(c, r) { const [tx, k, rep, top] = trCell(c, r), fs = TR.cells[r][c]; fs.forEach((x, f) => x.textContent = tx[f]); fs[0].parentElement.className = 'trt ' + k + (rep ? ' rep' : '') + (top ? ' top' : ''); }
 function trSend(t) { clearTimeout(TR.tm[t]); TR.tm[t] = setTimeout(async () => { try { const P = TR.P[t]; await patWrite(t, P.pt, P.steps, P.notes); } catch (e) { fail(e); } }, 200); }
 function trSnap(t) { TR.hist.push([t, JSON.stringify(TR.P[t].notes)]); if (TR.hist.length > 60) TR.hist.shift(); }
-function trFirst(P, r) { return P.notes.filter(n => Math.floor(n.at / 96) === r).sort((a, b) => a.at - b.at)[0]; }
-function trEdit(fn) {                                   /* one change to the note of the cursor's cell */
+function trEdit(fn) {                                   /* one change to the notes of the cursor's step (not in a repetition) */
   const c = TR.c, t = SHOWN[c], P = TR.P[t]; if (!P || TR.r >= P.steps) return false;
-  trSnap(t); const ok = fn(P, trFirst(P, TR.r)); if (ok === false) { TR.hist.pop(); return false; }
+  trSnap(t); const ok = fn(P, trHere(c, TR.r)); if (ok === false) { TR.hist.pop(); return false; }
   P.notes.sort((a, b) => a.at - b.at || a.note - b.note); trRefresh(c, TR.r); trSend(t); return true;
 }
-function trMove(dr, dc, df) {
-  if (df) { TR.f ^= 1; if (!TR.f) TR.c = (TR.c + dc + SHOWN.length) % SHOWN.length; }
-  else if (dc) { TR.c = (TR.c + dc + SHOWN.length) % SHOWN.length; }
-  TR.r = clamp(TR.r + dr, 0, trRows() - 1); TR.buf = -1; trSel();
+const trIdx = () => TR.f >= 2 ? TR.f - 1 : 0;           /* which note of the step the field is: the lowest, or the 2nd, 3rd, 4th */
+function trPut(note, ev) {                              /* a note (or a pad) typed into the field */
+  const c = TR.c, t = SHOWN[c], dr = trDrum(c), k = trIdx();
+  const ok = trEdit((P, here) => {
+    const old = here[k];
+    if (old) old.note = note;
+    else { if (P.notes.length >= 128 || here.some(n => n.note === note)) return false; const m = here[0];
+      P.notes.push({ at: TR.r * 96, len: m ? m.len : dr ? 72 : TR.len * 96, note, vel: m ? m.vel : TR.vel, cond: 0, rat: m ? m.rat : 1 }); }
+  });
+  if (ok) { noteOut(t, note, TR.vel, 1); setTimeout(() => noteOut(t, note, 0, 0), dr ? 120 : 150); TR.r = clamp(TR.r + TR.step, 0, trRows() - 1); TR.buf = -1; trSel(); }
+}
+function trMove(dr, dc) {
+  TR.r = clamp(TR.r + dr, 0, trRows() - 1); TR.buf = -1;
+  if (dc) { TR.f += dc; if (TR.f >= TR_NF) { TR.f = 0; TR.c = (TR.c + 1) % SHOWN.length; } else if (TR.f < 0) { TR.f = TR_NF - 1; TR.c = (TR.c + SHOWN.length - 1) % SHOWN.length; } }
+  trSel();
 }
 function trKey(ev) {
   if (tab !== 'tracker' || !TR.box || /INPUT|SELECT|TEXTAREA/.test((ev.target && ev.target.tagName) || '')) return;
-  if (ev.altKey) return; const k = ev.key, cd = ev.code, t = SHOWN[TR.c];
+  if (ev.altKey) return; const k = ev.key, cd = ev.code;
   if ((ev.ctrlKey || ev.metaKey) && (k === 'z' || k === 'Z')) { ev.preventDefault(); const h = TR.hist.pop(); if (h) { TR.P[h[0]].notes = JSON.parse(h[1]); trDraw(); trSend(h[0]); } return; }
   if (ev.ctrlKey || ev.metaKey) return;
-  const go = (dr, dc, df) => { ev.preventDefault(); trMove(dr, dc, df); };
+  const go = (dr, dc) => { ev.preventDefault(); trMove(dr, dc); };
   if (k === 'ArrowDown') return go(1, 0); if (k === 'ArrowUp') return go(-1, 0); if (k === 'PageDown') return go(16, 0); if (k === 'PageUp') return go(-16, 0);
-  if (k === 'ArrowRight') return go(0, 1, 1); if (k === 'ArrowLeft') { ev.preventDefault(); if (TR.f) TR.f = 0; else { TR.c = (TR.c + SHOWN.length - 1) % SHOWN.length; TR.f = 1; } TR.buf = -1; return trSel(); }
-  if (k === 'Tab') { ev.preventDefault(); if (ev.shiftKey) { TR.c = (TR.c + SHOWN.length - 1) % SHOWN.length; TR.f = 0; TR.buf = -1; return trSel(); } TR.c = (TR.c + 1) % SHOWN.length; TR.f = 0; TR.buf = -1; return trSel(); }
+  if (k === 'ArrowRight') return go(0, 1); if (k === 'ArrowLeft') return go(0, -1);
+  if (k === 'Tab') { ev.preventDefault(); TR.c = (TR.c + (ev.shiftKey ? SHOWN.length - 1 : 1)) % SHOWN.length; TR.f = 0; TR.buf = -1; return trSel(); }
   if (k === 'Home') { ev.preventDefault(); TR.r = 0; return trSel(); } if (k === 'End') { ev.preventDefault(); TR.r = trRows() - 1; return trSel(); }
   if (cd === 'NumpadAdd' || cd === 'NumpadSubtract') { ev.preventDefault(); TR.oct = clamp(TR.oct + (cd === 'NumpadAdd' ? 1 : -1), 0, 9); if (TR.octIn) TR.octIn.value = TR.oct; return; }
   const adv = () => { TR.r = clamp(TR.r + TR.step, 0, trRows() - 1); TR.buf = -1; trSel(); };
-  if (k === 'Delete' || k === 'Backspace') { ev.preventDefault(); if (trEdit((P, n) => { if (!n) return false; P.notes.splice(P.notes.indexOf(n), 1); })) adv(); return; }
-  if (TR.f === 0) {
-    if (trDrum(TR.c)) { if (/^[0-9a-fA-F]$/.test(k)) { ev.preventDefault(); const pad = parseInt(k, 16);
-        if (trEdit((P, n) => { if (n) n.note = pad; else { if (P.notes.length >= 128) return false; P.notes.push({ at: TR.r * 96, len: 72, note: pad, vel: TR.vel, cond: 0, rat: 1 }); } })) { noteOut(t, pad, TR.vel, 1); setTimeout(() => noteOut(t, pad, 0, 0), 120); adv(); } } return; }
-    if (cd in TR_SEMI && !ev.shiftKey) { ev.preventDefault(); const note = 12 * (TR.oct + 1) + TR_SEMI[cd]; if (note > 127) return;
-      if (trEdit((P, n) => { if (n) n.note = note; else { if (P.notes.length >= 128) return false; P.notes.push({ at: TR.r * 96, len: TR.len * 96, note, vel: TR.vel, cond: 0, rat: 1 }); } })) { noteOut(t, note, TR.vel, 1); setTimeout(() => noteOut(t, note, 0, 0), 150); adv(); } }
-  } else if (/^[0-9a-fA-F]$/.test(k)) {
+  if (k === 'Delete' || k === 'Backspace') { ev.preventDefault(); if (trEdit((P, here) => { const n = here[trIdx()]; if (!n) return false; P.notes.splice(P.notes.indexOf(n), 1); })) adv(); return; }
+  if (TR.f !== 1) {
+    if (trDrum(TR.c)) { if (/^[0-9a-fA-F]$/.test(k)) { ev.preventDefault(); trPut(parseInt(k, 16), ev); } return; }
+    if (cd in TR_SEMI && !ev.shiftKey) { ev.preventDefault(); const note = 12 * (TR.oct + 1) + TR_SEMI[cd]; if (note <= 127) trPut(note, ev); }
+  } else if (/^[0-9a-fA-F]$/.test(k)) {                /* the velocity: two hex digits, for all the notes of the step */
     ev.preventDefault(); const d = parseInt(k, 16);
-    if (TR.buf < 0) { TR.buf = d; trEdit((P, n) => { if (!n) return false; n.vel = clamp(d || 1, 1, 127); }); }
-    else { const v = clamp(TR.buf * 16 + d, 1, 127); TR.buf = -1; if (trEdit((P, n) => { if (!n) return false; n.vel = v; })) adv(); }
+    if (TR.buf < 0) { TR.buf = d; trEdit((P, here) => { if (!here.length) return false; for (const n of here) n.vel = clamp(d || 1, 1, 127); }); }
+    else { const v = clamp(TR.buf * 16 + d, 1, 127); TR.buf = -1; if (trEdit((P, here) => { if (!here.length) return false; for (const n of here) n.vel = v; })) adv(); }
   }
 }
 if (typeof window !== 'undefined') window.addEventListener('keydown', trKey);
 liveHooks.push(st => {
   if (typeof tab === 'undefined' || tab !== 'tracker' || !TR.cells.length) return;
   for (const e of TR.ph) e.classList.remove('ph'); TR.ph = [];
-  SHOWN.forEach((t, c) => { const k = st.t[t], P = TR.P[t]; if (!k || !P || k.step === 255 || k.cur !== P.pt || k.step >= P.steps) return; const cell = TR.cells[k.step] && TR.cells[k.step][c]; if (!cell) return;
-    const e = cell[0].parentElement; e.classList.add('ph'); TR.ph.push(e); if (TR.follow && c === 0) { const b = TR.box, y = e.parentElement.offsetTop; if (y < b.scrollTop + 24 || y + 40 > b.scrollTop + b.clientHeight) b.scrollTop = Math.max(0, y - 80); } });
+  const rows = trRows(); let g = -1;                    /* the row of the longest track: the others repeat under it */
+  const lt = SHOWN.find(t => TR.P[t] && TR.P[t].steps === rows); if (lt !== undefined) { const k = st.t[lt]; if (k && k.step !== 255 && k.cur === TR.P[lt].pt && k.step < rows) g = k.step; }
+  let first = null;
+  SHOWN.forEach((t, c) => { const k = st.t[t], P = TR.P[t]; if (!k || !P || k.step === 255 || k.cur !== P.pt || k.step >= P.steps) return;
+    let r = g >= 0 && g % P.steps === k.step ? g : k.step; const cell = TR.cells[r] && TR.cells[r][c]; if (!cell) return;
+    const e = cell[0].parentElement; e.classList.add('ph'); TR.ph.push(e); if (first === null) first = e; });
+  if (TR.follow && first) { const b = TR.box, y = first.parentElement.offsetTop; if (y < b.scrollTop + 24 || y + 40 > b.scrollTop + b.clientHeight) b.scrollTop = Math.max(0, y - 80); }
 });
