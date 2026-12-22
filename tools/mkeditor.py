@@ -6,6 +6,9 @@ import os, sys
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'web', 'src')
 JS = ['core.js', 'live.js', 'sound.js', 'seq.js', 'mixer.js', 'library.js', 'files.js', 'kit.js', 'banks.js', 'main.js']
 SMK_PATCH = [
+    ("['seq', '▦', drawSeq], ", "['seq', '▦', drawSeq], ['tracker', '☷', drawTracker], "),
+    ("const NEEDS2 = ['live', 'seq',", "const NEEDS2 = ['live', 'seq', 'tracker',"),
+    ("else if (t === 'seq') rollLoad();", "else if (t === 'seq') rollLoad(); else if (t === 'tracker') trLoad();"),
     ("$('b_lang').textContent = lang === 'en' ? 'FR' : lang === 'fr' ? 'ES' : 'EN';", "$('b_lang').value = lang;"),
     ("$('b_lang').onclick = () => { lang = lang === 'en' ? 'fr' : lang === 'fr' ? 'es' : 'en';", "$('b_lang').onchange = () => { lang = $('b_lang').value; document.documentElement.lang = lang;"),
     ("const T = { en: {}, fr: {}, es: {} };", "const T = { en: {}, fr: {}, es: {}, de: {}, it: {}, ru: {}, zh: {}, ja: {}, pt: {} };"),
@@ -26,7 +29,7 @@ def main():
     smk = '--smk37' in sys.argv                       # SLOOP 3 - SMK-37: its own file, its own title and skin (web/src/editor-smk.css)
     av = [a for a in sys.argv[1:] if a != '--smk37']
     out = av[0] if av else os.path.join(SRC, '..', 'editor-smk37.html' if smk else 'editor.html')
-    names = JS[:JS.index('banks.js')] + ['smk.js'] + JS[JS.index('banks.js'):] if smk else JS
+    names = JS[:JS.index('banks.js')] + ['smk.js', 'tracker.js'] + JS[JS.index('banks.js'):] if smk else JS
     if smk: names = names[:names.index('main.js')] + ['lang-de.js', 'lang-it.js', 'lang-ru.js', 'lang-zh.js', 'lang-ja.js', 'lang-pt.js', 'lang-extra.js'] + names[names.index('main.js'):]
     js = '\n'.join(rd(n) for n in names)
     if smk:                                           # the SMK-37 differences: two sample slots, USR3, USR4, USR3+4 shown locked
@@ -37,7 +40,7 @@ def main():
         assert bad not in js.lower(), bad
     html = ('<!DOCTYPE html>\n<html lang="en"' + (' translate="no"' if smk else '') + '><head><meta charset="utf-8">' + ('<meta name="google" content="notranslate">' if smk else '') + '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             '<title>' + ('SLOOP 3 - SMK-37' if smk else 'SLOOP 3 editor') + '</title>\n<style>\n' + rd('editor.css') + (rd('editor-smk.css') if smk else '') + '</style></head>\n<body>\n' +
-            (rd('body.html').replace('<section class="tab" id="tab_kits"></section>', '<section class="tab" id="tab_padcol"></section>\n    <section class="tab" id="tab_kits"></section>').replace('<button class="btn sm" id="b_lang">FR</button>', '<a class="btn sm" id="b_inst" href="index.html" style="text-decoration:none" title="Installer">Installer</a><a class="btn sm" id="b_emu" href="#" style="text-decoration:none" data-t="emuBtn">Emulator</a><select class="sel" id="b_man" title="Manual"><option value="" data-t="manBtn">Manual</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option></select><select class="sel" id="b_lang" title="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="pt">Português</option></select>').replace('SLOOP <span>3</span> <small', 'SLOOP <span>3</span> <b class="smkb">- SMK-37</b> <small') if smk else rd('body.html')) +
+            (rd('body.html').replace('<section class="tab" id="tab_seq"></section>', '<section class="tab" id="tab_seq"></section>\n    <section class="tab" id="tab_tracker"></section>').replace('<section class="tab" id="tab_kits"></section>', '<section class="tab" id="tab_padcol"></section>\n    <section class="tab" id="tab_kits"></section>').replace('<button class="btn sm" id="b_lang">FR</button>', '<a class="btn sm" id="b_inst" href="index.html" style="text-decoration:none" title="Installer">Installer</a><a class="btn sm" id="b_emu" href="#" style="text-decoration:none" data-t="emuBtn">Emulator</a><select class="sel" id="b_man" title="Manual"><option value="" data-t="manBtn">Manual</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option></select><select class="sel" id="b_lang" title="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="pt">Português</option></select>').replace('SLOOP <span>3</span> <small', 'SLOOP <span>3</span> <b class="smkb">- SMK-37</b> <small') if smk else rd('body.html')) +
             '<script>\n"use strict";\n' + js + '</script></body></html>\n')
     with open(out, 'w', encoding='utf-8') as f: f.write(html)
     print('%s: %d bytes' % (out, len(html.encode())))
