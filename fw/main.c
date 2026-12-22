@@ -2631,6 +2631,9 @@ COLD static int ml_cc(int cc, int val)                  /* a CC: learned now, or
  * OCT- OCT+), 64 and up held, below let go, as if pressed on the panel */
 static uint32_t rm_held, rm_pr, rm_rel;
 /* the web editor's panel (ED_LIVE): its buttons, keys and knobs, as the FM-1's own (3.1.5) */
+#ifdef BOARD_SMK37
+static uint16_t sx_oheld;   /* (SMK-37: the ten outer keys held) */
+#endif
 static uint32_t eb_held, eb_pr, eb_rel, ek_held, ek_pr, ek_rel; static int8_t ee[7]; static uint8_t ed_thr; static int ed_mst = -1, ed_mst_pot;
 COLD static void remote_cc(int k, int val)
 {
@@ -2865,10 +2868,26 @@ COLD __attribute__((noinline)) static void smk_pads(void)        /* the pads as 
                 else {
                     uint8_t nts[5]; int nn = notes_for_key(OREL[i] < 0 ? OREL[i] + 12 : OREL[i], nts);   /* (below the 27: an octave up, then back down) */
                     if (OREL[i] < 0) for (int q = 0; q < nn; q++) nts[q] = (uint8_t)(nts[q] >= 12 ? nts[q] - 12 : nts[q]);
-                    if (nn) { last_note = nts[0]; key_on(k, trk, nts, nn, 0.8f, latency_frames()); }
+                    if (nn) {
+                        uint32_t lat = latency_frames();
+                        if (!lay() && notes_on()) {                      /* NOTES: the key writes the step edited, a chord in all its notes (as the 27 keys do) */
+                            if (!ne_wrote) { ne_n = 0; Q.batch = 1; Q.batch_done = 0; }
+                            if (gb_vmode(S.trk[trk].patch.p) != VM_POLY) ne_n = 0;
+                            for (int q = 0; q < nn && ne_n < 4; q++) ne_buf[ne_n++] = nts[q];
+                            seq_step_write(&Q, trk, ne_step, ne_buf, ne_n, 100); ne_sub = 0; ne_wrote = 1;
+                        }
+                        for (int q = 0; q < nn; q++) last_chord[trk][q] = nts[q];
+                        last_chord_n[trk] = (uint8_t)nn; last_note = nts[0];
+                        if (recording_armed && !Q.playing && !countin && !(lay() & ~(1u << BTN_ARP))) {   /* armed: the first note starts it */
+                            if (project_empty() && !rec_mode) { if (!ft_on) { ft_on = 1; ft_n = 0; ft_t0 = time_ticks(); ft_said = 0; } }
+                            else if (!rec_count) { record_now(trk); lat = 0; }
+                        }
+                        key_on(k, trk, nts, nn, 0.8f, lat);
+                    }
                 }
+                sx_oheld |= (uint16_t)(1u << i);
             }
-            if (off & (1u << i)) key_off(k, latency_frames());
+            if (off & (1u << i)) { sx_oheld &= (uint16_t)~(1u << i); key_off(k, latency_frames()); }
         }
     }
 }
@@ -3952,6 +3971,9 @@ COLD static void keys(void)
 }
 COLD static void notes_advance(void)                              /* NOTES: every key let go: the next step */
 {
+    #ifdef BOARD_SMK37
+    if (sx_oheld) return;
+#endif
     if (!ne_wrote || (panel_keys() | ek_held)) return;
     ne_wrote = 0; ne_n = 0; Q.batch = 0;
     int st = Q.t[trk].pat[Q.t[trk].cur].steps; ne_step = (ne_step + 1) % (st > 0 ? st : 1); ne_sub = 0;

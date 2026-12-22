@@ -59,3 +59,6 @@ Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro a
 
 ## Controls on the editor's LIVE page (SMK-37)
 The ED_LIVE answer carries 16 bytes more after the pads on the SMK-37 build only (`BOARD_SMK37`): knob bank, fader bank, pads' mode, the eight bank-B knob values, the four fader values, and a 1 as marker. The editor shows them beside the mix ("Knobs and faders"). The FM-1 build is unchanged. Tested on an SMK-37 Elite (Pro not tested): the editor works with the older firmware too (it then shows what each control does, without the state).
+
+## Outer keys and chords (SMK-37)
+The ten outer keys (five below and five above the 27) now write the step edited on the NOTES page (a chord in all its notes, up to four), start a take when REC is armed, and keep the step from advancing while they are held. Before, they only sounded. ERASE and ROLL with these keys are not covered yet.
