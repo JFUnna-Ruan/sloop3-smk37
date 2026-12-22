@@ -37,6 +37,8 @@
   #status { min-height:1.6em; font-weight:600; } #status.bad { color:var(--red); } #status.good { color:var(--green); }
   pre { background:#030a14; border:1px solid #2a6a9e88; border-left:3px solid var(--blue); border-radius:10px; padding:10px; max-height:180px; overflow:auto; font-size:12px; color:#7fd0ff; white-space:pre-wrap; }
   .hero { display:block; width:100%; max-height:340px; object-fit:contain; border:1px solid #4fb6ff66; border-radius:14px; margin:6px 0 16px; background:var(--tile); box-shadow:0 0 24px #5fd4ff33; }
+  .pill { display:inline-block; color:var(--blue); border:1px solid #3d8fc9; border-radius:999px; padding:6px 16px; font-size:14px; text-decoration:none; margin:2px 6px 2px 0; } .pill:hover { background:#16486c; }
+  #man-sel { background:#0b2036aa; border:1px solid #3d8fc9; color:var(--fg); border-radius:999px; padding:5px 12px; font:inherit; font-size:14px; }
   hr { border:0; border-top:1px solid #2a6a9e66; margin:30px 0 16px; }
   a { color:var(--blue); }
 </style>
@@ -69,6 +71,14 @@
 <p data-t="rescue"></p>
 <h2 data-t="backT"></h2>
 <p data-t="back"></p>
+<h2 data-t="toolsT"></h2>
+<div class="box">
+<p data-t="emuT"></p>
+<p><a class="pill" id="emu-tab" target="_blank" rel="noopener" data-t="emuTab"></a> <a class="pill" id="emu-win" href="#" data-t="emuWin"></a></p>
+<p class="small" data-t="emuNote"></p>
+<p><span data-t="manT"></span> <select id="man-sel" aria-label="Manual"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option></select> <a class="pill" id="man-dl" target="_blank" rel="noopener" data-t="manDl"></a></p>
+<p class="small" data-t="manNote"></p>
+</div>
 <hr>
 <p class="small" data-t="fm1note"></p>
 <p class="small" data-t="credits"></p>
@@ -512,7 +522,18 @@ function applyLang() {
   if (lastKey) setStatus(t(lastKey) + lastArg, lastCls);
   try { localStorage.setItem("sloop3smk-lang", lang); } catch (e) {}
 }
-$("lang-sel").onchange = () => { lang = $("lang-sel").value; applyLang(); };
+/* the emulator and the manuals */
+const EXTRA = {"en": {"toolsT": "Try it and read about it", "emuT": "Try this firmware without a keyboard: it runs in the browser, in the emulator made by Joakim Eriksson (fm1-emu, MIT licence).", "emuTab": "Open the emulator", "emuWin": "In a window of its own", "emuNote": "The emulator is another person's project, on its own site. It plays the SMK-37 Elite package of this page.", "manT": "Manual:", "manDl": "Download", "manNote": "The illustrated manual BEAT LAB · SMK-37 (PDF). Prepared by the author; the button sequences were not all checked on the hardware."}, "es": {"toolsT": "Pruébalo y léelo", "emuT": "Prueba este firmware sin teclado: funciona en el navegador, en el emulador de Joakim Eriksson (fm1-emu, licencia MIT).", "emuTab": "Abrir el emulador", "emuWin": "En una ventana aparte", "emuNote": "El emulador es el proyecto de otra persona, en su propia web. Reproduce el paquete del SMK-37 Elite de esta página.", "manT": "Manual:", "manDl": "Descargar", "manNote": "El manual ilustrado BEAT LAB · SMK-37 (PDF). Preparado por el autor; no todas las secuencias de botones se han comprobado en el teclado."}, "fr": {"toolsT": "Essayer et lire", "emuT": "Essaie ce firmware sans clavier : il tourne dans le navigateur, dans l'émulateur de Joakim Eriksson (fm1-emu, licence MIT).", "emuTab": "Ouvrir l'émulateur", "emuWin": "Dans une fenêtre à part", "emuNote": "L'émulateur est le projet d'une autre personne, sur son propre site. Il joue le paquet SMK-37 Elite de cette page.", "manT": "Manuel :", "manDl": "Télécharger", "manNote": "Le manuel illustré BEAT LAB · SMK-37 (PDF). Préparé par l'auteur ; toutes les séquences de boutons n'ont pas été vérifiées sur le clavier."}, "de": {"toolsT": "Ausprobieren und nachlesen", "emuT": "Probiere diese Firmware ohne Keyboard aus: Sie läuft im Browser, im Emulator von Joakim Eriksson (fm1-emu, MIT-Lizenz).", "emuTab": "Emulator öffnen", "emuWin": "In einem eigenen Fenster", "emuNote": "Der Emulator ist das Projekt einer anderen Person, auf deren eigener Seite. Er spielt das SMK-37-Elite-Paket dieser Seite.", "manT": "Handbuch:", "manDl": "Herunterladen", "manNote": "Das bebilderte Handbuch BEAT LAB · SMK-37 (PDF). Vom Autor erstellt; nicht alle Tastenfolgen wurden am Gerät geprüft."}, "it": {"toolsT": "Provalo e leggilo", "emuT": "Prova questo firmware senza tastiera: gira nel browser, nell'emulatore di Joakim Eriksson (fm1-emu, licenza MIT).", "emuTab": "Apri l'emulatore", "emuWin": "In una finestra a parte", "emuNote": "L'emulatore è il progetto di un'altra persona, sul suo sito. Riproduce il pacchetto SMK-37 Elite di questa pagina.", "manT": "Manuale:", "manDl": "Scarica", "manNote": "Il manuale illustrato BEAT LAB · SMK-37 (PDF). Preparato dall'autore; non tutte le sequenze di pulsanti sono state verificate sulla tastiera."}, "pt": {"toolsT": "Experimente e leia", "emuT": "Experimente este firmware sem teclado: ele roda no navegador, no emulador de Joakim Eriksson (fm1-emu, licença MIT).", "emuTab": "Abrir o emulador", "emuWin": "Em uma janela separada", "emuNote": "O emulador é o projeto de outra pessoa, no site dela. Ele toca o pacote SMK-37 Elite desta página.", "manT": "Manual:", "manDl": "Baixar", "manNote": "O manual ilustrado BEAT LAB · SMK-37 (PDF). Preparado pelo autor; nem todas as sequências de botões foram verificadas no teclado."}, "ru": {"toolsT": "Попробуйте и прочитайте", "emuT": "Попробуйте эту прошивку без клавиатуры: она работает в браузере, в эмуляторе Йоакима Эрикссона (fm1-emu, лицензия MIT).", "emuTab": "Открыть эмулятор", "emuWin": "В отдельном окне", "emuNote": "Эмулятор — проект другого человека, на его собственном сайте. Он воспроизводит пакет SMK-37 Elite с этой страницы.", "manT": "Руководство:", "manDl": "Скачать", "manNote": "Иллюстрированное руководство BEAT LAB · SMK-37 (PDF). Подготовлено автором; не все последовательности кнопок проверены на устройстве."}, "zh": {"toolsT": "试用与阅读", "emuT": "无需键盘即可试用这个固件：它在浏览器里运行，使用 Joakim Eriksson 的模拟器（fm1-emu，MIT 许可）。", "emuTab": "打开模拟器", "emuWin": "在单独的窗口中", "emuNote": "模拟器是别人的项目，在其自己的网站上。它播放本页的 SMK-37 Elite 软件包。", "manT": "手册：", "manDl": "下载", "manNote": "带插图的手册 BEAT LAB · SMK-37（PDF）。由作者编写；并非所有按钮操作都在键盘上验证过。"}, "ja": {"toolsT": "試して、読む", "emuT": "キーボードなしでこのファームウェアを試せます：ブラウザ上で、Joakim Eriksson さんのエミュレーター（fm1-emu、MIT ライセンス）で動きます。", "emuTab": "エミュレーターを開く", "emuWin": "別ウィンドウで開く", "emuNote": "エミュレーターは別の方のプロジェクトで、そのサイト上にあります。このページの SMK-37 Elite パッケージを再生します。", "manT": "マニュアル：", "manDl": "ダウンロード", "manNote": "イラスト入りマニュアル BEAT LAB · SMK-37（PDF）。作者が作成したもので、すべてのボタン操作を実機で確認したわけではありません。"}};
+for (const l in EXTRA) Object.assign(TEXT[l], EXTRA[l]);
+const SITE = "https://jfunna-ruan.github.io/sloop3-smk37/", EMU = "https://joakimeriksson.github.io/fm1-emu/smk37/";
+const emuUrl = (embed) => EMU + "?package=" + encodeURIComponent(SITE + "release-assets/Sloop3-Smk37-Elite.fwsc") + "&name=Sloop3-Smk37" + (embed ? "&embed=1" : "");
+$("emu-tab").href = emuUrl(false);
+$("emu-win").onclick = (ev) => { ev.preventDefault(); if (!window.open(emuUrl(true), "sloop3emu", "popup=yes,width=980,height=780")) window.open(emuUrl(false), "_blank"); };
+let manPicked = false;
+const manLink = () => { $("man-dl").href = SITE + "manual/pdf/smk37-beatlab-" + $("man-sel").value + ".pdf"; };
+$("man-sel").onchange = () => { manPicked = true; manLink(); };
+$("lang-sel").onchange = () => { lang = $("lang-sel").value; if (!manPicked) $("man-sel").value = lang; manLink(); applyLang(); };
+$("man-sel").value = lang; manLink();
 applyLang();
 const sayK = (k, arg = "", cls = "") => { lastKey = k; lastArg = arg; lastCls = cls; setStatus(t(k) + arg, cls); };
 const log = (s) => { $("log").textContent += s + "\n"; $("log").scrollTop = 1e9; };

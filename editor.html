@@ -168,7 +168,7 @@ body.full #tabs{display:block}   /* full screen keeps the side bar (the FM-1 edi
   <span class="grow"></span>
   <button class="btn sm" id="b_view"></button>
   <button class="btn sm" id="b_full"></button>
-  <a class="btn sm" id="b_inst" href="index.html" style="text-decoration:none" title="Installer">Installer</a><select class="sel" id="b_lang" title="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="pt">Português</option></select>
+  <a class="btn sm" id="b_inst" href="index.html" style="text-decoration:none" title="Installer">Installer</a><a class="btn sm" id="b_emu" href="#" style="text-decoration:none" data-t="emuBtn">Emulator</a><select class="sel" id="b_man" title="Manual"><option value="" data-t="manBtn">Manual</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option></select><select class="sel" id="b_lang" title="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="pt">Português</option></select>
 </div>
 <div id="app">
   <nav id="tabs"></nav>
@@ -2286,6 +2286,19 @@ function smkLiveCard(mixCard) {
   };
   draw(null); liveHooks.push(st => { if (st) draw(st); });
   return row;
+}
+/* THE EMULATOR AND THE MANUALS (the top bar): the emulator is Joakim Eriksson's fm1-emu (MIT), which plays this firmware's package from this site; the manuals are the PDFs of this site */
+words({ emuBtn: 'Emulator', manBtn: 'Manual' }, { emuBtn: 'Émulateur', manBtn: 'Manuel' }, { emuBtn: 'Emulador', manBtn: 'Manual' });
+Object.assign(T.de, { emuBtn: 'Emulator', manBtn: 'Handbuch' }); Object.assign(T.it, { emuBtn: 'Emulatore', manBtn: 'Manuale' }); Object.assign(T.pt, { emuBtn: 'Emulador', manBtn: 'Manual' });
+Object.assign(T.ru, { emuBtn: 'Эмулятор', manBtn: 'Руководство' }); Object.assign(T.zh, { emuBtn: '模拟器', manBtn: '手册' }); Object.assign(T.ja, { emuBtn: 'エミュレーター', manBtn: 'マニュアル' });
+{
+  const SITE = 'https://jfunna-ruan.github.io/sloop3-smk37/', EMU = 'https://joakimeriksson.github.io/fm1-emu/smk37/';
+  const emuUrl = embed => EMU + '?package=' + encodeURIComponent(SITE + 'release-assets/Sloop3-Smk37-Elite.fwsc') + '&name=Sloop3-Smk37' + (embed ? '&embed=1' : '');
+  const e = $('b_emu'), m = $('b_man');
+  if (e) { e.href = emuUrl(false); e.target = '_blank'; e.rel = 'noopener';
+    e.onclick = ev => { if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return; ev.preventDefault(); if (!window.open(emuUrl(true), 'sloop3emu', 'popup=yes,width=980,height=780')) window.open(emuUrl(false), '_blank'); }; }   /* (a window of its own; ctrl-click: the whole page in a tab) */
+  if (m) m.onchange = () => { const v = m.value; m.value = ''; if (!v) return;
+    const a = document.createElement('a'); a.href = SITE + 'manual/pdf/smk37-beatlab-' + v + '.pdf'; a.download = 'smk37-beatlab-' + v + '.pdf'; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); };
 }
 
 /* Your FM6 bank (B1-B27: DX7 voices) and your SYN kits (the drum synth's 4 kits), app/xbank.h, ED_BANK; your
