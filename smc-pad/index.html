@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMC-PAD Link</title>
+<style>
+:root{--bg:#e9e8e4;--card:#f7f6f3;--ink:#1f2326;--dim:#5d6468;--line:#cfcdc6;--acc:#0b7a63;--acct:#fff;--screen:#15191b}
+@media(prefers-color-scheme:dark){:root{--bg:#17191a;--card:#212425;--ink:#eceae5;--dim:#a2a8aa;--line:#3a3f41;--acc:#35c9a5;--acct:#06231c;--screen:#0c0e0f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;margin:0}h2{font-size:19px;margin:0 0 12px}p{margin:0 0 12px}.dim{color:var(--dim)}
+header p{color:var(--dim);max-width:62ch;margin-top:4px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:end}label{display:grid;gap:4px;font-size:14px;color:var(--dim)}
+select,button{font:inherit;min-height:42px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;max-width:100%}
+button{cursor:pointer}button.main{background:var(--acc);color:var(--acct);border-color:var(--acc);font-weight:600}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dev{display:grid;grid-template-columns:minmax(150px,1fr) minmax(280px,2fr);gap:20px;margin-top:18px}
+.knobs{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;align-content:space-between}
+.knob{text-align:center;font-size:13px;line-height:1.25}.knob i{display:block;width:42px;height:42px;border-radius:50%;margin:0 auto 5px;background:var(--screen);position:relative}
+.knob i:after{content:"";position:absolute;left:20px;top:5px;width:3px;height:13px;border-radius:2px;background:var(--acc)}
+.pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.pad{aspect-ratio:1;border-radius:9px;padding:7px;color:#101314;font-size:14px;font-weight:600;line-height:1.15;border:0;min-height:0;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.pad small{font-weight:400;font-size:12px}.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{min-height:36px;font-size:14px}
+.tabs button[aria-pressed=true]{outline:2px solid var(--ink)}.tabs span{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#setup{padding-left:20px;margin:0}#setup li{margin-bottom:6px}
+#log{background:var(--screen);color:#bfe9dc;border-radius:9px;padding:12px;font:13px/1.5 Consolas,monospace;min-height:104px;margin-top:14px;white-space:pre-wrap}
+@media(max-width:640px){.dev{grid-template-columns:minmax(0,1fr)}.knobs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head><body><main>
+<header><h1>SMC-PAD Link</h1><p>Prepara un preset del SMC-PAD para tu sintetizador y, si conectas todo por USB, hace de puente entre los dos.</p></header>
+<section><h2>Preset</h2>
+<div class="row">
+<label>Sintetizador<select id="target"></select></label>
+<label>Tónica<select id="root"></select></label>
+<label>Escala<select id="scale"></select></label>
+<label id="bl">Knob Bank 2<select id="bankb"><option value="mix">Mezcla de partes</option><option value="sw">Efectos sí / no</option></select></label>
+<button class="main" id="save">Descargar preset .smc</button></div>
+<div class="dev"><div class="knobs" id="knobs"></div><div class="pads" id="pads"></div></div>
+<div class="row" style="margin-top:14px"><div class="tabs" id="kb"></div><div class="tabs" id="tabs"></div></div>
+<p class="dim" style="margin-top:10px">En el PAD cambias de grupo con SHIFT + pad 15 (anterior) o SHIFT + pad 16 (siguiente).</p>
+</section>
+<section><h2>Ajustes en el sintetizador</h2><ul id="setup"></ul></section>
+<section><h2>Puente USB</h2>
+<p class="dim">Conecta los dos aparatos al ordenador y abre esta página en Chrome o Edge. No hace falta si van unidos por cable MIDI o Bluetooth directo.</p>
+<div class="row"><button class="main" id="conn">Conectar MIDI</button>
+<label>Desde<select id="in"></select></label><label>Hacia<select id="out"></select></label>
+<label>Cada pad toca<select id="chord"><option value="1">Una nota</option><option value="3">Acorde de 3 notas</option><option value="4">Acorde de 4 notas</option></select></label>
+<label>Canal de salida<select id="ch"><option value="">El del preset</option></select></label>
+<button id="panic">Silenciar todo</button></div>
+<div id="log" role="status">Sin conectar.</div></section>
+</main>
+<script>
+/* ---------- formato .smc: 3539 bytes = 5 botones x23 + 16 knobs x6 + 128 pads x26 ---------- */
+const NOTE=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const SCALES={'Menor natural':[0,2,3,5,7,8,10],'Mayor':[0,2,4,5,7,9,11],'Pentatónica menor':[0,3,5,7,10],'Pentatónica mayor':[0,2,4,7,9],'Dórica':[0,2,3,5,7,9,10],'Blues':[0,3,5,6,7,10],'Cromática':[0,1,2,3,4,5,6,7,8,9,10,11]};
+const COL=[[0,220,120],[0,170,255],[255,70,70],[255,190,0],[190,70,255],[0,230,230],[255,90,190],[255,120,0]];
+const DRUM=[[36,'Bombo'],[38,'Caja'],[42,'Charles cerr.'],[46,'Charles ab.'],[37,'Aro'],[39,'Palmada'],[49,'Plato'],[56,'Cencerro'],[41,'Tom grave'],[45,'Tom medio'],[48,'Tom agudo'],[42,'Charles cerr.'],[36,'Bombo'],[38,'Caja'],[39,'Palmada'],[46,'Charles ab.']];
+const FX=16; // canal de efectos
+const k=(name,ch,cc,max=127)=>({name,ch,cc,max});
+const fxA=b=>[k('Filtro: corte',FX,b+2,107),k('Filtro: resonancia',FX,b+3,10),k('Reverb: caída',FX,b+6,100),k('Reverb: mezcla',FX,b+7,100),k('Delay: tiempo',FX,b+10,100),k('Delay: mezcla',FX,b+11,100),k('Chorus: mezcla',FX,b+19,100),k('Phaser: mezcla',FX,b+23,100)];
+const fxB=b=>[k('Filtro sí/no',FX,b,1),k('Reverb sí/no',FX,b+4,1),k('Delay sí/no',FX,b+8,1),k('Distorsión sí/no',FX,b+12,1),k('Chorus sí/no',FX,b+16,1),k('Phaser sí/no',FX,b+20,1),k('Distorsión: ganancia',FX,b+13,100),k('Filtro: tipo',FX,b+1,2)];
+const each=(f)=>[1,2,3,4,5,6,7,8].map(f);
+const openCh=n=>n===8?10:n;
+const partGroups=[8,7,1,2,3,4,5,6].map(n=>({label:'Parte '+n,ch:n,part:n}));
+const octGroups=[0,1,2,3,4,5,6,7].map(o=>({label:'Octava '+(o-2),ch:1,oct:o-2,part:o+1}));
+const openGroups=[{label:'Pista 7',ch:7,part:7},{label:'Pista 6',ch:6,part:6},{label:'Batería (pista 8)',ch:10,part:8,drum:1},...[1,2,3,4,5].map(n=>({label:'Pista '+n,ch:n,part:n}))];
+const stockKnobs=[...each(n=>k('CC '+(29+n),1,29+n)),...each(n=>k('CC '+(37+n),1,37+n))];
+const openKnobs=[...each(n=>k('Volumen pista '+n,openCh(n),7)),...each(n=>k('Reverb pista '+n,openCh(n),91))];
+/* Sloop 3: efectos en vivo = notas 53..79 (teclas blancas y luego negras) */
+const PUNCH=['Bucle 1/4','Bucle 1/8','Bucle 1/16','Bucle 1/32','Stutter','Reverse','Tape stop','Half','Paso bajo','Paso alto','Teléfono','Crush','Alias','Gate','Eco','Wobble','Sin graves','Sin medios','Sin agudos','Rewind','Octava +','Flanger','Autopan','Freeze','Bucle 1/8T','Mono','Fade'];
+const PKEY=[0,2,4,6,7,9,11,12,14,16,18,19,21,23,24,26,1,3,5,8,10,13,15,17,20,22,25];
+const SDRUM=[[36,'Bombo'],[35,'Bombo 2'],[38,'Caja'],[39,'Palmada'],[42,'Charles cerr.'],[46,'Charles ab.'],[44,'Charles pedal'],[37,'Aro'],[40,'Caja 2'],[41,'Tom grave'],[48,'Tom agudo'],[49,'Crash'],[51,'Ride'],[70,'Shaker'],[63,'Conga'],[56,'Cencerro']];
+const punch=(from)=>Array.from({length:16},(_,i)=>PUNCH[from+i]?[53+PKEY[from+i],PUNCH[from+i]]:[0,'—']);
+const SEL=16,FXCH=15,REMOTE=14;
+const sloopGroups=[{label:'Efectos B',ch:FXCH,part:7,map:punch(16)},{label:'Efectos A',ch:FXCH,part:3,map:punch(0)},{label:'Batería (pista 5)',ch:10,part:8,map:SDRUM},...[1,2,3,4].map(n=>({label:'Pista '+n,ch:n,part:[0,1,2,4,5][n]})),{label:'Pista seleccionada',ch:SEL,part:6}];
+const sloopKnobs=[k('Corte',SEL,74),k('Resonancia',SEL,71),k('Ataque',SEL,73),k('Decaimiento',SEL,75),k('Relajación',SEL,72),k('Reverb',SEL,91),k('Chorus',SEL,93),k('Delay',SEL,94),
+ ...[1,2,3,4].map(n=>k('Nivel pista '+n,n,7)),k('Nivel batería',10,7),k('Panorama',SEL,10),k('Glide',SEL,5),k('Velocidad LFO',SEL,76)];
+const T={
+ sloop:{name:'Sloop 3 (FM-1 o SMK-37)',file:'SMC-PAD Sloop 3',groups:sloopGroups,knobs:()=>sloopKnobs,remote:1,
+  setup:['Entra en GLO y busca las páginas MIDI: deja <b>IN en TRACKS</b>.','Pon <b>FX CH en 15</b> para que los grupos Efectos A y B funcionen.','Deja el mapa de batería (<b>DR MAP</b> o <b>DRUM</b>) en <b>GM</b>.','Solo si usas el puente USB: pon <b>REMOTE en 14</b>. PLAY y STOP del PAD pulsan PLAY en Sloop, REC pulsa REC, y &lt; &gt; cambian la octava.','Los knobs de Knob Bank 1 mueven la pista seleccionada en Sloop.']},
+ fm16:{name:'FM-1, firmware oficial V16',file:'SMC-PAD FM-1 V16',groups:partGroups,choice:1,knobs:b=>[...fxA(70),...(b==='sw'?fxB(70):each(n=>k('Nivel parte '+n,n,11)))],
+  setup:['En GLO, pon <b>Effect Ch en 16</b>.','Activa las partes que quieras y dales canal: <b>parte 1 en canal 1, parte 2 en canal 2</b>, y así hasta la 8.','Enciende en el FM-1 los efectos que vayas a mover con los knobs, o descarga el preset con Knob Bank 2 en «Efectos sí / no».']},
+ fm15:{name:'FM-1, firmware oficial V15',file:'SMC-PAD FM-1 V15',groups:octGroups,knobs:()=>[...fxA(0),...fxB(0)],
+  setup:['En GLOBAL, deja <b>Midi Chn en All</b> (o en 1).','Pon <b>Effect Chn en 16</b>.']},
+ open:{name:'FM-1 Open o SMK37 Open',file:'SMC-PAD Open',groups:openGroups,knobs:()=>openKnobs,
+  setup:['Los canales de fábrica ya coinciden: pistas 1 a 7 en canales 1 a 7 y pista 8 en canal 10.','Para unirlos por Bluetooth: en la pantalla BLUETOOTH pon Bluetooth en ON y el rol BLE en <b>HOST</b>, abre la lista de dispositivos, busca y conecta el SMC-PAD.','PLAY, STOP y REC del PAD envían MMC, que este firmware usa para su secuenciador.']},
+ smk:{name:'SMK-37 con firmware de fábrica',file:'SMC-PAD SMK-37',groups:octGroups,knobs:()=>stockKnobs,
+  setup:['Activa <b>PATCH</b> en el SMK-37 para que suene su sintetizador.','No tiene entrada MIDI por cable: usa el puente USB de abajo.','Los knobs envían CC 30 a 45. No he encontrado qué CC acepta su sintetizador, así que quizá no hagan nada.']}
+};
+function padNote(g,i,root,scale){
+  if(g.map)return{note:g.map[i][0],name:g.map[i][1],root:g.map[i][0]>0};
+  if(g.drum)return{note:DRUM[i][0],name:DRUM[i][1],root:i<2};
+  const s=SCALES[scale],base=g.oct===undefined?48:12*(g.oct+4);
+  const n=base+root+12*Math.floor(i/s.length)+s[i%s.length];
+  const note=n>127?n-12*Math.ceil((n-127)/12):n;
+  return{note,name:NOTE[note%12]+(Math.floor(note/12)-1),root:i%s.length===0};
+}
+const shade=(c,r)=>r?c:c.map(v=>Math.round(v*.28));
+/* p: {buttons:[mmc x5], knobs:[{ch,cc,max} x16], pads:[{ch,note,rgb} x128]} ; canales 1-16 */
+function encode(p){
+  const b=[];
+  p.buttons.forEach((cmd,i)=>{const r=new Array(23).fill(0);
+    if(cmd.note!==undefined){[5,cmd.ch-1,cmd.note,0,127].forEach((v,j)=>r[j]=v);r[22]=255;b.push(...r);return}
+    [2,0,0x19+i,0,127,6,0xF0,0x7F,0x7F,6,cmd,0xF7].forEach((v,j)=>r[j]=v);r[22]=255;b.push(...r)});
+  p.knobs.forEach(x=>b.push(0,2,x.ch-1,x.cc,0,x.max));
+  p.pads.forEach(x=>{const r=new Array(26).fill(0);[0,x.ch-1,x.note,0,127,...x.rgb,255].forEach((v,j)=>r[j]=v);b.push(...r)});
+  if(b.length!==3539||b.some(v=>!Number.isInteger(v)||v<0||v>255))throw Error('preset no válido');
+  return Uint8Array.from(b);
+}
+function build(t,root,scale,bankb){
+  const d=T[t];
+  return encode({buttons:d.remote?[10,11,12,13,14].map(note=>({ch:FXCH,note})):[5,4,2,1,6],knobs:d.knobs(bankb),
+   pads:d.groups.flatMap(g=>Array.from({length:16},(_,i)=>{const n=padNote(g,i,root,scale);return{ch:g.ch,note:n.note,rgb:shade(COL[g.part-1],n.root)}}))});
+}
+/* acorde diatónico a partir de una nota de la escala */
+function chordOf(note,size,root,scale){
+  const s=SCALES[scale];if(size<2||s.length!==7)return[note];
+  const rel=((note-root)%12+12)%12,d=s.indexOf(rel);if(d<0)return[note];
+  return Array.from({length:size},(_,j)=>{const x=d+2*j;return note-rel+s[x%7]+12*Math.floor(x/7)}).filter(n=>n<128);
+}
+if(typeof module!=='undefined')module.exports={encode,build,chordOf,T,padNote};
+if(typeof document!=='undefined'){
+const $=i=>document.getElementById(i),st={group:2,bank:0};
+const opt=(s,v,l)=>{const o=document.createElement('option');o.value=v;o.textContent=l;s.append(o)};
+Object.entries(T).forEach(([v,d])=>opt($('target'),v,d.name));NOTE.forEach((n,i)=>opt($('root'),i,n));Object.keys(SCALES).forEach(s=>opt($('scale'),s,s));
+for(let i=1;i<=16;i++)opt($('ch'),i,'Canal '+i);
+const cur=()=>[$('target').value,+$('root').value,$('scale').value,$('bankb').value];
+function draw(){
+  const[t,r,s,b]=cur(),d=T[t],g=d.groups[st.group];$('bl').hidden=!d.choice;$('bl').style.display=d.choice?'':'none';
+  $('pads').innerHTML=[12,13,14,15,8,9,10,11,4,5,6,7,0,1,2,3].map(i=>{const n=padNote(g,i,r,s),c=COL[g.part-1];
+    return`<div class="pad" style="background:rgb(${n.root?c:c.map(v=>Math.round(v*.45+140))})"><small>${i+1}</small>${n.name}</div>`}).join('');
+  const ks=d.knobs(b).slice(st.bank*8,st.bank*8+8);
+  $('knobs').innerHTML=[6,7,4,5,2,3,0,1].map(i=>`<div class="knob"><i></i><b>${i+1}</b> ${ks[i].name}</div>`).join('');
+  $('kb').innerHTML=[0,1].map(i=>`<button aria-pressed="${st.bank===i}" data-b="${i}">Knob Bank ${i+1}</button>`).join('');
+  $('tabs').innerHTML=d.groups.map((x,i)=>`<button aria-pressed="${st.group===i}" data-g="${i}"><span style="background:rgb(${COL[x.part-1]})"></span>${x.label}</button>`).join('');
+  $('setup').innerHTML=d.setup.map(x=>`<li>${x}</li>`).join('');
+}
+['target','root','scale','bankb'].forEach(i=>$(i).onchange=()=>{allOff();draw()});
+$('kb').onclick=e=>{const b=e.target.closest('button');if(b){st.bank=+b.dataset.b;draw()}};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){st.group=+b.dataset.g;draw()}};
+$('save').onclick=()=>{const[t,r,s,b]=cur(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([build(t,r,s,b)],{type:'application/octet-stream'}));a.download=T[t].file+'.smc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+/* ---------- puente ---------- */
+let midi,input,lines=[];const held=new Map();
+const log=m=>{lines=[...lines,m].slice(-5);$('log').textContent=lines.join('\n')};
+const output=()=>midi&&midi.outputs.get($('out').value);
+const send=m=>{const o=output();if(o)try{o.send(m)}catch(e){log('No se pudo enviar: '+e.message)}};
+function release(key){const h=held.get(key);if(h){held.delete(key);h.notes.forEach(n=>{if(![...held.values()].some(o=>o.ch===h.ch&&o.notes.includes(n)))send([0x80|h.ch,n,0])})}}
+function allOff(){[...held.keys()].forEach(release)}
+const BTN={10:114,11:115,12:112,13:112,14:113}; // < > PLAY STOP REC -> REMOTE de Sloop
+function onmidi(e){
+  const m=[...e.data];if(m[0]>=0xF8){if(m[0]!==0xFE)send(m);return}if(m[0]>=0xF0)return;
+  const type=m[0]&0xF0,src=m[0]&15,sl=T[cur()[0]].remote,fixed=src===9||(sl&&src===14);
+  if(sl&&src===14&&m[1]<53&&(type===0x90||type===0x80)){if(BTN[m[1]]){const on=type===0x90&&m[2];send([0xB0|(REMOTE-1),BTN[m[1]],on?127:0]);if(on)log('Botón → Sloop')}return}
+  const ch=$('ch').value&&!fixed?+$('ch').value-1:src;
+  if(type===0x90||type===0x80){const key=src+':'+m[1];release(key);
+    if(type===0x90&&m[2]){const[,r,s]=cur(),notes=fixed?[m[1]]:chordOf(m[1],+$('chord').value,r,s);held.set(key,{ch,notes});notes.forEach(n=>send([0x90|ch,n,m[2]]));log(`Nota ${notes.join(' ')} · canal ${ch+1} · fuerza ${m[2]}`)}}
+  else{send([type|ch,...m.slice(1)]);if(type===0xB0)log(`CC ${m[1]} = ${m[2]} · canal ${ch+1}`)}
+}
+function ports(){
+  const fill=(s,map,re)=>{const old=s.value;s.innerHTML='';const l=[...map.values()].filter(p=>!/private/i.test(p.name));l.forEach(p=>opt(s,p.id,p.name));
+    const p=l.find(p=>p.id===old)||l.find(p=>re.test(p.name));if(p)s.value=p.id;else{opt(s,'','Elige un puerto');s.value=''}};
+  fill($('in'),midi.inputs,/smc-?pad/i);fill($('out'),midi.outputs,/fm-?1|smk-?37/i);bind();
+}
+function bind(){const n=midi.inputs.get($('in').value)||null;if(input&&input!==n)input.onmidimessage=null;input=n;if(input)input.onmidimessage=onmidi;
+  const o=output();log(input&&o?`Conectado: ${input.name} → ${o.name}`:'Falta elegir '+(!input?'el PAD':'el sintetizador')+'.')}
+$('conn').onclick=async()=>{if(!navigator.requestMIDIAccess)return log('Este navegador no admite MIDI. Usa Chrome o Edge.');
+  try{midi=await navigator.requestMIDIAccess();midi.onstatechange=ports;ports()}catch(e){log('Sin permiso para usar MIDI.')}};
+$('in').onchange=()=>{allOff();midi&&bind()};$('out').onfocus=()=>{allOff()};$('out').onchange=()=>midi&&bind();$('ch').onchange=allOff;$('chord').onchange=allOff;
+$('panic').onclick=()=>{held.clear();for(let c=0;c<16;c++){send([0xB0|c,64,0]);send([0xB0|c,123,0])}log('Todo en silencio.')};
+draw();}
+</script></body></html>

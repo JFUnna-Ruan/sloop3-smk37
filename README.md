@@ -12,6 +12,7 @@
 - `web/installer-smk37.tmpl.html` and `tools/release_smk37.sh`: the installer page and the release script.
 - The packages (installer page, `.fwsc`, app areas, `instalar.bat`) are release assets, not in the source tree.
 
+- **[smc-pad/](smc-pad/)**: M-VAVE SMC-PAD presets and a USB bridge page, to play Sloop 3 from the pad (in Spanish).
 - **[manual/](manual/)**: illustrated 54-page manual *BEAT LAB · SMK-37* (PDF) in 9 languages.
 
 ## Install (summary)
