@@ -2344,6 +2344,11 @@ Object.assign(T.zh, { tab_tracker: 'Tracker', trSrc: '显示', trPlay: '▶ 正�
 Object.assign(T.ja, { tab_tracker: 'トラッカー', trSrc: '表示', trPlay: '▶ 再生中', trLine: '行', trOct: 'オクターブ', trStep: '移動幅', trLen: '長さ', trVel: 'ベロ', trFollow: '追従', trNeed: 'キーボードを接続すると、曲をトラッカー形式で見られます。', trSteps: 'ステップ',
   trHelp: 'セルをクリックして入力します。NOTE列：Z S X D C V G B H N J M キーがドからシ（上の段 Q 2 W 3 E R 5 T 6 Y 7 U は1オクターブ上）。ドラムでは 0-9 A-F でパッドを選びます。VEL列：16進2桁（01-7F）。DELETEで消去、矢印とTabで移動、PageUp / PageDownで16行ジャンプ、テンキーの + と − でオクターブ変更、Ctrl+Zで元に戻します。~ はグリッド外のノート、+ は1ステップに複数のノートを示し、そのまま残ります。このページとシーケンサーは同じパターンを使います。' });
 
+/* PLAY / STOP on the sequencer and the tracker pages (as on LIVE: the keyboard's own PLAY) */
+const TRB = [];
+function playBtn() { const b = button('▶ ' + L('play'), () => act(5, 2), 'grn'); b.classList.add('trplay'); TRB.push(b); b.textContent = LV && LV.playing ? '■ ' + L('stop') : '▶ ' + L('play'); b.classList.toggle('on', !!(LV && LV.playing)); return b; }
+liveHooks.push(st => { for (const b of TRB) if (b.isConnected) { b.classList.toggle('on', !!st.playing); b.textContent = st.playing ? '■ ' + L('stop') : '▶ ' + L('play'); } });
+{ const ds = drawSeq; drawSeq = function () { ds(); const r = $('tab_seq').firstChild; if (r) r.insertBefore(playBtn(), r.firstChild); }; }
 const TR = { src: 'play', P: {}, r: 0, c: 0, f: 0, oct: 4, step: 1, len: 1, vel: 100, follow: true, buf: -1, hist: [], cells: [], ph: [], tm: {} };
 const TR_SEMI = { KeyZ: 0, KeyS: 1, KeyX: 2, KeyD: 3, KeyC: 4, KeyV: 5, KeyG: 6, KeyB: 7, KeyH: 8, KeyN: 9, KeyJ: 10, KeyM: 11, Comma: 12, KeyL: 13, Period: 14, Semicolon: 15, Slash: 16,
   KeyQ: 12, Digit2: 13, KeyW: 14, Digit3: 15, KeyE: 16, KeyR: 17, Digit5: 18, KeyT: 19, Digit6: 20, KeyY: 21, Digit7: 22, KeyU: 23, KeyI: 24, Digit9: 25, KeyO: 26, Digit0: 27, KeyP: 28 };
@@ -2369,7 +2374,7 @@ function drawTracker() {
   const oc = num(TR.oct, 0, 9, v => TR.oct = v), st = num(TR.step, 0, 16, v => TR.step = v), ln = num(TR.len, 1, 16, v => TR.len = v), vl = num(TR.vel, 1, 127, v => TR.vel = v);
   TR.octIn = oc;
   const fl = el('label', 'dim'), fc = el('input'); fc.type = 'checkbox'; fc.checked = TR.follow; fc.onchange = () => TR.follow = fc.checked; fl.append(fc, ' ' + L('trFollow'));
-  row.append(el('span', 'dim', L('trSrc')), src, el('span', 'dim', L('trOct')), oc, el('span', 'dim', L('trStep')), st, el('span', 'dim', L('trLen')), ln, el('span', 'dim', L('trVel')), vl, fl, button('↻', trLoad, 'sm'));
+  row.append(playBtn(), el('span', 'dim', L('trSrc')), src, el('span', 'dim', L('trOct')), oc, el('span', 'dim', L('trStep')), st, el('span', 'dim', L('trLen')), ln, el('span', 'dim', L('trVel')), vl, fl, button('↻', trLoad, 'sm'));
   c.appendChild(row);
   TR.box = el('div', 'trk'); TR.box.tabIndex = 0; c.appendChild(TR.box);
   TR.box.addEventListener('pointerdown', ev => { const d = ev.target.closest('[data-r]'); if (!d) return; TR.r = +d.dataset.r; TR.c = +d.dataset.c; TR.f = +d.dataset.f; TR.buf = -1; trSel(); TR.box.focus({ preventScroll: true }); });
