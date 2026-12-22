@@ -224,7 +224,11 @@ enum { PG_TRACKS, PG_STEPS, PG_OSC, PG_FILTER, PG_VOICE, PG_ENV, PG_ENVDEST, PG_
        PG_LFO, PG_SEL, PG_ARP, PG_LFODEST, PG_MASTER, PG_PLAY, PG_ARP2, PG_FX2, PG_DSOUND, PG_SEL2, PG_MIDI, PG_MIDI2, PG_NOTES,
        PG_LFO3, PG_INS, PG_INSMIX, PG_SLC, PG_USER, PG_TEX1, PG_TEX2, PG_SONG2, PG_SND, PG_FX3, PG_GREC,
        /* (4.0, as SLOOP 2.8.5) */
-       PG_PAT, PG_AFLT, PG_VOICE2, PG_TFLT, PG_SYS, PG_GDRUM, PG_PRESETS, PG_SAVEPAT, PG_TOOLS, PG_PROJ, PG_NPG };
+       PG_PAT, PG_AFLT, PG_VOICE2, PG_TFLT, PG_SYS, PG_GDRUM, PG_PRESETS, PG_SAVEPAT, PG_TOOLS, PG_PROJ,
+#ifdef BOARD_SMK37
+       PG_MEQ,                                              /* (SMK-37) GLO > EQ: the master's LOW MID HIGH */
+#endif
+       PG_NPG };
 /* (4.0) each button's pages, in SLOOP 2.8.5's order: tapped again, the next; SELECT, the previous / next (it stops at
  * the ends). PG_PLAY (3.x's PLUS) is gone: its values went where SLOOP 2.8.5 has them (GLMOD to VOICE, TYPE to
  * FILTER, DST to FX, TRIM to VOICE 2). (PG_PLAY PG_SONG PG_SND: kept, no button opens them) */
@@ -232,14 +236,22 @@ static const uint8_t GRP_EDIT[6] = { PG_OSC, PG_FILTER, PG_AFLT, PG_VOICE, PG_VO
                      GRP_FX[7] = { PG_FX, PG_TFLT, PG_SLC, PG_INS, PG_INSMIX, PG_FX2, PG_FX3 },
                      GRP_LFO[3] = { PG_LFO, PG_LFO3, PG_LFODEST }, GRP_ENV[2] = { PG_ENV, PG_ENVDEST },
                      GRP_SEL[2] = { PG_SEL, PG_SEL2 }, GRP_ARP[2] = { PG_ARP, PG_ARP2 },
+#ifdef BOARD_SMK37
+                     GRP_GLO[10] = { PG_GLOBAL, PG_MASTER, PG_MEQ, PG_SYS, PG_GDRUM, PG_TEX1, PG_TEX2, PG_MIDI, PG_MIDI2, PG_GREC },
+#else
                      GRP_GLO[9] = { PG_GLOBAL, PG_MASTER, PG_SYS, PG_GDRUM, PG_TEX1, PG_TEX2, PG_MIDI, PG_MIDI2, PG_GREC },
+#endif
                      GRP_SAVE[4] = { PG_PRESETS, PG_USER, PG_SAVEPAT, PG_TOOLS },   /* (as SLOOP 2.8.5; 4.0.7: PROJECT only after SONG) */
                      GRP_SEQ[3] = { PG_NOTES, PG_PAT, PG_SONG2 },                    /* a synth track (SONG: a screen of its own) */
                      GRP_DSEQ[5] = { PG_STEPS, PG_KIT, PG_DSOUND, PG_PAT, PG_SONG2 };   /* the drums: GRID, KIT, SOUND, then PATTERN, SONG */
 static const char *const PG_NAME[PG_NPG] = { "TRACKS", "GRID", "", "", "VOICE", "ENV", "ENV DEST", "FX", "KIT", "GLOBAL", "SONG",
     "LFO", "SEL", "ARP", "LFO DEST", "MASTER", "PLUS", "ARP 2", "DLY", "SOUND", "SEL 2", "MIDI", "MIDI 2", "NOTES",
     "LFO 2", "INSERT", "INSERT 2", "SLICER", "USER", "TEXTURE", "TEXTURE 2", "SONG", "SOUNDS", "REV/CHO", "REC",
-    "PATTERN", "FILTER", "VOICE 2", "FILTER", "SYSTEM", "DRUMS", "PRESETS", "PATTERNS", "TOOLS", "PROJECT" };
+    "PATTERN", "FILTER", "VOICE 2", "FILTER", "SYSTEM", "DRUMS", "PRESETS", "PATTERNS", "TOOLS", "PROJECT"
+#ifdef BOARD_SMK37
+    , "EQ"
+#endif
+};
 /* the sound's pages (SLOOP's model, engine.h SP_*): EDIT 1/4 and 2/4 the engine's eight (its own names, engdesc.c),
  * 3/4 how it plays, 4/4 the rest; ENV, ENV DEST; LFO, its depths, its trigger */
 static const int8_t P_OSC[4] = { SP_E0, SP_E1, SP_E2, SP_E3 }, P_FLT[4] = { SP_E4, SP_E5, SP_E6, SP_E7 },
@@ -724,7 +736,11 @@ COLD static void new_project(int with_loop)
 #endif
     S.dly_fb = 0.45f; S.rev_fb = 0.82f; dly_div = 6;
     { static const uint8_t FX0[4] = { 70, 90, 60, 40 }; for (int i = 0; i < 4; i++) fxv[i] = FX0[i]; fxv_apply(); }
-    S.dust = 0.0f; S.duck = 0.0f; sm_set(&S.mfilt, 0.0f); S.pk_fade = 0; S.cho_depth = 0.5f;
+    S.dust = 0.0f; S.duck = 0.0f; sm_set(&S.mfilt, 0.0f);
+#ifdef BOARD_SMK37
+    sm_set(&S.eq[0], 0.0f); sm_set(&S.eq[1], 0.0f); sm_set(&S.eq[2], 0.0f);
+#endif
+    S.pk_fade = 0; S.cho_depth = 0.5f;
     { static const uint8_t TX0[7] = { 0, 64, 0, 40, 2, 0, 0 }; for (int i = 0; i < 7; i++) S.tx[i] = TX0[i]; }   /* (TEXTURE off) */
     for (int t = 0; t < NTRK; t++) { arpc[t] = (arp_cfg){ 0, 3, 1, 50, 0, 100, 0, 0 }; strum[t] = 0; vlead[t] = 0; }
     for (int t = 0; t < GB_NTRACK; t++) sm_set(&S.trk[t].filt, 0.0f);
@@ -890,7 +906,11 @@ static int grp_of(int b, const uint8_t **l)  /* (4.0) a button's pages */
     case BTN_ENV: *l = GRP_ENV; return 2;
     case BTN_SEL: *l = GRP_SEL; return 2;
     case BTN_ARP: *l = GRP_ARP; return 2;
+    #ifdef BOARD_SMK37
+    case BTN_GLO: *l = GRP_GLO; return 10;
+#else
     case BTN_GLO: *l = GRP_GLO; return 9;
+#endif
     case BTN_SAVE: *l = GRP_SAVE; return 4;
     case BTN_SEQ: if (is_drum(trk)) { *l = GRP_DSEQ; return 5; } *l = GRP_SEQ; return 3;
     default: *l = 0; return 0;
@@ -1037,6 +1057,14 @@ COLD static void bip_text(char *b, float x)               /* a one-knob filter: 
     if (!v) { put_s(b, "OFF")[0] = 0; return; }
     *put_u(put_s(b, v < 0 ? "LP " : "HP "), (uint32_t)(v < 0 ? -v : v)) = 0;
 }
+#ifdef BOARD_SMK37
+COLD static void eq_text(char *b, float x)               /* an EQ band: +6 dB, 0, -3 dB */
+{
+    int v = (int)(x * 12.0f + (x >= 0.0f ? 0.5f : -0.5f));
+    if (!v) { put_s(b, "0 DB")[0] = 0; return; }
+    char *p = put_s(b, v < 0 ? "-" : "+"); p = put_u(p, (uint32_t)(v < 0 ? -v : v)); p = put_s(p, " DB"); *p = 0;
+}
+#endif
 COLD static void fx_knobs(ui_view *v)                     /* FX held, FX 2/2: the master bus and the track's filter */
 {
     char b[12];
@@ -1827,6 +1855,14 @@ COLD static void fill_view(ui_view *v)
             knob_n(v, 1, "DUCK", (int)(S.duck * 100.0f + 0.5f), (int)(S.duck * 100.0f + 0.5f));
             bip_text(b, S.mfilt.tgt); knob(v, 2, "FILT", b, (int)(S.mfilt.tgt * 50.0f + 50.5f), 0);
             knob(v, 3, "ROLL", ROLL_NAME[roll_rate], roll_rate * 25, 0);
+#ifdef BOARD_SMK37
+        } else if (pg == PG_MEQ) {                               /* (SMK-37) GLO > EQ: LOW MID HIGH */
+            v->page = UI_GENERIC;
+            eq_text(b, S.eq[0].tgt); knob(v, 0, "LOW", b, (int)(S.eq[0].tgt * 50.0f + 50.5f), 0);
+            eq_text(b, S.eq[1].tgt); knob(v, 1, "MID", b, (int)(S.eq[1].tgt * 50.0f + 50.5f), 0);
+            eq_text(b, S.eq[2].tgt); knob(v, 2, "HIGH", b, (int)(S.eq[2].tgt * 50.0f + 50.5f), 0);
+            v->knob[3].label = 0;
+#endif
         } else if (pg == PG_TFLT) {                              /* (4.0) FX > FILTER: the track's one-knob filter */
             v->page = UI_GENERIC;
             bip_text(b, S.trk[trk].filt.tgt); knob(v, 0, "FILT", b, (int)(S.trk[trk].filt.tgt * 50.0f + 50.5f), 0);
@@ -2778,8 +2814,8 @@ COLD __attribute__((noinline)) static void smk_controls(void)   /* (noinline: it
         }
         if ((rel >> SMKX_FADER_BANK) & 1u) {         /* FADER BANK alone, let go: the next bank (a fader takes over once moved) */
             if (!sx_fb_combo) {
-                static const char *const NM[6] = { "FADERS G: ENV A D S R", "FADERS T1: L F R D", "FADERS T2: L F R D", "FADERS T3: L F R D", "FADERS T4: L F R D", "FADERS T5: L F R D" };
-                sx_bank = sx_bank >= 5 ? 0 : sx_bank + 1;
+                static const char *const NM[7] = { "FADERS G: ENV A D S R", "FADERS T1: L F R D", "FADERS T2: L F R D", "FADERS T3: L F R D", "FADERS T4: L F R D", "FADERS T5: L F R D", "FADERS EQ: LOW MID HIGH VOL" };
+                sx_bank = sx_bank >= 6 ? 0 : sx_bank + 1;
                 for (int i = 0; i < 4; i++) sx_fad[i] = -1;
                 say(NM[sx_bank]);
             }
@@ -2818,7 +2854,10 @@ COLD __attribute__((noinline)) static void smk_controls(void)   /* (noinline: it
         if (sx_fad[i] < 0) { sx_fad[i] = v; continue; }
         if (v - sx_fad[i] >= 2 || sx_fad[i] - v >= 2) {
             sx_fad[i] = v;
-            if (sx_bank > 0) {                       /* T1..T5: the faders are LEVEL, FILTER, REVERB, DELAY (CCs 7, 74, 91, 94) of that track (T5 the drums) */
+            if (sx_bank == 6) {                      /* EQ: the master EQ's LOW MID HIGH the fourth the MASTER volume; the middle is 0 dB */
+                if (i == 3) ed_mst = v > 126 ? 126 : v;      /* the master volume (the editor's way: the volume knob takes it back once turned) */
+                else { float x = ((float)v - 64.0f) * (1.0f / 63.0f); x = x < -1.0f ? -1.0f : x > 1.0f ? 1.0f : x; sm_set(&S.eq[i], gb_absf(x) < 0.04f ? 0.0f : x); }
+            } else if (sx_bank > 0) {                       /* T1..T5: the faders are LEVEL, FILTER, REVERB, DELAY (CCs 7, 74, 91, 94) of that track (T5 the drums) */
                 int t = POS[sx_bank - 1];
                 if (sx_bank == 5) for (int q = 0; q < NTRK; q++) if (is_drum(q)) { t = q; break; }
                 midi_control(0, t, SX_FAD_CC[i], v);
@@ -4867,6 +4906,14 @@ COLD static void encoders(void)
             if (e == ENC_PRESETS) choose_preset(d);
             continue;
         }
+#ifdef BOARD_SMK37
+        if (pg == PG_MEQ) {                                   /* (SMK-37) GLO > EQ: LOW MID HIGH (1 dB a click) */
+            gb_smooth *f = kn == 0 ? &S.eq[0] : kn == 1 ? &S.eq[1] : &S.eq[2];
+            if (kn >= 0 && kn <= 2) { float x = (float)(int)(f->tgt * 12.0f + (f->tgt >= 0.0f ? 0.5f : -0.5f)) + (float)da; x = x < -12.0f ? -12.0f : x > 12.0f ? 12.0f : x; sm_set(f, x / 12.0f); }
+            if (e == ENC_PRESETS) choose_preset(d);
+            continue;
+        }
+#endif
         if (pg == PG_PAT) {                                   /* (4.0) SEQ > PATTERN: LEN DIV SWG GATE */
             seq_track *k = &Q.t[trk];
             if (kn == 0) { seq_set_len(&Q, trk, k->pat[k->cur].steps + da); page = 0; }

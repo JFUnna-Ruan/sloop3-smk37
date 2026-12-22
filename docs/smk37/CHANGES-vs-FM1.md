@@ -62,3 +62,6 @@ The ED_LIVE answer carries 16 bytes more after the pads on the SMK-37 build only
 
 ## Outer keys and chords (SMK-37)
 The ten outer keys (five below and five above the 27) now write the step edited on the NOTES page (a chord in all its notes, up to four), start a take when REC is armed, and keep the step from advancing while they are held. Before, they only sounded. ERASE and ROLL with these keys are not covered yet.
+
+## Master EQ (SMK-37)
+A three-band EQ on the master bus: LOW (below about 250 Hz), MID and HIGH (above about 4 kHz), each from -12 to +12 dB; at 0 nothing runs and the sound is exactly the dry one. Two places: GLO > EQ (the first three knobs), and a new FADER BANK step after T5, "EQ", where faders 1 to 3 are LOW MID HIGH (the middle is 0 dB) and fader 4 is the master volume (the volume knob takes it back once turned). Like DUST, DUCK and the DJ filter, it is not saved in the project and starts at 0. SMK-37 builds only: the FM-1 build is unchanged (hash b791c8673e01a80d). To make room in the firmware slot, four start-up-only functions (snd_init, master_init, fx_init, gb_tables_init) now run from the flash window.

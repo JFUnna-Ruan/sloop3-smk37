@@ -56,9 +56,47 @@ __attribute__((noinline)) void gb_svf_dj(float *l, float *r, float x, float *st,
     for (int i = 0; i < 4; i++) st[i] = gb_flush(st[i]);
 }
 
-void master_init(gb_sound *s, int16_t *mem)
+#ifdef BOARD_SMK37
+/* ---------------------------------------------------------------- the master EQ (SMK-37): the mix split at ~250 Hz and
+ * ~4 kHz by two pairs of one-pole filters into LOW, MID and HIGH, each with its own gain (+-12 dB). All three at 0 is exactly the
+ * dry sound (nothing runs). */
+__attribute__((noinline)) static float eq_gain(float c, float t)    /* the band's value glides to its target; its gain minus 1: 12 dB is x4 (e^t by (1 + t/16)^16: close enough, and exactly 1 at 0) */
+{
+    float u = 1.0f + (c * 1.3863f) * 0.0625f; u *= u; u *= u; u *= u; u *= u; (void)t;
+    return u - 1.0f;
+}
+__attribute__((noinline)) static void master_eq(gb_sound *s, float *l, float *r)
+{
+    float g[3]; int any = 0;
+    for (int i = 0; i < 3; i++) {
+        gb_smooth *e = &s->eq[i]; e->cur += (e->tgt - e->cur) * 0.1f;
+        if (gb_absf(e->tgt - e->cur) < 0.002f) e->cur = e->tgt;
+        any |= gb_absf(e->cur) >= 0.004f; g[i] = eq_gain(e->cur, e->tgt);
+    }
+    if (!any) { memset(s->eq_st, 0, sizeof s->eq_st); return; }
+    for (int ch = 0; ch < 2; ch++) {
+        float *x = ch ? r : l, *z = s->eq_st[ch];
+        for (int n = 0; n < GB_BLOCK; n++) {
+            float in = x[n]; z[0] += 0.0449f * (in - z[0]); z[1] += 0.0449f * (z[0] - z[1]); z[2] += 0.4f * (in - z[2]); z[3] += 0.4f * (z[2] - z[3]);
+            float lo = z[1], hi = in - z[3], mid = in - lo - hi;
+            x[n] = in + g[0] * lo + g[1] * mid + g[2] * hi;
+        }
+        for (int i = 0; i < 4; i++) z[i] = gb_flush(z[i]);
+    }
+}
+#endif
+
+#ifdef BOARD_SMK37
+# define XT_INIT __attribute__((section(".xtext.init")))   /* (SMK-37: run once at the start, window on: from the flash window, the slot's room) */
+#else
+# define XT_INIT
+#endif
+XT_INIT void master_init(gb_sound *s, int16_t *mem)
 {
     sm_init(&s->mfilt, 0.0f, 60.0f);
+#ifdef BOARD_SMK37
+    sm_init(&s->eq[0], 0.0f, 60.0f); sm_init(&s->eq[1], 0.0f, 60.0f); sm_init(&s->eq[2], 0.0f, 60.0f);
+#endif
     sm_init(&s->throw_dly, 0.0f, 12.0f); sm_init(&s->throw_rev, 0.0f, 12.0f);
     s->beat = GB_SR * 0.5f; s->grid = -1.0f; s->duck_pos = 1e9f;
     s->du_seed = 0x2545F491u;
@@ -79,7 +117,11 @@ GB_SMALL void snd_panic(gb_sound *s)
 {
     s->panics++;
     snd_all_off(s);
-    fix_sm(&s->master, 0.2f); fix_sm(&s->dly_time, 11025.0f); fix_sm(&s->mfilt, 0.0f); fix_sm(&s->throw_dly, 0.0f); fix_sm(&s->throw_rev, 0.0f);
+    fix_sm(&s->master, 0.2f); fix_sm(&s->dly_time, 11025.0f); fix_sm(&s->mfilt, 0.0f);
+#ifdef BOARD_SMK37
+    fix_sm(&s->eq[0], 0.0f); fix_sm(&s->eq[1], 0.0f); fix_sm(&s->eq[2], 0.0f);
+#endif
+    fix_sm(&s->throw_dly, 0.0f); fix_sm(&s->throw_rev, 0.0f);
     fix_f(&s->dly_fb, 0.4f); fix_f(&s->dly_damp, 0.3f); fix_f(&s->rev_fb, 0.82f); fix_f(&s->rev_damp, 0.35f); fix_f(&s->dly_mix, 1.0f);
     fix_f(&s->cho_ph, 0.0f); fix_f(&s->cho_depth, 0.5f); fix_f(&s->cho_rate, 0.6f); fix_f(&s->du_ph, 0.0f); fix_f(&s->dust, 0.0f); fix_f(&s->duck, 0.0f);
     fix_f(&s->duck_pos, 1e8f); fix_f(&s->beat, GB_SR * 0.5f); fix_f(&s->flt_q, 0.75f); fix_f(&s->pk.saved_time, 11025.0f);
@@ -102,6 +144,9 @@ states:
     memset(s->rev_lp, 0, sizeof s->rev_lp);
     s->dly_lp[0] = s->dly_lp[1] = 0.0f; s->lim_gain = 1.0f; s->lim_env = 0.0f;
     memset(s->lc, 0, sizeof s->lc); memset(s->mfilt_st, 0, sizeof s->mfilt_st);
+#ifdef BOARD_SMK37
+    memset(s->eq_st, 0, sizeof s->eq_st);
+#endif
     s->du_hold[0] = s->du_hold[1] = s->du_lp[0] = s->du_lp[1] = 0.0f; s->du_click = 0.0f;
     for (int t = 0; t < GB_NTRACK; t++) { memset(s->trk[t].filt_st, 0, sizeof s->trk[t].filt_st); memset(s->trk[t].dist_st, 0, sizeof s->trk[t].dist_st); }
     s->pk.fx = -1; s->pk.mix = 0.0f; s->pk.lend = 0; s->freeze = 0; s->hist_stop = 0;
@@ -475,4 +520,7 @@ void master_post(gb_sound *s, float *ml, float *mr, const float *dry_l, const fl
     float sf = sm_step(&s->mfilt);
     sm_end(&s->mfilt, sf);
     gb_svf_dj(ml, mr, s->mfilt.cur, s->mfilt_st, 1.3f);
+#ifdef BOARD_SMK37
+    master_eq(s, ml, mr);
+#endif
 }

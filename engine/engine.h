@@ -294,6 +294,10 @@ typedef struct gb_sound {
     float dust, duck;                                  /* 0..1 */
     gb_smooth mfilt;                                   /* -1 low-pass .. 0 off .. 1 high-pass */
     float mfilt_st[4];
+#ifdef BOARD_SMK37
+    gb_smooth eq[3];                                /* the master EQ (SMK-37): LOW, MID, HIGH, -1..1 (x 12 dB) */
+    float eq_st[2][4];                                 /* its crossovers' one-pole states (a channel, two poles each) */
+#endif
     float duck_pos;                                    /* frames since the last kick */
     float beat;                                        /* frames a beat (the firmware: from the tempo) */
     float grid;                                        /* the transport's position at this block, frames; < 0 stopped */

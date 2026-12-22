@@ -15,7 +15,12 @@ GB_INLINE int16_t to16(float x)
 }
 GB_INLINE float from16(int16_t v) { return (float)v * (1.0f / 32767.0f); }
 
-GB_SMALL void fx_init(gb_sound *s, int16_t *mem, int16_t *rev_low)
+#ifdef BOARD_SMK37
+# define XT_INIT __attribute__((section(".xtext.init")))   /* (SMK-37: run once at the start, window on: from the flash window, the slot's room) */
+#else
+# define XT_INIT
+#endif
+XT_INIT GB_SMALL void fx_init(gb_sound *s, int16_t *mem, int16_t *rev_low)
 {
     s->dly = mem; s->dly_len = GB_DLY_FRAMES; s->dly_pos = 0;
     memset(s->dly, 0, sizeof(int16_t) * GB_DLY_FRAMES * 2);

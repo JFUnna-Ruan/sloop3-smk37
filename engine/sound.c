@@ -112,7 +112,12 @@ GB_SMALL static void tracks_tick(gb_sound *s)
 }
 
 /* ---------------------------------------------------------------- init */
-GB_SMALL void snd_init(gb_sound *s, int16_t *fx_mem, int16_t *punch_mem)
+#ifdef BOARD_SMK37
+# define XT_INIT __attribute__((section(".xtext.init")))   /* (SMK-37: run once at the start, window on: from the flash window, the slot's room) */
+#else
+# define XT_INIT
+#endif
+XT_INIT GB_SMALL void snd_init(gb_sound *s, int16_t *fx_mem, int16_t *punch_mem)
 {
     memset(s, 0, sizeof *s);
     tfx_reset(); texture_reset();
