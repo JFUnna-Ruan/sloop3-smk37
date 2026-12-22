@@ -375,6 +375,8 @@ pages:
         - 'L''**enveloppe** de la piste sur laquelle tu es : **A**ttack, **D**ecay, **S**ustain, **R**elease'
       - - '**Banque T1–T5**'
         - Un banc pour chaque piste (T5 est la batterie). [f:1] **LEVEL**, [f:2] **FILTER**, [f:3] **REVERB**, [f:4] **DELAY**. Toutes les pistes se mixent.
+      - - '**Banque EQ**'
+        - 'L''**EQ** du master : [f:1] **LOW** (graves), [f:2] **MID** (médiums), [f:3] **HIGH** (aigus) (le milieu est neutre ; jusqu''à 12 dB en plus ou en moins) et [f:4] le **volume général**. Le même EQ est dans [btn:GLO], page EQ.'
   - tip:
       title: LES FADERS PRENNENT LE RELAIS EN DOUCEUR
       body: Un fader ne fait rien tant que tu ne l'as pas **bougé**. Tu peux donc changer de banque sans à-coups. Lance la musique et manie les faders comme un DJ !

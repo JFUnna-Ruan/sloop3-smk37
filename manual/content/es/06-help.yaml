@@ -109,7 +109,7 @@ pages:
           - - '[btn:KNOB BANK]'
             - banco de mandos A / B
           - - '[btn:FADER BANK]'
-            - 'faders: G envolvente · T1–T5 volumen, filtro, reverb, delay'
+            - 'faders: G envolvente · T1–T5 volumen, filtro, reverb, delay · EQ'
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
             - 'pads: kit de batería / teclas'
       - h3: Arréglalo

@@ -109,7 +109,7 @@ pages:
           - - '[btn:KNOB BANK]'
             - banque de potards A / B
           - - '[btn:FADER BANK]'
-            - 'faders : G enveloppe · T1–T5 niveau, filtre, réverb, delay'
+            - 'faders : G enveloppe · T1–T5 niveau, filtre, réverb, delay · EQ'
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
             - 'pads : kit de batterie / touches'
       - h3: Répare

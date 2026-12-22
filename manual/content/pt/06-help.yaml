@@ -109,7 +109,7 @@ pages:
           - - '[btn:KNOB BANK]'
             - banco de knobs A / B
           - - '[btn:FADER BANK]'
-            - 'faders: G envelope · T1–T5 volume, filtro, reverb, delay'
+            - 'faders: G envelope · T1–T5 volume, filtro, reverb, delay · EQ'
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
             - 'pads: kit de bateria / teclas'
       - h3: Conserte

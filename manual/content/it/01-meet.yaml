@@ -375,6 +375,8 @@ pages:
         - 'L''**inviluppo** della traccia su cui sei: **A**ttack, **D**ecay, **S**ustain, **R**elease'
       - - '**Banco T1–T5**'
         - Un banco per ogni traccia (T5 è la batteria). [f:1] **LEVEL**, [f:2] **FILTER**, [f:3] **REVERB**, [f:4] **DELAY**. Ogni traccia si può mixare.
+      - - '**Banco EQ**'
+        - 'L''**EQ** del master: [f:1] **LOW** (bassi), [f:2] **MID** (medi), [f:3] **HIGH** (acuti) (il centro è neutro; fino a 12 dB in più o in meno) e [f:4] il **volume generale**. Lo stesso EQ è in [btn:GLO], pagina EQ.'
   - tip:
       title: I FADER SUBENTRANO DOLCEMENTE
       body: Un fader non fa nulla finché non lo **muovi**. Così puoi cambiare banco senza salti. Fai partire la musica e muovi i fader come un DJ!

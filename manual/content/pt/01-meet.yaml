@@ -375,6 +375,8 @@ pages:
         - 'O **envelope** da faixa em que você está: **A**ttack, **D**ecay, **S**ustain, **R**elease'
       - - '**Banco T1–T5**'
         - Um banco para cada faixa (T5 é a bateria). [f:1] **LEVEL**, [f:2] **FILTER**, [f:3] **REVERB**, [f:4] **DELAY**. Todas as faixas podem ser mixadas.
+      - - '**Banco EQ**'
+        - 'O **EQ** do master: [f:1] **LOW** (graves), [f:2] **MID** (médios), [f:3] **HIGH** (agudos) (o meio é neutro; até 12 dB para cima ou para baixo) e [f:4] o **volume geral**. O mesmo EQ está em [btn:GLO], página EQ.'
   - tip:
       title: OS FADERS ASSUMEM SUAVEMENTE
       body: Um fader não faz nada até você **mexer** nele. Assim dá para trocar de banco sem pulos. Comece a música e mexa nos faders como um DJ!

@@ -109,7 +109,7 @@ pages:
           - - '[btn:KNOB BANK]'
             - 旋钮组 A / B
           - - '[btn:FADER BANK]'
-            - 推子：G 包络 · T1–T5 音量、滤波、混响、延迟
+            - 推子：G 包络 · T1–T5 音量、滤波、混响、延迟 · EQ
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
             - 打击垫：鼓组 / 琴键
       - h3: 修复

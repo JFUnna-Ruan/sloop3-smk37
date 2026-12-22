@@ -109,7 +109,7 @@ pages:
           - - '[btn:KNOB BANK]'
             - banco di manopole A / B
           - - '[btn:FADER BANK]'
-            - 'fader: G inviluppo · T1–T5 livello, filtro, riverbero, delay'
+            - 'fader: G inviluppo · T1–T5 livello, filtro, riverbero, delay · EQ'
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
             - 'pad: kit di batteria / tasti'
       - h3: Sistema

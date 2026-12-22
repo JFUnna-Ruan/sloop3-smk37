@@ -109,7 +109,7 @@ pages:
           - - '[btn:KNOB BANK]'
             - Reglerbank A / B
           - - '[btn:FADER BANK]'
-            - 'Fader: G Hüllkurve · T1–T5 Pegel, Filter, Hall, Delay'
+            - 'Fader: G Hüllkurve · T1–T5 Pegel, Filter, Hall, Delay · EQ'
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
             - 'Pads: Drum-Kit / Tasten'
       - h3: Reparieren

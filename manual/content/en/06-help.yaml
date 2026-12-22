@@ -109,7 +109,7 @@ pages:
           - - '[btn:KNOB BANK]'
             - knob bank A / B
           - - '[btn:FADER BANK]'
-            - 'faders: G envelope · T1–T5 level, filter, reverb, delay'
+            - 'faders: G envelope · T1–T5 level, filter, reverb, delay · EQ'
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
             - 'pads: drum kit / keys'
       - h3: Fix it

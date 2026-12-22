@@ -375,6 +375,8 @@ pages:
         - 'The **envelope** of the track you are on: **A**ttack, **D**ecay, **S**ustain, **R**elease'
       - - '**Bank T1–T5**'
         - One bank for each track (T5 is the drums). [f:1] **LEVEL**, [f:2] **FILTER**, [f:3] **REVERB**, [f:4] **DELAY**. Every track can be mixed.
+      - - '**Bank EQ**'
+        - 'The master **EQ**: [f:1] **LOW**, [f:2] **MID**, [f:3] **HIGH** (the middle is flat; up or down 12 dB) and [f:4] the **master volume**. The same EQ is in [btn:GLO], page EQ.'
   - tip:
       title: FADERS TAKE OVER SOFTLY
       body: A fader does nothing until you **move** it. That means you can change banks without anything jumping. Start the music and ride the faders like a DJ!

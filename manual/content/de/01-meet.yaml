@@ -375,6 +375,8 @@ pages:
         - 'Die **Hüllkurve** der Spur, auf der du bist: **A**ttack, **D**ecay, **S**ustain, **R**elease'
       - - '**Bank T1–T5**'
         - Eine Bank für jede Spur (T5 sind die Drums). [f:1] **LEVEL**, [f:2] **FILTER**, [f:3] **REVERB**, [f:4] **DELAY**. Jede Spur lässt sich mischen.
+      - - '**Bank EQ**'
+        - 'Der **EQ** des Masters: [f:1] **LOW** (Bässe), [f:2] **MID** (Mitten), [f:3] **HIGH** (Höhen) (die Mitte ist neutral; bis zu 12 dB rauf oder runter) und [f:4] die **Gesamtlautstärke**. Derselbe EQ steht in [btn:GLO], Seite EQ.'
   - tip:
       title: FADER ÜBERNEHMEN SANFT
       body: Ein Fader tut nichts, bis du ihn **bewegst**. So kannst du die Bank wechseln, ohne dass etwas springt. Starte die Musik und fahr die Fader wie ein DJ!
