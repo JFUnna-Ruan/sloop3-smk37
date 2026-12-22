@@ -13,11 +13,11 @@ Usa el M-VAVE SMC-PAD, con su firmware de fábrica, como extensión de un FM-1 o
 
 | Preset | Para |
 |---|---|
-| `smc-pad-sloop3.smc` | Sloop 3, en FM-1 o SMK-37 |
-| `smc-pad-fm1-v16.smc` | FM-1, firmware oficial V16 |
-| `smc-pad-fm1-v15.smc` | FM-1, firmware oficial V15 |
-| `smc-pad-open.smc` | FM1 Open y SMK37 Open |
-| `smc-pad-smk37-stock.smc` | SMK-37, firmware de fábrica (solo notas) |
+| `smc-pad-sloop3.spc` | Sloop 3, en FM-1 o SMK-37 |
+| `smc-pad-fm1-v16.spc` | FM-1, firmware oficial V16 |
+| `smc-pad-fm1-v15.spc` | FM-1, firmware oficial V15 |
+| `smc-pad-open.spc` | FM1 Open y SMK37 Open |
+| `smc-pad-smk37-stock.spc` | SMK-37, firmware de fábrica (solo notas) |
 
 ## Conexión
 
@@ -42,7 +42,7 @@ SHIFT + pad 15 / 16 cambia de grupo:
 - **Knob Bank 2:** nivel de las 5 pistas (CC 7), panorama (10), glide (5) y velocidad del LFO (76).
 - **Botones**, solo con el puente: PLAY y STOP pulsan PLAY, REC pulsa REC, `<` y `>` cambian la octava.
 
-## Formato `.smc`
+## Formato `.spc`
 
 3539 bytes: 5 botones × 23, 16 knobs × 6 (`tipo, velocidad, canal, CC, mín, máx`) y 128 pads × 26 (`tipo, canal, nota, mín, máx, R, G, B, LED, …`). Los canales empiezan en 0.
 
