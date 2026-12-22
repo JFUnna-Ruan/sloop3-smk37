@@ -99,3 +99,14 @@ Object.assign(T.ru, { emuBtn: 'Эмулятор', manBtn: 'Руководств�
   if (m) m.onchange = () => { const v = m.value; m.value = ''; if (!v) return;
     const a = document.createElement('a'); a.href = SITE + 'manual/pdf/smk37-beatlab-' + v + '.pdf'; a.download = 'smk37-beatlab-' + v + '.pdf'; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); };
 }
+
+/* the bug / idea link (the top bar) */
+Object.assign(T.en, { bugBtn: "Bug / idea" });
+Object.assign(T.es, { bugBtn: "Fallo / idea" });
+Object.assign(T.fr, { bugBtn: "Bug / idée" });
+Object.assign(T.de, { bugBtn: "Fehler / Idee" });
+Object.assign(T.it, { bugBtn: "Bug / idea" });
+Object.assign(T.pt, { bugBtn: "Erro / ideia" });
+Object.assign(T.ru, { bugBtn: "Ошибка / идея" });
+Object.assign(T.zh, { bugBtn: "问题 / 想法" });
+Object.assign(T.ja, { bugBtn: "不具合 / 案" });
