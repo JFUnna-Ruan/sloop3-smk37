@@ -32,7 +32,7 @@ button{cursor:pointer}button.main{background:var(--acc);color:var(--acct);border
 <label>Tónica<select id="root"></select></label>
 <label>Escala<select id="scale"></select></label>
 <label id="bl">Knob Bank 2<select id="bankb"><option value="mix">Mezcla de partes</option><option value="sw">Efectos sí / no</option></select></label>
-<button class="main" id="save">Descargar preset .smc</button></div>
+<button class="main" id="save">Descargar preset .spc</button></div>
 <div class="dev"><div class="knobs" id="knobs"></div><div class="pads" id="pads"></div></div>
 <div class="row" style="margin-top:14px"><div class="tabs" id="kb"></div><div class="tabs" id="tabs"></div></div>
 <p class="dim" style="margin-top:10px">En el PAD cambias de grupo con SHIFT + pad 15 (anterior) o SHIFT + pad 16 (siguiente).</p>
@@ -48,7 +48,7 @@ button{cursor:pointer}button.main{background:var(--acc);color:var(--acct);border
 <div id="log" role="status">Sin conectar.</div></section>
 </main>
 <script>
-/* ---------- formato .smc: 3539 bytes = 5 botones x23 + 16 knobs x6 + 128 pads x26 ---------- */
+/* ---------- formato .spc: 3539 bytes = 5 botones x23 + 16 knobs x6 + 128 pads x26 ---------- */
 const NOTE=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const SCALES={'Menor natural':[0,2,3,5,7,8,10],'Mayor':[0,2,4,5,7,9,11],'Pentatónica menor':[0,3,5,7,10],'Pentatónica mayor':[0,2,4,7,9],'Dórica':[0,2,3,5,7,9,10],'Blues':[0,3,5,6,7,10],'Cromática':[0,1,2,3,4,5,6,7,8,9,10,11]};
 const COL=[[0,220,120],[0,170,255],[255,70,70],[255,190,0],[190,70,255],[0,230,230],[255,90,190],[255,120,0]];
@@ -136,7 +136,7 @@ function draw(){
 ['target','root','scale','bankb'].forEach(i=>$(i).onchange=()=>{allOff();draw()});
 $('kb').onclick=e=>{const b=e.target.closest('button');if(b){st.bank=+b.dataset.b;draw()}};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){st.group=+b.dataset.g;draw()}};
-$('save').onclick=()=>{const[t,r,s,b]=cur(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([build(t,r,s,b)],{type:'application/octet-stream'}));a.download=T[t].file+'.smc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('save').onclick=()=>{const[t,r,s,b]=cur(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([build(t,r,s,b)],{type:'application/octet-stream'}));a.download=T[t].file+'.spc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 /* ---------- puente ---------- */
 let midi,input,lines=[];const held=new Map();
 const log=m=>{lines=[...lines,m].slice(-5);$('log').textContent=lines.join('\n')};
