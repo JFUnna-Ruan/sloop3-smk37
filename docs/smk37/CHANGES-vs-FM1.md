@@ -65,3 +65,6 @@ The ten outer keys (five below and five above the 27) now write the step edited 
 
 ## Master EQ (SMK-37)
 A three-band EQ on the master bus: LOW (below about 250 Hz), MID and HIGH (above about 4 kHz), each from -12 to +12 dB; at 0 nothing runs and the sound is exactly the dry one. Two places: GLO > EQ (the first three knobs), and a new FADER BANK step after T5, "EQ", where faders 1 to 3 are LOW MID HIGH (the middle is 0 dB) and fader 4 is the master volume (the volume knob takes it back once turned). Like DUST, DUCK and the DJ filter, it is not saved in the project and starts at 0. SMK-37 builds only: the FM-1 build is unchanged (hash b791c8673e01a80d). To make room in the firmware slot, four start-up-only functions (snd_init, master_init, fx_init, gb_tables_init) now run from the flash window.
+
+## Editor: Score view in the Tracker
+A button on the Tracker page swaps the grid for a grand staff: the synth tracks' notes (middle C and up on the top staff), a bar of 16 steps each, beamed by the beat, with rests, sharps, chords and the playhead while the song plays. Read only; drums are not shown. A note shows as long as the gap to the next one, so a pedalled arpeggio reads as sixteenths.

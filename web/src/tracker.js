@@ -58,11 +58,11 @@ function drawTracker() {
   const oc = num(TR.oct, 0, 9, v => TR.oct = v), st = num(TR.step, 0, 16, v => TR.step = v), ln = num(TR.len, 1, 16, v => TR.len = v), vl = num(TR.vel, 1, 127, v => TR.vel = v);
   TR.octIn = oc;
   const fl = el('label', 'dim'), fc = el('input'); fc.type = 'checkbox'; fc.checked = TR.follow; fc.onchange = () => TR.follow = fc.checked; fl.append(fc, ' ' + L('trFollow'));
-  row.append(playBtn(), el('span', 'dim', L('trSrc')), src, el('span', 'dim', L('trOct')), oc, el('span', 'dim', L('trStep')), st, el('span', 'dim', L('trLen')), ln, el('span', 'dim', L('trVel')), vl, fl, button('↻', trLoad, 'sm'));
+  row.append(playBtn(), el('span', 'dim', L('trSrc')), src, el('span', 'dim', L('trOct')), oc, el('span', 'dim', L('trStep')), st, el('span', 'dim', L('trLen')), ln, el('span', 'dim', L('trVel')), vl, fl, button('↻', trLoad, 'sm'), TR.vbtn = button(TR.view === 'score' ? L('trTracker') : L('trScore'), () => trView(TR.view === 'score' ? 'trk' : 'score'), 'sm'));
   c.appendChild(row);
-  TR.box = el('div', 'trk'); TR.box.tabIndex = 0; c.appendChild(TR.box);
+  TR.box = el('div', 'trk'); TR.box.tabIndex = 0; c.appendChild(TR.box); TR.sbox = el('div', 'trk tsc'); c.appendChild(TR.sbox);
   TR.box.addEventListener('pointerdown', ev => { const d = ev.target.closest('[data-r]'); if (!d) return; TR.r = +d.dataset.r; TR.c = +d.dataset.c; TR.f = +d.dataset.f; TR.buf = -1; trSel(); TR.box.focus({ preventScroll: true }); });
-  trDraw();
+  trDraw(); trView(TR.view || 'trk');
 }
 /* the notes of the step (row r) of track column c, the lowest first; a track shorter than the longest repeats (rep) */
 const TR_NF = 5;                                        /* the fields of a track: note, velocity, three more notes (a chord) */
@@ -95,7 +95,7 @@ function trDraw() {
     }
     box.appendChild(rw);
   }
-  box.scrollTop = keep; trSel();
+  box.scrollTop = keep; trSel(); if (TR.view === 'score') scoreDraw();
 }
 function trSel() {
   for (const e of TR.box.querySelectorAll('.cur')) e.classList.remove('cur');
@@ -128,7 +128,7 @@ function trMove(dr, dc) {
   trSel();
 }
 function trKey(ev) {
-  if (tab !== 'tracker' || !TR.box || /INPUT|SELECT|TEXTAREA/.test((ev.target && ev.target.tagName) || '')) return;
+  if (tab !== 'tracker' || !TR.box || TR.view === 'score' || /INPUT|SELECT|TEXTAREA/.test((ev.target && ev.target.tagName) || '')) return;
   if (ev.altKey) return; const k = ev.key, cd = ev.code;
   if ((ev.ctrlKey || ev.metaKey) && (k === 'z' || k === 'Z')) { ev.preventDefault(); const h = TR.hist.pop(); if (h) { TR.P[h[0]].notes = JSON.parse(h[1]); trDraw(); trSend(h[0]); } return; }
   if (ev.ctrlKey || ev.metaKey) return;
@@ -173,3 +173,113 @@ async function namesEnsure() {
   if (!info || !P2() || (NAMES.presets.length && NAMES.kinds.length && NAMES.presets[0].name && NAMES.kinds[0].name)) return;   /* (empty, or listed without their names) */
   try { await retryBusy(() => readNames(), 20); if (NAMES.presets.length && NAMES.presets[0].name && tab === 'sound') { drawSound(); soundLoad(); } } catch (e) { fail(e); }
 }
+
+/* ---------------------------------------------------------------- the SCORE view (the Tracker page's other face): the
+ * synth tracks' notes as a grand staff, a bar at a time (16 steps). Read only. A note shows as long as the gap to the next
+ * onset (a pedalled arpeggio reads as sixteenths), the rest of the gap as rests; notes of one beat are beamed. */
+words({ trScore: 'Score', trTracker: 'Tracker', trScoreNote: 'Synth tracks, middle C and up on the top staff. Drums are not shown. Colours are the tracks.' },
+  { trScore: 'Partition', trTracker: 'Tracker', trScoreNote: 'Pistes synthé, do central et au-dessus sur la portée du haut. La batterie n\'est pas affichée. Les couleurs sont les pistes.' },
+  { trScore: 'Partitura', trTracker: 'Tracker', trScoreNote: 'Pistas de sintetizador, do central y más agudo en el pentagrama de arriba. La batería no se muestra. Los colores son las pistas.' });
+Object.assign(T.de, { trScore: 'Notenbild', trTracker: 'Tracker' }); Object.assign(T.it, { trScore: 'Spartito', trTracker: 'Tracker' }); Object.assign(T.pt, { trScore: 'Partitura', trTracker: 'Tracker' });
+Object.assign(T.ru, { trScore: 'Ноты', trTracker: 'Трекер' }); Object.assign(T.zh, { trScore: '乐谱', trTracker: 'Tracker' }); Object.assign(T.ja, { trScore: '楽譜', trTracker: 'トラッカー' });
+const SC = { cw: 24, hs: 4, lead: 46, tT: 46, bT: 130 };            /* a step's width, half a staff space, the clef's room, the staves' tops */
+const SC_LET = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6], SC_ACC = [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0], SC_CLS = [1, 2, 3, 4, 6, 8, 12, 16];
+const scD = m => (Math.floor(m / 12) - 1) * 7 + SC_LET[m % 12];
+function sv(tag, at, par) { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in at) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; }
+function scEvents(rows) {                                          /* [treble, bass]: each a list of {s, notes:[{note,t}], dur, rest?} over all steps */
+  const all = [[], []];
+  for (const t of SHOWN) { if (t === DRUM_T) continue; const P = TR.P[t]; if (!P || !P.steps) continue;
+    for (let o = 0; o < rows; o += P.steps) for (const n of P.notes) { const s = Math.round(n.at / 96) + o; if (s >= rows || Math.round(n.at / 96) >= P.steps) continue;
+      all[n.note >= 60 ? 0 : 1].push({ s, note: n.note, t, len: Math.max(1, n.len / 96) }); } }
+  return all.map(list => {
+    const by = new Map(); for (const x of list) { if (!by.has(x.s)) by.set(x.s, []); by.get(x.s).push(x); }
+    const ons = [...by.keys()].sort((a, b) => a - b), ev = [];
+    ons.forEach((s, i) => { const g = by.get(s), nx = i + 1 < ons.length ? ons[i + 1] : rows, bar = Math.floor(s / 16) * 16 + 16;
+      let d = Math.min(Math.max(...g.map(x => x.len)), nx - s, bar - s); let c = SC_CLS[0]; for (const k of SC_CLS) if (k <= d + 0.01) c = k;
+      ev.push({ s, notes: g.sort((a, b) => a.note - b.note), dur: c, gap: Math.min(nx, bar) - s }); });
+    return ev;
+  });
+}
+function scRests(ev, from, to) {                                   /* the staff's events of a bar with the rests between them: [{s, dur, rest}] */
+  const out = []; let p = from;
+  const fill = (a, b) => { while (a < b) { let k = 16; for (const z of [16, 8, 4, 2, 1]) if (a % z === 0 && a + z <= b) { k = z; break; } out.push({ s: a, dur: k, rest: true, notes: [] }); a += k; } };
+  for (const e of ev) { if (e.s < from || e.s >= to) continue; fill(p, e.s); out.push(e); p = e.s + e.dur; if (e.gap > e.dur) { fill(p, e.s + e.gap); p = e.s + e.gap; } }
+  fill(p, to); return out;
+}
+function scBar(par, evs, bar, rows, curStep) {
+  const from = bar * 16, to = Math.min(rows, from + 16), W = SC.lead + (to - from) * SC.cw + 8, H = 208, hs = SC.hs;
+  const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, class: 'scb' }, par);
+  const INK = '#e8e3f5', LINE = '#8d86a8';
+  sv('text', { x: SC.lead, y: 14, fill: '#7a7396', 'font-size': 11 }, svg).textContent = '' + (bar + 1);
+  const staves = [SC.tT, SC.bT];
+  staves.forEach((top, k) => {
+    for (let i = 0; i < 5; i++) sv('line', { x1: 4, x2: W - 4, y1: top + i * 2 * hs, y2: top + i * 2 * hs, stroke: LINE, 'stroke-width': 1 }, svg);
+    const cl = sv('text', { x: 8, y: top + (k ? 17 : 27), fill: INK, 'font-size': k ? 28 : 40, 'font-family': '"Segoe UI Symbol","Noto Music","Apple Symbols","DejaVu Sans",serif' }, svg); cl.textContent = k ? '\u{1D122}' : '\u{1D11E}';
+  });
+  sv('line', { x1: 4, x2: 4, y1: SC.tT, y2: SC.bT + 8 * hs, stroke: LINE }, svg); sv('line', { x1: W - 4, x2: W - 4, y1: SC.tT, y2: SC.bT + 8 * hs, stroke: LINE }, svg);
+  [0, 1].forEach(k => {
+    const top = staves[k], bot = top + 8 * hs, base = k ? 18 : 30;     /* the bottom line: E4 (treble), G2 (bass) */
+    const yOf = m => bot - (scD(m) - base) * hs, list = scRests(evs[k], from, to);
+    const X = s => SC.lead + (s - from) * SC.cw + SC.cw / 2;
+    const items = [];                                               /* the notes drawn, to beam */
+    for (const e of list) {
+      const x = X(e.s);
+      if (e.rest) { const mid = top + 4 * hs, c = e.dur;
+        if (c >= 16) sv('rect', { x: x - 6, y: top + 2 * hs, width: 12, height: 4, fill: INK }, svg);
+        else if (c >= 8) sv('rect', { x: x - 6, y: mid - 4, width: 12, height: 4, fill: INK }, svg);
+        else if (c >= 4) sv('path', { d: `M${x - 3},${mid - 12} L${x + 3},${mid - 6} L${x - 3},${mid} L${x + 3},${mid + 7}`, stroke: INK, 'stroke-width': 2.2, fill: 'none', 'stroke-linejoin': 'round' }, svg);
+        else { const n = c >= 2 ? 1 : 2; for (let i = 0; i < n; i++) { sv('circle', { cx: x - 2, cy: mid - 8 + i * 6, r: 2, fill: INK }, svg); sv('line', { x1: x + 3, y1: mid - 9 + i * 6, x2: x - 2, y2: mid + 8, stroke: INK, 'stroke-width': 1.6 }, svg); }
+        }
+        items.push({ rest: true }); continue; }
+      const ys = e.notes.map(n => yOf(n.note)), pos = e.notes.map(n => (bot - yOf(n.note)) / hs), avg = pos.reduce((a, b) => a + b, 0) / pos.length;
+      const up = avg < 4, shift = []; e.notes.forEach((n, i) => shift[i] = i && pos[i] - pos[i - 1] === 1 && !shift[i - 1] ? 1 : 0);
+      e.notes.forEach((n, i) => { const y = ys[i], hx = x + (shift[i] ? (up ? 8 : -8) : 0), open = e.dur >= 8;
+        for (let p = -2; p >= Math.min(pos[i], -2) && pos[i] <= -2; p -= 2) if (p >= pos[i]) sv('line', { x1: hx - 8, x2: hx + 8, y1: bot - p * hs, y2: bot - p * hs, stroke: LINE }, svg);
+        for (let p = 10; pos[i] >= 10 && p <= pos[i]; p += 2) sv('line', { x1: hx - 8, x2: hx + 8, y1: bot - p * hs, y2: bot - p * hs, stroke: LINE }, svg);
+        sv('ellipse', { cx: hx, cy: y, rx: e.dur >= 16 ? 5.6 : 4.8, ry: 3.6, transform: e.dur >= 16 ? '' : `rotate(-20 ${hx} ${y})`, fill: open ? '#09080e' : TCOL[n.t], stroke: TCOL[n.t], 'stroke-width': open ? 1.8 : 1 }, svg);
+        if (SC_ACC[n.note % 12]) { const a = sv('text', { x: hx - 15 - (i % 2 ? 0 : 0), y: y + 4, fill: INK, 'font-size': 13 }, svg); a.textContent = '\u266F'; }
+        if (e.dur === 3 || e.dur === 6 || e.dur === 12) sv('circle', { cx: hx + 9, cy: (pos[i] % 2 === 0) ? y - hs : y, r: 1.5, fill: INK }, svg); });
+      const it = { x, up, top: Math.min(...ys), bot: Math.max(...ys), dur: e.dur, s: e.s };
+      if (e.dur < 16) { const sx = x + (up ? 4.4 : -4.4); it.sx = sx; it.line = sv('line', { x1: sx, x2: sx, y1: up ? it.bot : it.top, y2: up ? it.top - 28 : it.bot + 28, stroke: INK, 'stroke-width': 1.2 }, svg); }
+      items.push(it);
+    }
+    /* beams: the notes of a beat in a row (eighths, sixteenths, dotted eighths) */
+    let g = [];
+    const flush = () => { if (g.length === 1) { const a = g[0], nf = a.dur === 1 ? 2 : 1; for (let i = 0; i < nf; i++) { const y0 = a.up ? a.top - 28 + i * 5 : a.bot + 28 - i * 5, d = a.up ? 1 : -1;
+          sv('path', { d: `M${a.sx},${y0} q ${6 * (a.up ? 1 : 1)},${5 * d} 5,${14 * d}`, stroke: INK, 'stroke-width': 1.6, fill: 'none' }, svg); } }
+      else if (g.length > 1) { const up = g.filter(a => a.up).length * 2 >= g.length, d = up ? 1 : -1;
+        const by = up ? Math.min(...g.map(a => a.top)) - 28 : Math.max(...g.map(a => a.bot)) + 28;
+        for (const a of g) { a.up = up; a.sx = a.x + (up ? 4.4 : -4.4); a.line.setAttribute('x1', a.sx); a.line.setAttribute('x2', a.sx); a.line.setAttribute('y1', up ? a.bot : a.top); a.line.setAttribute('y2', by); }
+        sv('line', { x1: g[0].sx, x2: g[g.length - 1].sx, y1: by, y2: by, stroke: INK, 'stroke-width': 3 }, svg);
+        for (let i = 0; i < g.length;) { if (g[i].dur !== 1) { i++; continue; } let j = i; while (j + 1 < g.length && g[j + 1].dur === 1) j++;
+          const y2 = by + d * 5.5; if (j > i) sv('line', { x1: g[i].sx, x2: g[j].sx, y1: y2, y2, stroke: INK, 'stroke-width': 3 }, svg);
+          else { const a = g[i], toR = i + 1 < g.length ? 1 : -1; sv('line', { x1: a.sx, x2: a.sx + 7 * toR, y1: y2, y2, stroke: INK, 'stroke-width': 3 }, svg); } i = j + 1; } }
+      g = []; };
+    for (const it of items) { if (it.rest || it.dur >= 4 || it.dur === 1 && false) { flush(); continue; }
+      if (g.length && Math.floor(g[g.length - 1].s / 4) !== Math.floor(it.s / 4)) flush(); g.push(it); }
+    flush();
+  });
+  if (curStep >= from && curStep < to) { const x = SC.lead + (curStep - from) * SC.cw + SC.cw / 2; sv('line', { x1: x, x2: x, y1: SC.tT - 14, y2: SC.bT + 8 * hs + 14, stroke: '#ffd23c', 'stroke-width': 2, opacity: .7, class: 'scph' }, svg); }
+  return svg;
+}
+function scoreDraw() {
+  const box = TR.sbox; if (!box) return; const keep = box.scrollTop; box.innerHTML = '';
+  const rows = trRows(), evs = scEvents(rows);
+  const bars = Math.ceil(rows / 16); for (let b = 0; b < bars; b++) scBar(box, evs, b, rows, TR.sstep == null ? -1 : TR.sstep);
+  box.appendChild(el('div', 'dim scnote', L('trScoreNote'))); box.scrollTop = keep;
+}
+function trView(v) {
+  TR.view = v; if (!TR.box || !TR.sbox) return;
+  TR.box.style.display = v === 'score' ? 'none' : ''; TR.sbox.style.display = v === 'score' ? '' : 'none';
+  if (TR.vbtn) TR.vbtn.textContent = v === 'score' ? L('trTracker') : L('trScore');
+  if (v === 'score') scoreDraw();
+}
+liveHooks.push(st => {                                              /* the playhead in the score: the step of the longest track */
+  if (typeof tab === 'undefined' || tab !== 'tracker' || TR.view !== 'score' || !TR.sbox) return;
+  const rows = trRows(), lt = SHOWN.find(t => TR.P[t] && TR.P[t].steps === rows); let g = -1;
+  if (st.playing && lt !== undefined) { const k = st.t[lt]; if (k && k.step !== 255 && k.cur === TR.P[lt].pt && k.step < rows) g = k.step; }
+  if (g === TR.sstep) return; TR.sstep = g;
+  for (const l of TR.sbox.querySelectorAll('.scph')) l.remove();
+  if (g >= 0) { const svgs = TR.sbox.querySelectorAll('svg.scb'), b = Math.floor(g / 16), s = svgs[b]; if (s) { const x = SC.lead + (g - b * 16) * SC.cw + SC.cw / 2; sv('line', { x1: x, x2: x, y1: SC.tT - 14, y2: SC.bT + 8 * SC.hs + 14, stroke: '#ffd23c', 'stroke-width': 2, opacity: .7, class: 'scph' }, s);
+    if (TR.follow) { const y = s.offsetTop; if (y < TR.sbox.scrollTop || y + s.clientHeight > TR.sbox.scrollTop + TR.sbox.clientHeight) TR.sbox.scrollTop = Math.max(0, y - 10); } } }
+});

@@ -65,3 +65,5 @@ body.full #tabs{display:block}   /* full screen keeps the side bar (the FM-1 edi
 .trk .rep{opacity:.5}.trk .top{border-top:1px dashed #8a7fb0}
 .trk .ph{background:#ffffff26}.trk .cur{background:#ffd23c;color:#14111d !important;border-radius:2px;cursor:default}
 .trk [data-r]{cursor:pointer}
+
+.trk.tsc{display:flex;flex-wrap:wrap;gap:6px 10px;padding:10px;align-content:flex-start}.tsc .scb{background:#0d0b13;border:1px solid #2a2538;border-radius:6px;flex:none}.tsc .scnote{width:100%;font:12px/1.4 system-ui,sans-serif}
