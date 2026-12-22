@@ -94,11 +94,10 @@ mask-ROM bootloader (docs/02 of the kit, 5.1), after the full flash backup:
 2. With `jl-uboot-tool` (an elevated console on Windows), in whole sectors, and only the app area:
 ```
 python jluboottool.py --device <device> --chip wl82 "erase 0x4000 0x99000"
-python jluboottool.py --device <device> --chip wl82 "write 0x4000 Sloop3-Smk37-app-area.bin"
+python jluboottool.py --device <device> --chip wl82 "write 0x4000 Sloop3-Smk37-Elite-app-area.bin"
 python jluboottool.py --device <device> --chip wl82 "read 0x4000 0x99000 check.bin"
 ```
-`Sloop3-Smk37-app-area.bin` (0x99000 bytes, SHA-256 in the release notes) is `flash.bin[0x4000:]` of the package: the same for the Pro
-and the Elite. `check.bin` must be identical to it. Never write 0x0000-0x3FFF, 0xC0000-0xC1FFF or 0xFF000-0xFFFFF. Power-cycle to leave UBOOT.
+`Sloop3-Smk37-<Pro|Elite>-app-area.bin` (0x99000 bytes, SHA-256 in `SHA256SUMS.txt`) is `flash.bin[0x4000:]` of that model's package. The two differ (the Pro and the Elite have their own build): write only the one for your model. `check.bin` must be identical to it. Never write 0x0000-0x3FFF, 0xC0000-0xC1FFF or 0xFF000-0xFFFFF. Power-cycle to leave UBOOT.
 
 ## Notes (latest build)
 
