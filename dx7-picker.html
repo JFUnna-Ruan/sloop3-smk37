@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" content="notranslate">
+<title>Clasificar bancos DX7</title>
+<style>
+:root{--bg:#07121f;--panel:#0d2238;--line:#245a86;--fg:#e8f3ff;--dim:#8aa6c0;--blue:#4fb6ff;--amber:#ffb03c;--green:#7fd4a8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 0,#12385c,#07121f 60%);color:var(--fg);font:15px/1.4 system-ui,"Segoe UI",sans-serif;min-height:100vh}
+header{display:flex;gap:14px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:18px;letter-spacing:.2em;margin:0;font-weight:700}h1 span{color:var(--amber)}.grow{flex:1}
+button,select,input{font:inherit;color:var(--fg);background:#0b2036;border:1px solid #3d8fc9;border-radius:999px;padding:6px 14px}
+button{cursor:pointer}button:hover{background:#16486c}button.pri{background:var(--blue);color:#032;border-color:var(--blue);font-weight:700}button.sm{padding:2px 9px;font-size:13px}
+button:disabled{opacity:.4;cursor:default}input[type=text],input[type=search]{border-radius:8px;width:100%}select{border-radius:8px;padding:6px 8px}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;padding:16px 20px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:#0d2238cc;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.card h2{margin:0 0 10px;font-size:13px;letter-spacing:.18em;color:var(--blue);text-transform:uppercase}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.dim{color:var(--dim)}.small{font-size:13px}
+#drop{border:2px dashed #3d8fc9;border-radius:12px;padding:18px;text-align:center}#drop.over{background:#16486c}
+#list{height:56vh;overflow:auto;border:1px solid #1a3a58;border-radius:8px;position:relative;background:#09182a}
+#spacer{position:relative}.vr{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:8px;padding:0 8px;cursor:pointer;border-bottom:1px solid #112a44}
+.vr:hover{background:#16365a}.vr.sel{background:#1d5a8c}.vr .nm{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;overflow:hidden;white-space:nowrap}.vr .au{width:30%;color:var(--dim);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}.vr .al{width:3.2em;color:var(--green);text-align:right;font-size:13px}
+#slots{display:grid;gap:3px}.slot{display:flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid #1a3a58;border-radius:6px;background:#09182a;min-height:30px}.slot.sel{background:#1d5a8c}.slot.over{outline:2px solid var(--amber)}
+.slot b{width:2.6em;color:var(--amber);font-size:13px}.slot .nm{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;overflow:hidden;white-space:nowrap;cursor:pointer}
+.empty{color:#456}#msg{min-height:1.4em;color:var(--amber)}#info{font-size:13px}
+kbd{background:#16365a;border-radius:4px;padding:0 5px}
+</style></head><body>
+<header><h1>SLOOP <span>3</span> · SMK-37 · <span data-t="title"></span></h1><span class="grow"></span>
+<select id="lang"><option value="es">Español</option><option value="en">English</option></select></header>
+<main>
+<section class="card"><h2 data-t="lib"></h2>
+<div id="drop"><div data-t="drop"></div><div class="row" style="justify-content:center"><button id="bZip" data-t="bZip"></button><button id="bDir" data-t="bDir"></button><button id="bFiles" data-t="bFiles"></button></div>
+<div class="small dim" data-t="privacy"></div></div>
+<div id="status" class="small dim" style="margin:8px 0"></div>
+<div class="row"><input type="search" id="q" data-ph="search" style="flex:2;min-width:140px"><select id="fAuth"></select><select id="fAlg"></select><select id="fSort"></select></div>
+<div class="row small"><label><input type="checkbox" id="fInit" checked style="width:auto"> <span data-t="hideInit"></span></label><span class="grow"></span><span id="count" class="dim"></span></div>
+<div id="list"><div id="spacer"></div></div>
+<div id="info" class="dim" style="margin-top:8px"></div>
+<div class="row"><button id="bAdd" class="pri" data-t="add"></button><label class="small"><input type="checkbox" id="play" checked style="width:auto"> <span data-t="playOnPick"></span></label><span class="grow"></span>
+<span class="small dim" data-t="octave"></span><button class="sm" id="oDn">−</button><b id="oct">4</b><button class="sm" id="oUp">+</button><button id="bTest" class="sm" data-t="test"></button></div>
+<div class="small dim" data-t="keys"></div><div id="midi" class="small dim"></div>
+</section>
+<section class="card"><h2 data-t="sel"></h2><div id="slots"></div>
+<div class="row" style="margin-top:10px"><button id="bSave" class="pri" data-t="save"></button><button id="bSaveJ" data-t="saveJ"></button><button id="bLoadJ" data-t="loadJ"></button><button id="bOpen" data-t="open"></button><button id="bClear" data-t="clear"></button></div>
+<div id="msg"></div><div class="small dim" data-t="howto"></div></section>
+</main>
+<input type="file" id="fileZip" accept=".zip" hidden><input type="file" id="fileDir" webkitdirectory multiple hidden><input type="file" id="fileMany" accept=".syx,.SYX" multiple hidden><input type="file" id="fileJ" accept=".json" hidden><input type="file" id="fileOpen" accept=".syx" hidden>
+<script type="text/plain" id="wk">/* SLOOP 3 - SMK-37 · DX7 voice picker: the audition synth. A port of the FM6 engine of Sloop3-Smk37 (engine/fm6.c, GPL-3.0):
+ * the 32 algorithms, the four-rate / four-level envelopes in the log domain, keyboard level and rate scaling, velocity,
+ * ratio or fixed frequency, detune, feedback, the pitch envelope and the LFO. 44.1 kHz, blocks of 64. */
+const BLOCK = 64, SR = 44100, ISR = 1 / SR;
+const bits = a => a.reduce((m, o) => m | (1 << (o - 1)), 0);
+const AL = (mods, car, fbo, fbs) => ({ mod: mods.map(bits), car: bits(car), fbo, fbs });
+const ALGS = [
+  AL([[2],[],[4],[5],[6],[]], [1,3], 6, 6), AL([[2],[],[4],[5],[6],[]], [1,3], 2, 2),
+  AL([[2],[3],[],[5],[6],[]], [1,4], 6, 6), AL([[2],[3],[],[5],[6],[]], [1,4], 6, 4),
+  AL([[2],[],[4],[],[6],[]], [1,3,5], 6, 6), AL([[2],[],[4],[],[6],[]], [1,3,5], 6, 5),
+  AL([[2],[],[4,5],[],[6],[]], [1,3], 6, 6), AL([[2],[],[4,5],[],[6],[]], [1,3], 4, 4), AL([[2],[],[4,5],[],[6],[]], [1,3], 2, 2),
+  AL([[2],[3],[],[5,6],[],[]], [1,4], 3, 3), AL([[2],[3],[],[5,6],[],[]], [1,4], 6, 6),
+  AL([[2],[],[4,5,6],[],[],[]], [1,3], 2, 2), AL([[2],[],[4,5,6],[],[],[]], [1,3], 6, 6),
+  AL([[2],[],[4],[5,6],[],[]], [1,3], 6, 6), AL([[2],[],[4],[5,6],[],[]], [1,3], 2, 2),
+  AL([[2,3,5],[],[4],[],[6],[]], [1], 6, 6), AL([[2,3,5],[],[4],[],[6],[]], [1], 2, 2),
+  AL([[2,3,4],[],[],[5],[6],[]], [1], 3, 3),
+  AL([[2],[3],[],[6],[6],[]], [1,4,5], 6, 6), AL([[3],[3],[],[5,6],[],[]], [1,2,4], 3, 3), AL([[3],[3],[],[6],[6],[]], [1,2,4,5], 3, 3),
+  AL([[2],[],[6],[6],[6],[]], [1,3,4,5], 6, 6), AL([[],[3],[],[6],[6],[]], [1,2,4,5], 6, 6), AL([[],[],[6],[6],[6],[]], [1,2,3,4,5], 6, 6),
+  AL([[],[],[],[6],[6],[]], [1,2,3,4,5], 6, 6), AL([[],[3],[],[5,6],[],[]], [1,2,4], 6, 6), AL([[],[3],[],[5,6],[],[]], [1,2,4], 3, 3),
+  AL([[2],[],[4],[5],[],[]], [1,3,6], 5, 5), AL([[],[],[4],[],[6],[]], [1,2,3,5], 6, 6), AL([[],[],[4],[5],[],[]], [1,2,3,6], 5, 5),
+  AL([[],[],[],[],[6],[]], [1,2,3,4,5], 6, 6), AL([[],[],[],[],[],[]], [1,2,3,4,5,6], 6, 6) ];
+const LUT = [0, 5, 9, 13, 17, 20, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 42, 43, 45, 46];
+const scaleLevel = l => l >= 20 ? 28 + l : LUT[l < 0 ? 0 : l];
+const VD = [0, 70, 86, 97, 106, 114, 121, 126, 132, 138, 142, 148, 152, 156, 160, 163, 166, 170, 173, 174, 178, 181, 184, 186, 189, 190, 194, 196, 198, 200, 202, 205, 206, 209, 211, 214, 216, 218, 220, 222, 224, 225, 227, 229, 230, 232, 233, 235, 237, 238, 240, 241, 242, 243, 244, 246, 246, 248, 249, 250, 251, 252, 253, 254];
+const velScale = (vel, sens) => { const v = VD[(vel < 0 ? 0 : vel > 127 ? 127 : vel) >> 1] - 239; return ((sens * v + 7) >> 3) * 16; };
+const EXPS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 14, 16, 19, 23, 27, 33, 39, 47, 56, 66, 80, 94, 110, 126, 142, 158, 174, 190, 206, 222, 238, 250];
+const scaleCurve = (group, depth, curve) => { const s = curve === 0 || curve === 3 ? (group * depth * 329) >> 12 : (EXPS[group > 32 ? 32 : group] * depth * 329) >> 15; return curve < 2 ? -s : s; };
+const scaleKbd = (note, o) => { const off = note - o.bp - 17; return off >= 0 ? scaleCurve(Math.trunc((off + 1) / 3), o.rd, o.rc) : scaleCurve(Math.trunc(-(off - 1) / 3), o.ld, o.lc); };
+const scaleRate = (note, sens) => { let x = Math.trunc(note / 3) - 7; x = x < 0 ? 0 : x > 31 ? 31 : x; return (sens * x) >> 3; };
+const LFO_HZ = [0.062541, 0.125031, 0.312393, 0.43712, 0.62461, 0.750694, 0.93633, 1.125302, 1.249609, 1.436782, 1.560915, 1.752081, 1.875117, 2.062494, 2.247191, 2.374451, 2.560492, 2.686728, 2.873976, 2.99895, 3.188013, 3.36984, 3.500175, 3.682224, 3.812065, 4.0008, 4.186202, 4.310716, 4.50126, 4.623209, 4.814636, 4.93048, 5.121901, 5.315191, 5.434783, 5.617346, 5.750431, 5.946717, 6.062811, 6.248438, 6.431695, 6.564264, 6.74946, 6.868132, 7.052186, 7.25058, 7.375719, 7.556294, 7.687577, 7.877738, 7.993605, 8.181967, 8.372405, 8.504848, 8.685079, 8.810573, 8.986341, 9.122423, 9.300595, 9.500285, 9.607994, 9.798158, 9.950249, 10.117361, 11.251125, 11.384335, 12.562814, 13.676149, 13.904338, 15.092062, 16.366612, 16.638935, 17.869907, 19.193858, 19.425019, 20.833333, 21.034918, 22.50225, 24.003841, 24.260068, 25.746653, 27.173913, 27.578599, 29.052876, 30.693677, 31.191516, 32.658393, 34.31709, 34.674064, 36.416606, 38.197097, 38.550501, 40.387722, 40.749796, 42.625746, 44.326241, 44.883303, 46.772685, 48.590865, 49.261084];
+const PMS = [0, 0.04, 0.08, 0.13, 0.22, 0.36, 0.6, 1.0], AMS = [0, 0.3, 0.7, 1.4];
+const c99 = x => x > 99 ? 99 : x;
+function parsePatch(m) {                                   /* a packed voice (128 bytes) as the engine's patch */
+  const p = { op: [], pr: [], pl: [] };
+  for (let k = 0; k < 6; k++) {
+    const b = 17 * (5 - k), o = { r: [], l: [] };
+    for (let j = 0; j < 4; j++) { o.r[j] = c99(m[b + j]); o.l[j] = c99(m[b + 4 + j]); }
+    o.bp = c99(m[b + 8]); o.ld = c99(m[b + 9]); o.rd = c99(m[b + 10]); o.lc = m[b + 11] & 3; o.rc = (m[b + 11] >> 2) & 3;
+    o.rs = m[b + 12] & 7; o.det = (m[b + 12] >> 3) & 15; o.ams = m[b + 13] & 3; o.kvs = (m[b + 13] >> 2) & 7; o.ol = c99(m[b + 14]);
+    o.mode = m[b + 15] & 1; o.fc = (m[b + 15] >> 1) & 31; o.ff = c99(m[b + 16]); if (o.det > 14) o.det = 7;
+    p.op[k] = o;
+  }
+  for (let j = 0; j < 4; j++) { p.pr[j] = c99(m[102 + j]); p.pl[j] = c99(m[106 + j]); }
+  p.alg = (m[110] & 31) + 1; p.fb = m[111] & 7; p.oks = (m[111] >> 3) & 1;
+  p.lfs = c99(m[112]); p.lfd = c99(m[113]); p.lpmd = c99(m[114]); p.lamd = c99(m[115]);
+  p.lks = m[116] & 1; p.lfw = (m[116] >> 1) & 7; p.lpms = (m[116] >> 4) & 7; p.trnsp = m[117] > 48 ? 24 : m[117];
+  if (p.lfw > 5) p.lfw = 0;
+  return p;
+}
+const peSemis = l => { const s = (l - 50) / 50; return s * (12 + 36 * s * s); };
+class Voice {
+  constructor() { this.live = false; this.ph = new Uint32Array(6); this.lev = new Float64Array(6); this.tgt = new Float64Array(6); this.inc = new Float64Array(6);
+    this.eix = new Uint8Array(6); this.rising = new Uint8Array(6); this.g = new Float64Array(6); this.out = new Float64Array(6); this.ol = new Int32Array(6); this.rs = new Int32Array(6);
+    this.fb0 = 0; this.fb1 = 0; this.dc = 0; this.pe = 0; this.peT = 0; this.peInc = 0; this.peIx = 0; this.down = false; this.note = -1; this.age = 0; }
+}
+class Fm6 extends AudioWorkletProcessor {
+  constructor(opts) {
+    super(); this.p = parsePatch(new Uint8Array(128)); this.vs = []; for (let i = 0; i < 14; i++) this.vs.push(new Voice()); this.clock = 0;
+    this.L = { ph: 0, held: 0, v: 0, d: 1, t: 0, rnd: 1 }; this.buf = new Float64Array(BLOCK); this.master = 2.2;
+    this.port.onmessage = e => { const m = e.data;
+      if (m.t === 'patch') { this.p = parsePatch(m.v); for (const v of this.vs) if (v.live) this.release(v); }
+      else if (m.t === 'on') this.noteOn(m.n, m.vel); else if (m.t === 'off') { for (const v of this.vs) if (v.live && v.down && v.note === m.n) this.release(v); }
+      else if (m.t === 'panic') for (const v of this.vs) { v.live = false; } };
+    const po = opts && opts.processorOptions; if (po && po.patch) { this.p = parsePatch(new Uint8Array(po.patch)); if (po.note >= 0) this.noteOn(po.note, po.vel || 0.8); }   /* (a test, or an offline render) */
+  }
+  advance(v, k, ix) {                                            /* env_advance */
+    const o = this.p.op[k]; v.eix[k] = ix; if (ix >= 4) return;
+    const actual = ((scaleLevel(o.l[ix]) >> 1) << 6) + v.ol[k] - 4256;
+    v.tgt[k] = actual < 16 ? 16 : actual; v.rising[k] = v.tgt[k] > v.lev[k] ? 1 : 0;
+    let q = ((o.r[ix] * 41) >> 6) + v.rs[k]; q = q > 63 ? 63 : q;
+    v.inc[k] = ((4 + (q & 3)) << (2 + 6 + (q >> 2))) / 65536;
+  }
+  envStep(v, k) {
+    const ix = v.eix[k]; if (!(ix < 3 || (ix < 4 && !v.down))) return;
+    if (v.rising[k]) { if (v.lev[k] < 1716) v.lev[k] = 1716; v.lev[k] += Math.trunc(17 - v.lev[k] / 256) * v.inc[k]; if (v.lev[k] >= v.tgt[k]) { v.lev[k] = v.tgt[k]; this.advance(v, k, ix + 1); } }
+    else { v.lev[k] -= v.inc[k]; if (v.lev[k] <= v.tgt[k]) { v.lev[k] = v.tgt[k]; this.advance(v, k, ix + 1); } }
+  }
+  peAdvance(v, ix) { v.peIx = ix; if (ix >= 4) return; v.peT = peSemis(this.p.pl[ix]); v.peInc = 0.004 * Math.pow(2, this.p.pr[ix] * 0.12); }
+  noteOn(note, velf) {
+    let v = this.vs.find(x => !x.live) || this.vs.reduce((a, b) => a.age < b.age ? a : b);
+    const p = this.p, vel = Math.round(velf * 127), nn = note + p.trnsp - 24;
+    v.ph.fill(0); v.lev.fill(0); v.g.fill(0); v.out.fill(0); v.fb0 = v.fb1 = v.dc = 0; v.pe = peSemis(p.pl[3]);
+    for (let k = 0; k < 6; k++) { const o = p.op[k]; let ol = scaleLevel(o.ol) + scaleKbd(nn, o); ol = ol > 127 ? 127 : ol; ol = (ol << 5) + velScale(vel, o.kvs); v.ol[k] = ol < 0 ? 0 : ol; v.rs[k] = scaleRate(nn, o.rs); this.advance(v, k, 0); }
+    this.peAdvance(v, 0); v.down = true; v.live = true; v.note = note; v.age = ++this.clock;
+    if (p.lks) { this.L.ph = 0; this.L.t = 0; }
+  }
+  release(v) { v.down = false; for (let k = 0; k < 6; k++) this.advance(v, k, 3); this.peAdvance(v, 3); }
+  lfoBlock() {                                                   /* fm6_block's LFO */
+    const p = this.p, L = this.L; L.ph += LFO_HZ[p.lfs % 100] * BLOCK * ISR;
+    if (L.ph >= 1) { L.ph -= Math.trunc(L.ph); L.rnd = (Math.imul(L.rnd, 1664525) + 1013904223) | 0; L.held = L.rnd / 2147483648; }
+    const ph = L.ph; let v;
+    switch (p.lfw) { case 0: v = ph < 0.5 ? 4 * ph - 1 : 3 - 4 * ph; break; case 1: v = 1 - 2 * ph; break; case 2: v = 2 * ph - 1; break; case 3: v = ph < 0.5 ? 1 : -1; break; case 4: v = Math.sin(2 * Math.PI * ph); break; default: v = L.held; }
+    L.v = v; const dl = p.lfd / 99, dsec = dl * dl * 4; L.t += BLOCK; const tt = L.t * ISR;
+    L.d = dsec <= 0 ? 1 : tt < dsec ? 0 : Math.min(1, (tt - dsec) / (0.5 * dsec + 0.01));
+  }
+  render(v, out) {                                               /* fm6_render */
+    const p = this.p, A = ALGS[p.alg - 1], L = this.L;
+    if (v.peIx < 4 || v.pe !== v.peT) { const d = v.peT - v.pe;
+      if (Math.abs(d) <= v.peInc) { v.pe = v.peT; if (v.peIx < 3 || (v.peIx === 3 && !v.down)) this.peAdvance(v, v.peIx + 1); } else v.pe += d > 0 ? v.peInc : -v.peInc; }
+    const pitch = v.note + (p.trnsp - 24) + v.pe + L.v * L.d * (p.lpmd / 99) * PMS[p.lpms & 7] * 12;
+    const base = 440 * Math.pow(2, (pitch - 69) / 12), fbk = p.fb ? Math.pow(2, p.fb - 8) : 0;
+    const amu = 0.5 * (L.v + 1) * L.d * (p.lamd / 99);
+    const inc = new Array(6), g0 = new Array(6), dg = new Array(6); let alive = false;
+    for (let k = 0; k < 6; k++) {
+      const o = p.op[k]; this.envStep(v, k); let f;
+      if (o.mode) f = Math.pow(2, ((o.fc & 3) * 100 + o.ff) * 0.0332193 + (o.det - 7) * 0.0008);
+      else { const lf = 3.031 + pitch / 12; f = base * (o.fc ? o.fc : 0.5) * (1 + o.ff * 0.01) * Math.pow(2, (o.det - 7) * 0.0209 * Math.pow(2, -0.571 * lf) / 7 * lf); }
+      inc[k] = Math.floor(Math.min(f * ISR, 0.49) * 4294967296) >>> 0;
+      const lv = v.lev[k] - 3584 - AMS[o.ams & 3] * amu * 256, g = lv < -3600 ? 0 : Math.pow(2, lv / 256);
+      g0[k] = v.g[k]; dg[k] = (g - v.g[k]) / BLOCK; v.g[k] = g;
+      if (((A.car >> k) & 1) && (v.eix[k] < 4 || g > 0.0002 || g0[k] > 0.0002)) alive = true;
+    }
+    const y = Array.from(v.out); let f0 = v.fb0, f1 = v.fb1, dc = v.dc; const fo = A.fbo - 1, fs = A.fbs - 1;
+    for (let i = 0; i < BLOCK; i++) {
+      let s = 0;
+      for (let k = 5; k >= 0; k--) {
+        let inp = 0; const mm = A.mod[k];
+        for (let j = k + 1; j < 6; j++) if ((mm >> j) & 1) inp += y[j];
+        if (k === fo && fbk > 0) inp += 0.5 * (f0 + f1) * fbk;
+        inp -= Math.trunc(inp);
+        const ph = (v.ph[k] + (((inp * 1073741824) | 0) << 2)) >>> 0, g = g0[k] + dg[k] * (i + 1);
+        y[k] = Math.sin(ph * 1.4629180792671596e-9) * g; v.ph[k] = (v.ph[k] + inc[k]) >>> 0;
+        if ((A.car >> k) & 1) s += y[k];
+      }
+      f1 = f0; f0 = y[fs]; const x = s - dc; dc += x / 1024; out[i] += x * 0.125;
+    }
+    for (let k = 0; k < 6; k++) v.out[k] = y[k]; v.fb0 = Math.abs(f0) < 1e-20 ? 0 : f0; v.fb1 = Math.abs(f1) < 1e-20 ? 0 : f1; v.dc = Math.abs(dc) < 1e-20 ? 0 : dc;
+    if (!alive) v.live = false;
+  }
+  process(inputs, outputs) {
+    const o = outputs[0], n = o[0].length;
+    for (let b = 0; b < n; b += BLOCK) {
+      this.buf.fill(0); this.lfoBlock(); for (const v of this.vs) if (v.live) this.render(v, this.buf);
+      for (let i = 0; i < BLOCK; i++) { const s = Math.tanh(this.buf[i] * this.master); for (let c = 0; c < o.length; c++) o[c][b + i] = s * 0.8; }
+    }
+    return true;
+  }
+}
+registerProcessor('fm6', Fm6);
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const T = {
+ es:{title:'Clasificar bancos DX7',lib:'Biblioteca',drop:'Suelta aquí un ZIP o una carpeta con tus bancos .syx del DX7',bZip:'Abrir ZIP',bDir:'Abrir carpeta',bFiles:'Abrir archivos .syx',privacy:'Todo se lee en tu navegador: nada se sube a ningún sitio. Esta página no incluye ningún banco.',
+  search:'buscar por nombre…',allAuth:'todos los autores',allAlg:'todos los algoritmos',alg:'algoritmo ',sName:'orden: nombre',sAuth:'orden: autor',sAlg:'orden: algoritmo',hideInit:'ocultar INIT y vacíos',
+  add:'Añadir a la selección ➜',playOnPick:'tocar al elegir',octave:'octava',test:'probar',keys:'Teclado del PC: Z S X D C V G B H N J M (do–si), Q 2 W 3 E R 5 T 6 Y 7 U (una octava más). También un teclado MIDI conectado.',
+  sel:'Tu selección · B1–B27',save:'Guardar .syx para el FM6',saveJ:'Guardar selección',loadJ:'Cargar selección',open:'Abrir un banco .syx aquí',clear:'Vaciar',
+  howto:'En el editor del SMK-37: pestaña FM6 → «Cargar voces DX7 (.syx)» → Guardar. Arrastra los huecos para ordenarlos; doble clic en una voz de la lista para añadirla.',
+  reading:'Leyendo… ',done:'{v} voces distintas de {b} bancos y {s} voces sueltas ({d} repetidas, {x} descartadas, {f} archivos leídos)',nolib:'Aún no hay biblioteca cargada.',
+  shown:'{n} voces',full:'Los 27 huecos están ocupados.',added:'Añadida a B{n}.',saved:'Guardado: {f}',loaded:'{n} voces cargadas.',nosnd:'Pulsa en la página para activar el sonido.',
+  midiOn:'MIDI: ',midiNone:'sin entradas MIDI',zipErr:'No se pudo leer el ZIP: ',empty:'(vacío)',by:'autor',file:'archivo',fb:'feedback',nobank:'Ese archivo no contiene un banco de 32 voces.'},
+ en:{title:'Sort DX7 banks',lib:'Library',drop:'Drop a ZIP or a folder with your DX7 .syx banks here',bZip:'Open ZIP',bDir:'Open folder',bFiles:'Open .syx files',privacy:'Everything is read in your browser: nothing is uploaded. This page includes no bank.',
+  search:'search by name…',allAuth:'every author',allAlg:'every algorithm',alg:'algorithm ',sName:'sort: name',sAuth:'sort: author',sAlg:'sort: algorithm',hideInit:'hide INIT and blank ones',
+  add:'Add to the selection ➜',playOnPick:'play when picked',octave:'octave',test:'try',keys:'PC keyboard: Z S X D C V G B H N J M (C–B), Q 2 W 3 E R 5 T 6 Y 7 U (an octave up). A MIDI keyboard works too.',
+  sel:'Your selection · B1–B27',save:'Save .syx for the FM6',saveJ:'Save selection',loadJ:'Load selection',open:'Open a .syx bank here',clear:'Clear',
+  howto:'In the SMK-37 editor: FM6 tab → “Load DX7 voices (.syx)” → Save. Drag the slots to order them; double-click a voice in the list to add it.',
+  reading:'Reading… ',done:'{v} distinct voices from {b} banks and {s} single voices ({d} repeated, {x} discarded, {f} files read)',nolib:'No library loaded yet.',
+  shown:'{n} voices',full:'All 27 slots are taken.',added:'Added to B{n}.',saved:'Saved: {f}',loaded:'{n} voices loaded.',nosnd:'Click the page to turn the sound on.',
+  midiOn:'MIDI: ',midiNone:'no MIDI inputs',zipErr:'The ZIP could not be read: ',empty:'(empty)',by:'author',file:'file',fb:'feedback',nobank:'That file holds no 32-voice bank.'}};
+let lang = (navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es';
+try { lang = localStorage.getItem('dx7pick.lang') || lang; } catch (e) {}
+const t = (k, o) => { let s = (T[lang][k] ?? T.en[k] ?? k); if (o) for (const x in o) s = s.replace('{' + x + '}', o[x]); return s; };
+function applyLang() { $('lang').value = lang; document.documentElement.lang = lang; document.title = t('title') + ' · SLOOP 3 SMK-37'; for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t); for (const e of document.querySelectorAll('[data-ph]')) e.placeholder = t(e.dataset.ph); fillFilters(); refresh(); drawSlots(); setStatus(); }
+$('lang').onchange = () => { lang = $('lang').value; try { localStorage.setItem('dx7pick.lang', lang); } catch (e) {} applyLang(); };
+
+/* ---- voices: the packed 128 bytes of a DX7 bank ---- */
+const LIB = { v: [], seen: new Map(), banks: 0, singles: 0, dup: 0, bad: 0, files: 0 }, authors = new Set();
+const nameOf = p => { let s = ''; for (let i = 118; i < 128; i++) { const c = p[i]; s += c >= 32 && c < 127 ? String.fromCharCode(c) : ' '; } return s.replace(/\s+$/, ''); };
+function valid(p) {                                /* masks the bit fields; a few values above 99 are clamped (the FM6 does the same), many mean it is not a voice */
+  let over = 0; const cl = i => { if (p[i] > 99) { over++; p[i] = 99; } };
+  for (let k = 0; k < 6; k++) { const b = 17 * k; for (let j = 0; j < 11; j++) cl(b + j); p[b + 11] &= 15; p[b + 12] &= 127; p[b + 13] &= 31; cl(b + 14); p[b + 15] &= 63; cl(b + 16); }
+  for (let j = 102; j < 110; j++) cl(j); p[110] &= 31; p[111] &= 15; for (let j = 112; j < 116; j++) cl(j); p[116] &= 127; if (p[117] > 48) { over++; p[117] = 24; }
+  return over <= 3;
+}
+function hashOf(p) { let h1 = 2166136261, h2 = 5381; for (let i = 0; i < 118; i++) { h1 = Math.imul(h1 ^ p[i], 16777619); h2 = (Math.imul(h2, 33) + p[i]) | 0; } return (h1 >>> 0).toString(36) + '.' + (h2 >>> 0).toString(36); }
+function vced2packed(m, o) {                      /* a single voice's 155 bytes (message body from o) as the packed 128 */
+  const r = new Uint8Array(128);
+  for (let k = 0; k < 6; k++) { const a = o + 21 * k, b = 17 * k;
+    for (let j = 0; j < 11; j++) r[b + j] = m[a + j];
+    r[b + 11] = (m[a + 11] & 3) | ((m[a + 12] & 3) << 2); r[b + 12] = (m[a + 13] & 7) | ((m[a + 20] & 15) << 3); r[b + 13] = (m[a + 14] & 3) | ((m[a + 15] & 7) << 2);
+    r[b + 14] = m[a + 16]; r[b + 15] = (m[a + 17] & 1) | ((m[a + 18] & 31) << 1); r[b + 16] = m[a + 19]; }
+  for (let j = 0; j < 8; j++) r[102 + j] = m[o + 126 + j];
+  r[110] = m[o + 134]; r[111] = (m[o + 135] & 7) | ((m[o + 136] & 1) << 3);
+  for (let j = 0; j < 4; j++) r[112 + j] = m[o + 137 + j]; r[116] = (m[o + 141] & 1) | ((m[o + 142] & 7) << 1) | ((m[o + 143] & 7) << 4); r[117] = m[o + 144];
+  for (let j = 0; j < 10; j++) r[118 + j] = m[o + 145 + j]; return r;
+}
+function addVoice(p, author, file, bankNo) {
+  if (!valid(p)) { LIB.bad++; return; }
+  const h = hashOf(p); if (LIB.seen.has(h)) { LIB.dup++; return; }
+  const name = nameOf(p); LIB.seen.set(h, 1);
+  LIB.v.push({ id: LIB.v.length, p, name, lc: name.toLowerCase(), author, file, bank: bankNo, alg: (p[110] & 31) + 1, init: /^init/i.test(name) || /^\s*$/.test(name) }); authors.add(author);
+}
+function parseSyx(b, author, file) {             /* every message: a 32-voice bank (4104), a single voice (163); a raw 4096 bank */
+  let found = false;
+  for (let i = 0; i < b.length; i++) {
+    if (b[i] !== 0xF0) continue; let e = i + 1; while (e < b.length && b[e] !== 0xF7) e++;
+    const n = e - i + 1;
+    if (n === 4104 && b[i + 1] === 0x43 && (b[i + 2] & 0xF0) === 0 && b[i + 3] === 9) { found = true; LIB.banks++; for (let k = 0; k < 32; k++) addVoice(b.slice(i + 6 + 128 * k, i + 134 + 128 * k), author, file, k + 1); }
+    else if (n === 163 && b[i + 1] === 0x43 && (b[i + 2] & 0xF0) === 0 && b[i + 3] === 0) { found = true; LIB.singles++; addVoice(vced2packed(b, i + 6), author, file, 0); }
+    i = e;
+  }
+  if (!found && b.length === 4096) { LIB.banks++; for (let k = 0; k < 32; k++) addVoice(b.slice(128 * k, 128 * k + 128), author, file, k + 1); }
+}
+const authorOf = path => { const q = path.split(/[\\/]/).filter(Boolean); return q.length >= 3 ? q[1] : q.length === 2 ? q[0] : '—'; };
+/* ---- a ZIP read by hand: the central directory, then each .syx inflated (DecompressionStream) ---- */
+async function readZip(file, progress) {
+  const buf = new Uint8Array(await file.arrayBuffer()), dv = new DataView(buf.buffer);
+  let e = buf.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('no central directory');
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true); const ents = [];
+  for (let i = 0; i < n; i++) { if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const meth = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    const name = new TextDecoder('utf-8').decode(buf.subarray(p + 46, p + 46 + nl)); if (/\.syx$/i.test(name)) ents.push({ name, meth, csize, off }); p += 46 + nl + el + cl; }
+  let k = 0;
+  for (const z of ents) {
+    const lo = z.off, nl = dv.getUint16(lo + 26, true), el = dv.getUint16(lo + 28, true), data = buf.subarray(lo + 30 + nl + el, lo + 30 + nl + el + z.csize);
+    let out; try { out = z.meth === 0 ? data : new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); } catch (x) { LIB.bad++; continue; }
+    LIB.files++; parseSyx(out, authorOf(z.name), z.name.split('/').pop());
+    if (++k % 400 === 0) { progress(k, ents.length); await new Promise(r => setTimeout(r)); }
+  }
+}
+async function readFiles(files, progress) {
+  let k = 0; for (const f of files) { if (!/\.syx$/i.test(f.name)) continue; LIB.files++; parseSyx(new Uint8Array(await f.arrayBuffer()), authorOf(f.webkitRelativePath || f.name), f.name);
+    if (++k % 300 === 0) { progress(k, files.length); await new Promise(r => setTimeout(r)); } }
+}
+function setStatus() { $('status').textContent = LIB.v.length ? t('done', { v: LIB.v.length, b: LIB.banks, s: LIB.singles, d: LIB.dup, x: LIB.bad, f: LIB.files }) : t('nolib'); }
+async function load(fn) { try { $('status').textContent = t('reading'); await fn(); } catch (e) { $('status').textContent = t('zipErr') + e.message; return; } fillFilters(); setStatus(); refresh(); }
+$('bZip').onclick = () => $('fileZip').click(); $('bDir').onclick = () => $('fileDir').click(); $('bFiles').onclick = () => $('fileMany').click();
+const prog = (a, b) => $('status').textContent = t('reading') + a + ' / ' + b;
+$('fileZip').onchange = e => { for (const f of e.target.files) load(() => readZip(f, prog)); e.target.value = ''; };
+$('fileDir').onchange = e => { const fs = [...e.target.files]; load(() => readFiles(fs, prog)); e.target.value = ''; };
+$('fileMany').onchange = e => { const fs = [...e.target.files]; load(() => readFiles(fs, prog)); e.target.value = ''; };
+const dz = $('drop'); dz.ondragover = e => { e.preventDefault(); dz.classList.add('over'); }; dz.ondragleave = () => dz.classList.remove('over');
+dz.ondrop = async e => { e.preventDefault(); dz.classList.remove('over'); const items = [...e.dataTransfer.items || []], files = [];
+  const walk = async en => { if (en.isFile) files.push(await new Promise(r => en.file(f => { Object.defineProperty(f, 'webkitRelativePath', { value: en.fullPath.replace(/^\//, '') }); r(f); }))); else if (en.isDirectory) { const rd = en.createReader(); let all = []; for (;;) { const b = await new Promise(r => rd.readEntries(r)); if (!b.length) break; all = all.concat(b); } for (const c of all) await walk(c); } };
+  const ens = items.map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
+  load(async () => { for (const en of ens) await walk(en); const zips = files.filter(f => /\.zip$/i.test(f.name)), rest = files.filter(f => !/\.zip$/i.test(f.name)); for (const z of zips) await readZip(z, prog); await readFiles(rest, prog); }); };
+
+/* ---- the list: filtered, sorted, drawn by windows (tens of thousands of rows) ---- */
+let view = [], selId = -1, slotSel = -1; const RH = 30;
+function fillFilters() {
+  const a = $('fAuth'), keepA = a.value; a.innerHTML = ''; a.add(new Option(t('allAuth'), '')); for (const x of [...authors].sort((p, q) => p.localeCompare(q))) a.add(new Option(x, x)); a.value = keepA;
+  const g = $('fAlg'), keepG = g.value; g.innerHTML = ''; g.add(new Option(t('allAlg'), '')); for (let i = 1; i <= 32; i++) g.add(new Option(t('alg') + i, i)); g.value = keepG;
+  const s = $('fSort'), keepS = s.value || 'name'; s.innerHTML = ''; s.add(new Option(t('sName'), 'name')); s.add(new Option(t('sAuth'), 'author')); s.add(new Option(t('sAlg'), 'alg')); s.value = keepS;
+}
+function refresh() {
+  const q = $('q').value.trim().toLowerCase(), au = $('fAuth').value, al = +$('fAlg').value, hide = $('fInit').checked, so = $('fSort').value;
+  view = LIB.v.filter(v => (!q || v.lc.includes(q)) && (!au || v.author === au) && (!al || v.alg === al) && !(hide && v.init));
+  view.sort(so === 'author' ? (a, b) => a.author.localeCompare(b.author) || a.lc.localeCompare(b.lc) : so === 'alg' ? (a, b) => a.alg - b.alg || a.lc.localeCompare(b.lc) : (a, b) => a.lc.localeCompare(b.lc) || a.id - b.id);
+  $('spacer').style.height = view.length * RH + 'px'; $('count').textContent = t('shown', { n: view.length }); drawList();
+}
+function drawList() {
+  const L = $('list'), sp = $('spacer'), top = Math.floor(L.scrollTop / RH), n = Math.ceil(L.clientHeight / RH) + 2; sp.innerHTML = '';
+  for (let i = top; i < Math.min(view.length, top + n); i++) { const v = view[i], d = document.createElement('div'); d.className = 'vr' + (v.id === selId ? ' sel' : ''); d.style.top = i * RH + 'px';
+    d.innerHTML = '<span class="nm"></span><span class="au"></span><span class="al"></span>'; d.children[0].textContent = v.name || t('empty'); d.children[1].textContent = v.author; d.children[2].textContent = v.alg;
+    d.draggable = true; d.ondragstart = e => e.dataTransfer.setData('text/plain', 'v:' + v.id);
+    d.onclick = () => pick(v); d.ondblclick = () => addSel(v); sp.appendChild(d); }
+}
+$('list').onscroll = drawList; for (const id of ['q', 'fAuth', 'fAlg', 'fSort', 'fInit']) $(id).oninput = $(id).onchange = refresh;
+function pick(v) { selId = v.id; drawList(); showInfo(v); setPatch(v.p); if ($('play').checked) testNote(); }
+function showInfo(v) { $('info').textContent = v.name + ' · ' + t('alg') + v.alg + ' · ' + t('fb') + ' ' + (v.p[111] & 7) + ' · ' + t('by') + ': ' + v.author + ' · ' + t('file') + ': ' + v.file + (v.bank ? ' #' + v.bank : ''); }
+/* ---- the selection: B1..B27 ---- */
+const slots = new Array(27).fill(null), say = s => { $('msg').textContent = s; };
+function addSel(v) { const i = slots.indexOf(null); if (i < 0) { say(t('full')); return; } slots[i] = v; slotSel = i; drawSlots(); say(t('added', { n: i + 1 })); }
+$('bAdd').onclick = () => { const v = LIB.v[selId]; if (v) addSel(v); };
+function drawSlots() {
+  const S = $('slots'); S.innerHTML = '';
+  slots.forEach((v, i) => { const d = document.createElement('div'); d.className = 'slot' + (i === slotSel ? ' sel' : ''); d.draggable = !!v;
+    const b = document.createElement('b'); b.textContent = 'B' + (i + 1); const nm = document.createElement('span'); nm.className = 'nm' + (v ? '' : ' empty'); nm.textContent = v ? v.name + '  · ' + t('alg') + v.alg : t('empty');
+    nm.onclick = () => { slotSel = i; if (v) { setPatch(v.p); showInfo(v); if ($('play').checked) testNote(); } drawSlots(); };
+    d.append(b, nm);
+    if (v) for (const [lab, f] of [['↑', () => move(i, i - 1)], ['↓', () => move(i, i + 1)], ['✕', () => { slots[i] = null; drawSlots(); }]]) { const x = document.createElement('button'); x.className = 'sm'; x.textContent = lab; x.onclick = f; d.appendChild(x); }
+    d.ondragstart = e => e.dataTransfer.setData('text/plain', 's:' + i); d.ondragover = e => { e.preventDefault(); d.classList.add('over'); }; d.ondragleave = () => d.classList.remove('over');
+    d.ondrop = e => { e.preventDefault(); d.classList.remove('over'); const s = e.dataTransfer.getData('text/plain');
+      if (s.startsWith('v:')) { slots[i] = LIB.v[+s.slice(2)]; slotSel = i; } else if (s.startsWith('s:')) { const a = +s.slice(2); [slots[a], slots[i]] = [slots[i], slots[a]]; slotSel = i; } drawSlots(); };
+    S.appendChild(d); });
+}
+function move(a, b) { if (b < 0 || b > 26) return; [slots[a], slots[b]] = [slots[b], slots[a]]; slotSel = b; drawSlots(); }
+$('bClear').onclick = () => { slots.fill(null); drawSlots(); say(''); };
+const INIT = (() => { const r = new Uint8Array(128); for (let k = 0; k < 6; k++) { const b = 17 * k; r.set([99, 99, 99, 99, 99, 99, 99, 0, 39, 0, 0, 0, 7 << 3, 0, k === 5 ? 99 : 0, 2, 0], b); }
+  r.set([99, 99, 99, 99, 50, 50, 50, 50, 0, 8, 35, 0, 0, 0, 1 | (3 << 4), 24], 102); r.set([...'INIT VOICE'].map(c => c.charCodeAt(0)), 118); return r; })();
+function bankSyx() { const d = new Uint8Array(4104); d.set([0xF0, 0x43, 0, 9, 0x20, 0]); for (let k = 0; k < 32; k++) d.set(k < 27 && slots[k] ? slots[k].p : INIT, 6 + 128 * k);
+  let s = 0; for (let i = 6; i < 4102; i++) s += d[i]; d[4102] = (128 - (s & 127)) & 127; d[4103] = 0xF7; return d; }
+function download(bytes, name, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], { type: type || 'application/octet-stream' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); say(t('saved', { f: name })); }
+$('bSave').onclick = () => download(bankSyx(), 'sloop3-fm6-selection.syx');
+const hex = p => [...p].map(x => x.toString(16).padStart(2, '0')).join(''), unhex = s => Uint8Array.from(s.match(/../g).map(h => parseInt(h, 16)));
+$('bSaveJ').onclick = () => download(JSON.stringify({ app: 'sloop3-dx7-picker', slots: slots.map(v => v ? { name: v.name, author: v.author, p: hex(v.p) } : null) }), 'sloop3-dx7-selection.json', 'application/json');
+function fromPacked(p, author, file) { return { id: -1, p, name: nameOf(p), lc: nameOf(p).toLowerCase(), author, file, bank: 0, alg: (p[110] & 31) + 1 }; }
+$('bLoadJ').onclick = () => $('fileJ').click(); $('fileJ').onchange = async e => { try { const j = JSON.parse(await e.target.files[0].text()); j.slots.slice(0, 27).forEach((s, i) => slots[i] = s && s.p.length === 256 ? fromPacked(unhex(s.p), s.author || '—', '') : null); drawSlots(); say(t('loaded', { n: slots.filter(Boolean).length })); } catch (x) { say(String(x)); } e.target.value = ''; };
+$('bOpen').onclick = () => $('fileOpen').click(); $('fileOpen').onchange = async e => { const b = new Uint8Array(await e.target.files[0].arrayBuffer()), tmp = []; let ok = false;
+  for (let i = 0; i < b.length && !ok; i++) if (b[i] === 0xF0 && b.length - i >= 4104 && b[i + 3] === 9) { for (let k = 0; k < 32; k++) tmp.push(b.slice(i + 6 + 128 * k, i + 134 + 128 * k)); ok = true; } if (!ok && b.length === 4096) { for (let k = 0; k < 32; k++) tmp.push(b.slice(128 * k, 128 * k + 128)); ok = true; }
+  if (!ok) say(t('nobank')); else { tmp.slice(0, 27).forEach((p, i) => slots[i] = valid(p) ? fromPacked(p, '—', e.target.files[0].name) : null); drawSlots(); say(t('loaded', { n: slots.filter(Boolean).length })); } e.target.value = ''; };
+/* ---- the sound ---- */
+let ac = null, node = null, pending = null, octave = 4;
+async function audio() {
+  if (ac) { if (ac.state !== 'running') await ac.resume(); return true; }
+  try { ac = new AudioContext({ sampleRate: 44100, latencyHint: 'interactive' }); const src = $('wk').textContent;
+    try { await ac.audioWorklet.addModule(URL.createObjectURL(new Blob([src], { type: 'text/javascript' }))); } catch (e) { await ac.audioWorklet.addModule('data:text/javascript;base64,' + btoa(unescape(encodeURIComponent(src)))); }   /* (a page opened from the disk has no origin for a blob) */ node = new AudioWorkletNode(ac, 'fm6', { outputChannelCount: [2] }); node.connect(ac.destination); if (pending) node.port.postMessage({ t: 'patch', v: pending }); return true; } catch (e) { say(String(e)); ac = null; return false; }
+}
+function setPatch(p) { pending = p; if (node) node.port.postMessage({ t: 'patch', v: p }); }
+async function noteOn(n, vel) { if (await audio() && node) node.port.postMessage({ t: 'on', n, vel: (vel || 100) / 127 }); }
+function noteOff(n) { if (node) node.port.postMessage({ t: 'off', n }); }
+function testNote() { noteOn(12 * (octave + 1), 100); setTimeout(() => noteOff(12 * (octave + 1)), 900); }
+$('bTest').onclick = testNote; $('oDn').onclick = () => { octave = Math.max(0, octave - 1); $('oct').textContent = octave; }; $('oUp').onclick = () => { octave = Math.min(8, octave + 1); $('oct').textContent = octave; };
+const SEMI = { KeyZ: 0, KeyS: 1, KeyX: 2, KeyD: 3, KeyC: 4, KeyV: 5, KeyG: 6, KeyB: 7, KeyH: 8, KeyN: 9, KeyJ: 10, KeyM: 11, Comma: 12, KeyQ: 12, Digit2: 13, KeyW: 14, Digit3: 15, KeyE: 16, KeyR: 17, Digit5: 18, KeyT: 19, Digit6: 20, KeyY: 21, Digit7: 22, KeyU: 23, KeyI: 24 }, held = new Map();
+addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && e.target.type !== 'checkbox') return; if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !(e.code in SEMI)) return; e.preventDefault();
+  const n = 12 * (octave + 1) + SEMI[e.code]; held.set(e.code, n); noteOn(n, 100); });
+addEventListener('keyup', e => { const n = held.get(e.code); if (n !== undefined) { held.delete(e.code); noteOff(n); } });
+document.addEventListener('pointerdown', () => { if (!ac) audio(); }, { once: true });
+if (navigator.requestMIDIAccess) navigator.requestMIDIAccess().then(m => { const hook = () => { let c = 0; for (const i of m.inputs.values()) { c++; i.onmidimessage = ev => { const [s, a, b] = ev.data, ty = s & 0xF0; if (ty === 0x90 && b) noteOn(a, b); else if (ty === 0x80 || (ty === 0x90 && !b)) noteOff(a); }; }
+  $('midi').textContent = c ? t('midiOn') + [...m.inputs.values()].map(i => i.name).join(', ') : t('midiNone'); }; hook(); m.onstatechange = hook; }).catch(() => {});
+applyLang();
+</script></body></html>

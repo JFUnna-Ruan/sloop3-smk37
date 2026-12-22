@@ -25,3 +25,7 @@ The tools never write the boot area (0x00000-0x03FFF), BTIF (0xC0000-0xC0FFF), t
 
 ## Credits and licence
 GPL-3.0 (see `LICENSE`). SLOOP 3: isod89/sloop3-fm1. SMK-37 hardware knowledge: genkigenki/fm1-to-smk37. The update protocol code comes from SLOOP Pro (isod89/sloop-pro), itself from Felucca (Leo Kuroshita, Hügelton Instruments, and M. Geisler). The UNNADRUM drum kit (`assets/kits/unnadrum/`) is the author's own. The DX7 voices of the built-in bank come from a public FM6 bank.
+
+## Sort DX7 banks (Clasificar bancos DX7)
+
+`dx7-picker.html` ([open it](https://jfunna-ruan.github.io/sloop3-smk37/dx7-picker.html)) is a page to pick the 27 voices for the FM6 tab (B1 to B27) out of your own DX7 SysEx library. Drop a ZIP, a folder or `.syx` files on it: everything is read in your browser, nothing is uploaded, and the page holds no bank. Search by name, author or algorithm, listen to each voice (the FM6 engine, in the browser; PC keyboard or MIDI keyboard), fill the 27 slots and save a `.syx` that the editor's FM6 tab loads. The sources are in `tools-dx7/`. Spanish and English.

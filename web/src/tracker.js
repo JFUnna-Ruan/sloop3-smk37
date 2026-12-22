@@ -150,8 +150,15 @@ function trKey(ev) {
   }
 }
 if (typeof window !== 'undefined') window.addEventListener('keydown', trKey);
+/* playing, a track's pattern changes (the song moves on a bar): the page reads the new ones by itself (SEGUIR) */
+let trBusy = 0, trLast = 0;
+async function trSync() {
+  if (trBusy || Date.now() - trLast < 1500) return; trBusy = 1; trLast = Date.now();   /* (never more than one read of the five tracks every 1.5 s: it asks the keyboard little) */
+  try { for (const t of SHOWN) TR.P[t] = await patRead(t, 255); TR.hist = []; trDraw(); } catch (e) {} finally { trBusy = 0; }
+}
 liveHooks.push(st => {
   if (typeof tab === 'undefined' || tab !== 'tracker' || !TR.cells.length) return;
+  if (TR.src === 'play' && TR.follow && st.playing && !trBusy && SHOWN.some(t => st.t[t] && TR.P[t] && st.t[t].cur !== TR.P[t].pt)) trSync();
   for (const e of TR.ph) e.classList.remove('ph'); TR.ph = [];
   const rows = trRows(); let g = -1;                    /* the row of the longest track: the others repeat under it */
   const lt = SHOWN.find(t => TR.P[t] && TR.P[t].steps === rows); if (lt !== undefined) { const k = st.t[lt]; if (k && k.step !== 255 && k.cur === TR.P[lt].pt && k.step < rows) g = k.step; }
