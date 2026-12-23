@@ -1,0 +1,13 @@
+/* SLOOP 3 editor, FM-1 extended build (tools/mkeditor.py --fm1x): the Tracker page and its score view */
+.trk{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#09080e;border:1px solid #2a2538;border-radius:8px;max-height:68vh;overflow:auto;margin-top:10px;outline:none;position:relative}
+.trk .trr{display:flex;white-space:pre;padding:0 10px;width:max-content;min-width:100%}.trk .trh{position:sticky;top:0;background:#14111d;z-index:2;border-bottom:1px solid #3a3450;font-weight:700}
+.trk .trn{width:3ch;margin-right:1ch;color:#6c6580;flex:none}.trk .trr.beat{background:#12101a}.trk .trr.bar{background:#1a1626}
+.trk .trt{display:inline-flex;gap:1ch;flex:none;box-sizing:border-box;width:30ch;padding:0 1ch;border-left:1px solid #4a4466}
+.trk .trh .trt{display:inline-block;overflow:hidden}
+.trk .trt span{display:inline-block;border-radius:2px}.trk .f0{width:5ch}.trk .f1{width:2ch}.trk .f2,.trk .f3,.trk .f4{width:4ch}
+.trk .e,.trk .x{color:#4a4560}.trk .s{color:#6a6285}.trk .n .f0{color:#e8e3f5}.trk .n .f1{color:#7fd4a8}.trk .n .f2,.trk .n .f3,.trk .n .f4{color:#c9b8ff}
+.trk .f2,.trk .f3,.trk .f4{background:#0d0b13}
+.trk .rep{opacity:.5}.trk .top{border-top:1px dashed #8a7fb0}
+.trk .ph{background:#ffffff26}.trk .cur{background:#ffd23c;color:#14111d !important;border-radius:2px;cursor:default}
+.trk [data-r]{cursor:pointer}
+.trk.tsc{display:flex;flex-wrap:wrap;gap:6px 10px;padding:10px;align-content:flex-start}.tsc .scb{background:#0d0b13;border:1px solid #2a2538;border-radius:6px;flex:none}.tsc .scnote{width:100%;font:12px/1.4 system-ui,sans-serif}
