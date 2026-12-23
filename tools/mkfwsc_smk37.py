@@ -87,8 +87,9 @@ def main():
         product = a.product or (f"{name}_900" if not a.emu_test else f"{name}_9EMU")
         if a.emu_test and "EMU" not in product: raise SystemExit("--emu-test: the product must say EMU")
         if not product.startswith(name + "_"): raise SystemExit(f"--product {product!r}: the {m} package's identity starts with {name + '_'!r}")
-        pkg = P.ufw(P.flash_image(app, P.KEY), ota, product)
+        fl = P.flash_image(app, P.KEY); pkg = P.ufw(fl, ota, product)
         out.write_bytes(pkg)
+        if not a.emu_test: out.with_name(out.stem + "-app-area.bin").write_bytes(fl[0x4000:])   # (flash.bin[0x4000:]: what instalar.bat and the JieLi tools write; the installer page offers it)
         print(f"package {out}: {len(pkg)} B, identity {product}" + ("  (EMULATOR TEST ONLY: no boot code)" if a.emu_test else ""))
 
 if __name__ == "__main__":

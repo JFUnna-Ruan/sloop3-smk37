@@ -48,7 +48,7 @@ pages:
       - h3: 备份和更多项目
       - p: 键盘只保存一个项目。要保存更多，请打开**编辑器**页面，连接后使用 **Projects → BACK UP EVERYTHING**。**RESTORE** 可以把文件放回去。编辑器还能发送你自己的采样、鼓组、DX7 音色和打击垫颜色。
       - h3: 录制他们的曲子
-      - p: 通过 USB，键盘会显示为一个名为 **SLOOP 3** 的 MIDI 设备，也会显示为音频设备。可以用 GarageBand、Audacity 之类的软件录制。把 MASTER 开大一些。
+      - p: 通过 USB，键盘会显示为一个名为 **SLOOP 3** 的 MIDI 设备，也会显示为音频设备。可以用 GarageBand、Audacity 之类的软件录制。把 MASTER 开大一些。 想把键盘当作音乐软件的 MIDI 控制器，请同时按住 [btn:<] 和 [btn:>] 1.5 秒（DAW 模式），再按住一次即可退出。控制器列表见 GitHub 上项目的 README。
       - h3: 版本
       - p: 按住 HOME → SYSTEM → 旋钮 4。它显示 **3.4.4-SMK37**。
       right:

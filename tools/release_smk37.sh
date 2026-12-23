@@ -12,6 +12,6 @@ sh fw/build_smk37.sh "$TC"; cp build/fw-smk37/fw.area "$OUT"/pro.area
 SMK_ELITE=1 sh fw/build_smk37.sh "$TC"; cp build/fw-smk37/fw.area "$OUT"/elite.area
 PI32V2_LLVM="$TC" python3 tools/mkfwsc_smk37.py "$OUT"/pro.area "$OUT"/Sloop3-Smk37.fwsc --sloop-pro "$SP" --sdk "$SDK" --model pro
 PI32V2_LLVM="$TC" python3 tools/mkfwsc_smk37.py "$OUT"/elite.area "$OUT"/Sloop3-Smk37-Elite.fwsc --sloop-pro "$SP" --sdk "$SDK" --model elite
-python3 tools/mkpage_smk37.py "$OUT"/Sloop3-Smk37.fwsc "$OUT"/Sloop3-Smk37-Elite.fwsc "$OUT"/Sloop3-Smk37-installer.html --sloop-pro "$SP" ${HERO:+--hero "$HERO"}
+python3 tools/mkpage_smk37.py "$OUT"/Sloop3-Smk37.fwsc "$OUT"/Sloop3-Smk37-Elite.fwsc "$OUT"/Sloop3-Smk37-installer.html --sloop-pro "$SP" --app-pro "$OUT"/Sloop3-Smk37-app-area.bin --app-elite "$OUT"/Sloop3-Smk37-Elite-app-area.bin ${HERO:+--hero "$HERO"}
 python3 tools/mkeditor.py --smk37 "$OUT"/Sloop3-Smk37-editor.html
 ls -l "$OUT"/Sloop3-Smk37*

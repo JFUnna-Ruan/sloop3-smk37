@@ -69,6 +69,9 @@
 <pre id="log"></pre>
 <h2 data-t="rescueT"></h2>
 <p data-t="rescue"></p>
+<h2 data-t="dlT"></h2>
+<p data-t="dl"></p>
+<div class="box" id="dl-list"></div>
 <h2 data-t="backT"></h2>
 <p data-t="back"></p>
 <h2 data-t="toolsT"></h2>
@@ -95,7 +98,7 @@ const TEXT = {
     h1: "SLOOP 3 for the M-VAVE SMK-37",
     lead: "SLOOP 3, written from scratch for the FM-1, ported to the SMK-37 (Pro and Elite): five tracks, the sound engines, the sequencer and the effects, played from the 37 velocity keys, the 16 RGB pads, the 4 faders, the wheels, the pedal and the 8 knobs.",
     betaT: "Public beta, tested on one SMK-37 Elite",
-    beta: "This port has been tested on a real SMK-37 Elite. The Pro package is the same build and has not been tested on a Pro. Unofficial, no warranty, at your own risk. Make the flash backup below before installing.",
+    beta: "This port has been tested on a real SMK-37 Elite. The Pro package is the same build; one user reports it works on a Pro, but I have not tested it on one myself. Unofficial, no warranty, at your own risk. Make the flash backup below before installing.",
     before: "Before you install",
     b1: "Connect the keyboard straight to the computer with a USB data cable. Chrome or Edge on a computer (Web MIDI with SysEx).",
     b2: "Close the other apps and tabs that use MIDI (DAWs, editors, M-UPGRADE).",
@@ -107,7 +110,8 @@ const TEXT = {
     risk: "I understand: unofficial firmware, no warranty, at my own risk. I have made a flash backup and I will not unplug the cable while it writes.",
     install: "Install Sloop3-Smk37",
     rescueT: "If something goes wrong",
-    rescue: "If the write stops: replug the cable and press Install again; the keyboard stays in update mode and the write resumes. If Sloop3-Smk37 does not start, or you want to change its firmware: hold OCTAVE− alone while switching on (RESCUE). REC there restarts the chip into its USB download mode (a disk appears; write a package or your backup with the JieLi tools, see the kit's docs/02 sections 4 and 5); PLAY starts with an empty project. Sloop3-Smk37 does not answer M-VAVE's updater or this page while it runs: it has to be put into download mode first.",
+    rescue: "If the write stops: replug the cable and press Install again; the keyboard stays in update mode and the write resumes. If Sloop3-Smk37 does not start, or you want to change its firmware: hold OCTAVE− alone while switching on (RESCUE). REC there restarts the chip into its USB download mode (a disk appears; write a package or your backup with the JieLi tools, see the kit's docs/02 sections 4 and 5); PLAY starts with an empty project. Sloop3-Smk37 does not answer M-VAVE's updater or this page while it runs: it has to be put into download mode first. If the screen shows APP NOT FOUND (M-BOOTLOADER, MIDI MODE), this page can install it directly.",
+    dlT: "Download the firmware", dl: "If the install fails, or you prefer to write it yourself: download the file for your model. The .bin is for instalar.bat or the JieLi tools (see «If something goes wrong»); the .fwsc is the package this page writes.", dlBin: "App area (.bin)", dlPkg: "Package (.fwsc)",
     backT: "Back to the M-VAVE firmware",
     back: "Put the keyboard into download mode (RESCUE, then REC) and write your own flash backup, or the official package of your model with the JieLi tools. M-UPGRADE cannot see a running Sloop3-Smk37.",
     fm1note: "This page is for the SMK-37. The FM-1 version of SLOOP 3 has its own installer: isod89.github.io/sloop3-fm1.",
@@ -143,7 +147,7 @@ const TEXT = {
     h1: "SLOOP 3 para el M-VAVE SMK-37",
     lead: "SLOOP 3, escrito desde cero para el FM-1, portado al SMK-37 (Pro y Elite): cinco pistas, los motores de sonido, el secuenciador y los efectos, tocados desde las 37 teclas con velocidad, los 16 pads RGB, los 4 faders, las ruedas, el pedal y los 8 knobs.",
     betaT: "Beta pública, probada en un SMK-37 Elite",
-    beta: "Este port se ha probado en un SMK-37 Elite real. El paquete Pro es la misma versión y no se ha probado en un Pro. No oficial, sin garantía, bajo tu responsabilidad. Haz antes la copia de seguridad de la flash que se explica abajo.",
+    beta: "Este port se ha probado en un SMK-37 Elite real. El paquete Pro es la misma versión; un usuario cuenta que funciona en un Pro, pero yo no lo he probado en uno. No oficial, sin garantía, bajo tu responsabilidad. Haz antes la copia de seguridad de la flash que se explica abajo.",
     before: "Antes de instalar",
     b1: "Conecta el teclado directamente al ordenador con un cable USB de datos. Chrome o Edge en un ordenador (Web MIDI con SysEx).",
     b2: "Cierra las demás aplicaciones y pestañas que usen MIDI (DAW, editores, M-UPGRADE).",
@@ -155,7 +159,8 @@ const TEXT = {
     risk: "Entiendo: firmware no oficial, sin garantía, bajo mi responsabilidad. He hecho una copia de seguridad de la flash y no desconectaré el cable mientras escribe.",
     install: "Instalar Sloop3-Smk37",
     rescueT: "Si algo sale mal",
-    rescue: "Si la escritura se detiene: vuelve a conectar el cable y pulsa Instalar otra vez; el teclado sigue en modo de actualización y la escritura continúa. Si Sloop3-Smk37 no arranca, o quieres cambiar su firmware: mantén OCTAVE− solo al encender (RESCUE). REC ahí reinicia el chip en su modo de descarga USB (aparece un disco; escribe un paquete o tu copia con las herramientas de JieLi, mira las secciones 4 y 5 de docs/02 del kit); PLAY arranca con un proyecto vacío. Sloop3-Smk37 no responde al actualizador de M-VAVE ni a esta página mientras funciona: hay que ponerlo antes en modo de descarga.",
+    rescue: "Si la escritura se detiene: vuelve a conectar el cable y pulsa Instalar otra vez; el teclado sigue en modo de actualización y la escritura continúa. Si Sloop3-Smk37 no arranca, o quieres cambiar su firmware: mantén OCTAVE− solo al encender (RESCUE). REC ahí reinicia el chip en su modo de descarga USB (aparece un disco; escribe un paquete o tu copia con las herramientas de JieLi, mira las secciones 4 y 5 de docs/02 del kit); PLAY arranca con un proyecto vacío. Sloop3-Smk37 no responde al actualizador de M-VAVE ni a esta página mientras funciona: hay que ponerlo antes en modo de descarga. Si la pantalla dice APP NOT FOUND (M-BOOTLOADER, MIDI MODE), esta página puede instalarlo directamente.",
+    dlT: "Descargar el firmware", dl: "Si la instalación falla, o prefieres escribirlo tú: descarga el archivo de tu modelo. El .bin es para instalar.bat o las herramientas de JieLi (mira «Si algo sale mal»); el .fwsc es el paquete que escribe esta página.", dlBin: "Área de aplicación (.bin)", dlPkg: "Paquete (.fwsc)",
     backT: "Volver al firmware de M-VAVE",
     back: "Pon el teclado en modo de descarga (RESCUE y luego REC) y escribe tu propia copia de la flash, o el paquete oficial de tu modelo, con las herramientas de JieLi. M-UPGRADE no puede ver un Sloop3-Smk37 en marcha.",
     fm1note: "Esta página es para el SMK-37. La versión de SLOOP 3 para el FM-1 tiene su propio instalador: isod89.github.io/sloop3-fm1.",
@@ -193,7 +198,7 @@ Object.assign(TEXT, {
     h1: "SLOOP 3 pour le M-VAVE SMK-37",
     lead: "SLOOP 3, écrit de zéro pour le FM-1, porté sur le SMK-37 (Pro et Elite) : cinq pistes, les moteurs sonores, le séquenceur et les effets, joués depuis les 37 touches sensibles à la vélocité, les 16 pads RVB, les 4 faders, les molettes, la pédale et les 8 knobs.",
     betaT: "Bêta publique, testée sur un SMK-37 Elite",
-    beta: "Ce portage a été testé sur un SMK-37 Elite réel. Le paquet Pro est la même version et n'a pas été testé sur un Pro. Non officiel, sans garantie, à vos risques. Faites la sauvegarde de la flash ci-dessous avant d'installer.",
+    beta: "Ce portage a été testé sur un SMK-37 Elite réel. Le paquet Pro est la même version ; un utilisateur dit qu'il fonctionne sur un Pro, mais je ne l'ai pas testé moi-même sur un Pro. Non officiel, sans garantie, à vos risques. Faites la sauvegarde de la flash ci-dessous avant d'installer.",
     before: "Avant d'installer",
     b1: "Branchez le clavier directement à l'ordinateur avec un câble USB de données. Chrome ou Edge sur ordinateur (Web MIDI avec SysEx).",
     b2: "Fermez les autres applications et onglets qui utilisent le MIDI (DAW, éditeurs, M-UPGRADE).",
@@ -203,7 +208,8 @@ Object.assign(TEXT, {
     modelHelp: "N'utilisez chaque paquet que sur son modèle. Automatique lit le nom du clavier et choisit Pro ou Elite ; un modèle coché est vérifié avec le clavier avant toute écriture.",
     risk: "Je comprends : firmware non officiel, sans garantie, à mes risques. J'ai fait une sauvegarde de la flash et je ne débrancherai pas le câble pendant l'écriture.",
     install: "Installer Sloop3-Smk37", rescueT: "En cas de problème",
-    rescue: "Si l'écriture s'arrête : rebranchez le câble et appuyez de nouveau sur Installer ; le clavier reste en mode mise à jour et l'écriture reprend. Si Sloop3-Smk37 ne démarre pas, ou pour changer son firmware : maintenez OCTAVE− seul à l'allumage (RESCUE). REC y redémarre la puce en mode téléchargement USB (un disque apparaît ; écrivez un paquet ou votre sauvegarde avec les outils JieLi, voir docs/02, sections 4 et 5 du kit) ; PLAY démarre avec un projet vide. Sloop3-Smk37 ne répond ni à l'outil de M-VAVE ni à cette page pendant qu'il tourne : il faut d'abord le mettre en mode téléchargement.",
+    rescue: "Si l'écriture s'arrête : rebranchez le câble et appuyez de nouveau sur Installer ; le clavier reste en mode mise à jour et l'écriture reprend. Si Sloop3-Smk37 ne démarre pas, ou pour changer son firmware : maintenez OCTAVE− seul à l'allumage (RESCUE). REC y redémarre la puce en mode téléchargement USB (un disque apparaît ; écrivez un paquet ou votre sauvegarde avec les outils JieLi, voir docs/02, sections 4 et 5 du kit) ; PLAY démarre avec un projet vide. Sloop3-Smk37 ne répond ni à l'outil de M-VAVE ni à cette page pendant qu'il tourne : il faut d'abord le mettre en mode téléchargement. Si l'écran affiche APP NOT FOUND (M-BOOTLOADER, MIDI MODE), cette page peut l'installer directement.",
+    dlT: "Télécharger le firmware", dl: "Si l'installation échoue, ou si vous préférez l'écrire vous-même : téléchargez le fichier de votre modèle. Le .bin sert à instalar.bat ou aux outils JieLi (voir « En cas de problème ») ; le .fwsc est le paquet que cette page écrit.", dlBin: "Zone application (.bin)", dlPkg: "Paquet (.fwsc)",
     backT: "Revenir au firmware M-VAVE",
     back: "Mettez le clavier en mode téléchargement (RESCUE, puis REC) et écrivez votre propre sauvegarde de la flash, ou le paquet officiel de votre modèle, avec les outils JieLi. M-UPGRADE ne voit pas un Sloop3-Smk37 en fonctionnement.",
     fm1note: "Cette page est pour le SMK-37. La version FM-1 de SLOOP 3 a son propre installateur : isod89.github.io/sloop3-fm1.",
@@ -239,7 +245,7 @@ Object.assign(TEXT, {
     h1: "SLOOP 3 für das M-VAVE SMK-37",
     lead: "SLOOP 3, von Grund auf für das FM-1 geschrieben, portiert auf das SMK-37 (Pro und Elite): fünf Spuren, die Klang-Engines, Sequencer und Effekte, gespielt über die 37 anschlagdynamischen Tasten, die 16 RGB-Pads, die 4 Fader, die Räder, das Pedal und die 8 Knobs.",
     betaT: "Öffentliche Beta, getestet an einem SMK-37 Elite",
-    beta: "Dieser Port wurde an einem echten SMK-37 Elite getestet. Das Pro-Paket ist derselbe Build und wurde an keinem Pro getestet. Inoffiziell, ohne Gewähr, auf eigene Gefahr. Mache vor der Installation das unten beschriebene Flash-Backup.",
+    beta: "Dieser Port wurde an einem echten SMK-37 Elite getestet. Das Pro-Paket ist derselbe Build; ein Nutzer berichtet, dass es auf einem Pro läuft, ich selbst habe es aber an keinem Pro getestet. Inoffiziell, ohne Gewähr, auf eigene Gefahr. Mache vor der Installation das unten beschriebene Flash-Backup.",
     before: "Vor der Installation",
     b1: "Schließe das Keyboard direkt mit einem USB-Datenkabel an den Computer an. Chrome oder Edge am Computer (Web MIDI mit SysEx).",
     b2: "Schließe andere Apps und Tabs, die MIDI nutzen (DAWs, Editoren, M-UPGRADE).",
@@ -249,7 +255,8 @@ Object.assign(TEXT, {
     modelHelp: "Verwende jedes Paket nur an seinem eigenen Modell. Automatisch liest den Namen des Keyboards und wählt Pro oder Elite; ein angekreuztes Modell wird vor dem Schreiben mit dem Keyboard abgeglichen.",
     risk: "Ich verstehe: inoffizielle Firmware, ohne Gewähr, auf eigene Gefahr. Ich habe ein Flash-Backup gemacht und ziehe das Kabel während des Schreibens nicht ab.",
     install: "Sloop3-Smk37 installieren", rescueT: "Wenn etwas schiefgeht",
-    rescue: "Wenn das Schreiben stoppt: Kabel neu anstecken und erneut auf Installieren drücken; das Keyboard bleibt im Update-Modus und das Schreiben wird fortgesetzt. Wenn Sloop3-Smk37 nicht startet oder du seine Firmware ändern willst: OCTAVE− allein beim Einschalten halten (RESCUE). REC startet dort den Chip im USB-Download-Modus neu (ein Laufwerk erscheint; schreibe ein Paket oder dein Backup mit den JieLi-Werkzeugen, siehe docs/02 Abschnitte 4 und 5 des Kits); PLAY startet mit leerem Projekt. Sloop3-Smk37 antwortet im Betrieb weder dem Updater von M-VAVE noch dieser Seite: es muss zuerst in den Download-Modus gebracht werden.",
+    rescue: "Wenn das Schreiben stoppt: Kabel neu anstecken und erneut auf Installieren drücken; das Keyboard bleibt im Update-Modus und das Schreiben wird fortgesetzt. Wenn Sloop3-Smk37 nicht startet oder du seine Firmware ändern willst: OCTAVE− allein beim Einschalten halten (RESCUE). REC startet dort den Chip im USB-Download-Modus neu (ein Laufwerk erscheint; schreibe ein Paket oder dein Backup mit den JieLi-Werkzeugen, siehe docs/02 Abschnitte 4 und 5 des Kits); PLAY startet mit leerem Projekt. Sloop3-Smk37 antwortet im Betrieb weder dem Updater von M-VAVE noch dieser Seite: es muss zuerst in den Download-Modus gebracht werden. Zeigt der Bildschirm APP NOT FOUND (M-BOOTLOADER, MIDI MODE), kann diese Seite die Firmware direkt installieren.",
+    dlT: "Firmware herunterladen", dl: "Wenn die Installation fehlschlägt oder Sie sie selbst schreiben möchten: Laden Sie die Datei für Ihr Modell herunter. Die .bin ist für instalar.bat oder die JieLi-Werkzeuge (siehe „Wenn etwas schiefgeht“); die .fwsc ist das Paket, das diese Seite schreibt.", dlBin: "App-Bereich (.bin)", dlPkg: "Paket (.fwsc)",
     backT: "Zurück zur M-VAVE-Firmware",
     back: "Versetze das Keyboard in den Download-Modus (RESCUE, dann REC) und schreibe dein eigenes Flash-Backup oder das offizielle Paket deines Modells mit den JieLi-Werkzeugen. M-UPGRADE sieht ein laufendes Sloop3-Smk37 nicht.",
     fm1note: "Diese Seite ist für das SMK-37. Die FM-1-Version von SLOOP 3 hat ihren eigenen Installer: isod89.github.io/sloop3-fm1.",
@@ -285,7 +292,7 @@ Object.assign(TEXT, {
     h1: "SLOOP 3 per l'M-VAVE SMK-37",
     lead: "SLOOP 3, scritto da zero per l'FM-1, portato sull'SMK-37 (Pro ed Elite): cinque tracce, i motori sonori, il sequencer e gli effetti, suonati dai 37 tasti con velocity, i 16 pad RGB, i 4 fader, le rotelle, il pedale e gli 8 knob.",
     betaT: "Beta pubblica, provata su un SMK-37 Elite",
-    beta: "Questo port è stato provato su un SMK-37 Elite reale. Il pacchetto Pro è la stessa versione e non è stato provato su un Pro. Non ufficiale, senza garanzia, a tuo rischio. Fai prima il backup della flash descritto sotto.",
+    beta: "Questo port è stato provato su un SMK-37 Elite reale. Il pacchetto Pro è la stessa versione; un utente riferisce che funziona su un Pro, ma io non l'ho provato su un Pro. Non ufficiale, senza garanzia, a tuo rischio. Fai prima il backup della flash descritto sotto.",
     before: "Prima di installare",
     b1: "Collega la tastiera direttamente al computer con un cavo USB dati. Chrome o Edge su un computer (Web MIDI con SysEx).",
     b2: "Chiudi le altre app e schede che usano il MIDI (DAW, editor, M-UPGRADE).",
@@ -295,7 +302,8 @@ Object.assign(TEXT, {
     modelHelp: "Usa ogni pacchetto solo sul suo modello. Automatico legge il nome della tastiera e sceglie Pro o Elite; un modello selezionato viene verificato con la tastiera prima di scrivere.",
     risk: "Capisco: firmware non ufficiale, senza garanzia, a mio rischio. Ho fatto un backup della flash e non scollegherò il cavo durante la scrittura.",
     install: "Installa Sloop3-Smk37", rescueT: "Se qualcosa va storto",
-    rescue: "Se la scrittura si ferma: ricollega il cavo e premi di nuovo Installa; la tastiera resta in modalità aggiornamento e la scrittura riprende. Se Sloop3-Smk37 non parte, o vuoi cambiarne il firmware: tieni premuto OCTAVE− da solo all'accensione (RESCUE). REC lì riavvia il chip in modalità download USB (compare un disco; scrivi un pacchetto o il tuo backup con gli strumenti JieLi, vedi docs/02 sezioni 4 e 5 del kit); PLAY parte con un progetto vuoto. Sloop3-Smk37 non risponde all'updater di M-VAVE né a questa pagina mentre è in esecuzione: va prima messo in modalità download.",
+    rescue: "Se la scrittura si ferma: ricollega il cavo e premi di nuovo Installa; la tastiera resta in modalità aggiornamento e la scrittura riprende. Se Sloop3-Smk37 non parte, o vuoi cambiarne il firmware: tieni premuto OCTAVE− da solo all'accensione (RESCUE). REC lì riavvia il chip in modalità download USB (compare un disco; scrivi un pacchetto o il tuo backup con gli strumenti JieLi, vedi docs/02 sezioni 4 e 5 del kit); PLAY parte con un progetto vuoto. Sloop3-Smk37 non risponde all'updater di M-VAVE né a questa pagina mentre è in esecuzione: va prima messo in modalità download. Se lo schermo mostra APP NOT FOUND (M-BOOTLOADER, MIDI MODE), questa pagina può installarlo direttamente.",
+    dlT: "Scarica il firmware", dl: "Se l'installazione fallisce, o preferisci scriverlo tu: scarica il file del tuo modello. Il .bin serve per instalar.bat o gli strumenti JieLi (vedi «Se qualcosa va storto»); il .fwsc è il pacchetto che questa pagina scrive.", dlBin: "Area app (.bin)", dlPkg: "Pacchetto (.fwsc)",
     backT: "Tornare al firmware M-VAVE",
     back: "Metti la tastiera in modalità download (RESCUE, poi REC) e scrivi il tuo backup della flash, o il pacchetto ufficiale del tuo modello, con gli strumenti JieLi. M-UPGRADE non vede un Sloop3-Smk37 in esecuzione.",
     fm1note: "Questa pagina è per l'SMK-37. La versione FM-1 di SLOOP 3 ha il proprio installer: isod89.github.io/sloop3-fm1.",
@@ -331,7 +339,7 @@ Object.assign(TEXT, {
     h1: "SLOOP 3 для M-VAVE SMK-37",
     lead: "SLOOP 3, написанный с нуля для FM-1 и перенесённый на SMK-37 (Pro и Elite): пять треков, звуковые движки, секвенсор и эффекты; игра на 37 клавишах с velocity, 16 RGB-пэдах, 4 фейдерах, колёсах, педали и 8 ручках.",
     betaT: "Публичная бета, проверена на одном SMK-37 Elite",
-    beta: "Этот порт проверен на настоящем SMK-37 Elite. Пакет Pro — та же сборка, на Pro он не проверялся. Неофициально, без гарантий, на ваш риск. Перед установкой сделайте резервную копию флеш-памяти, как описано ниже.",
+    beta: "Этот порт проверен на настоящем SMK-37 Elite. Пакет Pro — та же сборка; один пользователь сообщает, что он работает на Pro, но сам я на Pro его не проверял. Неофициально, без гарантий, на ваш риск. Перед установкой сделайте резервную копию флеш-памяти, как описано ниже.",
     before: "Перед установкой",
     b1: "Подключите клавиатуру напрямую к компьютеру USB-кабелем для передачи данных. Chrome или Edge на компьютере (Web MIDI с SysEx).",
     b2: "Закройте другие приложения и вкладки, использующие MIDI (DAW, редакторы, M-UPGRADE).",
@@ -341,7 +349,8 @@ Object.assign(TEXT, {
     modelHelp: "Используйте каждый пакет только на своей модели. Автоматический режим читает имя клавиатуры и выбирает Pro или Elite; отмеченная модель сверяется с клавиатурой до записи.",
     risk: "Я понимаю: неофициальная прошивка, без гарантий, на мой риск. Я сделал резервную копию флеш-памяти и не буду отключать кабель во время записи.",
     install: "Установить Sloop3-Smk37", rescueT: "Если что-то пошло не так",
-    rescue: "Если запись остановилась: переподключите кабель и снова нажмите «Установить»; клавиатура остаётся в режиме обновления, запись продолжится. Если Sloop3-Smk37 не запускается или вы хотите сменить его прошивку: удерживайте один OCTAVE− при включении (RESCUE). REC там перезапускает чип в режиме загрузки по USB (появится диск; запишите пакет или свою копию инструментами JieLi, см. docs/02, разделы 4 и 5 набора); PLAY запускает пустой проект. Работающий Sloop3-Smk37 не отвечает ни программе обновления M-VAVE, ни этой странице: сначала его нужно перевести в режим загрузки.",
+    rescue: "Если запись остановилась: переподключите кабель и снова нажмите «Установить»; клавиатура остаётся в режиме обновления, запись продолжится. Если Sloop3-Smk37 не запускается или вы хотите сменить его прошивку: удерживайте один OCTAVE− при включении (RESCUE). REC там перезапускает чип в режиме загрузки по USB (появится диск; запишите пакет или свою копию инструментами JieLi, см. docs/02, разделы 4 и 5 набора); PLAY запускает пустой проект. Работающий Sloop3-Smk37 не отвечает ни программе обновления M-VAVE, ни этой странице: сначала его нужно перевести в режим загрузки. Если на экране APP NOT FOUND (M-BOOTLOADER, MIDI MODE), эта страница может установить прошивку напрямую.",
+    dlT: "Скачать прошивку", dl: "Если установка не удалась или вы хотите записать прошивку сами: скачайте файл для своей модели. .bin нужен для instalar.bat или инструментов JieLi (см. «Если что-то пошло не так»); .fwsc — пакет, который записывает эта страница.", dlBin: "Область приложения (.bin)", dlPkg: "Пакет (.fwsc)",
     backT: "Вернуться к прошивке M-VAVE",
     back: "Переведите клавиатуру в режим загрузки (RESCUE, затем REC) и запишите собственную резервную копию флеш-памяти или официальный пакет вашей модели инструментами JieLi. M-UPGRADE не видит работающий Sloop3-Smk37.",
     fm1note: "Эта страница для SMK-37. У версии SLOOP 3 для FM-1 свой установщик: isod89.github.io/sloop3-fm1.",
@@ -377,7 +386,7 @@ Object.assign(TEXT, {
     h1: "适用于 M-VAVE SMK-37 的 SLOOP 3",
     lead: "SLOOP 3 为 FM-1 从零编写，现已移植到 SMK-37（Pro 和 Elite）：五条轨道、各音源引擎、音序器和效果器，可通过 37 个力度键盘、16 个 RGB 打击垫、4 个推子、滚轮、踏板和 8 个旋钮演奏。",
     betaT: "公开测试版，已在一台 SMK-37 Elite 上测试",
-    beta: "此移植版已在真实的 SMK-37 Elite 上测试过。Pro 安装包是同一构建，尚未在 Pro 上测试。非官方，不提供保证，风险自负。安装前请先按下文做好闪存备份。",
+    beta: "此移植版已在真实的 SMK-37 Elite 上测试过。Pro 安装包是同一构建；有一位用户反馈它在 Pro 上可以正常使用，但我自己尚未在 Pro 上测试。非官方，不提供保证，风险自负。安装前请先按下文做好闪存备份。",
     before: "安装之前",
     b1: "用 USB 数据线将键盘直接连接到电脑。在电脑上使用 Chrome 或 Edge（带 SysEx 的 Web MIDI）。",
     b2: "关闭其他使用 MIDI 的应用和标签页（DAW、编辑器、M-UPGRADE）。",
@@ -387,7 +396,8 @@ Object.assign(TEXT, {
     modelHelp: "每个安装包只能用于其对应的型号。自动模式会读取键盘名称并选择 Pro 或 Elite；勾选的型号会在写入前与键盘核对。",
     risk: "我已了解：非官方固件，不提供保证，风险自负。我已做好闪存备份，写入期间不会拔掉线缆。",
     install: "安装 Sloop3-Smk37", rescueT: "出现问题时",
-    rescue: "如果写入中断：重新插拔线缆并再次点击安装；键盘仍处于更新模式，写入会继续。如果 Sloop3-Smk37 无法启动，或你想更换它的固件：开机时单独按住 OCTAVE−（RESCUE）。在那里按 REC 会让芯片重启进入 USB 下载模式（出现一个磁盘；用 JieLi 工具写入安装包或你的备份，参见套件 docs/02 第 4 和 5 节）；按 PLAY 则以空工程启动。Sloop3-Smk37 运行时不会响应 M-VAVE 的更新程序或此页面：必须先进入下载模式。",
+    rescue: "如果写入中断：重新插拔线缆并再次点击安装；键盘仍处于更新模式，写入会继续。如果 Sloop3-Smk37 无法启动，或你想更换它的固件：开机时单独按住 OCTAVE−（RESCUE）。在那里按 REC 会让芯片重启进入 USB 下载模式（出现一个磁盘；用 JieLi 工具写入安装包或你的备份，参见套件 docs/02 第 4 和 5 节）；按 PLAY 则以空工程启动。Sloop3-Smk37 运行时不会响应 M-VAVE 的更新程序或此页面：必须先进入下载模式。 如果屏幕显示 APP NOT FOUND（M-BOOTLOADER，MIDI MODE），本页可以直接安装。",
+    dlT: "下载固件", dl: "如果安装失败，或你想自己写入：请下载对应型号的文件。.bin 用于 instalar.bat 或 JieLi 工具（见“出现问题时”）；.fwsc 是本页写入的安装包。", dlBin: "应用区 (.bin)", dlPkg: "安装包 (.fwsc)",
     backT: "返回 M-VAVE 固件",
     back: "让键盘进入下载模式（RESCUE，然后 REC），并用 JieLi 工具写入你自己的闪存备份，或你所用型号的官方安装包。M-UPGRADE 看不到正在运行的 Sloop3-Smk37。",
     fm1note: "此页面适用于 SMK-37。SLOOP 3 的 FM-1 版本有自己的安装页面：isod89.github.io/sloop3-fm1。",
@@ -423,7 +433,7 @@ Object.assign(TEXT, {
     h1: "M-VAVE SMK-37 向け SLOOP 3",
     lead: "FM-1 向けにゼロから作られた SLOOP 3 を SMK-37（Pro と Elite）に移植しました。5 トラック、各サウンドエンジン、シーケンサー、エフェクトを、37 のベロシティ鍵盤、16 個の RGB パッド、4 本のフェーダー、ホイール、ペダル、8 個のノブで演奏できます。",
     betaT: "公開ベータ、SMK-37 Elite 1 台で動作確認済み",
-    beta: "この移植版は実機の SMK-37 Elite で動作を確認しています。Pro 用パッケージは同じビルドで、Pro では未確認です。非公式、無保証、自己責任でご利用ください。インストール前に、下記の手順でフラッシュのバックアップを取ってください。",
+    beta: "この移植版は実機の SMK-37 Elite で動作を確認しています。Pro 用パッケージは同じビルドです。あるユーザーが Pro で動作したと報告していますが、私自身は Pro では未確認です。非公式、無保証、自己責任でご利用ください。インストール前に、下記の手順でフラッシュのバックアップを取ってください。",
     before: "インストールの前に",
     b1: "USB データケーブルでキーボードをコンピューターに直接接続してください。コンピューターの Chrome または Edge（SysEx 対応の Web MIDI）を使います。",
     b2: "MIDI を使う他のアプリやタブ（DAW、エディター、M-UPGRADE）を閉じてください。",
@@ -433,7 +443,8 @@ Object.assign(TEXT, {
     modelHelp: "各パッケージは対応するモデルでのみ使用してください。自動はキーボード名を読み取って Pro か Elite を選びます。選択したモデルは書き込み前にキーボードと照合されます。",
     risk: "理解しました：非公式ファームウェアで、無保証、自己責任です。フラッシュのバックアップを取りました。書き込み中はケーブルを抜きません。",
     install: "Sloop3-Smk37 をインストール", rescueT: "問題が起きたとき",
-    rescue: "書き込みが止まった場合：ケーブルを挿し直してもう一度「インストール」を押してください。キーボードはアップデートモードのままで、書き込みが再開します。Sloop3-Smk37 が起動しない場合や、ファームウェアを変更したい場合：電源を入れるときに OCTAVE− だけを押し続けます（RESCUE）。そこで REC を押すとチップが USB ダウンロードモードで再起動します（ディスクが現れます。JieLi のツールでパッケージまたはバックアップを書き込みます。キットの docs/02 のセクション 4 と 5 を参照）。PLAY を押すと空のプロジェクトで起動します。動作中の Sloop3-Smk37 は M-VAVE のアップデーターにもこのページにも応答しません。先にダウンロードモードにする必要があります。",
+    rescue: "書き込みが止まった場合：ケーブルを挿し直してもう一度「インストール」を押してください。キーボードはアップデートモードのままで、書き込みが再開します。Sloop3-Smk37 が起動しない場合や、ファームウェアを変更したい場合：電源を入れるときに OCTAVE− だけを押し続けます（RESCUE）。そこで REC を押すとチップが USB ダウンロードモードで再起動します（ディスクが現れます。JieLi のツールでパッケージまたはバックアップを書き込みます。キットの docs/02 のセクション 4 と 5 を参照）。PLAY を押すと空のプロジェクトで起動します。動作中の Sloop3-Smk37 は M-VAVE のアップデーターにもこのページにも応答しません。先にダウンロードモードにする必要があります。 画面に APP NOT FOUND（M-BOOTLOADER、MIDI MODE）と表示されている場合は、このページから直接インストールできます。",
+    dlT: "ファームウェアをダウンロード", dl: "インストールに失敗した場合や自分で書き込みたい場合は、お使いのモデルのファイルをダウンロードしてください。.bin は instalar.bat または JieLi ツール用（「問題が起きたとき」を参照）、.fwsc はこのページが書き込むパッケージです。", dlBin: "アプリ領域 (.bin)", dlPkg: "パッケージ (.fwsc)",
     backT: "M-VAVE のファームウェアに戻す",
     back: "キーボードをダウンロードモードにして（RESCUE、続いて REC）、JieLi のツールで自分のフラッシュのバックアップ、またはお使いのモデルの公式パッケージを書き込んでください。M-UPGRADE は動作中の Sloop3-Smk37 を認識できません。",
     fm1note: "このページは SMK-37 用です。SLOOP 3 の FM-1 版には専用のインストーラーがあります：isod89.github.io/sloop3-fm1。",
@@ -470,7 +481,7 @@ Object.assign(TEXT, { pt: {
     h1: "SLOOP 3 para o M-VAVE SMK-37",
     lead: "O SLOOP 3, escrito do zero para o FM-1, portado para o SMK-37 (Pro e Elite): cinco faixas, os motores de som, o sequenciador e os efeitos, tocados pelas 37 teclas com velocity, pelos 16 pads RGB, pelos 4 faders, pelas rodas, pelo pedal e pelos 8 knobs.",
     betaT: "Beta pública, testada em um SMK-37 Elite",
-    beta: "Este port foi testado em um SMK-37 Elite real. O pacote Pro é a mesma versão e não foi testado em um Pro. Não oficial, sem garantia, por sua conta e risco. Faça antes o backup da flash explicado abaixo.",
+    beta: "Este port foi testado em um SMK-37 Elite real. O pacote Pro é a mesma versão; um usuário diz que funciona em um Pro, mas eu não o testei em um Pro. Não oficial, sem garantia, por sua conta e risco. Faça antes o backup da flash explicado abaixo.",
     before: "Antes de instalar",
     b1: "Conecte o teclado direto ao computador com um cabo USB de dados. Chrome ou Edge em um computador (Web MIDI com SysEx).",
     b2: "Feche os outros aplicativos e abas que usam MIDI (DAWs, editores, M-UPGRADE).",
@@ -480,7 +491,8 @@ Object.assign(TEXT, { pt: {
     modelHelp: "Use cada pacote apenas no seu próprio modelo. O automático lê o nome do teclado e escolhe Pro ou Elite; um modelo marcado é conferido com o teclado antes de escrever qualquer coisa.",
     risk: "Entendo: firmware não oficial, sem garantia, por minha conta e risco. Fiz um backup da flash e não vou desconectar o cabo enquanto escreve.",
     install: "Instalar o Sloop3-Smk37", rescueT: "Se algo der errado",
-    rescue: "Se a escrita parar: reconecte o cabo e aperte Instalar de novo; o teclado continua em modo de atualização e a escrita prossegue. Se o Sloop3-Smk37 não iniciar, ou se quiser trocar o firmware: segure só OCTAVE− ao ligar (RESCUE). REC ali reinicia o chip em seu modo de download USB (aparece um disco; escreva um pacote ou o seu backup com as ferramentas JieLi, veja docs/02, seções 4 e 5 do kit); PLAY inicia com um projeto vazio. O Sloop3-Smk37 não responde ao atualizador da M-VAVE nem a esta página enquanto roda: é preciso colocá-lo antes em modo de download.",
+    rescue: "Se a escrita parar: reconecte o cabo e aperte Instalar de novo; o teclado continua em modo de atualização e a escrita prossegue. Se o Sloop3-Smk37 não iniciar, ou se quiser trocar o firmware: segure só OCTAVE− ao ligar (RESCUE). REC ali reinicia o chip em seu modo de download USB (aparece um disco; escreva um pacote ou o seu backup com as ferramentas JieLi, veja docs/02, seções 4 e 5 do kit); PLAY inicia com um projeto vazio. O Sloop3-Smk37 não responde ao atualizador da M-VAVE nem a esta página enquanto roda: é preciso colocá-lo antes em modo de download. Se a tela mostrar APP NOT FOUND (M-BOOTLOADER, MIDI MODE), esta página pode instalar diretamente.",
+    dlT: "Baixar o firmware", dl: "Se a instalação falhar, ou se preferir gravar você mesmo: baixe o arquivo do seu modelo. O .bin serve para o instalar.bat ou as ferramentas da JieLi (veja «Se algo der errado»); o .fwsc é o pacote que esta página grava.", dlBin: "Área do app (.bin)", dlPkg: "Pacote (.fwsc)",
     backT: "Voltar ao firmware da M-VAVE",
     back: "Coloque o teclado em modo de download (RESCUE e depois REC) e escreva o seu próprio backup da flash, ou o pacote oficial do seu modelo, com as ferramentas JieLi. O M-UPGRADE não enxerga um Sloop3-Smk37 em funcionamento.",
     fm1note: "Esta página é para o SMK-37. A versão do SLOOP 3 para o FM-1 tem o seu próprio instalador: isod89.github.io/sloop3-fm1.",
@@ -517,7 +529,24 @@ try { const s = localStorage.getItem("sloop3smk-lang"); if (LANGS.includes(s)) l
 const t = (k) => TEXT[lang][k] !== undefined ? TEXT[lang][k] : TEXT.en[k];
 let lastKey = null, lastArg = "", lastCls = "";
 const setStatus = (s, cls) => { $("status").textContent = s; $("status").className = cls || ""; };
+const saveBlob = (bytes, name) => { const u = URL.createObjectURL(new Blob([bytes])); const l = document.createElement("a"); l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); };
+const unb64 = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
+function renderDl() {   // the firmware as files: the packages are inside this page, and so are the app areas (for instalar.bat and the JieLi tools)
+  const box = $("dl-list"); if (!box) return;
+  let pk; try { pk = meta.pkgs; } catch (e) { return; }   // (applyLang first runs before meta is set)
+  box.textContent = "";
+  for (const p of pk) {
+    const m = p.product.split("_")[0].replace("SMK-37 ", ""), stem = m === "Elite" ? "Sloop3-Smk37-Elite" : "Sloop3-Smk37";
+    const row = document.createElement("p"); const b = document.createElement("b"); b.textContent = "SMK-37 " + m + ": "; row.appendChild(b);
+    const mk = (label, bytes, name) => { const a = document.createElement("a"); a.className = "pill"; a.href = "#"; a.textContent = label; a.onclick = (e) => { e.preventDefault(); saveBlob(bytes(), name); }; row.appendChild(a); row.appendChild(document.createTextNode(" ")); };
+    if (p.app) mk(t("dlBin"), () => unb64(p.app), "Sloop3-Smk37-" + m + "-app-area.bin");
+    mk(t("dlPkg"), () => unb64(p.b64), stem + ".fwsc");
+    if (p.appsha) { const s = document.createElement("div"); s.className = "small"; s.textContent = ".bin SHA-256: " + p.appsha; row.appendChild(s); }
+    box.appendChild(row);
+  }
+}
 function applyLang() {
+  renderDl();
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.dataset.t); });
   $("lang-sel").value = lang;
@@ -542,6 +571,7 @@ applyLang();
 const sayK = (k, arg = "", cls = "") => { lastKey = k; lastArg = arg; lastCls = cls; setStatus(t(k) + arg, cls); };
 const log = (s) => { $("log").textContent += s + "\n"; $("log").scrollTop = 1e9; };
 const meta = /*META*/;   // { version, pkgs: [{ product, b64, sha256 }] }: one package per model, inside this page
+renderDl();
 const images = new Map();
 let writing = false;
 const lockAll = (on) => {

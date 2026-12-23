@@ -48,7 +48,7 @@ pages:
       - h3: Backup e più progetti
       - p: La tastiera tiene un progetto. Per conservarne altri, apri la pagina dell'**editor**, connettiti e usa **Projects → BACK UP EVERYTHING**. **RESTORE** rimette un file. L'editor invia anche i tuoi sample, kit di batteria, voci DX7 e colori dei pad.
       - h3: Registrare le loro tracce
-      - p: Via USB la tastiera appare come dispositivo MIDI chiamato **SLOOP 3**, e come audio. Registrala in GarageBand, Audacity o simili. Tieni MASTER bello alto.
+      - p: Via USB la tastiera appare come dispositivo MIDI chiamato **SLOOP 3**, e come audio. Registrala in GarageBand, Audacity o simili. Tieni MASTER bello alto. Per usare la tastiera come controller MIDI di un programma musicale, tieni premuti [btn:<] e [btn:>] insieme per 1,5 secondi (modo DAW). Tienili premuti di nuovo per uscire. L'elenco dei controlli è nel README del progetto su GitHub.
       - h3: Versione
       - p: Tieni premuto HOME → SYSTEM → manopola 4. Dice **3.4.4-SMK37**.
       right:

@@ -48,7 +48,7 @@ pages:
       - h3: Sauvegardes et plus de projets
       - p: Le clavier garde un projet. Pour en garder plus, ouvre la page de l'**éditeur**, connecte-toi et utilise **Projects → BACK UP EVERYTHING**. **RESTORE** remet un fichier. L'éditeur envoie aussi tes propres samples, kits de batterie, voix DX7 et couleurs de pads.
       - h3: Enregistrer leurs pistes
-      - p: En USB, le clavier apparaît comme un périphérique MIDI nommé **SLOOP 3**, et comme audio. Enregistre-le dans GarageBand, Audacity ou similaire. Garde MASTER bien haut.
+      - p: En USB, le clavier apparaît comme un périphérique MIDI nommé **SLOOP 3**, et comme audio. Enregistre-le dans GarageBand, Audacity ou similaire. Garde MASTER bien haut. Pour utiliser le clavier comme contrôleur MIDI d'un logiciel de musique, maintiens [btn:<] et [btn:>] ensemble pendant 1,5 seconde (mode DAW). Maintiens-les de nouveau pour en sortir. La liste des commandes est dans le README du projet sur GitHub.
       - h3: Version
       - p: Maintiens HOME → SYSTEM → potard 4. Il indique **3.4.4-SMK37**.
       right:

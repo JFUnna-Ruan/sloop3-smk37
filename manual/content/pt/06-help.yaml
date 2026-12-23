@@ -48,7 +48,7 @@ pages:
       - h3: Backups e mais projetos
       - p: O teclado guarda um projeto. Para guardar mais, abra a página do **editor**, conecte e use **Projects → BACK UP EVERYTHING**. **RESTORE** devolve um arquivo. O editor também envia seus próprios samples, kits de bateria, vozes DX7 e cores dos pads.
       - h3: Gravando as faixas
-      - p: Por USB o teclado aparece como um dispositivo MIDI chamado **SLOOP 3**, e como áudio. Grave no GarageBand, Audacity ou similar. Mantenha o MASTER bem alto.
+      - p: Por USB o teclado aparece como um dispositivo MIDI chamado **SLOOP 3**, e como áudio. Grave no GarageBand, Audacity ou similar. Mantenha o MASTER bem alto. Para usar o teclado como controlador MIDI de um programa de música, mantenha [btn:<] e [btn:>] juntos por 1,5 segundo (modo DAW). Mantenha-os de novo para sair. A lista de controles está no README do projeto no GitHub.
       - h3: Versão
       - p: Segure HOME → SYSTEM → knob 4. Diz **3.4.4-SMK37**.
       right:

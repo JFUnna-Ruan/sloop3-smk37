@@ -48,7 +48,7 @@ pages:
       - h3: Backups und weitere Projekte
       - p: Die Tastatur hält ein Projekt. Um mehr aufzuheben, öffne die **Editor**-Seite, verbinde dich und nutze **Projects → BACK UP EVERYTHING**. **RESTORE** spielt eine Datei zurück. Der Editor sendet auch deine eigenen Samples, Drum-Kits, DX7-Stimmen und Pad-Farben.
       - h3: Ihre Tracks aufnehmen
-      - p: Über USB erscheint die Tastatur als MIDI-Gerät namens **SLOOP 3** und als Audio. Nimm sie in GarageBand, Audacity oder Ähnlichem auf. Lass MASTER weit aufgedreht.
+      - p: Über USB erscheint die Tastatur als MIDI-Gerät namens **SLOOP 3** und als Audio. Nimm sie in GarageBand, Audacity oder Ähnlichem auf. Lass MASTER weit aufgedreht. Um die Tastatur als MIDI-Controller für ein Musikprogramm zu benutzen, halte [btn:<] und [btn:>] 1,5 Sekunden lang zusammen gedrückt (DAW-Modus). Noch einmal halten, um zurückzukehren. Die Liste der Regler steht in der README des Projekts auf GitHub.
       - h3: Version
       - p: Halte HOME → SYSTEM → Regler 4. Er zeigt **3.4.4-SMK37**.
       right:

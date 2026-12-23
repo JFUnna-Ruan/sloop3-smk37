@@ -15,15 +15,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("pro"); ap.add_argument("elite"); ap.add_argument("out")
     ap.add_argument("--sloop-pro", required=True)
+    ap.add_argument("--app-pro"); ap.add_argument("--app-elite")   # the app-area .bin of each model (offered as a download on the page)
     ap.add_argument("--version", default="3.4.4-SMK37")
     ap.add_argument("--hero", help="a photo of the SMK-37 Elite (jpg, png or webp) for the top of the page; none: no picture")
     a = ap.parse_args()
     web = Path(a.sloop_pro) / "web"
     lib = strip_module((web / "fm1pkg.js").read_text(encoding="utf-8")) + "\n" + strip_module((web / "fm1ota.js").read_text(encoding="utf-8"))
     pkgs = []
-    for path, product in ((a.pro, "SMK-37 Pro_900"), (a.elite, "SMK-37 Elite_900")):
+    for path, product, app in ((a.pro, "SMK-37 Pro_900", a.app_pro), (a.elite, "SMK-37 Elite_900", a.app_elite)):
         raw = Path(path).read_bytes()
-        pkgs.append({"product": product, "b64": base64.b64encode(raw).decode(), "sha256": hashlib.sha256(raw).hexdigest()})
+        d = {"product": product, "b64": base64.b64encode(raw).decode(), "sha256": hashlib.sha256(raw).hexdigest()}
+        if app:
+            ab = Path(app).read_bytes(); d["app"] = base64.b64encode(ab).decode(); d["appsha"] = hashlib.sha256(ab).hexdigest()
+        pkgs.append(d)
     tmpl = (Path(__file__).resolve().parent.parent / "web" / "installer-smk37.tmpl.html").read_text(encoding="utf-8")
     for mark in ("/*LIB*/", "/*META*/"):
         if tmpl.count(mark) != 1:
