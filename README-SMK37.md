@@ -2,7 +2,7 @@
 
 **SLOOP 3 for the M-VAVE SMK-37** (Pro and Elite): the groovebox firmware [`isod89/sloop3-fm1`](https://github.com/isod89/sloop3-fm1), written from scratch for the M-VAVE FM-1, ported to the SMK-37's panel (37 velocity keys, 16 RGB pads, 8 knobs, 4 faders, two wheels, pedal, TRS MIDI out). The SMK-37 has the same JieLi AC791N (WL82) chip as the FM-1.
 
-> **Unofficial. At your own risk. No warranty.** Tested on one SMK-37 **Elite**. The **Pro** package is the same build with its own model name and has **not** been tested on a Pro. Make the full flash backup before you install.
+> **Unofficial. At your own risk. No warranty.** Tested on one SMK-37 **Elite**. The **Pro** package is the same build with its own model name; one user has reported it working on a Pro (the version with the master EQ), but I have not tested it on a Pro myself. Make the full flash backup before you install.
 
 ## What is here
 - The firmware source (this repository; `hal/smk37/` is the SMK-37 port). The FM-1 build is unchanged: its `fw.area` SHA-256 prefix stays `b791c8673e01a80d`.
