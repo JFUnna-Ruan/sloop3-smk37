@@ -20,6 +20,24 @@
 
 The M-VAVE updater cannot update a running Sloop3-Smk37: update through the same route.
 
+## DAW mode (SMK-37)
+The keyboard as a MIDI controller for a computer: **GLO > MIDI > MODE** (knob 2: SYNTH / DAW), or **`<` and `>` held together for 1.5 s** (the tap of both is still PANIC; entering DAW mode does a PANIC too). Leave it the same way, with the two buttons: in DAW mode the knobs are controllers, so the MODE knob cannot be turned. It is not kept: power-on is SYNTH.
+
+In DAW mode SLOOP's sequencer stops and the controls leave SLOOP alone; everything goes out over USB MIDI and the TRS jack. MIDI IN still plays SLOOP (a sound module for the DAW: tracks on channels 1-5, drums on 10). The map is the DEFAULT map of SLOOP Pro's DAW mode, so a map made for that one fits:
+
+| Control | Bank A | Bank B | Channel |
+|---|---|---|---|
+| Keys (C3..C6) | notes 48..84 | | 1 |
+| OCT- / OCT+ | octave -3..+3 (both: 0) | | |
+| K1-K8 | CC 70-77 | CC 102-109 (KNOB BANK) | 1 |
+| FADER 1-4 | CC 20-23 | CC 24-27 (FADER BANK) | 1 |
+| Pads, bottom row | notes 36-43 | notes 52-59 | 10 |
+| Pads, top row | notes 44-51 | notes 60-67 | 10 |
+| `<`, `>` | CC 110, 111 (127 then 0, when let go) | | 1 |
+| Pitch wheel / mod wheel / pedal | pitch bend / CC 1 / CC 64 | | 1 |
+
+KNOB BANK + FADER BANK together switch the pads' bank. Knobs are absolute (0-127, 2 per click, kept per knob and bank); a knob, fader or wheel sends only when moved, the faders and wheels at most every 8 ms. Not in this version: an editable CC map, LOCAL (the keys also playing SLOOP) and the other panel buttons. FM-1 build: unchanged.
+
 ## Safety
 The tools never write the boot area (0x00000-0x03FFF), BTIF (0xC0000-0xC0FFF), the factory calibration (0xC1000-0xC1FFF), the stock resources (0xF4000-0xFDFFF) or key_mac (0xFF000-0xFFFFF). Packages built with `--emu-test` are for the emulator only and must never be written to a unit.
 

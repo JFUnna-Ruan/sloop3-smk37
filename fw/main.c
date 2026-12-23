@@ -601,6 +601,15 @@ static int cal_step = -1;
  * each one value of one track, whatever channel it comes on): cc | track << 7 | code << 10, code 1..48 a sound value
  * (SP_* + 1), 49 LEVEL, 50 PAN, 51..53 the delay, reverb, chorus sends; 0 empty */
 static uint8_t m_rmch, m_fxch, m_bend = 2;
+#ifdef BOARD_SMK37
+#define MIDI_KN(kn) ((kn) == 0 ? 0 : (kn) == 1 ? 8 : (kn) == 2 ? 1 : (kn) == 3 ? 7 : -1)   /* (knob 2 of GLO > MIDI: MODE) */
+#else
+#define MIDI_KN(kn) ((kn) == 0 ? 0 : (kn) == 2 ? 1 : (kn) == 3 ? 7 : -1)
+#endif
+#ifdef BOARD_SMK37
+static uint8_t daw_on;                       /* DAW MODE (GLO > MIDI > MODE): not kept, power-on is SYNTH */
+COLD static void daw_set(int on);
+#endif
 #define ML_N 16
 enum { ML_LEVEL = 49, ML_PAN, ML_DLY, ML_REV, ML_CHO };
 static uint16_t ml_tab[ML_N];
@@ -1835,7 +1844,11 @@ COLD static void fill_view(ui_view *v)
                 else knob(v, 3, "USB", "WAIT", -1, 0);
             } else if (pg == PG_MIDI) {
                 knob(v, 0, "IN", midi_in_name[MC.in], MC.in * 50, 0);
+#ifdef BOARD_SMK37
+                knob(v, 1, "MODE", daw_on ? "DAW" : "SYNTH", daw_on * 100, 0);
+#else
                 *put_u(b, midi_n % 100000u) = 0; knob(v, 1, "GOT", b, -1, 0);   /* (what came in, USB and TRS: a keyboard that reaches us) */
+#endif
                 knob(v, 2, "OUT", midi_out_name[MC.out], MC.out * 50, 0);
                 p = put_s(b, "+"); p = put_u(p, (uint32_t)m_bend); p = put_s(p, " ST"); *p = 0; knob(v, 3, "BEND", b, m_bend * 100 / 12, 0);
             } else {
@@ -2782,14 +2795,131 @@ COLD __attribute__((noinline)) static void sx_reset(void)
     for (int i = 0; i < 4; i++) sx_fad[i] = -1;
     say("CONTROLS RESET");
 }
+/* DAW MODE (GLO > MIDI > MODE, or "<" and ">" held 1.5 s; the same map as SLOOP Pro's DAW mode, its DEFAULT): the keyboard is a MIDI
+ * controller, USB and the TRS jack. The sequencer stops, the controls leave SLOOP alone (what MIDI IN plays is still SLOOP's: a
+ * sound module for the DAW). Keys: notes on channel 1, C3 (48) at octave 0 (OCT- / OCT+: +-3, both: 0), the velocity as pressed.
+ * Knobs K1-K8: CC 70-77 (bank B, KNOB BANK: 102-109), absolute 0..127 kept per knob. Faders 1-4: CC 20-23 (bank B, FADER BANK: 24-27).
+ * Pads (channel 10): the bottom row notes 36-43, the top row 44-51 (bank B, KNOB BANK + FADER BANK: +16). "<" and ">": CC 110, 111
+ * when let go. Pitch wheel: pitch bend; mod wheel: CC 1; the pedal: CC 64. Not kept: power-on is SYNTH. */
+static uint8_t daw_nt[37], daw_pn[16], daw_kv[16], daw_kb, daw_fb, daw_pb, daw_cmb, daw_fire, daw_mod; static int8_t daw_oct, daw_fl[4];
+static int16_t daw_pitch; static uint32_t daw_t, daw_th;
+COLD __attribute__((noinline)) static void daw_set(int on)
+{
+    on = on != 0;
+    if (on == daw_on) return;
+    if (!on) {                                               /* back to SYNTH: what is held is let go, the knobs and faders as before */
+        for (int k = 0; k < 37; k++) if (daw_nt[k]) { midi_out(0x80, daw_nt[k], 64, 3); daw_nt[k] = 0; }
+        for (int q = 0; q < 16; q++) if (daw_pn[q]) { midi_out(0x89, daw_pn[q], 64, 3); daw_pn[q] = 0; }
+        smk_knob_bank(sx_kbank); for (int i = 0; i < 8; i++) (void)smk_knob_take(i);
+        for (int i = 0; i < 4; i++) sx_fad[i] = -1;
+        sx_kb_combo = sx_fb_combo = 1; daw_on = 0; say("SYNTH MODE");
+        return;
+    }
+    sx_panic(); transport(0);
+    daw_oct = 0; daw_kb = daw_fb = daw_pb = 0;
+    for (int i = 0; i < 16; i++) daw_kv[i] = 64;
+    for (int i = 0; i < 4; i++) daw_fl[i] = -1;
+    daw_pitch = (int16_t)smk_pitch_value(); { int m = smk_mod_value(); daw_mod = (uint8_t)(m < 8 ? 0 : m); }
+    smk_knob_bank(1); for (int i = 0; i < 8; i++) (void)smk_knob_take(i);
+    sx_kb_combo = sx_fb_combo = 1; daw_on = 1; say("DAW MODE: THE KEYBOARD IS A MIDI CONTROLLER");
+}
+COLD __attribute__((noinline)) static void daw_keys(void)         /* (keys(), in DAW mode: the keys and the pads as notes) */
+{
+    smk_pad_route(1);                                        /* (the pads are not keys) */
+    uint32_t rel, pr = panel_key_edges(&rel); ek_pr = ek_rel = 0;
+    for (int k = 0; k < 27; k++) {
+        if (rel & (1u << k)) if (daw_nt[k]) { midi_out(0x80, daw_nt[k], 64, 3); daw_nt[k] = 0; }
+        if (pr & (1u << k)) {
+            int n = 53 + k + 12 * daw_oct, v = smk_key_velocity(k);
+            if (daw_nt[k]) midi_out(0x80, daw_nt[k], 64, 3);
+            daw_nt[k] = 0;
+            if (n >= 0 && n < 128) { daw_nt[k] = (uint8_t)n; midi_out(0x90, (uint8_t)n, (uint8_t)(v > 0 ? v : 100), 3); }
+        }
+    }
+    {   static uint16_t seen; uint16_t now = (uint16_t)((uint32_t)smk_key_extra() & 0x3FFu), on = (uint16_t)(now & ~seen), off = (uint16_t)(seen & ~now); seen = now;
+        for (int i = 0; i < 10; i++) {                       /* the ten outer keys: C3..E3 (48..52), G#5..C6 (80..84) */
+            uint8_t *d = &daw_nt[27 + i];
+            if ((off >> i) & 1u) if (*d) { midi_out(0x80, *d, 64, 3); *d = 0; }
+            if ((on >> i) & 1u) {
+                int n = (i < 5 ? 48 + i : 75 + i) + 12 * daw_oct;
+                if (*d) midi_out(0x80, *d, 64, 3);
+                *d = 0;
+                if (n >= 0 && n < 128) { *d = (uint8_t)n; midi_out(0x90, (uint8_t)n, 100, 3); }
+            }
+        }
+    }
+    uint32_t prel, ppr = smk_pad_edges(&prel);
+    for (int q = 0; q < 16; q++) {                           /* the pads, channel 10: bottom row 36.., top row 44.., bank B 16 more */
+        if (prel & (1u << q)) if (daw_pn[q]) { midi_out(0x89, daw_pn[q], 64, 3); daw_pn[q] = 0; }
+        if (ppr & (1u << q)) {
+            int n = (q >= 8 ? 36 + (q - 8) : 44 + q) + (daw_pb ? 16 : 0), v = smk_pad_velocity(q);
+            if (daw_pn[q]) midi_out(0x89, daw_pn[q], 64, 3);
+            daw_pn[q] = (uint8_t)n; midi_out(0x99, (uint8_t)n, (uint8_t)(v > 0 ? v : 100), 3);
+        }
+    }
+}
+COLD __attribute__((noinline)) static void daw_controls(void)     /* (smk_controls(), in DAW mode: the rest of the panel as controllers) */
+{
+    uint32_t rel, pr = smk_extra_edges(&rel), held = smk_extra_buttons();
+    if ((held & 12u) == 12u) daw_cmb = 1;
+    if (!daw_cmb) {                                          /* "<" ">": CC 110, 111, a tap when let go */
+        if (rel & 4u) { midi_out(0xB0, 110, 127, 3); midi_out(0xB0, 110, 0, 3); }
+        if (rel & 8u) { midi_out(0xB0, 111, 127, 3); midi_out(0xB0, 111, 0, 3); }
+    }
+    if (!(held & 12u)) daw_cmb = 0;
+    if ((pr & 3u) && (held & 3u) == 3u) { daw_pb ^= 1u; sx_fb_combo = 1; sx_kb_combo = 1; say(daw_pb ? "PADS: BANK B (NOTES 52-67)" : "PADS: BANK A (NOTES 36-51)"); }
+    if (rel & 1u) {                                          /* KNOB BANK alone, let go: knobs A <-> B (CC 70-77 / 102-109) */
+        if (!sx_kb_combo) { daw_kb ^= 1u; say(daw_kb ? "KNOBS: BANK B (CC 102-109)" : "KNOBS: BANK A (CC 70-77)"); }
+        sx_kb_combo = 0;
+    }
+    if ((rel >> SMKX_FADER_BANK) & 1u) {                     /* FADER BANK alone, let go: faders A <-> B (CC 20-23 / 24-27) */
+        if (!sx_fb_combo) { daw_fb ^= 1u; for (int i = 0; i < 4; i++) daw_fl[i] = -1; say(daw_fb ? "FADERS: BANK B (CC 24-27)" : "FADERS: BANK A (CC 20-23)"); }
+        sx_fb_combo = 0;
+    }
+    {   static uint8_t prev; uint32_t b = panel_raw_buttons() & 3u, np = b & ~(uint32_t)prev; prev = (uint8_t)b;   /* OCT-, OCT+: the octave */
+        if (np) {
+            if (b == 3u) daw_oct = 0; else if (np & 1u) { if (daw_oct > -3) daw_oct--; } else if (daw_oct < 3) daw_oct++;
+            char t[16], *q = put_s(t, "OCTAVE "); if (daw_oct > 0) q = put_s(q, "+"); else if (daw_oct < 0) q = put_s(q, "-");
+            q = put_u(q, (uint32_t)(daw_oct < 0 ? -daw_oct : daw_oct)); *q = 0; say(t);
+        }
+    }
+    for (int i = 0; i < 8; i++) {                            /* the knobs: absolute, 2 a click, kept per knob and bank */
+        int c = smk_knob_take(i);
+        if (c) {
+            uint8_t *kv = &daw_kv[daw_kb * 8 + i]; int v = (int)*kv + c * 2; v = v < 0 ? 0 : v > 127 ? 127 : v;
+            if (v != *kv) { *kv = (uint8_t)v; midi_out(0xB0, (uint8_t)((daw_kb ? 102 : 70) + i), (uint8_t)v, 3); }
+        }
+    }
+    uint32_t now = time_ticks();
+    if ((uint32_t)(now - daw_t) < 8000u * lsb) return;       /* the faders and the wheels at most every 8 ms (the last value always comes) */
+    daw_t = now;
+    for (int i = 0; i < 4; i++) {
+        int v = smk_fader_value(i);
+        if (daw_fl[i] < 0) { daw_fl[i] = (int8_t)v; continue; }
+        if (v - daw_fl[i] >= 2 || daw_fl[i] - v >= 2 || ((v == 0 || v == 127) && v != daw_fl[i])) { daw_fl[i] = (int8_t)v; midi_out(0xB0, (uint8_t)((daw_fb ? 24 : 20) + i), (uint8_t)v, 3); }
+    }
+    int p = smk_pitch_value();
+    if (p != daw_pitch) { daw_pitch = (int16_t)p; midi_out(0xE0, (uint8_t)(p & 127), (uint8_t)(p >> 7), 3); }
+    int m = smk_mod_value(); if (m < 8) m = 0;
+    if (m - daw_mod >= 2 || daw_mod - m >= 2 || (!m && daw_mod)) { daw_mod = (uint8_t)m; midi_out(0xB0, 1, (uint8_t)m, 3); }
+}
+COLD __attribute__((noinline)) static void daw_combo(void)        /* "<" and ">" held 1.5 s: SYNTH <-> DAW (a tap of both is PANIC, as ever) */
+{
+    if ((smk_extra_buttons() & 12u) == 12u) {
+        if (!daw_th) { daw_th = time_ticks() | 1u; daw_fire = 0; }
+        else if (!daw_fire && (uint32_t)(time_ticks() - daw_th) > 1500000u * lsb) { daw_fire = 1; daw_set(!daw_on); }
+    } else daw_th = 0;
+}
 COLD __attribute__((noinline)) static void smk_controls(void)   /* (noinline: it is flash code; inlined into midi_poll it would take RAM) */
 {
     {   int pd = smk_pedal();                      /* the sustain pedal: CC 64 out, and what KBD HOLD does while it is down */
         if (pd != sx_ped) {
-            sx_ped = (uint8_t)pd; midi_out((uint8_t)(0xB0 | midi_ch_of_track(trk)), 64, pd ? 127 : 0, 3);
+            sx_ped = (uint8_t)pd; midi_out((uint8_t)(0xB0 | (daw_on ? 0 : midi_ch_of_track(trk))), 64, pd ? 127 : 0, 3);
             if (!pd && kh_n && !(kh_trk >= 0 && arpc[kh_trk].hold)) kh_release();
         }
     }
+    daw_combo();
+    if (daw_on) { daw_controls(); return; }
 #ifdef SX_DIAG_LEDS
     {   extern int diag_led; static uint32_t t0; static uint8_t n; static const int8_t L[5] = { 0, 1, 2, 3, 18 };
         if ((uint32_t)(time_ticks() - t0) > 2500000u * lsb) { t0 = time_ticks(); diag_led = L[n]; static char b[12]; b[0]='L';b[1]='E';b[2]='D';b[3]=' ';b[4]=(char)('0'+L[n]/10);b[5]=(char)('0'+L[n]%10);b[6]=0; say(b); n = (uint8_t)((n + 1) % 5); }
@@ -3839,6 +3969,7 @@ COLD static void home_do(int w)
 COLD static void keys(void)
 {
 #ifdef BOARD_SMK37
+    if (daw_on) { daw_keys(); return; }
     smk_pads();
 #endif
     uint32_t rel, pr = panel_key_edges(&rel);
@@ -4861,7 +4992,7 @@ COLD static void encoders(void)
         if (pg == PG_MIDI || pg == PG_MIDI2 || pg == PG_SYS) {   /* (4.0, as SLOOP 2.8.5) SYSTEM: OUT SYNC IN CPU; MIDI: IN, OUT, BEND;
                                                                    MIDI 2: FX CH, DR MAP, REMOTE, CLOCK */
             int was_ext = MC.sync;
-            int f = pg == PG_SYS ? (kn == 0 ? 1 : kn == 1 ? 2 : kn == 2 ? 0 : -1) : pg == PG_MIDI ? (kn == 0 ? 0 : kn == 2 ? 1 : kn == 3 ? 7 : -1)
+            int f = pg == PG_SYS ? (kn == 0 ? 1 : kn == 1 ? 2 : kn == 2 ? 0 : -1) : pg == PG_MIDI ? MIDI_KN(kn)
                                  : (kn == 0 ? 6 : kn == 1 ? 4 : kn == 2 ? 5 : kn == 3 ? 3 : -1);
             if (f == 0) { int x = MC.in + d; MC.in = (uint8_t)(x < 0 ? 0 : x >= MIDI_IN_N ? MIDI_IN_N - 1 : x);
                 say(MC.in == MIDI_IN_TRACKS ? "CHANNEL 1-5: TRACKS · 10: DRUMS" : MC.in == MIDI_IN_SEL ? "ALL CHANNELS: THE TRACK SELECTED" : "MIDI IN OFF"); }
@@ -4874,6 +5005,9 @@ COLD static void encoders(void)
             if (f == 5) { int x = m_rmch + d; m_rmch = (uint8_t)(x < 0 ? 0 : x > 16 ? 16 : x); say(m_rmch ? "REMOTE: CC 102-115 = THE BUTTONS" : "REMOTE OFF"); }
             if (f == 6) { int x = m_fxch + d; m_fxch = (uint8_t)(x < 0 ? 0 : x > 16 ? 16 : x); say(m_fxch ? "FX CH: NOTES 53-79 = THE PUNCH-INS" : "FX CH OFF"); }
             if (f == 7) { int x = m_bend + d; m_bend = (uint8_t)(x < 1 ? 1 : x > 12 ? 12 : x); }
+#ifdef BOARD_SMK37
+            if (f == 8) daw_set(d > 0);                    /* MODE: SYNTH / DAW */
+#endif
             if (was_ext == MIDI_SYNC_EXT && MC.sync != MIDI_SYNC_EXT) ext_start = 0;
             if (MC.in == MIDI_IN_OFF) midi_all_off(-1);
             t_input = time_ticks();
