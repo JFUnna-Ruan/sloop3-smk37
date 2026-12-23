@@ -39,7 +39,7 @@ pages:
       - - Tasten oder Regler tun das Falsche
         - Hol einen Erwachsenen und zeig ihm die nächste Seite.
 - title: Für Erwachsene
-  lead: Ein paar Dinge, die Eltern brauchen könnten. Dieses Buch ist für **Sloop3-Smk37**, eine inoffizielle Firmware. Sie wurde auf einem SMK-37 **Elite** getestet. Die Pro-Version ist derselbe Build und wurde **nicht** auf einem Pro getestet.
+  lead: Ein paar Dinge, die Eltern brauchen könnten. Dieses Buch ist für **Sloop3-Smk37**, eine inoffizielle Firmware. Sie wurde auf einem SMK-37 **Elite** getestet. Die Pro-Version ist derselbe Build; ein Nutzer berichtet, dass sie auf einem Pro läuft, aber ich habe sie selbst **nicht** auf einem Pro getestet.
   blocks:
   - cols:
       left:

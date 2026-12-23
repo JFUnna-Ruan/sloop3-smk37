@@ -39,7 +39,7 @@ pages:
       - - Les boutons ou potards font n'importe quoi
         - Va chercher un adulte et montre-lui la page suivante.
 - title: Pour les adultes
-  lead: Quelques choses dont un parent peut avoir besoin. Ce livre est pour **Sloop3-Smk37**, un firmware non officiel. Il a été testé sur un SMK-37 **Elite**. La version Pro est la même version et n'a **pas** été testée sur un Pro.
+  lead: Quelques choses dont un parent peut avoir besoin. Ce livre est pour **Sloop3-Smk37**, un firmware non officiel. Il a été testé sur un SMK-37 **Elite**. La version Pro est la même version ; un utilisateur dit qu'elle fonctionne sur un Pro, mais je ne l'ai **pas** testée moi-même sur un Pro.
   blocks:
   - cols:
       left:

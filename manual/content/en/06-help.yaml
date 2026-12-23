@@ -39,7 +39,7 @@ pages:
       - - Buttons or knobs do the wrong thing
         - Get a grown-up and show them the next page.
 - title: For grown-ups
-  lead: A few things a parent might need. This book is for **Sloop3-Smk37**, an unofficial firmware. It was tested on an SMK-37 **Elite**. The Pro version is the same build and has **not** been tested on a Pro.
+  lead: A few things a parent might need. This book is for **Sloop3-Smk37**, an unofficial firmware. It was tested on an SMK-37 **Elite**. The Pro version is the same build; one user reports it works on a Pro, but I have **not** tested it on a Pro myself.
   blocks:
   - cols:
       left:

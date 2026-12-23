@@ -6,7 +6,7 @@ import os, sys
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'web', 'src')
 JS = ['core.js', 'live.js', 'sound.js', 'seq.js', 'mixer.js', 'library.js', 'files.js', 'kit.js', 'banks.js', 'main.js']
 SMK_PATCH = [
-    ("r.append(button(L('bread'), async () => { try { await fRead(); drawFm6(); }", "r.append(button(L('dx7pick'), () => window.open('https://jfunna-ruan.github.io/sloop3-smk37/dx7-picker.html', '_blank', 'noopener')), button(L('bread'), async () => { try { await fRead(); drawFm6(); }"),
+    ("r.append(button(L('bread'), async () => { try { await fRead(); drawFm6(); }", "r.append(button(L('dx7pick'), () => window.open('https://jfunna-ruan.github.io/sloop3-smk37/dx7-picker.html?l=' + lang, '_blank', 'noopener')), button(L('bread'), async () => { try { await fRead(); drawFm6(); }"),
     ("['seq', '▦', drawSeq], ", "['seq', '▦', drawSeq], ['tracker', '☷', drawTracker], "),
     ("const NEEDS2 = ['live', 'seq',", "const NEEDS2 = ['live', 'seq', 'tracker',"),
     ("else if (t === 'seq') rollLoad();", "else if (t === 'seq') rollLoad(); else if (t === 'tracker') trLoad();"),

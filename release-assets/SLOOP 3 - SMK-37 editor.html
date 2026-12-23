@@ -2738,7 +2738,7 @@ function drawFm6() {
   const r = el('div', 'tools'); F.info = el('span', 'dim', ''); fInfo();
   const bs = button(L('fsave'), async () => { try { F.img.set(w32(F.used), 8); await bankWrite(0, F.img); F.src = 2; F.dirty = false; fInfo(); log(L('fsaved'), 'ok'); } catch (e) { fail(e); } }, 'pri');
   const bx = button(L('fsyx'), () => save(fm6Syx(), 'sloop3-fm6-bank.syx')); bs.disabled = bx.disabled = !F.img;
-  r.append(button(L('dx7pick'), () => window.open('https://jfunna-ruan.github.io/sloop3-smk37/dx7-picker.html', '_blank', 'noopener')), button(L('bread'), async () => { try { await fRead(); drawFm6(); } catch (e) { fail(e); } }),
+  r.append(button(L('dx7pick'), () => window.open('https://jfunna-ruan.github.io/sloop3-smk37/dx7-picker.html?l=' + lang, '_blank', 'noopener')), button(L('bread'), async () => { try { await fRead(); drawFm6(); } catch (e) { fail(e); } }),
     button(L('bload'), () => pick(async d => {
       const v = syxVoices(d); if (!v.length) { log(L('nosyx'), 'bad'); return; }
       F.file = v;

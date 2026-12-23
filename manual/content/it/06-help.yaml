@@ -39,7 +39,7 @@ pages:
       - - I pulsanti o le manopole fanno la cosa sbagliata
         - Chiama un adulto e mostragli la pagina successiva.
 - title: Per gli adulti
-  lead: Alcune cose che un genitore potrebbe volere sapere. Questo libro è per **Sloop3-Smk37**, un firmware non ufficiale. È stato testato su un SMK-37 **Elite**. La versione Pro è la stessa build e **non** è stata testata su un Pro.
+  lead: Alcune cose che un genitore potrebbe volere sapere. Questo libro è per **Sloop3-Smk37**, un firmware non ufficiale. È stato testato su un SMK-37 **Elite**. La versione Pro è la stessa build; un utente riferisce che funziona su un Pro, ma io **non** l'ho testata su un Pro.
   blocks:
   - cols:
       left:

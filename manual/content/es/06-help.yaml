@@ -39,7 +39,7 @@ pages:
       - - Los botones o mandos hacen lo que no deben
         - Busca a un adulto y enséñale la página siguiente.
 - title: Para adultos
-  lead: Unas cosas que un padre o madre puede necesitar. Este libro es para **Sloop3-Smk37**, un firmware no oficial. Se probó en un SMK-37 **Elite**. La versión Pro es la misma compilación y **no** se ha probado en un Pro.
+  lead: Unas cosas que un padre o madre puede necesitar. Este libro es para **Sloop3-Smk37**, un firmware no oficial. Se probó en un SMK-37 **Elite**. La versión Pro es la misma compilación; un usuario cuenta que funciona en un Pro, pero yo **no** la he probado en un Pro.
   blocks:
   - cols:
       left:

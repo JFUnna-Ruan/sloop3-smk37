@@ -39,7 +39,7 @@ pages:
       - - Botões ou knobs fazem a coisa errada
         - Chame um adulto e mostre a próxima página.
 - title: Para adultos
-  lead: Algumas coisas de que um responsável pode precisar. Este livro é para o **Sloop3-Smk37**, um firmware não oficial. Foi testado num SMK-37 **Elite**. A versão Pro é a mesma build e **não** foi testada num Pro.
+  lead: Algumas coisas de que um responsável pode precisar. Este livro é para o **Sloop3-Smk37**, um firmware não oficial. Foi testado num SMK-37 **Elite**. A versão Pro é a mesma build; um utilizador diz que funciona num Pro, mas eu **não** a testei num Pro.
   blocks:
   - cols:
       left:
