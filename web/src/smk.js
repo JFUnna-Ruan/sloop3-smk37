@@ -118,3 +118,11 @@ Object.assign(T.pt, { allEng: 'todos os motores' });
 Object.assign(T.ru, { allEng: 'все движки' });
 Object.assign(T.zh, { allEng: '所有引擎' });
 Object.assign(T.ja, { allEng: 'すべてのエンジン' });
+
+words({ dx7pick: 'Pick DX7 voices (page)' }, { dx7pick: 'Choisir des voix DX7 (page)' }, { dx7pick: 'Elegir voces DX7 (página)' });
+Object.assign(T.de, { dx7pick: 'DX7-Stimmen wählen (Seite)' });
+Object.assign(T.it, { dx7pick: 'Scegli voci DX7 (pagina)' });
+Object.assign(T.pt, { dx7pick: 'Escolher vozes DX7 (página)' });
+Object.assign(T.ru, { dx7pick: 'Выбрать голоса DX7 (страница)' });
+Object.assign(T.zh, { dx7pick: '挑选 DX7 音色（网页）' });
+Object.assign(T.ja, { dx7pick: 'DX7 ボイスを選ぶ（ページ）' });

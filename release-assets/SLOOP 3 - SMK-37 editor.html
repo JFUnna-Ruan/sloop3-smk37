@@ -2336,6 +2336,14 @@ Object.assign(T.ru, { allEng: 'все движки' });
 Object.assign(T.zh, { allEng: '所有引擎' });
 Object.assign(T.ja, { allEng: 'すべてのエンジン' });
 
+words({ dx7pick: 'Pick DX7 voices (page)' }, { dx7pick: 'Choisir des voix DX7 (page)' }, { dx7pick: 'Elegir voces DX7 (página)' });
+Object.assign(T.de, { dx7pick: 'DX7-Stimmen wählen (Seite)' });
+Object.assign(T.it, { dx7pick: 'Scegli voci DX7 (pagina)' });
+Object.assign(T.pt, { dx7pick: 'Escolher vozes DX7 (página)' });
+Object.assign(T.ru, { dx7pick: 'Выбрать голоса DX7 (страница)' });
+Object.assign(T.zh, { dx7pick: '挑选 DX7 音色（网页）' });
+Object.assign(T.ja, { dx7pick: 'DX7 ボイスを選ぶ（ページ）' });
+
 /* SPDX-License-Identifier: GPL-3.0-only
  * SLOOP 3 - SMK-37 editor only: the TRACKER page (in the way of OctaMED / FastTracker II): the song as rows of steps, a column
  * for each of the five tracks (note, velocity), the notes typed with the PC keyboard. It reads and writes the same
@@ -2730,7 +2738,7 @@ function drawFm6() {
   const r = el('div', 'tools'); F.info = el('span', 'dim', ''); fInfo();
   const bs = button(L('fsave'), async () => { try { F.img.set(w32(F.used), 8); await bankWrite(0, F.img); F.src = 2; F.dirty = false; fInfo(); log(L('fsaved'), 'ok'); } catch (e) { fail(e); } }, 'pri');
   const bx = button(L('fsyx'), () => save(fm6Syx(), 'sloop3-fm6-bank.syx')); bs.disabled = bx.disabled = !F.img;
-  r.append(button(L('bread'), async () => { try { await fRead(); drawFm6(); } catch (e) { fail(e); } }),
+  r.append(button(L('dx7pick'), () => window.open('https://jfunna-ruan.github.io/sloop3-smk37/dx7-picker.html', '_blank', 'noopener')), button(L('bread'), async () => { try { await fRead(); drawFm6(); } catch (e) { fail(e); } }),
     button(L('bload'), () => pick(async d => {
       const v = syxVoices(d); if (!v.length) { log(L('nosyx'), 'bad'); return; }
       F.file = v;

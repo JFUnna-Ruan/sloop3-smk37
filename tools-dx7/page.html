@@ -17,7 +17,7 @@ main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;p
 #drop{border:2px dashed #3d8fc9;border-radius:12px;padding:18px;text-align:center}#drop.over{background:#16486c}
 #list{height:56vh;overflow:auto;border:1px solid #1a3a58;border-radius:8px;position:relative;background:#09182a}
 #spacer{position:relative}.vr{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:8px;padding:0 8px;cursor:pointer;border-bottom:1px solid #112a44}
-.vr:hover{background:#16365a}.vr.sel{background:#1d5a8c}.vr .nm{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;overflow:hidden;white-space:nowrap}.vr .au{width:30%;color:var(--dim);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}.vr .al{width:3.2em;color:var(--green);text-align:right;font-size:13px}
+.vr:hover{background:#16365a}.vr.sel{background:#1d5a8c}.vr .nm{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;overflow:hidden;white-space:nowrap}.vr .au{width:42%;color:var(--dim);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}.vr .al{width:3.2em;color:var(--green);text-align:right;font-size:13px}
 #slots{display:grid;gap:3px}.slot{display:flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid #1a3a58;border-radius:6px;background:#09182a;min-height:30px}.slot.sel{background:#1d5a8c}.slot.over{outline:2px solid var(--amber)}
 .slot b{width:2.6em;color:var(--amber);font-size:13px}.slot .nm{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;overflow:hidden;white-space:nowrap;cursor:pointer}
 .empty{color:#456}#msg{min-height:1.4em;color:var(--amber)}#info{font-size:13px}
@@ -93,9 +93,9 @@ function vced2packed(m, o) {                      /* a single voice's 155 bytes 
 }
 function addVoice(p, author, file, bankNo) {
   if (!valid(p)) { LIB.bad++; return; }
-  const h = hashOf(p); if (LIB.seen.has(h)) { LIB.dup++; return; }
-  const name = nameOf(p); LIB.seen.set(h, 1);
-  LIB.v.push({ id: LIB.v.length, p, name, lc: name.toLowerCase(), author, file, bank: bankNo, alg: (p[110] & 31) + 1, init: /^init/i.test(name) || /^\s*$/.test(name) }); authors.add(author);
+  const h = hashOf(p); if (LIB.seen.has(h)) { LIB.dup++; const o = LIB.seen.get(h); o.n = (o.n || 1) + 1; return; }
+  const name = nameOf(p);
+  const vo = { id: LIB.v.length, p, name, lc: name.toLowerCase(), author, file, bank: bankNo, alg: (p[110] & 31) + 1, init: /^init/i.test(name) || /^\s*$/.test(name), n: 1 }; LIB.seen.set(h, vo); LIB.v.push(vo); authors.add(author);
 }
 function parseSyx(b, author, file) {             /* every message: a 32-voice bank (4104), a single voice (163); a raw 4096 bank */
   let found = false;
@@ -159,7 +159,7 @@ function refresh() {
 function drawList() {
   const L = $('list'), sp = $('spacer'), top = Math.floor(L.scrollTop / RH), n = Math.ceil(L.clientHeight / RH) + 2; sp.innerHTML = '';
   for (let i = top; i < Math.min(view.length, top + n); i++) { const v = view[i], d = document.createElement('div'); d.className = 'vr' + (v.id === selId ? ' sel' : ''); d.style.top = i * RH + 'px';
-    d.innerHTML = '<span class="nm"></span><span class="au"></span><span class="al"></span>'; d.children[0].textContent = v.name || t('empty'); d.children[1].textContent = v.author; d.children[2].textContent = v.alg;
+    d.innerHTML = '<span class="nm"></span><span class="au"></span><span class="al"></span>'; d.children[0].textContent = (v.name || t('empty')) + (v.n > 1 ? '  ×' + v.n : ''); const src = v.author + ' · ' + v.file.replace(/\.syx$/i, '') + (v.bank ? ' #' + v.bank : ''); d.children[1].textContent = src; d.children[1].title = src; d.children[2].textContent = v.alg;
     d.draggable = true; d.ondragstart = e => e.dataTransfer.setData('text/plain', 'v:' + v.id);
     d.onclick = () => pick(v); d.ondblclick = () => addSel(v); sp.appendChild(d); }
 }
