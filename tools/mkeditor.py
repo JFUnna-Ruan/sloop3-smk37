@@ -6,6 +6,7 @@ import os, sys
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'web', 'src')
 JS = ['core.js', 'live.js', 'sound.js', 'seq.js', 'mixer.js', 'library.js', 'files.js', 'kit.js', 'banks.js', 'main.js']
 SMK_PATCH = [
+    ("  c.appendChild(r);\n  if (F.file.length) {", "  c.appendChild(r);\n  { const h = el('div', 'dim'); h.style.cssText = 'font-size:12px;margin:4px 0 8px'; const a = el('a', '', 'Bobby DX7'); a.href = 'https://bobbyblues.recup.ch/yamaha_dx7/dx7_patches.html'; a.target = '_blank'; a.rel = 'noopener'; h.append(L('dx7where') + ' ', a, L('dx7terms')); c.appendChild(h); }\n  if (F.file.length) {"),
     ("r.append(button(L('bread'), async () => { try { await fRead(); drawFm6(); }", "r.append(button(L('dx7pick'), () => window.open('https://jfunna-ruan.github.io/sloop3-smk37/dx7-picker.html?l=' + lang, '_blank', 'noopener')), button(L('bread'), async () => { try { await fRead(); drawFm6(); }"),
     ("['seq', '▦', drawSeq], ", "['seq', '▦', drawSeq], ['tracker', '☷', drawTracker], "),
     ("const NEEDS2 = ['live', 'seq',", "const NEEDS2 = ['live', 'seq', 'tracker',"),
