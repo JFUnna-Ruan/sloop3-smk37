@@ -2,6 +2,7 @@
  * hal/smk37/compat.c: the FM-1's panel / ADC API (what fw/main.c calls) answered from the SMK-37's panel, on the chip model.
  * The layout checked here is SLOOP Pro's (smk37-port.yaml), typed again below from the printed names. */
 #include "../hal/fm1/uart.h"
+uint32_t panel_raw_buttons(void);   /* hal/fm1/panel.h (not included: its panel_map clashes with smk_ui.h) */
 #include <stdio.h>
 #include <string.h>
 #include "../hal/smk37/smk_regs.h"
