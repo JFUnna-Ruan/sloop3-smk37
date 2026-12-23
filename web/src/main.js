@@ -60,7 +60,13 @@ async function connect() {
     for (const n of cand) {
       [out, inp] = pair(n); if (!out || !inp) continue;
       inp.onmidimessage = onMsg;
-      try { await refreshInfo(); want = n; break; } catch (e) { inp.onmidimessage = null; out = inp = null; }
+      try {
+        /* (right after flashing the first answers can be stale or partial: protocol 0, no version, or none at all: asked again) */
+        let ok = false;
+        for (let k = 0; k < 4 && !ok; k++) { try { await refreshInfo(); ok = info.proto >= 1 && info.ver.length > 0; } catch (e) { ok = false; } if (!ok) { waiting = null; await sleep(500); } }
+        if (!ok) throw new Error(L('timeout'));
+        want = n; break;
+      } catch (e) { inp.onmidimessage = null; out = inp = null; }
     }
     if (!out || !inp) { log(L('noport') + names.join(', '), 'bad'); return; }
     inp.onmidimessage = onMsg;
@@ -70,7 +76,9 @@ async function connect() {
     log(L('found') + info.ver + L('proto') + info.proto, 'ok');
     if (!P2()) log(L('oldfw'), 'bad');
     $('con').textContent = L('connected'); $('con').classList.remove('pri');
-    if (P2()) { await readNames(); await live(0); }
+    if (P2()) {
+      for (let k = 0; ; k++) { try { await readNames(); await live(0); break; } catch (e) { if (k >= 2) throw e; waiting = null; await sleep(600); } }
+    }
     clearTimeout(polling); poll();
     draw(tab);
   } catch (err) { fail(err); }
