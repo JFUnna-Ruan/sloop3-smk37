@@ -573,7 +573,6 @@ function renderDl() {   // the firmware as files: the packages are inside this p
     const mk = (label, bytes, name) => { const a = document.createElement("a"); a.className = "pill"; a.href = "#"; a.textContent = label; a.onclick = (e) => { e.preventDefault(); saveBlob(bytes(), name); }; row.appendChild(a); row.appendChild(document.createTextNode(" ")); };
     if (p.app) mk(t("dlBin"), () => unb64(p.app), "Sloop3-Smk37-" + m + "-app-area.bin");
     mk(t("dlPkg"), () => unb64(p.b64), stem + ".fwsc");
-    if (p.appsha) { const s = document.createElement("div"); s.className = "small"; s.textContent = ".bin SHA-256: " + p.appsha; row.appendChild(s); }
     box.appendChild(row);
   }
 }
