@@ -106,3 +106,4 @@ python jluboottool.py --device <device> --chip wl82 "read 0x4000 0x99000 check.b
 - SYSTEM page, knob 4 (with USB MIDI connected): `<load>% L<late> P<pitch> M<mod>` for wheel/CPU diagnostics.
 
 - **Every change from the FM-1 firmware**: see [CHANGES-vs-FM1.md](CHANGES-vs-FM1.md). The FM-1 build is unchanged (hash b791c8673e01a80d).
+- **Bug fixes**: see [BUGFIXES.md](BUGFIXES.md) (drum pads cutting the arpeggio of a held key).

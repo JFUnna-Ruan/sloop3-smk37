@@ -1037,7 +1037,14 @@ static void stack_mark(void)                         /* (from main's frame: ever
 #endif
 }
 
-static uint8_t key_nn[27];                  /* (each key's notes sounding: the panel's part, below) */
+#ifdef BOARD_SMK37
+#define KSLOTS 53
+#define KPAD_ON(i) (is_drum(trk) && key_nn[27 + (i)])
+#else
+#define KSLOTS 27
+#define KPAD_ON(i) 0
+#endif
+static uint8_t key_nn[KSLOTS];              /* (each key's notes sounding: the panel's part, below) */
 /* ---------------------------------------------------------------- the screen: the view */
 static uint32_t load_avg, load_peak, load_max, late;
 #ifdef BOARD_SMK37
@@ -1654,7 +1661,7 @@ COLD static void fill_view(ui_view *v)
         } else if (layer == BTN_ARP) {                           /* ROLL */
             put_s(v->title, "ROLL")[0] = 0; v->title_col = RGB(80, 220, 255);
             put_s(v->sub, "KEY HELD · REPEATS")[0] = 0;
-            for (int i = 0; i < 16; i++) { int n = is_drum(trk) ? i : note_of_key(white_key[i]); note_name(b, trk, n); tile(v, i, b, key_nn[white_key[i]] ? T_WHITE : T_EMPTY, 0, 0); }
+            for (int i = 0; i < 16; i++) { int n = is_drum(trk) ? i : note_of_key(white_key[i]); note_name(b, trk, n); tile(v, i, b, (key_nn[white_key[i]] || KPAD_ON(i)) ? T_WHITE : T_EMPTY, 0, 0); }
             knob(v, 0, "RATE", ROLL_NAME[roll_rate], roll_rate * 25, 0);
             for (int i = 1; i < 4; i++) v->knob[i].label = 0;
         } else if (is_drum(trk) && dm_mode) {                    /* (3.3.8) EDIT, the drums' MUTE: a muted sound red, OFF */
@@ -2246,8 +2253,10 @@ COLD static void proj_feed(void)
 
 /* ---------------------------------------------------------------- the panel */
 /* each key's notes sounding (a chord: up to 5), its track; the last chord each track played (what a step writes) */
-static uint8_t key_notes[27][5], key_nn[27], key_vel[27];
-static int8_t key_trk[27];
+/* slots 0..26: the keys; 27..42: the 16 pads as the drum kit; 43..52: the ten outer keys. (Each has a slot of its own: sharing the
+ * key's, a pad hit or an outer key ran key_off on a key held on the same slot, and cut its arp: F + pad 0, G + pad 1 ...) */
+static uint8_t key_notes[KSLOTS][5], key_nn[KSLOTS], key_vel[KSLOTS];
+static int8_t key_trk[KSLOTS];
 static uint8_t last_chord[NTRK][5] = { { 45 }, { 57 }, { 69 }, { 0 }, { 57 } }, last_chord_n[NTRK] = { 1, 1, 1, 1, 1 };   /* (3.3.7: as last_notes, not note 0) */
 /* (3.3.7, issue #3) the sound shown changed by hand (KNOB 1, a drum's black key, a note edited): it is also what a
  * step will be written with (the last chord played was, whatever the screen showed) */
@@ -3019,14 +3028,14 @@ COLD __attribute__((noinline)) static void smk_pads(void)        /* the pads as 
     smk_pad_route(!sx_padkeys && dt >= 0 && !lay() && sticky == PG_TRACKS);      /* a pad is a drum sound, whatever track is shown */
     uint32_t prel, ppr = smk_pad_edges(&prel);
     for (int q = 0; q < 16 && dt >= 0; q++) {
-        int k = smk_pad_key(q); uint8_t nt = (uint8_t)q;
+        int k = 27 + q; uint8_t nt = (uint8_t)q;
         if (ppr & (1u << q)) { sx_pad_diag(q); int sv = smk_pad_velocity(q); t_input = time_ticks(); key_off(k, 0); key_on(k, dt, &nt, 1, sv > 0 ? (float)sv * (1.0f / 127.0f) : 0.8f, latency_frames()); }
         if (prel & (1u << q)) key_off(k, latency_frames());
     }
     {   /* the ten outer keys (C3..E3 below the 27, G#5..C6 above), as SLOOP Pro: on the drum track the sounds (a black key is the
          * white key on its left: C3 kick, D3 snare, E3 hat; G#5 cowbell, A5 open hat, B5 crash, C6 ride); on a synth track the
          * notes five keys below / above the 27, in its scale, octave and chord, with the track's own sound */
-        static const uint8_t OSND[10] = { 0, 0, 2, 2, 4, 15, 5, 5, 11, 12 }, OSLOT[10] = { 1, 3, 5, 8, 10, 13, 15, 17, 20, 22 };
+        static const uint8_t OSND[10] = { 0, 0, 2, 2, 4, 15, 5, 5, 11, 12 }, OSLOT[10] = { 43, 44, 45, 46, 47, 48, 49, 50, 51, 52 };
         static const int8_t OREL[10] = { -5, -4, -3, -2, -1, 27, 28, 29, 30, 31 };   /* (from the key F3, in semitones of the keyboard) */
         static uint32_t seen; uint32_t now = (uint32_t)smk_key_extra() & 0x3FFu, on = now & ~seen, off = seen & ~now; seen = now;
         for (int i = 0; i < 10; i++) {
