@@ -6,8 +6,8 @@ ACTIONS = {
     'tap': '#FF3D6E', 'press': '#FF3D6E', 'hold': '#7A3CF5', 'turn': '#0FA3E6', 'look': '#12B76A', 'slide': '#0FA3E6',
 }
 
-PART_COLOURS = {0: '#1f2126', 1: '#2F7BFF', 2: '#FF6A1A', 3: '#B84DFF', 4: '#19B36B', 5: '#E0A800', 6: '#FF3D6E'}
-TRACK_COLOURS = {1: '#2F7BFF', 2: '#19B36B', 3: '#E0A800', 4: '#E8478F', 5: '#FF6A1A'}
+PART_COLOURS = {0: '#34373d', 1: '#287CFF', 2: '#FF621A', 3: '#F06EC8', 4: '#1ECC70', 5: '#F2B600', 6: '#34373d'}
+TRACK_COLOURS = {1: '#287CFF', 2: '#1ECC70', 3: '#F2B600', 4: '#F06EC8', 5: '#FF621A'}
 
 # Drum track: white key -> sound (SLOOP 2.8, track 4 played from the keys)
 DRUMS = ['KICK', 'KICK 2', 'SNARE', 'CLAP', 'HAT', 'OPEN HAT', 'PEDAL HAT', 'RIM', 'SNARE 2',

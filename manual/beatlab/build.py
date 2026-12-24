@@ -91,7 +91,7 @@ LAYOUTS = {'cover': ('cv', page_cover), 'opener': ('op', page_opener), 'recipe':
 def build_html(lang):
     strings, pages = load(lang)
     c = Ctx(strings)
-    css = open(os.path.join(ROOT, 'theme', 'style.css'), encoding='utf-8').read()
+    css = open(os.path.join(ROOT, 'theme', 'style.css'), encoding='utf-8').read() + open(os.path.join(ROOT, 'theme', 's3.css'), encoding='utf-8').read()
     fonts = font_css(lang)
     out = [f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{strings["book_title"]}</title>'
            f'<style>{fonts}{css}</style></head><body class="lang-{lang}">']

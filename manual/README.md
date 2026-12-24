@@ -6,7 +6,7 @@ An illustrated, kid-friendly manual for **SLOOP 3 on the M-VAVE SMK-37** (firmwa
 English `smk37-beatlab-en.pdf` · Français `-fr` · Español `-es` · Deutsch `-de` · Italiano `-it` · Português (Brasil) `-pt` · Русский `-ru` · 中文 `-zh` · 日本語 `-ja`
 
 ## Important
-- Unofficial, at your own risk. Written for the SMK-37 **Elite**; the **Pro** is the same build; one user reports it working on a Pro (with the master EQ), but it has not been tested on one by me.
+- Unofficial, at your own risk. Written for the SMK-37 **Elite**; the **Pro** and the Elite run the same firmware (they differ in the keys and faders).
 - The button sequences are adapted from the FM-1 manual to the SMK-37 panel. They have **not all been verified on the hardware**; if something differs on your unit, please open an issue.
 - Translations were prepared with AI help: native-speaker corrections are welcome.
 
