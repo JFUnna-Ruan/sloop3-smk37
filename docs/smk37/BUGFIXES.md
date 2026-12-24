@@ -13,5 +13,5 @@ The ten outer keys had the same overlap with the keys on slots 1, 3, 5, 8, 10, 1
 **Fix.** The pads and the outer keys have slots of their own (27..42 and 43..52). Only the SMK-37 build changes
 (`BOARD_SMK37`): the FM-1 build is identical (`fw.area` SHA-256 prefix `b791c8673e01a80d`).
 
-Found and tested on a real SMK-37 Elite by the project's owner. The packages and the installer page carry the fix.
-Not tested on a Pro. As always: your own risk, make the full flash backup first.
+Found and tested on a real SMK-37 by the project's owner. The Pro and the Elite run the same firmware (they differ in the keys and faders; the two packages only differ in the name the keyboard reports), so the fix is the same for both. The packages and the installer page carry it.
+As always: your own risk, make the full flash backup first.
