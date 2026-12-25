@@ -158,6 +158,57 @@ progress{accent-color:var(--ok)}
 .trk .ph{background:#ffffff26}.trk .cur{background:#ffd23c;color:#14111d !important;border-radius:2px;cursor:default}
 .trk [data-r]{cursor:pointer}
 .trk.tsc{display:flex;flex-wrap:wrap;gap:6px 10px;padding:10px;align-content:flex-start}.tsc .scb{background:#0d0b13;border:1px solid #2a2538;border-radius:6px;flex:none}.tsc .scnote{width:100%;font:12px/1.4 system-ui,sans-serif}
+/* SLOOP 3 editors on a phone: a compact top bar (the rarely used buttons behind a menu button), the tabs as a row, one column of cards,
+   bigger touch targets. Laid over the desktop layout; nothing here applies on a wide screen. */
+#b_menu{display:none}
+.cards>*,.card,.row,.tools,#main{min-width:0}
+@media (max-width:1000px){table.tb{display:block;overflow-x:auto;white-space:nowrap}.card .row,.card .tools{flex-wrap:wrap}}
+@media (max-width:700px),(max-height:520px){
+  #b_menu{display:inline-block}
+  #top{gap:6px 8px;padding:5px 10px;flex-wrap:wrap}
+  #logo{font-size:16px;letter-spacing:.08em;gap:7px}
+  #logo::before{width:26px;height:23px;background-size:contain;background-repeat:no-repeat}
+  #logo small{display:none}
+  #top .grow{display:none}
+  #stat{flex:1 1 100%;order:9;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:2px}
+  .chip{flex:none;padding:2px 8px;font-size:11px}
+  #devmsg{min-width:0;flex:none;font-size:12px}
+  #top.coll>:not(#logo):not(#con):not(#b_menu):not(#stat){display:none}
+  #top:not(.coll) #b_menu{background:var(--acc);color:#16161d;border-color:var(--acc)}
+  #top .btn.sm,#top .sel{padding:7px 10px;font-size:11.5px;min-height:34px}
+  #top .btn{white-space:nowrap}
+  #log{height:34px;padding:3px 10px;font-size:11px}
+  .btn{padding:8px 12px}
+  .btn.sm{padding:6px 10px}
+  .sel,.num,.txt{min-height:36px}
+  .help{width:26px;height:26px}
+  .pad{min-height:40px}
+}
+@media (max-width:700px){
+  #app{flex-direction:column}
+  #tabs{display:flex;width:auto;flex:none;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid #fff;padding:4px 4px;gap:2px}
+  #tabs button{width:auto;flex:none;padding:8px 11px;margin:0;gap:6px;box-shadow:none}
+  #tabs button.on{box-shadow:inset 0 -3px 0 var(--acc)}
+  #tabs button span{display:none}#tabs button.on span{display:inline}
+  #main{padding:10px 8px 26px}
+  .cards{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+  .card{padding:12px 12px}
+  h2{font-size:15px;letter-spacing:.1em}
+  .strips{gap:8px}
+  .scenes{grid-template-columns:repeat(4,1fr)}
+  .slots{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .pgrid{grid-template-columns:62px repeat(8,1fr)}
+  .fxpads{grid-template-columns:repeat(5,1fr)}
+  .drumpads{grid-template-columns:repeat(4,1fr)}
+  .card{overflow-x:auto}
+  div[style*="minmax(110px"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .pop{left:8px!important;right:8px;min-width:0;max-width:none}
+}
+@media (max-height:520px) and (min-width:701px){
+  #tabs{width:54px}#tabs button span{display:none}
+  #main{padding:8px 10px 20px}
+  .card{padding:12px 14px}
+}
 </style></head>
 <body>
 <div id="top">
@@ -3399,4 +3450,16 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined' && document
   words2();
   showTab(TABS.some(x => x[0] === tab) ? tab : 'live');
 }
+
+/* phone layout: the menu button of the top bar (the extra buttons are shown or hidden with it) */
+(function () {
+  const top = document.getElementById("top"), con = document.getElementById("con");
+  if (!top || !con) return;
+  const b = document.createElement("button"); b.className = "btn sm"; b.id = "b_menu"; b.textContent = "☰"; b.setAttribute("aria-label", "menu");
+  con.after(b);
+  const mq = window.matchMedia("(max-width:700px),(max-height:520px)");
+  const sync = () => { if (mq.matches) top.classList.add("coll"); else top.classList.remove("coll"); };
+  b.onclick = () => top.classList.toggle("coll");
+  if (mq.addEventListener) mq.addEventListener("change", sync); sync();
+})();
 </script></body></html>
