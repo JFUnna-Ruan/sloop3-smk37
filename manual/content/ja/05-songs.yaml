@@ -207,6 +207,214 @@ pages:
   - oops:
       title: 気をつけて
       body: はじめからやりなおす前に、大好きなものは保存しておこう：パターン、またはプロジェクトぜんぶ。保存したところに**もどり**たいだけなら、同じページの LOAD を使います。
+- title: スタジオ・レッスン
+  lead: やさしいものから難しいものまで、5つの曲をまるごと作ります。どれもパート2〜5で学んだことを使い、クレジットでそれぞれのスタイルの由来がわかります。
+  blocks:
+  - table:
+      rows:
+      - - 初級
+        - 100 BPM
+        - '**BOOM BAP**'
+      - - 初級
+        - 124 BPM
+        - '**HOUSE**'
+      - - 中級
+        - 130 BPM
+        - '**ACID TECHNO**'
+      - - 中級
+        - 140 BPM
+        - '**DUBSTEP**'
+      - - 上級
+        - 174 BPM
+        - '**DRUM & BASS**'
+  - cols:
+      left:
+      - tip:
+          title: レッスンの進め方
+          body: いつも同じ順番です：**1** ドラム、**2** ベース、**3** コード、**4** メロディ、**5** ループを保存してつなぐ。まず盛りだくさんのループを作り、そこから引き算していきます（パート5）。
+      right:
+      - note: これはスタイルのレッスンで、曲のコピーではありません。パターンは出発点にすぎません。自分のものになるまで変えてみてください。
+  lessons: studio
+- title: レッスン 1 · BOOM BAP
+  lead: '**初級 · 100 BPM.** 90年代ヒップホップのサウンド：重いキック、キレのあるスネア、ゆるいスウィング。'
+  blocks:
+  - minirec:
+      title: BOOM BAP
+      bpm: 100
+      kit: BOOMBAP
+      rows:
+      - - KICK
+        - - 1
+          - 7
+          - 11
+      - - SNARE
+        - - 5
+          - 13
+      - - HAT
+        - - 1
+          - 3
+          - 5
+          - 7
+          - 9
+          - 11
+          - 13
+          - 15
+  - cols:
+      ratio: w60
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] でトラック **5**、[knob:PRESETS] で [scr:BOOMBAP]、テンポ **100**。上のビートを入力し、[scr:TRACKS] 画面で [knob:KNOB 1]（スウィング）を約 **20%** に回します。'
+        - press: トラック **1** → [scr:808 BOOM]（マジックキー、キー C、MIN）。[w:5] を押し、[btn:SEQ] を押したまま [p:1] [p:7] を押します。次に [w:3] を押し、[btn:SEQ] を押したまま [p:11] を押します。
+        - tap: トラック **4** → [scr:LOFI FLUTE]。[btn:ARP] をタップし、[knob:KNOB 1] MODE を [scr:UP]、[knob:KNOB 2] RATE を [scr:1/16] にします。[w:5] を押し続けます：タタタタ！（「メロディを作ろう」 参照）。
+        - turn: トラック **2** → [scr:RHODES]。[w:5] [w:10] [w:8] [w:9] で4コードのパルスを作ります（「コードパルス」 参照）。
+        - press: トラック **3** → [scr:KALIMBA]。3〜4音だけの短いメロディを書きます（「メロディを作ろう」 参照）。そのあとループをパターン1に保存します（「ループを保存しよう」 参照）。
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:BOOMBAP]'
+          - - 1 · BASS
+            - '[scr:808 BOOM]'
+          - - 2 · CHORDS
+            - '[scr:RHODES]'
+          - - 3 · MELODY
+            - '[scr:KALIMBA]'
+          - - 4 · EXTRA
+            - '[scr:LOFI FLUTE]'
+      - tip:
+          title: このスタイルの由来
+          body: ブーンバップは、1990年代のニューヨーク・ヒップホップの硬いキックとスネアのサウンドです。名前は音をまねたもので、BOOM がキック、BAP がスネアです。
+  - mission:
+      title: Boom Bap
+      items:
+      - ビートを100 BPMで入力して、スウィングを足す。
+      - 3音だけのメロディを書く。少ないほどいい！
+- title: レッスン 2 · HOUSE
+  lead: '**初級 · 124 BPM.** 止まらないクラブ・ビートと、キックの合間をはねるベース。'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] でトラック **5**、[knob:PRESETS] で [scr:HOUSE]、テンポ **124**。「ボーナスビート」 の HOUSE ビートを入力します。'
+        - press: トラック **1** → [scr:MONO BASS]。[w:5] を押し、[btn:SEQ] を押したまま [p:3] [p:7] [p:11] [p:15] を押します。キックとベースが交代で鳴ります：**ドン-ベース ドン-ベース**。
+        - press: トラック **2** → [scr:RAVE STAB]（コードモードはOFF！）。[w:5] を押し、[btn:SEQ] を押したまま [p:1] [p:9] を押します。
+        - tap: トラック **4** → [scr:FM PLUCK]。[btn:ARP] をタップし、[knob:KNOB 1] MODE を [scr:UP]、[knob:KNOB 2] RATE を [scr:1/16] にします。[w:5] を押し続けます：タタタタ！（「メロディを作ろう」 参照）。
+        - hold: '[btn:FX] を押したまま [knob:KNOB 3]（DUCK）を回します。シンセがキックに合わせてポンピングし、本物のクラブのようになります。'
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:HOUSE]'
+          - - 1 · BASS
+            - '[scr:MONO BASS]'
+          - - 2 · CHORDS
+            - '[scr:RAVE STAB]'
+          - - 4 · EXTRA
+            - '[scr:FM PLUCK]'
+      - tip:
+          title: このスタイルの由来
+          body: ハウスは1980年代初めにシカゴのクラブで生まれました。毎拍刻む安定したキックはディスコから来ています。
+  - mission:
+      title: House
+      items:
+      - ビート、ベース、スタブを作る。
+      - 同じパターンで D.HOUSE キットを試す。
+- title: レッスン 3 · ACID TECHNO
+  lead: '**中級 · 130 BPM.** 毎拍のキックと、動きっぱなしのうねるベース。'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] でトラック **5**、[knob:PRESETS] で [scr:TECHNO]、テンポ **130**。パート2の TECHNO ビートを入力します。'
+        - press: トラック **1** → [scr:ACID 303]。「ベースラインのレシピ」 のアシッド・ベースラインを作ります。
+        - tap: 画面に [scr:FLT] と出るまで [btn:EDIT] をタップします。演奏しながら [knob:KNOB 1]（CUT）と [knob:KNOB 2]（RES）を回します。これがアシッドのうねりです！
+        - tap: トラック **4** → [scr:SUPERSAW]。[btn:ARP] をタップし、[knob:KNOB 1] MODE を [scr:UP]、[knob:KNOB 2] RATE を [scr:1/16] にします。[w:5] を押し続けます：タタタタ！（「メロディを作ろう」 参照）。
+        - press: トラック **2** → [scr:RAVE STAB]。[w:5] を押し、[btn:SEQ] を押したまま [p:1] [p:7] [p:11] を押します。そのあとループをパターン1に保存します（「ループを保存しよう」 参照）。
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:TECHNO]'
+          - - 1 · BASS
+            - '[scr:ACID 303]'
+          - - 2 · CHORDS
+            - '[scr:RAVE STAB]'
+          - - 4 · EXTRA
+            - '[scr:SUPERSAW]'
+  - tip:
+      title: このスタイルの由来
+      body: デトロイト・テクノは1980年代半ばに、ホアン・アトキンス、デリック・メイ、ケヴィン・サンダーソンによって生まれました。うねるアシッド・ベースは Roland TB-303 から生まれ、シカゴのグループ Phuture が1987年に有名にしました。
+  - mission:
+      title: Acid Techno
+      items:
+      - フィルターを丸8小節うねらせる。
+      - ベースを1小節ミュートして、戻す（「ミキサーと DROP」 参照）。
+- title: レッスン 4 · DUBSTEP
+  lead: '**中級 · 140 BPM.** ゆっくりで重い：ビートの空きはすべてウォブルのために。'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] でトラック **5**、[knob:PRESETS] で [scr:DUBSTEP]、テンポ **140**。パート2の DUBSTEP ビートを入力します。'
+        - tap: トラック **1** → [scr:WOBBLE]。先に [btn:OCT-] をタップし、長い音をライブで録音します（「ベースラインのレシピ」 参照）。
+        - look: 「ワブルラボ」 でベースをリズムに合わせてウォブルさせます。
+        - press: トラック **2** → [scr:DARK STR]。コードのパルス（「コードパルス」）を作りますが、ステップ1〜8は [w:5] だけ、ステップ9〜16は [w:8] だけにします。
+        - tap: トラック **4** → [scr:SYNC LEAD]。[btn:ARP] をタップし、[knob:KNOB 1] MODE を [scr:UP]、[knob:KNOB 2] RATE を [scr:1/16] にします。[w:5] を押し続けます：タタタタ！（「メロディを作ろう」 参照）。
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:DUBSTEP]'
+          - - 1 · BASS
+            - '[scr:WOBBLE]'
+          - - 2 · CHORDS
+            - '[scr:DARK STR]'
+          - - 4 · EXTRA
+            - '[scr:SYNC LEAD]'
+      - tip:
+          title: このスタイルの由来
+          body: ダブステップは2000年代初めにロンドン南部で生まれました。小節の真ん中に1発だけのスネアが、巨大なベースの居場所をつくります。
+  - mission:
+      title: Dubstep
+      items:
+      - ウォブルをビートに合わせる。
+      - ドロップの1小節前にベースを抜く（「ミキサーと DROP」 参照）。
+- title: レッスン 5 · DRUM & BASS
+  lead: '**上級 · 174 BPM.** 速くて転がるようなエネルギーいっぱいの曲。4つのセクションを作って順番に演奏します。'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] でトラック **5**、[knob:PRESETS] で [scr:JUNGLE]、テンポ **174**。パート2のツーステップを入力します。'
+        - press: トラック **1** → [scr:REESE]：「ベースラインのレシピ」 の4小節のベースラインを録音。トラック **2** → [scr:WARM PAD]：コードのパルス（「コードパルス」）を作る。トラック **3** → [scr:GLASS BELL]：短いメロディ（「メロディを作ろう」）。
+        - tap: トラック **4** → [scr:PWM LEAD]。[btn:ARP] をタップし、[knob:KNOB 1] MODE を [scr:UP]、[knob:KNOB 2] RATE を [scr:1/16] にします。[w:5] を押し続けます：タタタタ！（「メロディを作ろう」 参照）。これも DROP の一部です。
+        - tap: まず **DROP** を保存します：ドラム、ベース、パッド、メロディを、各トラックのパターン **3** に（「ループを保存しよう」 参照）。
+        - press: 残りのセクションは引き算で作ります：**INTRO**（ドラムとパッド）はパターン1、**BUILD**（ベースを足す）はパターン2、**BREAK**（パッドだけ）はパターン4。そして 1-2-3-4-2-3 の順に演奏します（「ソングを順番にならべよう」 参照）。
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:JUNGLE]'
+          - - 1 · BASS
+            - '[scr:REESE]'
+          - - 2 · CHORDS
+            - '[scr:WARM PAD]'
+          - - 3 · MELODY
+            - '[scr:GLASS BELL]'
+          - - 4 · EXTRA
+            - '[scr:PWM LEAD]'
+      - tip:
+          title: このスタイルの由来
+          body: ドラムンベースは1990年代初めにイギリスのジャングルから育ちました。リース・ベースの名前は、デトロイトのプロデューサー、ケヴィン・サンダーソンの別名 Reese に由来します。
+  - mission:
+      title: DnB
+      items:
+      - 4つのセクションをパターン1〜4に保存する。
+      - 自分の曲を 1-2-3-4-2-3 でライブ演奏する。
 - kicker: 最終ミッション
   title: 1 曲まるごと作ろう
   lead: 必要なことはぜんぶ知っています。ここで曲を計画して、それから作ろう。このページは鉛筆で書きこもう！

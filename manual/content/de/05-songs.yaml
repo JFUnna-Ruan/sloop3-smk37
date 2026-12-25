@@ -207,6 +207,214 @@ pages:
   - oops:
       title: VORSICHT
       body: 'Bevor du neu anfängst, speicher alles, was du liebst: ein Pattern oder das ganze Projekt. Wenn du nur **zurück** zu dem willst, was du gespeichert hast, nutz LOAD auf derselben Seite.'
+- title: Studio-Lektionen
+  lead: Fünf komplette Tracks zum Nachbauen, von leicht bis schwer. Jeder nutzt, was du in den Teilen 2 bis 5 gelernt hast, und die Quellenangaben sagen, woher der Stil kommt.
+  blocks:
+  - table:
+      rows:
+      - - ANFÄNGER
+        - 100 BPM
+        - '**BOOM BAP**'
+      - - ANFÄNGER
+        - 124 BPM
+        - '**HOUSE**'
+      - - MITTEL
+        - 130 BPM
+        - '**ACID TECHNO**'
+      - - MITTEL
+        - 140 BPM
+        - '**DUBSTEP**'
+      - - FORTGESCHRITTEN
+        - 174 BPM
+        - '**DRUM & BASS**'
+  - cols:
+      left:
+      - tip:
+          title: SO LÄUFT JEDE LEKTION
+          body: 'Immer dieselbe Reihenfolge: **1** Drums, **2** Bass, **3** Akkorde, **4** Melodie, **5** Loops speichern und verketten. Bau zuerst den großen Loop, dann nimm Dinge weg (Teil 5).'
+      right:
+      - note: 'Das sind Lektionen in Stilen, keine Kopien von Songs. Die Patterns sind nur ein Anfang: Ändere sie, bis sie dir gehören.'
+  lessons: studio
+- title: LEKTION 1 · BOOM BAP
+  lead: '**ANFÄNGER · 100 BPM.** Der Sound des Hip-Hop der 90er: eine schwere Kick, eine knackige Snare und ein lässiger Swing.'
+  blocks:
+  - minirec:
+      title: BOOM BAP
+      bpm: 100
+      kit: BOOMBAP
+      rows:
+      - - KICK
+        - - 1
+          - 7
+          - 11
+      - - SNARE
+        - - 5
+          - 13
+      - - HAT
+        - - 1
+          - 3
+          - 5
+          - 7
+          - 9
+          - 11
+          - 13
+          - 15
+  - cols:
+      ratio: w60
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] auf Spur **5**, [knob:PRESETS] auf [scr:BOOMBAP], Tempo **100**. Gib den Beat oben ein, dann dreh auf dem Bildschirm [scr:TRACKS] [knob:KNOB 1] (Swing) auf etwa **20 %**.'
+        - press: Spur **1** → [scr:808 BOOM] (Zaubertasten, Tonart C, MIN). Drück [w:5], halte [btn:SEQ], drück [p:1] [p:7]. Dann drück [w:3], halte [btn:SEQ], drück [p:11].
+        - tap: 'Spur **4** → [scr:LOFI FLUTE]. Tippe [btn:ARP], dann [knob:KNOB 1] MODE auf [scr:UP] und [knob:KNOB 2] RATE auf [scr:1/16]. Halte [w:5]: da-da-da-da! (siehe „Schreib eine Melodie“).'
+        - turn: Spur **2** → [scr:RHODES]. Mach den Puls aus 4 Akkorden mit [w:5] [w:10] [w:8] [w:9] (siehe „Akkord-Puls“).
+        - press: Spur **3** → [scr:KALIMBA]. Schreib eine kurze Melodie mit nur 3 oder 4 Noten (siehe „Schreib eine Melodie“). Speichere den Loop dann in Pattern 1 (siehe „Speichere deine Loops“).
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:BOOMBAP]'
+          - - 1 · BASS
+            - '[scr:808 BOOM]'
+          - - 2 · CHORDS
+            - '[scr:RHODES]'
+          - - 3 · MELODY
+            - '[scr:KALIMBA]'
+          - - 4 · EXTRA
+            - '[scr:LOFI FLUTE]'
+      - tip:
+          title: WOHER ES KOMMT
+          body: 'Boom Bap ist der harte Kick-und-Snare-Sound des New Yorker Hip-Hop der 1990er. Der Name ahmt den Klang nach: BOOM ist die Kick, BAP die Snare.'
+  - mission:
+      title: Boom Bap
+      items:
+      - Gib den Beat mit 100 BPM ein und füge den Swing hinzu.
+      - Schreib eine Melodie mit nur 3 Noten. Weniger ist mehr!
+- title: LEKTION 2 · HOUSE
+  lead: '**ANFÄNGER · 124 BPM.** Ein Club-Beat, der nie aufhört, mit einem Bass, der zwischen den Kicks hüpft.'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] auf Spur **5**, [knob:PRESETS] auf [scr:HOUSE], Tempo **124**. Gib den HOUSE-Beat von „Bonus-Beats“ ein.'
+        - press: 'Spur **1** → [scr:MONO BASS]. Drück [w:5], halte [btn:SEQ], drück [p:3] [p:7] [p:11] [p:15]. Kick und Bass wechseln sich ab: **BUMM-Bass BUMM-Bass**.'
+        - press: Spur **2** → [scr:RAVE STAB] (Akkordmodus AUS!). Drück [w:5], halte [btn:SEQ], drück [p:1] [p:9].
+        - tap: 'Spur **4** → [scr:FM PLUCK]. Tippe [btn:ARP], dann [knob:KNOB 1] MODE auf [scr:UP] und [knob:KNOB 2] RATE auf [scr:1/16]. Halte [w:5]: da-da-da-da! (siehe „Schreib eine Melodie“).'
+        - hold: Halte [btn:FX] und dreh [knob:KNOB 3] (DUCK). Die Synths pumpen mit der Kick, wie in einem echten Club.
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:HOUSE]'
+          - - 1 · BASS
+            - '[scr:MONO BASS]'
+          - - 2 · CHORDS
+            - '[scr:RAVE STAB]'
+          - - 4 · EXTRA
+            - '[scr:FM PLUCK]'
+      - tip:
+          title: WOHER ES KOMMT
+          body: House-Musik entstand Anfang der 1980er in Chicagoer Clubs. Die gleichmäßige Kick auf jedem Schlag stammt vom Disco.
+  - mission:
+      title: House
+      items:
+      - Bau Beat, Bass und Stab.
+      - Probier das Kit D.HOUSE mit demselben Pattern.
+- title: LEKTION 3 · ACID TECHNO
+  lead: '**MITTEL · 130 BPM.** Eine Kick auf jedem Schlag und ein quäkender Bass, der nie stillsteht.'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] auf Spur **5**, [knob:PRESETS] auf [scr:TECHNO], Tempo **130**. Gib den TECHNO-Beat aus Teil 2 ein.'
+        - press: Spur **1** → [scr:ACID 303]. Bau die Acid-Basslinie aus „Basslinien-Rezepte“.
+        - tap: Tippe [btn:EDIT], bis der Bildschirm [scr:FLT] zeigt. Dreh [knob:KNOB 1] (CUT) und [knob:KNOB 2] (RES), während es läuft. Das ist das Quäken!
+        - tap: 'Spur **4** → [scr:SUPERSAW]. Tippe [btn:ARP], dann [knob:KNOB 1] MODE auf [scr:UP] und [knob:KNOB 2] RATE auf [scr:1/16]. Halte [w:5]: da-da-da-da! (siehe „Schreib eine Melodie“).'
+        - press: Spur **2** → [scr:RAVE STAB]. Drück [w:5], halte [btn:SEQ], drück [p:1] [p:7] [p:11]. Speichere den Loop dann in Pattern 1 (siehe „Speichere deine Loops“).
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:TECHNO]'
+          - - 1 · BASS
+            - '[scr:ACID 303]'
+          - - 2 · CHORDS
+            - '[scr:RAVE STAB]'
+          - - 4 · EXTRA
+            - '[scr:SUPERSAW]'
+  - tip:
+      title: WOHER ES KOMMT
+      body: Detroit Techno entstand Mitte der 1980er mit Juan Atkins, Derrick May und Kevin Saunderson. Der quäkende Acid-Bass kommt vom Roland TB-303; die Chicagoer Gruppe Phuture machte ihn 1987 berühmt.
+  - mission:
+      title: Acid Techno
+      items:
+      - Lass den Filter 8 ganze Takte quäken.
+      - Schalte den Bass einen Takt stumm und hol ihn zurück (siehe „Der Mixer und der DROP“).
+- title: LEKTION 4 · DUBSTEP
+  lead: '**MITTEL · 140 BPM.** Langsam und schwer: der ganze Platz im Beat gehört dem Wobble.'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] auf Spur **5**, [knob:PRESETS] auf [scr:DUBSTEP], Tempo **140**. Gib den DUBSTEP-Beat aus Teil 2 ein.'
+        - tap: Spur **1** → [scr:WOBBLE]. Tippe zuerst [btn:OCT-], dann nimm die langen Noten live auf (siehe „Basslinien-Rezepte“).
+        - look: Bring den Bass im Takt zum Wobbeln mit „Wobble-Labor“.
+        - press: Spur **2** → [scr:DARK STR]. Mach den Akkordpuls („Akkord-Puls“), aber nur [w:5] auf den Schritten 1 bis 8 und [w:8] auf den Schritten 9 bis 16.
+        - tap: 'Spur **4** → [scr:SYNC LEAD]. Tippe [btn:ARP], dann [knob:KNOB 1] MODE auf [scr:UP] und [knob:KNOB 2] RATE auf [scr:1/16]. Halte [w:5]: da-da-da-da! (siehe „Schreib eine Melodie“).'
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:DUBSTEP]'
+          - - 1 · BASS
+            - '[scr:WOBBLE]'
+          - - 2 · CHORDS
+            - '[scr:DARK STR]'
+          - - 4 · EXTRA
+            - '[scr:SYNC LEAD]'
+      - tip:
+          title: WOHER ES KOMMT
+          body: Dubstep entstand Anfang der 2000er im Süden Londons. Eine einzige Snare in der Taktmitte lässt Platz für den riesigen Bass.
+  - mission:
+      title: Dubstep
+      items:
+      - Lass den Wobble zum Beat passen.
+      - Nimm den Bass einen Takt vor dem Drop raus (siehe „Der Mixer und der DROP“).
+- title: LEKTION 5 · DRUM & BASS
+  lead: '**FORTGESCHRITTEN · 174 BPM.** Schnell, rollend und voller Energie. Bau vier Abschnitte und spiel sie der Reihe nach.'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] auf Spur **5**, [knob:PRESETS] auf [scr:JUNGLE], Tempo **174**. Gib den Two-Step aus Teil 2 ein.'
+        - press: 'Spur **1** → [scr:REESE]: nimm die 4-taktige Basslinie aus „Basslinien-Rezepte“ auf. Spur **2** → [scr:WARM PAD]: mach den Akkordpuls („Akkord-Puls“). Spur **3** → [scr:GLASS BELL]: eine kurze Melodie („Schreib eine Melodie“).'
+        - tap: 'Spur **4** → [scr:PWM LEAD]. Tippe [btn:ARP], dann [knob:KNOB 1] MODE auf [scr:UP] und [knob:KNOB 2] RATE auf [scr:1/16]. Halte [w:5]: da-da-da-da! (siehe „Schreib eine Melodie“). Sie gehört zum DROP.'
+        - tap: 'Speichere zuerst den **DROP**: Drums, Bass, Pad und Melodie, in Pattern **3** jeder Spur (siehe „Speichere deine Loops“).'
+        - press: 'Mach die anderen Abschnitte, indem du Dinge wegnimmst: **INTRO** (Drums und Pad) in Pattern 1, **BUILD** (Bass dazu) in Pattern 2, **BREAK** (nur Pad) in Pattern 4. Spiel dann 1-2-3-4-2-3 (siehe „Bring deinen Song in Reihenfolge“).'
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:JUNGLE]'
+          - - 1 · BASS
+            - '[scr:REESE]'
+          - - 2 · CHORDS
+            - '[scr:WARM PAD]'
+          - - 3 · MELODY
+            - '[scr:GLASS BELL]'
+          - - 4 · EXTRA
+            - '[scr:PWM LEAD]'
+      - tip:
+          title: WOHER ES KOMMT
+          body: Drum & Bass wuchs Anfang der 1990er aus dem britischen Jungle. Der Reese-Bass ist nach Reese benannt, einem Alias des Detroiter Produzenten Kevin Saunderson.
+  - mission:
+      title: DnB
+      items:
+      - Speichere vier Abschnitte in den Patterns 1 bis 4.
+      - Spiel deinen Song 1-2-3-4-2-3 live.
 - kicker: FINALE MISSION
   title: Mach einen ganzen Track
   lead: Du weißt alles, was du brauchst. Plane hier deinen Track und mach ihn dann. Füll diese Seite mit Bleistift aus!

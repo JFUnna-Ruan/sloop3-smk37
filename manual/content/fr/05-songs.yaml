@@ -207,6 +207,214 @@ pages:
   - oops:
       title: ATTENTION
       body: 'Avant de repartir de zéro, sauvegarde tout ce que tu aimes : un pattern ou le projet entier. Si tu veux seulement **revenir** à ce que tu as sauvegardé, utilise LOAD sur la même page.'
+- title: Leçons de studio
+  lead: Cinq morceaux complets à construire, du facile au difficile. Chacun utilise ce que tu as appris dans les Parties 2 à 5, et les crédits disent d’où vient chaque style.
+  blocks:
+  - table:
+      rows:
+      - - DÉBUTANT
+        - 100 BPM
+        - '**BOOM BAP**'
+      - - DÉBUTANT
+        - 124 BPM
+        - '**HOUSE**'
+      - - MOYEN
+        - 130 BPM
+        - '**ACID TECHNO**'
+      - - MOYEN
+        - 140 BPM
+        - '**DUBSTEP**'
+      - - AVANCÉ
+        - 174 BPM
+        - '**DRUM & BASS**'
+  - cols:
+      left:
+      - tip:
+          title: COMMENT FONCTIONNE CHAQUE LEÇON
+          body: 'Toujours le même ordre : **1** batterie, **2** basse, **3** accords, **4** mélodie, **5** sauvegarde les boucles et enchaîne-les. Fais d’abord la grosse boucle, puis enlève des choses (Partie 5).'
+      right:
+      - note: 'Ce sont des leçons de styles, pas des copies de chansons. Les patterns ne sont qu’un début : change-les jusqu’à ce qu’ils soient à toi.'
+  lessons: studio
+- title: LEÇON 1 · BOOM BAP
+  lead: '**DÉBUTANT · 100 BPM.** Le son du hip hop des années 90 : une grosse grosse caisse, une caisse claire sèche et un swing paresseux.'
+  blocks:
+  - minirec:
+      title: BOOM BAP
+      bpm: 100
+      kit: BOOMBAP
+      rows:
+      - - KICK
+        - - 1
+          - 7
+          - 11
+      - - SNARE
+        - - 5
+          - 13
+      - - HAT
+        - - 1
+          - 3
+          - 5
+          - 7
+          - 9
+          - 11
+          - 13
+          - 15
+  - cols:
+      ratio: w60
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] sur la piste **5**, [knob:PRESETS] sur [scr:BOOMBAP], tempo **100**. Entre le rythme ci-dessus, puis tourne [knob:KNOB 1] (swing) sur l’écran [scr:TRACKS] vers **20 %**.'
+        - press: Piste **1** → [scr:808 BOOM] (touches magiques, tonalité C, MIN). Appuie sur [w:5], maintiens [btn:SEQ], appuie sur [p:1] [p:7]. Puis appuie sur [w:3], maintiens [btn:SEQ], appuie sur [p:11].
+        - tap: 'Piste **4** → [scr:LOFI FLUTE]. Appuie sur [btn:ARP], puis [knob:KNOB 1] MODE sur [scr:UP] et [knob:KNOB 2] RATE sur [scr:1/16]. Maintiens [w:5] : ta-ta-ta-ta ! (voir «Écris une mélodie»).'
+        - turn: Piste **2** → [scr:RHODES]. Fais la pulsation de 4 accords avec [w:5] [w:10] [w:8] [w:9] (voir «Pulsation d'accords»).
+        - press: Piste **3** → [scr:KALIMBA]. Écris une courte mélodie de 3 ou 4 notes seulement (voir «Écris une mélodie»). Puis sauvegarde la boucle dans le pattern 1 (voir «Sauvegarde tes boucles»).
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:BOOMBAP]'
+          - - 1 · BASS
+            - '[scr:808 BOOM]'
+          - - 2 · CHORDS
+            - '[scr:RHODES]'
+          - - 3 · MELODY
+            - '[scr:KALIMBA]'
+          - - 4 · EXTRA
+            - '[scr:LOFI FLUTE]'
+      - tip:
+          title: D’OÙ ÇA VIENT
+          body: 'Le boom bap est le son dur de grosse caisse et de caisse claire du hip hop new-yorkais des années 1990. Le nom imite le son : BOOM est la grosse caisse, BAP est la caisse claire.'
+  - mission:
+      title: Boom Bap
+      items:
+      - Entre le rythme à 100 BPM et ajoute le swing.
+      - Écris une mélodie de 3 notes seulement. Moins, c’est plus !
+- title: LEÇON 2 · HOUSE
+  lead: '**DÉBUTANT · 124 BPM.** Un rythme de club qui ne s’arrête jamais, avec une basse qui rebondit entre les grosses caisses.'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] sur la piste **5**, [knob:PRESETS] sur [scr:HOUSE], tempo **124**. Entre le rythme HOUSE de «Rythmes bonus».'
+        - press: 'Piste **1** → [scr:MONO BASS]. Appuie sur [w:5], maintiens [btn:SEQ], appuie sur [p:3] [p:7] [p:11] [p:15]. Grosse caisse et basse se relaient : **BOOM-basse BOOM-basse**.'
+        - press: Piste **2** → [scr:RAVE STAB] (mode accords OFF !). Appuie sur [w:5], maintiens [btn:SEQ], appuie sur [p:1] [p:9].
+        - tap: 'Piste **4** → [scr:FM PLUCK]. Appuie sur [btn:ARP], puis [knob:KNOB 1] MODE sur [scr:UP] et [knob:KNOB 2] RATE sur [scr:1/16]. Maintiens [w:5] : ta-ta-ta-ta ! (voir «Écris une mélodie»).'
+        - hold: Maintiens [btn:FX] et tourne [knob:KNOB 3] (DUCK). Les synthés pompent avec la grosse caisse, comme dans un vrai club.
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:HOUSE]'
+          - - 1 · BASS
+            - '[scr:MONO BASS]'
+          - - 2 · CHORDS
+            - '[scr:RAVE STAB]'
+          - - 4 · EXTRA
+            - '[scr:FM PLUCK]'
+      - tip:
+          title: D’OÙ ÇA VIENT
+          body: La house est née dans les clubs de Chicago au début des années 1980. Sa grosse caisse régulière à chaque temps vient du disco.
+  - mission:
+      title: House
+      items:
+      - Construis le rythme, la basse et le stab.
+      - Essaie le kit D.HOUSE avec le même pattern.
+- title: LEÇON 3 · ACID TECHNO
+  lead: '**MOYEN · 130 BPM.** Une grosse caisse à chaque temps et une basse acide qui ne cesse de bouger.'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] sur la piste **5**, [knob:PRESETS] sur [scr:TECHNO], tempo **130**. Entre le rythme TECHNO de la Partie 2.'
+        - press: Piste **1** → [scr:ACID 303]. Fais la ligne de basse acid de «Recettes de lignes de basse».
+        - tap: Appuie sur [btn:EDIT] jusqu’à ce que l’écran affiche [scr:FLT]. Tourne [knob:KNOB 1] (CUT) et [knob:KNOB 2] (RES) pendant la lecture. C’est le couinement acid !
+        - tap: 'Piste **4** → [scr:SUPERSAW]. Appuie sur [btn:ARP], puis [knob:KNOB 1] MODE sur [scr:UP] et [knob:KNOB 2] RATE sur [scr:1/16]. Maintiens [w:5] : ta-ta-ta-ta ! (voir «Écris une mélodie»).'
+        - press: Piste **2** → [scr:RAVE STAB]. Appuie sur [w:5], maintiens [btn:SEQ], appuie sur [p:1] [p:7] [p:11]. Puis sauvegarde la boucle dans le pattern 1 (voir «Sauvegarde tes boucles»).
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:TECHNO]'
+          - - 1 · BASS
+            - '[scr:ACID 303]'
+          - - 2 · CHORDS
+            - '[scr:RAVE STAB]'
+          - - 4 · EXTRA
+            - '[scr:SUPERSAW]'
+  - tip:
+      title: D’OÙ ÇA VIENT
+      body: La techno de Détroit est née au milieu des années 1980 avec Juan Atkins, Derrick May et Kevin Saunderson. La basse acid couinante vient du Roland TB-303 ; le groupe de Chicago Phuture l’a rendue célèbre en 1987.
+  - mission:
+      title: Acid Techno
+      items:
+      - Fais couiner le filtre pendant 8 mesures entières.
+      - Coupe la basse pendant une mesure, puis ramène-la (voir «Le mixeur et le DROP»).
+- title: LEÇON 4 · DUBSTEP
+  lead: '**MOYEN · 140 BPM.** Lent et lourd : toute la place du rythme est laissée au wobble.'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] sur la piste **5**, [knob:PRESETS] sur [scr:DUBSTEP], tempo **140**. Entre le rythme DUBSTEP de la Partie 2.'
+        - tap: Piste **1** → [scr:WOBBLE]. Appuie d’abord sur [btn:OCT-], puis enregistre les notes longues en direct (voir «Recettes de lignes de basse»).
+        - look: Fais « wobbler » la basse en rythme avec «Labo wobble».
+        - press: Piste **2** → [scr:DARK STR]. Fais la pulsation d’accords («Pulsation d'accords»), mais seulement [w:5] sur les pas 1 à 8 et [w:8] sur les pas 9 à 16.
+        - tap: 'Piste **4** → [scr:SYNC LEAD]. Appuie sur [btn:ARP], puis [knob:KNOB 1] MODE sur [scr:UP] et [knob:KNOB 2] RATE sur [scr:1/16]. Maintiens [w:5] : ta-ta-ta-ta ! (voir «Écris une mélodie»).'
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:DUBSTEP]'
+          - - 1 · BASS
+            - '[scr:WOBBLE]'
+          - - 2 · CHORDS
+            - '[scr:DARK STR]'
+          - - 4 · EXTRA
+            - '[scr:SYNC LEAD]'
+      - tip:
+          title: D’OÙ ÇA VIENT
+          body: Le dubstep est né dans le sud de Londres au début des années 2000. Une seule caisse claire au milieu de la mesure laisse la place à l’énorme basse.
+  - mission:
+      title: Dubstep
+      items:
+      - Fais en sorte que le wobble colle au rythme.
+      - Retire la basse une mesure avant le drop (voir «Le mixeur et le DROP»).
+- title: LEÇON 5 · DRUM & BASS
+  lead: '**AVANCÉ · 174 BPM.** Rapide, roulant et plein d’énergie. Construis quatre sections et joue-les dans l’ordre.'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] sur la piste **5**, [knob:PRESETS] sur [scr:JUNGLE], tempo **174**. Entre le two-step de la Partie 2.'
+        - press: 'Piste **1** → [scr:REESE] : enregistre la ligne de basse de 4 mesures de «Recettes de lignes de basse». Piste **2** → [scr:WARM PAD] : fais la pulsation d’accords («Pulsation d''accords»). Piste **3** → [scr:GLASS BELL] : une courte mélodie («Écris une mélodie»).'
+        - tap: 'Piste **4** → [scr:PWM LEAD]. Appuie sur [btn:ARP], puis [knob:KNOB 1] MODE sur [scr:UP] et [knob:KNOB 2] RATE sur [scr:1/16]. Maintiens [w:5] : ta-ta-ta-ta ! (voir «Écris une mélodie»). Elle fait partie du DROP.'
+        - tap: 'Sauvegarde d’abord le **DROP** : batterie, basse, pad et mélodie, dans le pattern **3** de chaque piste (voir «Sauvegarde tes boucles»).'
+        - press: 'Fais les autres sections en enlevant des choses : **INTRO** (batterie et pad) dans le pattern 1, **BUILD** (ajoute la basse) dans le pattern 2, **BREAK** (pad seul) dans le pattern 4. Puis joue 1-2-3-4-2-3 (voir «Mets ton morceau en ordre»).'
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:JUNGLE]'
+          - - 1 · BASS
+            - '[scr:REESE]'
+          - - 2 · CHORDS
+            - '[scr:WARM PAD]'
+          - - 3 · MELODY
+            - '[scr:GLASS BELL]'
+          - - 4 · EXTRA
+            - '[scr:PWM LEAD]'
+      - tip:
+          title: D’OÙ ÇA VIENT
+          body: La drum & bass est issue de la jungle britannique du début des années 1990. La basse Reese doit son nom à Reese, un pseudonyme du producteur de Détroit Kevin Saunderson.
+  - mission:
+      title: DnB
+      items:
+      - Sauvegarde quatre sections dans les patterns 1 à 4.
+      - Joue ton morceau 1-2-3-4-2-3 en direct.
 - kicker: MISSION FINALE
   title: Fais un morceau entier
   lead: Tu sais tout ce qu'il te faut. Prépare ton morceau ici, puis fais-le. Remplis cette page au crayon !

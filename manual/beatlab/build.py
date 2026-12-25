@@ -146,7 +146,7 @@ def build_pdf(html_path):
             scales = await pg.evaluate(FIT_JS)
             small = [i for i, s in enumerate(scales) if s < 90]
             if small:
-                print(f'  warning: {len(small)} page(s) had to shrink below 90%: content may be too long')
+                print(f'  warning: {len(small)} page(s) had to shrink below 90%: content may be too long (pages {[i + 1 for i in small]})')
             await pg.pdf(path=pdf, format='A4', print_background=True, prefer_css_page_size=True)
             await b.close()
     asyncio.run(run())

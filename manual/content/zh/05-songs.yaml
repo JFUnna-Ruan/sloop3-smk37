@@ -207,6 +207,214 @@ pages:
   - oops:
       title: 小心
       body: 重新开始之前，把你喜欢的东西保存下来：一个节奏型，或整个项目。如果你只想**回到**你保存的状态，在同一页使用 LOAD。
+- title: 工作室课程
+  lead: 五首完整的曲子，从易到难。每一首都用到你在第 2 到第 5 部分学过的内容，来源说明会告诉你每种风格从哪里来。
+  blocks:
+  - table:
+      rows:
+      - - 入门
+        - 100 BPM
+        - '**BOOM BAP**'
+      - - 入门
+        - 124 BPM
+        - '**HOUSE**'
+      - - 中级
+        - 130 BPM
+        - '**ACID TECHNO**'
+      - - 中级
+        - 140 BPM
+        - '**DUBSTEP**'
+      - - 高级
+        - 174 BPM
+        - '**DRUM & BASS**'
+  - cols:
+      left:
+      - tip:
+          title: 每节课怎么进行
+          body: 每次顺序都一样：**1** 鼓，**2** 贝斯，**3** 和弦，**4** 旋律，**5** 保存循环并串起来。先做最丰满的循环，再一点点拿掉东西（第 5 部分）。
+      right:
+      - note: 这些是风格课，不是歌曲的复制。节奏型只是起点：改到变成你自己的。
+  lessons: studio
+- title: 课程 1 · BOOM BAP
+  lead: '**入门 · 100 BPM.** 90 年代嘻哈的声音：沉重的底鼓、清脆的军鼓和慵懒的摇摆。'
+  blocks:
+  - minirec:
+      title: BOOM BAP
+      bpm: 100
+      kit: BOOMBAP
+      rows:
+      - - KICK
+        - - 1
+          - 7
+          - 11
+      - - SNARE
+        - - 5
+          - 13
+      - - HAT
+        - - 1
+          - 3
+          - 5
+          - 7
+          - 9
+          - 11
+          - 13
+          - 15
+  - cols:
+      ratio: w60
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] 到音轨 **5**，[knob:PRESETS] 到 [scr:BOOMBAP]，速度 **100**。输入上面的节奏，然后在 [scr:TRACKS] 屏幕上转动 [knob:KNOB 1]（摇摆）到大约 **20%**。'
+        - press: 音轨 **1** → [scr:808 BOOM]（魔法键，调 C，MIN）。按 [w:5]，按住 [btn:SEQ]，按 [p:1] [p:7]。再按 [w:3]，按住 [btn:SEQ]，按 [p:11]。
+        - tap: 音轨 **4** → [scr:LOFI FLUTE]。点按 [btn:ARP]，然后把 [knob:KNOB 1] MODE 转到 [scr:UP]，把 [knob:KNOB 2] RATE 转到 [scr:1/16]。按住 [w:5]：嗒嗒嗒嗒！（见 「写一段旋律」）。
+        - turn: 音轨 **2** → [scr:RHODES]。用 [w:5] [w:10] [w:8] [w:9] 做 4 个和弦的脉冲（见 「和弦脉冲」）。
+        - press: 音轨 **3** → [scr:KALIMBA]。写一段只有 3 或 4 个音的短旋律（见 「写一段旋律」）。然后把循环保存到样式 1（见 「保存你的循环」）。
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:BOOMBAP]'
+          - - 1 · BASS
+            - '[scr:808 BOOM]'
+          - - 2 · CHORDS
+            - '[scr:RHODES]'
+          - - 3 · MELODY
+            - '[scr:KALIMBA]'
+          - - 4 · EXTRA
+            - '[scr:LOFI FLUTE]'
+      - tip:
+          title: 风格的来历
+          body: Boom bap 是 1990 年代纽约嘻哈里硬朗的底鼓加军鼓的声音。名字模仿声音：BOOM 是底鼓，BAP 是军鼓。
+  - mission:
+      title: Boom Bap
+      items:
+      - 以 100 BPM 输入节奏并加上摇摆。
+      - 写一段只有 3 个音的旋律。少即是多！
+- title: 课程 2 · HOUSE
+  lead: '**入门 · 124 BPM.** 一首不停的俱乐部节奏，贝斯在底鼓之间跳动。'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] 到音轨 **5**，[knob:PRESETS] 到 [scr:HOUSE]，速度 **124**。输入 「额外节拍」 里的 HOUSE 节奏。'
+        - press: 音轨 **1** → [scr:MONO BASS]。按 [w:5]，按住 [btn:SEQ]，按 [p:3] [p:7] [p:11] [p:15]。底鼓和贝斯轮流：**咚-贝斯 咚-贝斯**。
+        - press: 音轨 **2** → [scr:RAVE STAB]（和弦模式关闭！）。按 [w:5]，按住 [btn:SEQ]，按 [p:1] [p:9]。
+        - tap: 音轨 **4** → [scr:FM PLUCK]。点按 [btn:ARP]，然后把 [knob:KNOB 1] MODE 转到 [scr:UP]，把 [knob:KNOB 2] RATE 转到 [scr:1/16]。按住 [w:5]：嗒嗒嗒嗒！（见 「写一段旋律」）。
+        - hold: 按住 [btn:FX]，转动 [knob:KNOB 3]（DUCK）。合成器随底鼓一起律动，就像真正的俱乐部。
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:HOUSE]'
+          - - 1 · BASS
+            - '[scr:MONO BASS]'
+          - - 2 · CHORDS
+            - '[scr:RAVE STAB]'
+          - - 4 · EXTRA
+            - '[scr:FM PLUCK]'
+      - tip:
+          title: 风格的来历
+          body: House 音乐 1980 年代初诞生于芝加哥的俱乐部。每拍一下的稳定底鼓来自迪斯科。
+  - mission:
+      title: House
+      items:
+      - 做出节奏、贝斯和 stab。
+      - 用同样的节奏型试试 D.HOUSE 套件。
+- title: 课程 3 · ACID TECHNO
+  lead: '**中级 · 130 BPM.** 每拍一下底鼓，加上一直在动的尖叫贝斯。'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] 到音轨 **5**，[knob:PRESETS] 到 [scr:TECHNO]，速度 **130**。输入第 2 部分的 TECHNO 节奏。'
+        - press: 音轨 **1** → [scr:ACID 303]。做 「贝斯线配方」 里的酸性贝斯线。
+        - tap: 点按 [btn:EDIT]，直到屏幕显示 [scr:FLT]。播放时转动 [knob:KNOB 1]（CUT）和 [knob:KNOB 2]（RES）。这就是酸性的尖叫声！
+        - tap: 音轨 **4** → [scr:SUPERSAW]。点按 [btn:ARP]，然后把 [knob:KNOB 1] MODE 转到 [scr:UP]，把 [knob:KNOB 2] RATE 转到 [scr:1/16]。按住 [w:5]：嗒嗒嗒嗒！（见 「写一段旋律」）。
+        - press: 音轨 **2** → [scr:RAVE STAB]。按 [w:5]，按住 [btn:SEQ]，按 [p:1] [p:7] [p:11]。然后把循环保存到样式 1（见 「保存你的循环」）。
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:TECHNO]'
+          - - 1 · BASS
+            - '[scr:ACID 303]'
+          - - 2 · CHORDS
+            - '[scr:RAVE STAB]'
+          - - 4 · EXTRA
+            - '[scr:SUPERSAW]'
+  - tip:
+      title: 风格的来历
+      body: 底特律 techno 诞生于 1980 年代中期，代表人物有 Juan Atkins、Derrick May 和 Kevin Saunderson。尖叫的酸性贝斯来自 Roland TB-303；芝加哥组合 Phuture 在 1987 年让它出了名。
+  - mission:
+      title: Acid Techno
+      items:
+      - 让滤波器尖叫整整 8 小节。
+      - 把贝斯静音一小节，再放回来（见 「调音台和 DROP」）。
+- title: 课程 4 · DUBSTEP
+  lead: '**中级 · 140 BPM.** 缓慢而沉重：节奏里所有的空隙都留给摇摆低音。'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] 到音轨 **5**，[knob:PRESETS] 到 [scr:DUBSTEP]，速度 **140**。输入第 2 部分的 DUBSTEP 节奏。'
+        - tap: 音轨 **1** → [scr:WOBBLE]。先点按 [btn:OCT-]，然后现场录入长音（见 「贝斯线配方」）。
+        - look: 用 「Wobble 实验室」 让贝斯随节拍摇摆。
+        - press: 音轨 **2** → [scr:DARK STR]。做和弦脉冲（「和弦脉冲」），但只在第 1 到 8 步用 [w:5]，第 9 到 16 步用 [w:8]。
+        - tap: 音轨 **4** → [scr:SYNC LEAD]。点按 [btn:ARP]，然后把 [knob:KNOB 1] MODE 转到 [scr:UP]，把 [knob:KNOB 2] RATE 转到 [scr:1/16]。按住 [w:5]：嗒嗒嗒嗒！（见 「写一段旋律」）。
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:DUBSTEP]'
+          - - 1 · BASS
+            - '[scr:WOBBLE]'
+          - - 2 · CHORDS
+            - '[scr:DARK STR]'
+          - - 4 · EXTRA
+            - '[scr:SYNC LEAD]'
+      - tip:
+          title: 风格的来历
+          body: Dubstep 2000 年代初诞生于伦敦南部。小节中间只有一下军鼓，给巨大的贝斯留出空间。
+  - mission:
+      title: Dubstep
+      items:
+      - 让摇摆低音和节拍对上。
+      - 在 drop 前一小节把贝斯拿掉（见 「调音台和 DROP」）。
+- title: 课程 5 · DRUM & BASS
+  lead: '**高级 · 174 BPM.** 快速、滚动、充满能量。做四个段落，按顺序演奏。'
+  blocks:
+  - cols:
+      ratio: w55
+      left:
+      - steps:
+        - turn: '[knob:ALGORITHM] 到音轨 **5**，[knob:PRESETS] 到 [scr:JUNGLE]，速度 **174**。输入第 2 部分的 two-step 节奏。'
+        - press: 音轨 **1** → [scr:REESE]：录入 「贝斯线配方」 里 4 小节的贝斯线。音轨 **2** → [scr:WARM PAD]：做和弦脉冲（「和弦脉冲」）。音轨 **3** → [scr:GLASS BELL]：一段短旋律（「写一段旋律」）。
+        - tap: 音轨 **4** → [scr:PWM LEAD]。点按 [btn:ARP]，然后把 [knob:KNOB 1] MODE 转到 [scr:UP]，把 [knob:KNOB 2] RATE 转到 [scr:1/16]。按住 [w:5]：嗒嗒嗒嗒！（见 「写一段旋律」）。它是 DROP 的一部分。
+        - tap: 先保存 **DROP**：鼓、贝斯、音垫和旋律，保存在每条音轨的样式 **3**（见 「保存你的循环」）。
+        - press: 用“拿掉东西”做其他段落：**INTRO**（鼓和音垫）存到样式 1，**BUILD**（加上贝斯）存到样式 2，**BREAK**（只有音垫）存到样式 4。然后演奏 1-2-3-4-2-3（见 「把你的歌曲排好顺序」）。
+      right:
+      - table:
+          rows:
+          - - 5 · DRUMS
+            - '[scr:JUNGLE]'
+          - - 1 · BASS
+            - '[scr:REESE]'
+          - - 2 · CHORDS
+            - '[scr:WARM PAD]'
+          - - 3 · MELODY
+            - '[scr:GLASS BELL]'
+          - - 4 · EXTRA
+            - '[scr:PWM LEAD]'
+      - tip:
+          title: 风格的来历
+          body: Drum & bass 1990 年代初从英国 jungle 发展而来。Reese 贝斯得名于 Reese，那是底特律制作人 Kevin Saunderson 的别名。
+  - mission:
+      title: DnB
+      items:
+      - 把四个段落保存到样式 1 到 4。
+      - 现场演奏你的曲子 1-2-3-4-2-3。
 - kicker: 终极任务
   title: 做一首完整的曲子
   lead: 你已经知道所需的一切。先在这里规划你的曲子，再去做。用铅笔填这一页！

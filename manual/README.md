@@ -1,6 +1,6 @@
 # BEAT LAB · SMK-37 edition
 
-An illustrated, kid-friendly manual for **SLOOP 3 on the M-VAVE SMK-37** (firmware Sloop3-Smk37), 54 pages, in 9 languages.
+An illustrated, kid-friendly manual for **SLOOP 3 on the M-VAVE SMK-37** (firmware Sloop3-Smk37), 60 pages, in 9 languages, with five original studio lessons using all five tracks (boom bap, house, acid techno, dubstep, drum & bass) at the end of Part 5, each with where the style comes from.
 
 **PDFs (ready to read/print):** [`pdf/`](pdf/)
 English `smk37-beatlab-en.pdf` · Français `-fr` · Español `-es` · Deutsch `-de` · Italiano `-it` · Português (Brasil) `-pt` · Русский `-ru` · 中文 `-zh` · 日本語 `-ja`
