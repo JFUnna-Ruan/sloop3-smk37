@@ -233,7 +233,7 @@ pages:
           title: COMMENT FONCTIONNE CHAQUE LEÇON
           body: 'Toujours le même ordre : **1** batterie, **2** basse, **3** accords, **4** mélodie, **5** sauvegarde les boucles et enchaîne-les. Fais d’abord la grosse boucle, puis enlève des choses (Partie 5).'
       right:
-      - note: 'Ce sont des leçons de styles, pas des copies de chansons. Les patterns ne sont qu’un début : change-les jusqu’à ce qu’ils soient à toi.'
+      - note: 'Ce sont des leçons de styles, pas des copies de chansons. Les patterns ne sont qu’un début : change-les jusqu’à ce qu’ils soient à toi. Fichiers prêts à l’emploi (MIDI et projets SLOOP 3) : dossier manual/lessons du dépôt.'
   lessons: studio
 - title: LEÇON 1 · BOOM BAP
   lead: '**DÉBUTANT · 100 BPM.** Le son du hip hop des années 90 : une grosse grosse caisse, une caisse claire sèche et un swing paresseux.'

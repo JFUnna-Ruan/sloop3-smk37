@@ -233,7 +233,7 @@ pages:
           title: COMO FUNCIONA CADA LIÇÃO
           body: 'Sempre a mesma ordem: **1** bateria, **2** baixo, **3** acordes, **4** melodia, **5** salve os loops e encadeie. Faça primeiro o loop grande, depois vá tirando coisas (Parte 5).'
       right:
-      - note: 'São lições de estilos, não cópias de músicas. Os padrões são só um começo: mude até ficarem seus.'
+      - note: 'São lições de estilos, não cópias de músicas. Os padrões são só um começo: mude até ficarem seus. Arquivos prontos (MIDI e projetos SLOOP 3): pasta manual/lessons do repositório.'
   lessons: studio
 - title: LIÇÃO 1 · BOOM BAP
   lead: '**INICIANTE · 100 BPM.** O som do hip hop dos anos 90: bumbo pesado, caixa seca e um swing preguiçoso.'

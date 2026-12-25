@@ -233,7 +233,7 @@ pages:
           title: SO LÄUFT JEDE LEKTION
           body: 'Immer dieselbe Reihenfolge: **1** Drums, **2** Bass, **3** Akkorde, **4** Melodie, **5** Loops speichern und verketten. Bau zuerst den großen Loop, dann nimm Dinge weg (Teil 5).'
       right:
-      - note: 'Das sind Lektionen in Stilen, keine Kopien von Songs. Die Patterns sind nur ein Anfang: Ändere sie, bis sie dir gehören.'
+      - note: 'Das sind Lektionen in Stilen, keine Kopien von Songs. Die Patterns sind nur ein Anfang: Ändere sie, bis sie dir gehören. Fertige Dateien (MIDI und SLOOP-3-Projekte): Ordner manual/lessons im Repository.'
   lessons: studio
 - title: LEKTION 1 · BOOM BAP
   lead: '**ANFÄNGER · 100 BPM.** Der Sound des Hip-Hop der 90er: eine schwere Kick, eine knackige Snare und ein lässiger Swing.'

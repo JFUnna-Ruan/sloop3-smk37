@@ -233,7 +233,7 @@ pages:
           title: COME FUNZIONA OGNI LEZIONE
           body: 'Sempre lo stesso ordine: **1** batteria, **2** basso, **3** accordi, **4** melodia, **5** salva i loop e concatenali. Fai prima il loop grande, poi togli cose (Parte 5).'
       right:
-      - note: 'Sono lezioni di stili, non copie di canzoni. I pattern sono solo un inizio: cambiali finché non diventano tuoi.'
+      - note: 'Sono lezioni di stili, non copie di canzoni. I pattern sono solo un inizio: cambiali finché non diventano tuoi. File già pronti (MIDI e progetti SLOOP 3): cartella manual/lessons del repository.'
   lessons: studio
 - title: LEZIONE 1 · BOOM BAP
   lead: '**PRINCIPIANTE · 100 BPM.** Il suono dell’hip hop anni ’90: cassa pesante, rullante secco e uno swing pigro.'

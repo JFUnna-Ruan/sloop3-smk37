@@ -233,7 +233,7 @@ pages:
           title: HOW EVERY LESSON WORKS
           body: 'Same order every time: **1** drums, **2** bass, **3** chords, **4** melody, **5** save the loops and chain them. Make the big loop first, then take things away (Part 5).'
       right:
-      - note: 'These are lessons in styles, not copies of songs. The patterns are only a start: change them until they are yours.'
+      - note: 'These are lessons in styles, not copies of songs. The patterns are only a start: change them until they are yours. Ready-made files (MIDI and SLOOP 3 projects): manual/lessons in the repository.'
   lessons: studio
 - title: LESSON 1 · BOOM BAP
   lead: '**BEGINNER · 100 BPM.** The sound of 90s hip hop: a heavy kick, a snappy snare and a lazy swing.'
