@@ -1658,7 +1658,8 @@ async function readSlots() { try { const b = await ask(ED.SAMPLE, [0]); SM.slots
 function drawSlots() {
   const E = SM.slotsEl; if (!E) return; E.innerHTML = '';
   for (let k = 0; k < (SM.slots && SM.slots.length ? SM.slots.length : 4); k++) { const s = SM.slots && SM.slots[k], d = el('div', 'slot' + (k === SM.slot ? ' on' : '')); d.style.cursor = 'pointer';
-    d.append(el('b', '', 'USR' + (k + 1) + ' '), el('span', 'dim', s && s.nz ? s.name + ' · ' + s.nz + L('zones') + ' · ' + s.kb + ' KB' : L('emptySlot'))); d.onclick = () => { SM.slot = k; drawSlots(); }; E.appendChild(d); }
+    const pr = k >= 2 && SM.slots && SM.slots.length > 3 && SM.slots[2].nz && SM.slots[3].nz && SM.slots[2].name === SM.slots[3].name;   /* one kit shared over USR3 and USR4 */
+    d.append(el('b', '', 'USR' + (k + 1) + ' '), el('span', 'dim', s && s.nz ? s.name + ' · ' + s.nz + L('zones') + ' · ' + s.kb + ' KB' : L('emptySlot')), ...(pr && k < 4 ? [el('span', 'ok', ' · USR3+4')] : [])); d.onclick = () => { SM.slot = k; drawSlots(); }; E.appendChild(d); }
 }
 const STEP = [7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767];
 const IDX = [-1, -1, -1, -1, 2, 4, 6, 8];
