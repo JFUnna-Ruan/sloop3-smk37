@@ -27,7 +27,7 @@
   /* wide things inside a card scroll on their own, so the card keeps its frame */
   let busy = 0;
   const fitWide = () => {
-    if (busy || !phone()) return; busy = 1;
+    if (busy || !window.matchMedia("(max-width:1100px)").matches) return; busy = 1;
     setTimeout(() => { busy = 0; document.querySelectorAll(".card > *").forEach(x => { if (x.scrollWidth > x.clientWidth + 2 && !x.classList.contains("trk")) x.classList.add("s3sc"); }); }, 250);
   };
   const mn = document.getElementById("main");

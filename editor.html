@@ -176,6 +176,7 @@ body.full #tabs{display:block}   /* full screen keeps the side bar (the FM-1 edi
    bigger touch targets. Laid over the desktop layout; nothing here applies on a wide screen. */
 #b_menu{display:none}
 .cards>*,.card,.row,.tools,#main{min-width:0}
+@media (max-width:1100px){.drumpads{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.pgrid{grid-template-columns:72px repeat(8,minmax(0,1fr))}.pgrid button{padding-left:2px;padding-right:2px;min-width:0}.s3sc{overflow-x:auto;max-width:100%}}
 @media (max-width:1000px){table.tb{display:block;overflow-x:auto;white-space:nowrap}.card .row,.card .tools{flex-wrap:wrap}}
 @media (max-width:700px),(max-height:520px){
   #b_menu{display:inline-block}
@@ -3658,7 +3659,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined' && document
   /* wide things inside a card scroll on their own, so the card keeps its frame */
   let busy = 0;
   const fitWide = () => {
-    if (busy || !phone()) return; busy = 1;
+    if (busy || !window.matchMedia("(max-width:1100px)").matches) return; busy = 1;
     setTimeout(() => { busy = 0; document.querySelectorAll(".card > *").forEach(x => { if (x.scrollWidth > x.clientWidth + 2 && !x.classList.contains("trk")) x.classList.add("s3sc"); }); }, 250);
   };
   const mn = document.getElementById("main");
