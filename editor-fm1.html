@@ -200,7 +200,12 @@ progress{accent-color:var(--ok)}
   .pgrid{grid-template-columns:62px repeat(8,1fr)}
   .fxpads{grid-template-columns:repeat(5,1fr)}
   .drumpads{grid-template-columns:repeat(4,1fr)}
-  .card{overflow-x:auto}
+  .s3sc{overflow-x:auto;max-width:100%}
+  /* tracker: one track at a time (tap its header for the next), so a vertical swipe never drags sideways */
+  .trk{overflow-x:hidden}
+  .trk .trh .trt{cursor:pointer}.trk .trh .trt::after{content:" \25B8"}
+  .trk[data-c="0"] .trr>.trt:not(:nth-child(2)),.trk[data-c="1"] .trr>.trt:not(:nth-child(3)),.trk[data-c="2"] .trr>.trt:not(:nth-child(4)),.trk[data-c="3"] .trr>.trt:not(:nth-child(5)),.trk[data-c="4"] .trr>.trt:not(:nth-child(6)),.trk[data-c="5"] .trr>.trt:not(:nth-child(7)){display:none}
+  .trk .trt{width:auto;flex:1 1 auto}
   div[style*="minmax(110px"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .pop{left:8px!important;right:8px;min-width:0;max-width:none}
 }
@@ -212,7 +217,7 @@ progress{accent-color:var(--ok)}
 </style></head>
 <body>
 <div id="top">
-  <div id="logo">SLOOP <span>3</span> <small class="dim" data-t="editor"></small></div>
+  <div id="logo">SLOOP <span>3</span> <b class="smkb">- FM-1</b> <small class="dim" data-t="editor"></small></div>
   <button class="btn pri" id="con" data-t="connect"></button>
   <div id="stat">
     <span class="chip"><span data-t="fw"></span> <b id="s_ver">-</b></span>
@@ -3461,5 +3466,30 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined' && document
   const sync = () => { if (mq.matches) top.classList.add("coll"); else top.classList.remove("coll"); };
   b.onclick = () => top.classList.toggle("coll");
   if (mq.addEventListener) mq.addEventListener("change", sync); sync();
+
+  /* tracker: one track at a time on a phone */
+  let col = 0;
+  const phone = () => window.matchMedia("(max-width:700px)").matches;
+  const applyTrk = () => {
+    const t = document.querySelector("#tab_tracker .trk"); if (!t) return;
+    if (!phone()) { t.removeAttribute("data-c"); return; }
+    const n = t.querySelectorAll(".trh .trt").length || 1; if (col >= n) col = 0;
+    t.setAttribute("data-c", col);
+  };
+  document.addEventListener("click", e => {
+    const h = e.target.closest && e.target.closest(".trk .trh .trt"); if (!h || !phone()) return;
+    const n = h.parentElement.querySelectorAll(".trt").length || 1; col = (col + 1) % n; applyTrk();
+  });
+  const tt = document.getElementById("tab_tracker");
+  if (tt) new MutationObserver(applyTrk).observe(tt, { childList: true, subtree: true });
+  /* wide things inside a card scroll on their own, so the card keeps its frame */
+  let busy = 0;
+  const fitWide = () => {
+    if (busy || !phone()) return; busy = 1;
+    setTimeout(() => { busy = 0; document.querySelectorAll(".card > *").forEach(x => { if (x.scrollWidth > x.clientWidth + 2 && !x.classList.contains("trk")) x.classList.add("s3sc"); }); }, 250);
+  };
+  const mn = document.getElementById("main");
+  if (mn) new MutationObserver(fitWide).observe(mn, { childList: true, subtree: true });
+  addEventListener("resize", fitWide);
 })();
 </script></body></html>
