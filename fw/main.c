@@ -75,6 +75,11 @@
 #include "../app/edproto.h"
 #include "../app/psound.h"
 #include "../app/usersnd.h"
+#ifndef BOARD_SMK37
+# define BANK_LEN_OK(n) US_LEN_OK(n)
+# define BANK_FILE US_FILE
+# define bank_put(b) us_fav_put(b)
+#endif
 #include "../app/xbank.h"
 #include "../hal/fm1/usb.h"
 #ifdef BOARD_SMK37
@@ -2776,7 +2781,15 @@ static uint16_t sx_dk[16] = {                                                   
     RGB(30, 204, 112),                                                                         /* D5 RIDE: green */
     RGB(255, 198, 24),                                                                         /* E5 SHAKER: yellow */
     RGB(30, 204, 112),                                                                         /* F5 CONGA: green */
-    RGB(170, 90, 255) };                                                                       /* G5 COWBELL: purple */
+    RGB(170, 90, 255) }; 
+/* the pad colours kept on the unit (V3.5.3): 34 bytes after the sounds bank's theme ("PC" and the 16 colours); a bank without them is read as before */
+#define SX_FILE (US_FILE + 34)
+#define BANK_LEN_OK(n) (US_LEN_OK(n) || (n) == SX_FILE)
+#define BANK_FILE SX_FILE
+COLD static void sx_pc_put(uint8_t *b) { b[US_FILE] = 'P'; b[US_FILE + 1] = 'C'; for (int i = 0; i < 16; i++) { b[US_FILE + 2 + 2 * i] = (uint8_t)sx_dk[i]; b[US_FILE + 3 + 2 * i] = (uint8_t)(sx_dk[i] >> 8); } }
+COLD static void sx_pc_get(const uint8_t *b, int n) { if (n == SX_FILE && b[US_FILE] == 'P' && b[US_FILE + 1] == 'C') for (int i = 0; i < 16; i++) sx_dk[i] = (uint16_t)(b[US_FILE + 2 + 2 * i] | b[US_FILE + 3 + 2 * i] << 8); }
+#define bank_put(b) (us_fav_put(b), sx_pc_put(b))
+                                                                      /* G5 COWBELL: purple */
 static uint8_t sx_bank, sx_fb_combo, sx_kbank, sx_kb_combo;   /* sx_kbank: KNOB BANK B (the eight knobs as sound parameters) */
 static uint8_t sx_kv[8] = { 64, 64, 64, 64, 64, 64, 64, 64 };
 static const uint8_t SX_KCC[8] = { 74, 71, 73, 72, 91, 94, 5, 7 };   /* K1 CUTOFF, K2 RESONANCE, K3 ATTACK, K4 RELEASE, K5 REVERB, K6 DELAY, K7 GLIDE, K8 LEVEL */          /* FADER BANK: A LEVEL, B FILTER, C REVERB, D DELAY (CCs 7, 74, 91, 94), E the ENV of the track shown */
@@ -3299,7 +3312,7 @@ COLD static void ed_request(void)
         if (n < 6) { ed_err(ED_ERR_BAD); return; }
         int kind = r[0], slot = r[1]; uint32_t total = ed_r32(r + 2);
         if (saving || ed_sm.on || !flash_ok) { ed_err(ED_ERR_BUSY); return; }
-        if (kind > 1 || (kind == 0 && (slot != 0 || total < 16 || total > STORE_PMAX)) || (kind == 1 && !US_LEN_OK(total))) { ed_err(ED_ERR_BAD); return; }
+        if (kind > 1 || (kind == 0 && (slot != 0 || total < 16 || total > STORE_PMAX)) || (kind == 1 && !BANK_LEN_OK(total))) { ed_err(ED_ERR_BAD); return; }
         if (kind == 0) {                                     /* (3.3.5) a project: to the flash as it comes, its bank erased first */
             if (sbuf_held() || store_proj_begin(total, 0, 0)) { ed_err(ED_ERR_BUSY); return; }
             saving = 1; saving_shown = 1; saving_snd = 0; ed_save_slot = -1;
@@ -3341,8 +3354,17 @@ COLD static void ed_request(void)
         if (saving) { ed_err(ED_ERR_BUSY); return; }
         {
             if (sbuf[0] != 'S' || sbuf[1] != '3' || sbuf[2] != 'U' || sbuf[3] != 'S') { ed_err(ED_ERR_FILE); return; }
-            if (store_sounds_begin(sbuf, ed_wr.total)) { ed_err(ED_ERR_FLASH); return; }
-            us_from_bytes(sbuf, (int)ed_wr.total);
+#ifdef BOARD_SMK37
+            uint32_t wl = ed_wr.total;
+            if (wl == US_FILE) { sx_pc_put(sbuf); wl = SX_FILE; }     /* (a bank from the editor keeps the pad colours the unit has) */
+#else
+# define wl ed_wr.total
+#endif
+            if (store_sounds_begin(sbuf, wl)) { ed_err(ED_ERR_FLASH); return; }
+            us_from_bytes(sbuf, (int)wl);
+#ifndef BOARD_SMK37
+# undef wl
+#endif
             saving = 1; saving_shown = 1; saving_snd = 1;
         }
         ed_send(cmd, 4); return;
@@ -3374,8 +3396,8 @@ COLD static void ed_request(void)
             if ((t[0] | t[1] << 8 | t[2] << 16 | (uint32_t)t[3] << 24) != 0x324D4854u || (t[36] | t[37] << 8 | t[38] << 16 | (uint32_t)t[39] << 24) != c) { ed_err(ED_ERR_FILE); return; }
             if (saving || !us_bank()) { ed_err(ED_ERR_BUSY); return; }
             for (int i = 0; i < 40; i++) us_theme[i] = t[i];
-            us_fav_put(sbuf);
-            if (store_sounds_begin(sbuf, US_FILE)) { ed_err(ED_ERR_FLASH); return; }
+            bank_put(sbuf);
+            if (store_sounds_begin(sbuf, BANK_FILE)) { ed_err(ED_ERR_FLASH); return; }
             saving = 1; saving_shown = 0; saving_snd = 1;
             scr_color = UI_NTHEMES; color_apply();
         }
@@ -3553,7 +3575,14 @@ COLD static void ed_request(void)
     }
 #ifdef BOARD_SMK37
     case ED_PADCOL:                                           /* the drum pads' 16 colours (RGB565, little-endian): set when 32 bytes come, always read back */
-        if (n >= 32) for (int i = 0; i < 16; i++) sx_dk[i] = (uint16_t)(r[2 * i] | r[2 * i + 1] << 8);
+        if (n >= 32) {
+            int ch = 0;
+            for (int i = 0; i < 16; i++) { uint16_t c = (uint16_t)(r[2 * i] | r[2 * i + 1] << 8); ch |= c != sx_dk[i]; sx_dk[i] = c; }
+            if (ch && !saving && us_bank()) {                  /* (changed: kept on the unit, with your sounds; the editor resends them at each connection, which writes nothing) */
+                bank_put(sbuf);
+                if (!store_sounds_begin(sbuf, BANK_FILE)) { saving = 1; saving_shown = 0; saving_snd = 1; }
+            }
+        }
         for (int i = 0; i < 16; i++) { r[2 * i] = (uint8_t)sx_dk[i]; r[2 * i + 1] = (uint8_t)(sx_dk[i] >> 8); }
         ed_send(cmd, 32); return;
 #endif
@@ -3786,7 +3815,9 @@ COLD static void leds(void)
     for (int k = 0; k < 27; k++) led_(14 + k, 0);
     uint32_t L = lay();
     if (!L && (sticky == PG_SONG || sticky == PG_SONG2)) L = 1u << BTN_SAVE;
+#ifdef BOARD_SMK37
     L |= pad_layer();            /* (3.5.2: the pads show the layer's work on its tapped page) */
+#endif
     if (steps_on_keys() || (!L && sticky == PG_STEPS)) {   /* the page's steps, the playhead */
         uint32_t now = Q.playing ? seq_step_of(&Q, trk) : 0xFFFF;
         seq_cells sc; seq_cells_get(&Q, trk, page * 16, is_drum(trk) ? last_note : -1, &sc);   /* (3.4.4: one pass, not 16) */
@@ -4040,14 +4071,12 @@ COLD static void keys(void)
     static uint32_t pd_seen;
     uint32_t pd_now = smk_pad_keys(), pd_pr = pd_now & ~pd_seen, pd_rel = pd_seen & ~pd_now; pd_seen = pd_now;
     const uint32_t Lpad = L | pad_layer(), pr0 = pr, rel0 = rel, L0 = L;
-#else
-    const uint32_t Lpad = L, pr0 = pr, rel0 = rel, L0 = L, pd_pr = 0, pd_rel = 0;
-#endif
     for (int pass = 0; pass < 2; pass++) {
     if (pass && Lpad == L0) break;                          /* (the pads work as the keys do, but on a layer's page: the pads, then the keys) */
     uint32_t pr = pass ? pr0 & pd_pr : (Lpad == L0 ? pr0 : pr0 & ~pd_pr);
     uint32_t rel = pass ? rel0 & pd_rel : (Lpad == L0 ? rel0 : rel0 & ~pd_rel);
     uint32_t L = pass ? Lpad : L0;
+#endif
     for (int k = 0; k < 27; k++) {
         if ((rel & (1u << k)) && white_of[k] >= 0 && hold_more && page == hold_page) hold_more &= (uint16_t)~(1u << white_of[k]);
         if ((rel & (1u << k)) && hold_step >= 0 && white_of[k] >= 0 && page * 16 + white_of[k] == hold_step) {
@@ -4208,7 +4237,9 @@ COLD static void keys(void)
             roll[k].on = 1; roll[k].next = (now / iv + 1u) * iv;
         }
     }
+#ifdef BOARD_SMK37
     }
+#endif
 }
 COLD static void notes_advance(void)                              /* NOTES: every key let go: the next step */
 {
@@ -4406,7 +4437,7 @@ COLD static int us_bank(void)                          /* the bank in sbuf (no s
     if (saving || !flash_ok || sbuf_held()) return 0;
     sbuf_used();
     int n = store_sounds_load(sbuf, sizeof sbuf);
-    if (!US_LEN_OK(n)) for (int k = 0; k < US_N; k++) us_put(sbuf, k, 0);
+    if (!BANK_LEN_OK(n)) for (int k = 0; k < US_N; k++) us_put(sbuf, k, 0);
     return 1;
 }
 COLD static int apply_user(int t, int k)               /* a sound of yours on track t */
@@ -4444,8 +4475,8 @@ COLD static int apply_bank(int t, int k)
 COLD static void fav_save(void)
 {
     if (!us_bank()) return;
-    us_fav_put(sbuf);
-    if (store_sounds_begin(sbuf, US_FILE)) { say_bad("SAVE: ERROR"); return; }
+    bank_put(sbuf);
+    if (store_sounds_begin(sbuf, BANK_FILE)) { say_bad("SAVE: ERROR"); return; }
     saving = 1; saving_shown = 0; saving_snd = 4;
 }
 COLD static int snd_load(int f)                          /* a sound onto the track chosen: 1 if it is there now */
@@ -4476,9 +4507,9 @@ COLD static void user_save(int k, int erase)            /* USER SOUNDS: the trac
         }
         us_put(sbuf, k, &u);
     }
-    us_fav_put(sbuf);
-    if (store_sounds_begin(sbuf, US_FILE)) { say_bad("SAVE: ERROR"); return; }
-    us_from_bytes(sbuf, US_FILE);
+    bank_put(sbuf);
+    if (store_sounds_begin(sbuf, BANK_FILE)) { say_bad("SAVE: ERROR"); return; }
+    us_from_bytes(sbuf, BANK_FILE);
     saving = 1; saving_shown = 1; saving_snd = 1;
     if (!erase) { preset_of[trk] = US_BASE + k; }
     else for (int t = 0; t < NTRK; t++) if (preset_origin(preset_of[t]) == US_BASE + k) preset_of[t] = -1;   /* (its tracks keep the sound, now their own: 3.1.2) */
@@ -5313,15 +5344,18 @@ COLD __attribute__((noinline)) static void boot_flash(void)
         {                                                 /* your sounds: ours, else SLOOP 2.8's user presets (once); first (3.1.2):
                                                            * a project's tracks on one of them are known as such when it loads */
             int n = store_sounds_load(sbuf, sizeof sbuf);
-            if (n != US_FILE && (n == US_LEN || n == US_FILE_FV || us_from_sloop(flash_read, sbuf + 4096, sbuf) >= 0)) {   /* (a bank without favourites or theme: SLOOP's, once) */
+            if (n != BANK_FILE && n != US_FILE && (n == US_LEN || n == US_FILE_FV || us_from_sloop(flash_read, sbuf + 4096, sbuf) >= 0)) {   /* (a bank without favourites or theme: SLOOP's, once) */
                 int had = n == US_FILE_FV;
                 us_from_bytes(sbuf, had ? n : US_LEN);        /* (the places used: the favourites check them) */
                 if (!had) sloop_favs(flash_read, sbuf + 8000, us_fav);   /* its favourites */
                 sloop_theme(flash_read, sbuf + 8000, us_theme);         /* its colour theme */
-                us_fav_put(sbuf);
-                if (!store_sounds_begin(sbuf, US_FILE)) { int r = ram_store_run(); n = r == 2 ? US_FILE : -1; }
+                bank_put(sbuf);
+                if (!store_sounds_begin(sbuf, BANK_FILE)) { int r = ram_store_run(); n = r == 2 ? BANK_FILE : -1; }
             }
-            us_from_bytes(sbuf, US_LEN_OK(n) ? n : 0);
+            us_from_bytes(sbuf, BANK_LEN_OK(n) ? n : 0);
+#ifdef BOARD_SMK37
+            sx_pc_get(sbuf, n);                           /* (the pad colours kept on the unit) */
+#endif
             color_apply();                                /* (your theme, if it is the one chosen) */
         }
 #if FM_SLOOP28
