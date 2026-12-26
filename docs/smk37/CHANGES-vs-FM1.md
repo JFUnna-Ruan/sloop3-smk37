@@ -31,7 +31,7 @@ Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro a
 - The outer keys play the track's instrument; `<` `>` are one SELECT click back and forward.
 - Pitch wheel bends all tracks; the mod wheel is vibrato (CC 1); the pedal is sustain.
 - **Faders**: FADER BANK steps G, T1, T2, T3, T4, T5. G (general) is ATTACK, DECAY, SUSTAIN, RELEASE of the track shown (synths only). T1..T5: the four faders are LEVEL, FILTER, REVERB, DELAY of that track (T1-T4 the synth tracks in the panel's order, T5 the drums), so every track can be mixed. Power-on and RESET: bank G.
-- **Knob bank B** (KNOB BANK alone): K1 CUTOFF, K2 RESONANCE, K3 ATTACK, K4 RELEASE, K5 REVERB, K6 DELAY, K7 GLIDE, K8 LEVEL of the track shown. Bank A is the FM-1's layout.
+- **Knob bank B** (KNOB BANK alone): K1 CUTOFF, K2 RESONANCE, K3 ATTACK, K4 RELEASE, K5 REVERB, K6 DELAY, K7 GLIDE, K8 LEVEL of the track shown. Bank A is the FM-1's layout. Since V3.5.2 bank B works on the main screen only (TRACKS, no layer open); in a submenu or a layer the knobs are the FM-1's again, and B goes on when you are back (pressing KNOB BANK there says "B: ON THE MAIN SCREEN").
 - **PANIC**: `<` and `>` together: every sound released, pedal, keyboard hold, bend and vibrato cleared; the sequencer goes on.
 - **RESET of the controls**: FADER BANK held 2 s: fader bank G, knob bank A, pads to drum kit, knob values 64, every track's level 0.45, filter off. It does not restore a sound's own values.
 - K4 opens SOUNDS: engine, group, page and the FAV wheel (DX7 category included). USR3 and USR4 show in red in the kit picker.
@@ -55,7 +55,6 @@ Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro a
 
 ## 8. Not done / unknown
 - The volume of the SAMPLE engine with your own samples (USR1, USR2) depends on what you record; the factory SAMPLE sounds are within 1.5 dB of the others.
-- Bank B of the knobs stays active inside submenus (the knobs then do not navigate them).
 
 ## Controls on the editor's LIVE page (SMK-37)
 The ED_LIVE answer carries 16 bytes more after the pads on the SMK-37 build only (`BOARD_SMK37`): knob bank, fader bank, pads' mode, the eight bank-B knob values, the four fader values, and a 1 as marker. The editor shows them beside the mix ("Knobs and faders"). The FM-1 build is unchanged. Tested on an SMK-37 Elite (Pro not tested): the editor works with the older firmware too (it then shows what each control does, without the state).

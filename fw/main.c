@@ -2794,6 +2794,7 @@ COLD static void sx_pc_put(uint8_t *b) { b[US_FILE] = 'P'; b[US_FILE + 1] = 'C';
 COLD static void sx_pc_get(const uint8_t *b, int n) { if (n == SX_FILE && b[US_FILE] == 'P' && b[US_FILE + 1] == 'C') for (int i = 0; i < 16; i++) sx_dk[i] = (uint16_t)(b[US_FILE + 2 + 2 * i] | b[US_FILE + 3 + 2 * i] << 8); }
 #define bank_put(b) (us_fav_put(b), sx_pc_put(b))
                                                                       /* G5 COWBELL: purple */
+static uint8_t kb_eff;                                  /* (bank B at work: on the main screen) */
 static uint8_t sx_bank, sx_fb_combo, sx_kbank, sx_kb_combo;   /* sx_kbank: KNOB BANK B (the eight knobs as sound parameters) */
 static uint8_t sx_kv[8] = { 64, 64, 64, 64, 64, 64, 64, 64 };
 static const uint8_t SX_KCC[8] = { 74, 71, 73, 72, 91, 94, 5, 7 };   /* K1 CUTOFF, K2 RESONANCE, K3 ATTACK, K4 RELEASE, K5 REVERB, K6 DELAY, K7 GLIDE, K8 LEVEL */          /* FADER BANK: A LEVEL, B FILTER, C REVERB, D DELAY (CCs 7, 74, 91, 94), E the ENV of the track shown */
@@ -3011,7 +3012,7 @@ COLD __attribute__((noinline)) static void smk_controls(void)   /* (noinline: it
             if (!sx_kb_combo) {
                 sx_kbank ^= 1u; smk_knob_bank(sx_kbank);
                 for (int i = 0; i < 8; i++) (void)smk_knob_take(i);   /* what was turned meanwhile belongs to neither bank */
-                say(sx_kbank ? "B: CUT RES ATK REL" : "KNOBS A");
+                say(sx_kbank ? (sticky == PG_TRACKS && !lay() ? "B: CUT RES ATK REL" : "B: ON THE MAIN SCREEN") : "KNOBS A");
             }
             sx_kb_combo = 0;
         }
@@ -3025,7 +3026,14 @@ COLD __attribute__((noinline)) static void smk_controls(void)   /* (noinline: it
             sx_fb_combo = 0;
         }
     }
-    if (sx_kbank)                                    /* bank B: each knob a controller of the track shown, 3 a click, kept per knob */
+    {   /* (3.5.2) bank B only on the main screen (TRACKS, no layer): in a submenu or a layer the knobs are the FM-1's again, to change things there; back on the main screen, B goes on */
+        static uint8_t kb_prev;
+        int eff = sx_kbank && sticky == PG_TRACKS && !lay();
+        smk_knob_bank(eff);
+        if (eff != kb_prev) { kb_prev = (uint8_t)eff; for (int i = 0; i < 8; i++) (void)smk_knob_take(i); }
+        kb_eff = eff;
+    }
+    if (kb_eff)                                      /* bank B: each knob a controller of the track shown, 3 a click, kept per knob */
         for (int i = 0; i < 8; i++) {
             int c = smk_knob_take(i);
             if (c) { int v = (int)sx_kv[i] + c * 3; v = v < 0 ? 0 : v > 127 ? 127 : v; if (v != sx_kv[i]) { sx_kv[i] = (uint8_t)v; midi_control(0, trk, SX_KCC[i], v); } }
