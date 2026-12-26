@@ -89,7 +89,7 @@ pages:
           - - TRACKS 上的 [btn:SAVE]
             - SONG / PROJECT 页面
           - - '[btn:<] [btn:>]'
-            - '上一页 / 下一页（在 TRACKS 上：音色组 BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS）'
+            - '上一页 / 下一页（在 TRACKS 上：音色组 BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS；DX7 显示为青绿色）'
           - - '[btn:<] + [btn:>]'
             - PANIC
           - - 按住 [btn:FADER BANK] 2 秒

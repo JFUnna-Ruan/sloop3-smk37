@@ -89,7 +89,7 @@ pages:
           - - TRACKS での [btn:SAVE]
             - SONG / PROJECT ページ
           - - '[btn:<] [btn:>]'
-            - 'ページを戻る / 進む（TRACKS では音のグループ：BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS）'
+            - 'ページを戻る / 進む（TRACKS では音のグループ：BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS；DX7 はターコイズで表示）'
           - - '[btn:<] + [btn:>]'
             - PANIC
           - - '[btn:FADER BANK] を 2 秒押さえる'

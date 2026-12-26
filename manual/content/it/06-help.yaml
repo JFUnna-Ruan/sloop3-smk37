@@ -89,7 +89,7 @@ pages:
           - - '[btn:SAVE] su TRACKS'
             - pagine SONG / PROJECT
           - - '[btn:<] [btn:>]'
-            - 'pagina indietro / avanti (su TRACKS: gruppo di suoni: BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS)'
+            - 'pagina indietro / avanti (su TRACKS: gruppo di suoni: BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS; DX7 in turchese)'
           - - '[btn:<] + [btn:>]'
             - PANIC
           - - tieni [btn:FADER BANK] 2 s

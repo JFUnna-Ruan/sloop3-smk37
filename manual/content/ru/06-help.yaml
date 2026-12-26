@@ -89,7 +89,7 @@ pages:
           - - '[btn:SAVE] на TRACKS'
             - страницы SONG / PROJECT
           - - '[btn:<] [btn:>]'
-            - 'страница назад / вперёд (на TRACKS: группа звуков: BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS)'
+            - 'страница назад / вперёд (на TRACKS: группа звуков: BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS; DX7 бирюзовым)'
           - - '[btn:<] + [btn:>]'
             - PANIC
           - - удерживай [btn:FADER BANK] 2 с

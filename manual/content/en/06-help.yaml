@@ -89,7 +89,7 @@ pages:
           - - '[btn:SAVE] on TRACKS'
             - SONG / PROJECT pages
           - - '[btn:<] [btn:>]'
-            - 'page back / forward (on TRACKS: sound group: BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS)'
+            - 'page back / forward (on TRACKS: sound group: BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS; DX7 shows in turquoise)'
           - - '[btn:<] + [btn:>]'
             - PANIC
           - - hold [btn:FADER BANK] 2 s
