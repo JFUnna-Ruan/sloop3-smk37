@@ -153,7 +153,7 @@ pages:
       left:
       - tip:
           title: LES TOUCHES DES EXTRÉMITÉS
-          body: Les 5 touches à chaque extrémité (celles de couleur chaude) sont propres au SMK-37. Elles jouent le son de la piste. Sur la piste de batterie, elles jouent grosse caisse, caisse claire, charley, cloche, charley ouvert, crash et ride, quel que soit l'écran.
+          body: 'Les 5 touches à chaque extrémité (celles de couleur chaude) sont propres au SMK-37. Elles jouent le son de la piste. Sur la piste de batterie, elles jouent grosse caisse, caisse claire, charley, cloche, charley ouvert, crash et ride, quel que soit l''écran. Maintiens [btn:EDIT] et appuie sur l''une pour effacer cette note (ou ce son de batterie). Maintiens [btn:ARP] et appuie sur l''une pour un roll.'
       right:
       - oops:
           title: IGNORE LES MOTS IMPRIMÉS
@@ -346,7 +346,7 @@ pages:
       body: Joue une note longue et tourne K1 (CUTOFF) en banque B. Le son a l'air de s'ouvrir et de se fermer. C'est le fameux balayage de filtre.
   - oops:
       title: LES POTARDS NE CHANGENT PLUS LES MENUS
-      body: En banque B, les potards ne changent pas les menus. Si l'écran ne réagit pas à K2, appuie sur [btn:KNOB BANK] jusqu'à revenir en banque A.
+      body: 'La banque B ne fonctionne que sur l''écran principal. Dans un menu ou une couche, les potards redeviennent les habituels. Si l''écran principal ne réagit pas à K2, tape [btn:KNOB BANK] jusqu''à revenir en banque A.'
 - title: Faders et molettes
   lead: Les 4 faders sont ton **mixeur**. Les molettes servent à jouer avec expression.
   blocks:
@@ -418,4 +418,4 @@ pages:
             '
   - tip:
       title: COULEURS DES PADS
-      body: 'Les couleurs des pads correspondent à ce qu''ils jouent : grosses caisses rouges, caisses claires et claps blancs, charleys et crashs jaunes, toms bleus, ride vert, cloche violette. Tu peux choisir les tiennes dans l''éditeur web.'
+      body: 'Les couleurs des pads correspondent à ce qu''ils jouent : grosses caisses rouges, caisses claires et claps blancs, charleys et crashs jaunes, toms bleus, ride vert, cloche violette. Tu peux choisir les tiennes dans l''éditeur web. Elles restent enregistrées dans le clavier quand tu l''éteins. Les voix DX7 allument les pads en turquoise, comme les boutons de l''original.'

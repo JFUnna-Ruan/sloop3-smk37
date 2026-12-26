@@ -13,7 +13,7 @@ pages:
       - - フェーダーやノブがめちゃくちゃ
         - '[btn:FADER BANK] を 2 秒間押さえます。これが **RESET**：バンクは G / A に、パッドはドラムに、レベルは元にもどります。'
       - - ノブでメニューが変わらない
-        - ノブのバンク B にいます。[btn:KNOB BANK] をタップしてバンク A にもどります。
+        - 'バンク B はメインの画面でだけ働きます。バンク A に戻るには [btn:KNOB BANK] を押します。'
       - - パッドがドラムじゃなく音階を鳴らす（またはその逆）
         - '[btn:KNOB BANK] と [btn:FADER BANK] をいっしょに押さえて、DRUM KIT と KEYS を切りかえます。続けて押すと、FX、SEQ、GLO、SONG、EDIT、SEL、ARP、そして DRUM KIT にもどります。'
       - - まったく音が出ない

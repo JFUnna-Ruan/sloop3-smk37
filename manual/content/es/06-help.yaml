@@ -13,7 +13,7 @@ pages:
       - - Los faders o los mandos están hechos un lío
         - 'Mantén [btn:FADER BANK] 2 segundos. Eso es **RESET**: bancos G / A, pads a batería, niveles de vuelta.'
       - - Los mandos no cambian los menús
-        - Estás en el banco de mandos B. Toca [btn:KNOB BANK] para volver al banco A.
+        - 'El banco B solo funciona en la pantalla principal. Toca [btn:KNOB BANK] para volver al banco A.'
       - - Los pads tocan notas, no baterías (o al revés)
         - Mantén [btn:KNOB BANK] y [btn:FADER BANK] a la vez para cambiar entre DRUM KIT y KEYS. Y otra vez: luego FX, SEQ, GLO, SONG, EDIT, SEL, ARP y vuelta a DRUM KIT.
       - - No hay nada de sonido

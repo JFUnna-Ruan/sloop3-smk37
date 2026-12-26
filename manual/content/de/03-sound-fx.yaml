@@ -173,7 +173,7 @@ pages:
       - - '**YOURS**'
         - die 32 Sounds, die du gespeichert hast
       - - '**DX7**'
-        - 27 **DX7**-Stimmen, eingebaut. Deine eigenen Bänke kommen auch hierher.
+        - '27 **DX7**-Stimmen, eingebaut. Deine eigenen Bänke kommen auch hierher. Die 27 eingebauten Stimmen sind auf gleiche Lautstärke angeglichen. Auf der DX7-Auswahlseite macht **Lautstärke angleichen** das beim Speichern der .syx auch für deine eigenen Bänke.'
       - - '**KIT** (Drum-Spur)'
         - die Drum-Kits, darunter **UNNADRUM**, ein echtes gesampeltes Kit
   - tip:

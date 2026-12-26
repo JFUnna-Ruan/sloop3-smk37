@@ -173,7 +173,7 @@ pages:
       - - '**YOURS**'
         - los 32 sonidos que guardaste
       - - '**DX7**'
-        - 27 voces **DX7**, incluidas. Tus propios bancos también van aquí.
+        - '27 voces **DX7**, incluidas. Tus propios bancos también van aquí. Las 27 voces integradas están igualadas de volumen. En la página del lector DX7, **Igualar el volumen** hace lo mismo con tus bancos al guardar el .syx.'
       - - '**KIT** (pista de batería)'
         - los kits de batería, incluido **UNNADRUM**, un kit de samples real
   - tip:

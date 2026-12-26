@@ -173,7 +173,7 @@ pages:
       - - '**YOURS**'
         - i 32 suoni che hai salvato
       - - '**DX7**'
-        - 27 voci **DX7**, incluse. Anche i tuoi banchi vanno qui.
+        - '27 voci **DX7**, incluse. Anche i tuoi banchi vanno qui. Le 27 voci incluse hanno lo stesso volume. Nella pagina del selettore DX7, **Uniforma il volume** fa lo stesso per i tuoi banchi quando salva il .syx.'
       - - '**KIT** (traccia batteria)'
         - i kit di batteria, compreso **UNNADRUM**, un vero kit campionato
   - tip:

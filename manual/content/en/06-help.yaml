@@ -13,7 +13,7 @@ pages:
       - - The faders or knobs are in a mess
         - 'Hold [btn:FADER BANK] for 2 seconds. That''s **RESET**: banks G / A, pads to drums, levels back.'
       - - The knobs don't change the menus
-        - You are in knob bank B. Tap [btn:KNOB BANK] to go back to bank A.
+        - 'Bank B only works on the main screen. Tap [btn:KNOB BANK] to go back to bank A.'
       - - The pads play notes, not drums (or the other way round)
         - Hold [btn:KNOB BANK] and [btn:FADER BANK] together to swap DRUM KIT and KEYS. Again and again: then FX, SEQ, GLO, SONG, EDIT, SEL, ARP, back to DRUM KIT.
       - - No sound at all

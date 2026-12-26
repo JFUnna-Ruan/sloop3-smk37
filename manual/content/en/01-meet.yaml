@@ -153,7 +153,7 @@ pages:
       left:
       - tip:
           title: THE OUTER KEYS
-          body: The 5 keys at each end (the warm-coloured ones) are the SMK-37's own. They play the track's sound. On the drum track they play a kick, snare, hat, cowbell, open hat, crash and ride, whatever screen you are on.
+          body: 'The 5 keys at each end (the warm-coloured ones) are the SMK-37''s own. They play the track''s sound. On the drum track they play a kick, snare, hat, cowbell, open hat, crash and ride, whatever screen you are on. Hold [btn:EDIT] and press one to erase that note (or drum sound). Hold [btn:ARP] and press one for a roll.'
       right:
       - oops:
           title: IGNORE THE PRINTED WORDS
@@ -346,7 +346,7 @@ pages:
       body: Play a long note and turn K1 (CUTOFF) in bank B. It sounds like the sound is opening and closing. That's the famous filter sweep.
   - oops:
       title: THE KNOBS STOPPED MOVING THE MENUS
-      body: In bank B the knobs don't change menus. If the screen won't react to K2, tap [btn:KNOB BANK] until you are back in bank A.
+      body: 'Bank B only works on the main screen. In a menu or a layer the knobs are the usual ones again. If the main screen won''t react to K2, tap [btn:KNOB BANK] until you are back in bank A.'
 - title: Faders and wheels
   lead: The 4 faders are your **mixer**. The wheels are for playing expressively.
   blocks:
@@ -418,4 +418,4 @@ pages:
             '
   - tip:
       title: PAD COLOURS
-      body: 'The pad colours match what they play: red kicks, white snares and claps, yellow hats and crashes, blue toms, green ride, purple cowbell. You can choose your own in the web editor.'
+      body: 'The pad colours match what they play: red kicks, white snares and claps, yellow hats and crashes, blue toms, green ride, purple cowbell. You can choose your own in the web editor. They stay saved in the keyboard when you switch it off. DX7 voices light the pads turquoise, like the original''s buttons.'

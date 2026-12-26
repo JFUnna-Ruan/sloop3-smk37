@@ -13,7 +13,7 @@ pages:
       - - Die Fader oder Regler sind durcheinander
         - 'Halte [btn:FADER BANK] 2 Sekunden. Das ist **RESET**: Bänke auf G / A, Pads auf Drums, Pegel zurück.'
       - - Die Regler ändern die Menüs nicht
-        - Du bist in Reglerbank B. Tipp [btn:KNOB BANK], um zurück in Bank A zu gehen.
+        - 'Bank B funktioniert nur auf dem Hauptbildschirm. Tippe [btn:KNOB BANK], um zu Bank A zurückzukehren.'
       - - Die Pads spielen Noten statt Drums (oder umgekehrt)
         - Halte [btn:KNOB BANK] und [btn:FADER BANK] zusammen, um zwischen DRUM KIT und KEYS zu wechseln. Immer wieder: dann FX, SEQ, GLO, SONG, EDIT, SEL, ARP, zurück zu DRUM KIT.
       - - Gar kein Ton

@@ -85,3 +85,7 @@ In DAW mode SLOOP's sequencer stops and the controls leave SLOOP alone; everythi
 | Pitch wheel / mod wheel / pedal | pitch bend / CC 1 / CC 64 | | 1 |
 
 KNOB BANK + FADER BANK together switch the pads' bank. Knobs are absolute (0-127, 2 per click, kept per knob and bank); a knob, fader or wheel sends only when moved, the faders and wheels at most every 8 ms. Not in this version: an editable CC map, LOCAL (the keys also playing SLOOP) and the other panel buttons. FM-1 build: unchanged.
+
+## DX7 picker: volume levelling (web page, not firmware)
+`dx7-picker.html` ("Sort DX7 banks") has a box, on by default, "Level the volume of the 27 voices when saving". At save it renders each voice offline with the page's port of the FM6 engine (K-weighted, the loudest 400 ms of 2 s, three keys, as `tests/level_tool.c` measures a sound) and moves the output level of the voice's carriers until it matches the median of the factory sounds, to within 0.4 dB. The port agrees with the firmware's engine to about 0.34 dB (600 voices). Voices that are silent are left as they are; voices whose carriers are already at 99 and are still too quiet stay as they are (the page says how many). The saved selection (.json) is not changed, only the .syx. `tests/level_tool.c vmem FILE N` measures voices of a file of 128-byte VMEMs with the real engine.
+

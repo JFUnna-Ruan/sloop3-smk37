@@ -173,7 +173,7 @@ pages:
       - - '**YOURS**'
         - the 32 sounds you saved
       - - '**DX7**'
-        - 27 **DX7** voices, built in. Your own banks go here too.
+        - '27 **DX7** voices, built in. Your own banks go here too. The 27 built-in voices are levelled to the same volume. On the DX7 picker page, **Level the volume** does the same for your own banks when it saves the .syx.'
       - - '**KIT** (drum track)'
         - the drum kits, including **UNNADRUM**, a real sampled kit
   - tip:

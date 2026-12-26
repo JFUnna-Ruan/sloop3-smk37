@@ -13,7 +13,7 @@ pages:
       - - I fader o le manopole sono in confusione
         - 'Tieni premuto [btn:FADER BANK] per 2 secondi. Questo è **RESET**: banchi su G / A, pad sulla batteria, livelli ripristinati.'
       - - Le manopole non cambiano i menu
-        - Sei nel banco di manopole B. Tocca [btn:KNOB BANK] per tornare al banco A.
+        - 'Il banco B funziona solo nella schermata principale. Tocca [btn:KNOB BANK] per tornare al banco A.'
       - - I pad suonano note, non batteria (o viceversa)
         - Tieni premuti [btn:KNOB BANK] e [btn:FADER BANK] insieme per passare tra DRUM KIT e KEYS. Ancora e ancora: poi FX, SEQ, GLO, SONG, EDIT, SEL, ARP, e di nuovo DRUM KIT.
       - - Nessun suono

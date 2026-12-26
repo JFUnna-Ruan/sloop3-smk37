@@ -153,7 +153,7 @@ pages:
       left:
       - tip:
           title: AS TECLAS DAS PONTAS
-          body: As 5 teclas de cada ponta (as de cor quente) são próprias do SMK-37. Elas tocam o som da faixa. Na faixa de bateria tocam bumbo, caixa, chimbal, cowbell, chimbal aberto, crash e ride, em qualquer tela em que você esteja.
+          body: 'As 5 teclas de cada ponta (as de cor quente) são próprias do SMK-37. Elas tocam o som da faixa. Na faixa de bateria tocam bumbo, caixa, chimbal, cowbell, chimbal aberto, crash e ride, em qualquer tela em que você esteja. Segure [btn:EDIT] e pressione uma para apagar essa nota (ou som de bateria). Segure [btn:ARP] e pressione uma para um roll.'
       right:
       - oops:
           title: IGNORE AS PALAVRAS IMPRESSAS
@@ -346,7 +346,7 @@ pages:
       body: Toque uma nota longa e gire K1 (CUTOFF) no banco B. Parece que o som abre e fecha. É o famoso sweep de filtro.
   - oops:
       title: OS KNOBS PARARAM DE MUDAR OS MENUS
-      body: No banco B os knobs não mudam menus. Se a tela não reage ao K2, toque [btn:KNOB BANK] até voltar ao banco A.
+      body: 'O banco B só funciona na tela principal. Em um menu ou camada os knobs voltam a ser os de sempre. Se a tela principal não reagir ao K2, toque [btn:KNOB BANK] até voltar ao banco A.'
 - title: Faders e rodas
   lead: Os 4 faders são o seu **mixer**. As rodas servem para tocar com expressão.
   blocks:
@@ -418,4 +418,4 @@ pages:
             '
   - tip:
       title: CORES DOS PADS
-      body: 'As cores dos pads combinam com o que tocam: bumbos vermelhos, caixas e palmas brancas, chimbais e crashes amarelos, tons azuis, ride verde, cowbell roxo. Você pode escolher as suas no editor web.'
+      body: 'As cores dos pads combinam com o que tocam: bumbos vermelhos, caixas e palmas brancas, chimbais e crashes amarelos, tons azuis, ride verde, cowbell roxo. Você pode escolher as suas no editor web. Elas ficam guardadas no teclado quando você o desliga. As vozes DX7 acendem os pads em turquesa, como os botões do original.'

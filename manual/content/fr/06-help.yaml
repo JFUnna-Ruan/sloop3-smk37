@@ -13,7 +13,7 @@ pages:
       - - Les faders ou les potards sont en pagaille
         - 'Maintiens [btn:FADER BANK] 2 secondes. C''est **RESET** : banques G / A, pads sur la batterie, niveaux remis.'
       - - Les potards ne changent pas les menus
-        - Tu es en banque de potards B. Tape [btn:KNOB BANK] pour revenir à la banque A.
+        - 'La banque B ne fonctionne que sur l''écran principal. Tape [btn:KNOB BANK] pour revenir en banque A.'
       - - Les pads jouent des notes, pas de la batterie (ou l'inverse)
         - Maintiens [btn:KNOB BANK] et [btn:FADER BANK] ensemble pour basculer entre DRUM KIT et KEYS. Encore et encore : puis FX, SEQ, GLO, SONG, EDIT, SEL, ARP, retour à DRUM KIT.
       - - Pas de son du tout

@@ -153,7 +153,7 @@ pages:
       left:
       - tip:
           title: LAS TECLAS DE LOS EXTREMOS
-          body: Las 5 teclas de cada extremo (las de color cálido) son propias del SMK-37. Tocan el sonido de la pista. En la pista de batería tocan bombo, caja, hat, cowbell, hat abierto, crash y ride, en la pantalla que estés.
+          body: 'Las 5 teclas de cada extremo (las de color cálido) son propias del SMK-37. Tocan el sonido de la pista. En la pista de batería tocan bombo, caja, hat, cowbell, hat abierto, crash y ride, en la pantalla que estés. Mantén [btn:EDIT] y pulsa una para borrar esa nota (o sonido de batería). Mantén [btn:ARP] y pulsa una para un roll.'
       right:
       - oops:
           title: IGNORA LAS PALABRAS IMPRESAS
@@ -346,7 +346,7 @@ pages:
       body: Toca una nota larga y gira K1 (CUTOFF) en el banco B. Parece que el sonido se abre y se cierra. Es el famoso barrido de filtro.
   - oops:
       title: LOS MANDOS DEJARON DE MOVER LOS MENÚS
-      body: En el banco B los mandos no cambian los menús. Si la pantalla no reacciona a K2, toca [btn:KNOB BANK] hasta volver al banco A.
+      body: 'El banco B solo funciona en la pantalla principal. En un menú o una capa los mandos vuelven a ser los de siempre. Si la pantalla principal no reacciona a K2, toca [btn:KNOB BANK] hasta volver al banco A.'
 - title: Faders y ruedas
   lead: Los 4 faders son tu **mezclador**. Las ruedas sirven para tocar con expresión.
   blocks:
@@ -418,4 +418,4 @@ pages:
             '
   - tip:
       title: COLORES DE LOS PADS
-      body: 'Los colores de los pads coinciden con lo que tocan: bombos rojos, cajas y palmas blancas, hats y crashes amarillos, toms azules, ride verde, cowbell morado. Puedes elegir los tuyos en el editor web.'
+      body: 'Los colores de los pads coinciden con lo que tocan: bombos rojos, cajas y palmas blancas, hats y crashes amarillos, toms azules, ride verde, cowbell morado. Puedes elegir los tuyos en el editor web. Se guardan en el teclado al apagarlo. Las voces DX7 encienden los pads en turquesa, como los botones del original.'

@@ -153,7 +153,7 @@ pages:
       left:
       - tip:
           title: DIE AUSSENTASTEN
-          body: Die 5 Tasten an jedem Ende (die warm gefärbten) gehören nur dem SMK-37. Sie spielen den Sound der Spur. Auf der Drum-Spur spielen sie Kick, Snare, Hi-Hat, Cowbell, offene Hi-Hat, Crash und Ride, egal auf welchem Bildschirm du bist.
+          body: 'Die 5 Tasten an jedem Ende (die warm gefärbten) gehören nur dem SMK-37. Sie spielen den Sound der Spur. Auf der Drum-Spur spielen sie Kick, Snare, Hi-Hat, Cowbell, offene Hi-Hat, Crash und Ride, egal auf welchem Bildschirm du bist. Halte [btn:EDIT] und drücke eine, um diese Note (oder den Drum-Klang) zu löschen. Halte [btn:ARP] und drücke eine für einen Roll.'
       right:
       - oops:
           title: IGNORIERE DIE AUFGEDRUCKTEN WÖRTER
@@ -346,7 +346,7 @@ pages:
       body: Spiel eine lange Note und dreh in Bank B an K1 (CUTOFF). Es klingt, als würde sich der Sound öffnen und schließen. Das ist der berühmte Filter-Sweep.
   - oops:
       title: DIE REGLER ÄNDERN DIE MENÜS NICHT MEHR
-      body: In Bank B ändern die Regler keine Menüs. Wenn das Display nicht auf K2 reagiert, tipp [btn:KNOB BANK], bis du wieder in Bank A bist.
+      body: 'Bank B funktioniert nur auf dem Hauptbildschirm. In einem Menü oder einer Ebene sind die Regler wieder die gewohnten. Wenn der Hauptbildschirm nicht auf K2 reagiert, tippe [btn:KNOB BANK], bis du wieder in Bank A bist.'
 - title: Fader und Räder
   lead: Die 4 Fader sind dein **Mixer**. Die Räder sind zum ausdrucksstarken Spielen da.
   blocks:
@@ -418,4 +418,4 @@ pages:
             '
   - tip:
       title: PAD-FARBEN
-      body: 'Die Pad-Farben passen zu dem, was sie spielen: rote Kicks, weiße Snares und Claps, gelbe Hats und Crashes, blaue Toms, grünes Ride, lila Cowbell. Im Web-Editor kannst du eigene wählen.'
+      body: 'Die Pad-Farben passen zu dem, was sie spielen: rote Kicks, weiße Snares und Claps, gelbe Hats und Crashes, blaue Toms, grünes Ride, lila Cowbell. Im Web-Editor kannst du eigene wählen. Sie bleiben im Keyboard gespeichert, wenn du es ausschaltest. DX7-Stimmen lassen die Pads türkis leuchten, wie die Tasten des Originals.'

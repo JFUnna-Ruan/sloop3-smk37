@@ -153,7 +153,7 @@ pages:
       left:
       - tip:
           title: I TASTI ESTERNI
-          body: I 5 tasti a ogni estremità (quelli di colore caldo) sono propri dell'SMK-37. Suonano il suono della traccia. Sulla traccia della batteria suonano cassa, rullante, hi-hat, cowbell, hi-hat aperto, crash e ride, qualunque schermata tu abbia.
+          body: 'I 5 tasti a ogni estremità (quelli di colore caldo) sono propri dell''SMK-37. Suonano il suono della traccia. Sulla traccia della batteria suonano cassa, rullante, hi-hat, cowbell, hi-hat aperto, crash e ride, qualunque schermata tu abbia. Tieni premuto [btn:EDIT] e premine uno per cancellare quella nota (o suono di batteria). Tieni premuto [btn:ARP] e premine uno per un roll.'
       right:
       - oops:
           title: IGNORA LE PAROLE STAMPATE
@@ -346,7 +346,7 @@ pages:
       body: Suona una nota lunga e gira K1 (CUTOFF) nel banco B. Sembra che il suono si apra e si chiuda. È il famoso sweep di filtro.
   - oops:
       title: LE MANOPOLE NON CAMBIANO PIÙ I MENU
-      body: Nel banco B le manopole non cambiano i menu. Se lo schermo non risponde a K2, tocca [btn:KNOB BANK] finché non torni al banco A.
+      body: 'Il banco B funziona solo nella schermata principale. In un menu o in un livello le manopole tornano quelle di sempre. Se la schermata principale non risponde a K2, tocca [btn:KNOB BANK] finché non torni al banco A.'
 - title: Fader e rotelle
   lead: I 4 fader sono il tuo **mixer**. Le rotelle servono per suonare con espressione.
   blocks:
@@ -418,4 +418,4 @@ pages:
             '
   - tip:
       title: COLORI DEI PAD
-      body: 'I colori dei pad corrispondono a ciò che suonano: casse rosse, rullanti e clap bianchi, hi-hat e crash gialli, tom blu, ride verde, cowbell viola. Puoi scegliere i tuoi nell''editor web.'
+      body: 'I colori dei pad corrispondono a ciò che suonano: casse rosse, rullanti e clap bianchi, hi-hat e crash gialli, tom blu, ride verde, cowbell viola. Puoi scegliere i tuoi nell''editor web. Restano salvati nella tastiera quando la spegni. Le voci DX7 accendono i pad in turchese, come i pulsanti dell''originale.'

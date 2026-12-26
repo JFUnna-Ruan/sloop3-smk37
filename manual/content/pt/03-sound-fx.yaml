@@ -173,7 +173,7 @@ pages:
       - - '**YOURS**'
         - os 32 sons que você salvou
       - - '**DX7**'
-        - 27 vozes **DX7**, embutidas. Seus próprios bancos também ficam aqui.
+        - '27 vozes **DX7**, embutidas. Seus próprios bancos também ficam aqui. As 27 vozes embutidas têm o mesmo volume. Na página do seletor DX7, **Igualar o volume** faz o mesmo com os seus bancos ao guardar o .syx.'
       - - '**KIT** (faixa de bateria)'
         - os kits de bateria, incluindo o **UNNADRUM**, um kit de samples de verdade
   - tip:

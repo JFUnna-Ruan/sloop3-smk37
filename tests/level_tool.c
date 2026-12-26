@@ -51,12 +51,12 @@ static double kloud(int i, int note, int with_gain)
  * the loudest 400 ms of the first 2 s (EBU's momentary loudness), held 1 s; on three keys (C3 C4 C5 + its TRANS),
  * the power mean */
 static double g_try = -1.0;
-static int g_dx7 = -1; extern const uint8_t dx7_default[27 * 128];   /* (a DX7 bank voice instead of a preset: as the firmware plays it, gain 0.75) */                             /* (a gain tried instead of the sound's own) */
+static const uint8_t *g_vm = 0; static int g_dx7 = -1; extern const uint8_t dx7_default[27 * 128];   /* (a DX7 bank voice instead of a preset: as the firmware plays it, gain 0.75) */                             /* (a gain tried instead of the sound's own) */
 static double heard(int i, int note, int spk)
 {
     gb_blocks = 0;                                      /* (the grains' chance from the same start: each measure alike) */
     snd_init(&S, fx, 0); sm_jump(&S.master, 0.3f);
-    if (g_dx7 >= 0) { gb_patch *p = &S.trk[1].patch; gb_patch_default(p, ENG_FM6); gb_patch_set(p, SP_E7, FM6_NFACTORY + g_dx7); p->gain = 0.75f; fm6_user_set(1, FM6_NFACTORY + g_dx7, dx7_default + 128 * g_dx7); sm_jump(&S.trk[1].send_dly, 0.0f); sm_jump(&S.trk[1].send_rev, 0.2f); sm_jump(&S.trk[1].send_cho, 0.0f); }
+    if (g_dx7 >= 0) { gb_patch *p = &S.trk[1].patch; gb_patch_default(p, ENG_FM6); gb_patch_set(p, SP_E7, FM6_NFACTORY + g_dx7); p->gain = 0.75f; fm6_user_id[1] = -1; fm6_user_set(1, FM6_NFACTORY + g_dx7, g_vm ? g_vm : dx7_default + 128 * g_dx7); sm_jump(&S.trk[1].send_dly, 0.0f); sm_jump(&S.trk[1].send_rev, 0.2f); sm_jump(&S.trk[1].send_cho, 0.0f); }
     else { S.trk[1].patch.engine = gb_presets[i].engine;
     preset_apply(&S, 1, i); }
     if (g_try > 0.0) S.trk[1].patch.gain = (float)g_try;
@@ -166,6 +166,14 @@ int main(int argc, char **argv)
         }
         g_dx7 = -1; memcpy(srt, dv, sizeof dv); qsort(srt, 27, sizeof(double), cmp);
         printf("# 27 DX7 voices at gain 0.75: mean %+.1f, median %+.1f, extremes %+.1f .. %+.1f dB (0 = the factory median)\n", sum / 27, srt[13], srt[0], srt[26]);
+        return 0;
+    }
+    if (argc > 3 && !strcmp(argv[1], "vmem")) {               /* voices from a file of 128-byte VMEMs: dB from the factory median, one a line */
+        static double hp[512], srt[512]; int n = 0;
+        for (int i = 0; i < gb_npresets; i++) if (gb_presets[i].engine != ENG_DRUM) hp[n++] = heard3(i, 0);
+        memcpy(srt, hp, sizeof(double) * n); qsort(srt, n, sizeof(double), cmp); double med = srt[n / 2];
+        FILE *f = fopen(argv[2], "rb"); int cnt = atoi(argv[3]); static uint8_t vm[128];
+        for (int k = 0; k < cnt && fread(vm, 1, 128, f) == 128; k++) { g_vm = vm; g_dx7 = k & 1; printf("%d\t%.2f\n", k, heard3(0, 0) - med); fflush(stdout); }
         return 0;
     }
     if (argc > 1 && !strcmp(argv[1], "drums")) {                /* the kits against the synths, K-weighted, in dB */
