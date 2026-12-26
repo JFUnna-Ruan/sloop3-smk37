@@ -38,6 +38,7 @@ Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro a
 
 ## 5. Sound and behaviour
 - Instruments +9 dB (not the drums) so they sit with the drums.
+- The 27 built-in DX7 voices each carry their own gain (V3.5.2), measured as heard (K-weighted, three keys) so that they match the factory sounds' median: before, at one gain, they ranged from -16.6 to +12.9 dB. B12 is held at -13 dB and B27 at +9 dB (its peak). Your own DX7 bank keeps the one gain, 0.75.
 - FX sends start at 0.
 - The arp tempo and track 3 bug fixed (PROB=0).
 - TRACKS page: the engine tag is shortened to fit instead of dropped.
@@ -53,7 +54,7 @@ Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro a
 `SX_DIAG_WHEELS`, `SX_DIAG_NOMOD`, `SX_DIAG_NOSAVE`, `SX_DIAG_PADS`, `SX_DIAG_LEDS`, and the SYSTEM page's `P.. M..` text.
 
 ## 8. Not done / unknown
-- Measuring the volume of the SAMPLE and FM6 engines on hardware.
+- The volume of the SAMPLE engine with your own samples (USR1, USR2) depends on what you record; the factory SAMPLE sounds are within 1.5 dB of the others.
 - Bank B of the knobs stays active inside submenus (the knobs then do not navigate them).
 
 ## Controls on the editor's LIVE page (SMK-37)

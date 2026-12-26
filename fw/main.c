@@ -399,9 +399,13 @@ static int fm6_ptch(int t) { return (int)gb_ev(&S.trk[t].patch, 7); }
 #ifdef BOARD_SMK37
 extern const uint8_t dx7_default[27 * 128];       /* (app/dx7_default.c: the bank a unit has until you save yours: fm6_bank_at 1 = this one) */
 #define FB_BUILTIN 1u
+/* (3.5.2) the 27 built-in voices' gains, each to the loudness of the factory sounds' median (tests/level_tool dx7: K-weighted, three keys); B12 held at -13 dB and B27 at +9 dB (its peak). Your own bank: FB_GAIN */
+static const float FB_TRIM[27] = { 1.280f, 1.292f, 0.617f, 0.984f, 0.957f, 0.985f, 0.857f, 0.714f, 0.515f, 0.541f, 0.602f, 0.168f, 0.487f, 0.557f, 0.454f, 1.117f, 0.557f, 0.455f, 0.608f, 1.129f, 1.075f, 1.044f, 0.581f, 0.976f, 1.116f, 0.492f, 2.115f };
+#define fb_gain(k) (fm6_bank_at == FB_BUILTIN ? FB_TRIM[(k)] : FB_GAIN)
 COLD static int fb_read(int k, uint8_t *m) { if (fm6_bank_at == FB_BUILTIN) { memcpy(m, dx7_default + 128 * k, 128); return 0; } return flash_read(fm6_bank_at + (uint32_t)k * 128u, m, 128); }
 #else
 #define fb_read(k, m) flash_read(fm6_bank_at + (uint32_t)(k) * 128u, (m), 128)
+#define fb_gain(k) FB_GAIN
 #endif
 static int fb_ok(int k) { return k >= 0 && k < FM6_NBANK && fm6_bank_at && ((fm6_bank_used >> k) & 1u); }
 COLD static const char *fb_name(int k)
@@ -2221,7 +2225,7 @@ COLD static void load_after(project_extra *xp)
             preset_of[t] = x.preset16[t] != 0xFFFF && preset_valid(k, S.trk[t].patch.engine) ? (x.preset16[t] & 0x8000 ? -k - 2 : k) : -1;
             float g = 1.0f;                                 /* (its level: the preset's, or your sound's) */
             if (preset_of[t] != -1 && k >= UK_BASE) g = 1.0f;
-            else if (preset_of[t] != -1 && k >= FB_BASE) g = FB_GAIN;
+            else if (preset_of[t] != -1 && k >= FB_BASE) g = fb_gain(k - FB_BASE);
             else if (preset_of[t] != -1 && k >= US_BASE) { us_sound u; if (us_bank() && us_get(sbuf, k - US_BASE, &u) && u.gain) g = (float)u.gain * 0.001f; }
             else if (preset_of[t] != -1) g = preset_gain(k);
             S.trk[t].patch.gain = g;
@@ -4464,7 +4468,7 @@ COLD static int apply_bank(int t, int k)
 {
     if (is_drum(t) || !fb_ok(k)) return 0;
     gb_track *q = &S.trk[t]; gb_patch *p = &q->patch;
-    gb_patch_default(p, ENG_FM6); gb_patch_set(p, SP_E7, FM6_NFACTORY + k); p->gain = FB_GAIN;
+    gb_patch_default(p, ENG_FM6); gb_patch_set(p, SP_E7, FM6_NFACTORY + k); p->gain = fb_gain(k);
     q->mono_n = 0; q->mono_cur = -1;
     sm_set(&q->send_cho, 0.0f); sm_set(&q->send_dly, 0.0f); sm_set(&q->send_rev, 0.2f);
     preset_of[t] = FB_BASE + k; base_of_track(t); extras_from(t, 0, 0);
