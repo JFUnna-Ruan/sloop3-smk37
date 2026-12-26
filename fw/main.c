@@ -2285,6 +2285,14 @@ static uint8_t last_chord[NTRK][5] = { { 45 }, { 57 }, { 69 }, { 0 }, { 57 } }, 
  * step will be written with (the last chord played was, whatever the screen showed) */
 static void shown_note(int n) { last_notes[trk] = n; last_chord[trk][0] = (uint8_t)n; last_chord_n[trk] = 1; }
 static struct { uint8_t on; uint32_t next; } roll[27];      /* ARP + a key: it repeats on the grid */
+#ifdef BOARD_SMK37
+# define SX_BOOT __attribute__((section(".bootbss")))     /* (RAM written before it is read, in m-bootloader's: the slot is full) */
+#else
+# define SX_BOOT
+#endif
+#ifdef BOARD_SMK37
+static uint32_t oroll_next[10] SX_BOOT; static uint16_t oroll_on, oer_on; static int8_t oer_last[10];   /* (3.5.2) the ten outer keys' ROLL (ARP held) and ERASE while playing (EDIT held), slots 43..52 */
+#endif
 /* the free take (REC on an empty project, then play freely): the notes as played, in microseconds from the first;
  * REC on the "1" after the last bar closes it: 1, 2 or 4 bars at the tempo nearest the one set (kept within 3 %) */
 #define FT_MAX 256
@@ -2522,8 +2530,23 @@ static void roll_step(void)
     if (clk_play != (uint8_t)Q.playing) {
         clk_play = (uint8_t)Q.playing;
         for (int k = 0; k < 27; k++) if (roll[k].on) roll[k].next = now;
+#ifdef BOARD_SMK37
+        for (int i = 0; i < 10; i++) oroll_next[i] = now;
+#endif
         if (A.n || A.nsnd) { A.grid = now; A.at = now; A.off_at = now; }
     }
+#ifdef BOARD_SMK37
+    for (int r = 0; r < 37; r++) {                           /* the 27 keys, then the ten outer keys (slots 43..52) */
+        int k = r < 27 ? r : r + 16;
+        uint32_t *nx = r < 27 ? &roll[r].next : &oroll_next[r - 27];
+        if (!(r < 27 ? roll[r].on : (oroll_on >> (r - 27)) & 1u) || !key_nn[k] || (int32_t)(now - *nx) < 0) continue;
+        uint8_t n[5]; int nn = key_nn[k]; float vel = (float)key_vel[k] * (1.0f / 127.0f);
+        for (int i = 0; i < nn; i++) n[i] = key_notes[k][i];
+        int t = key_trk[k];
+        out_seq = 1; Q.rec_free = 1; key_off(k, 0); key_on(k, t, n, nn, vel, 0); Q.rec_free = 0; out_seq = 0;   /* (3.4.2, #28: on the roll's grid) */
+        *nx += ((now - *nx) / iv + 1u) * iv;
+    }
+#else
     for (int k = 0; k < 27; k++) {
         if (!roll[k].on || !key_nn[k]) continue;
         if ((int32_t)(now - roll[k].next) < 0) continue;
@@ -2533,6 +2556,7 @@ static void roll_step(void)
         out_seq = 1; Q.rec_free = 1; key_off(k, 0); key_on(k, t, n, nn, vel, 0); Q.rec_free = 0; out_seq = 0;   /* (3.4.2, #28: on the roll's grid) */
         if ((int32_t)(now - roll[k].next) >= 0) roll[k].next += ((now - roll[k].next) / iv + 1u) * iv;   /* (3.3: at once, as the arp's) */
     }
+#endif
 }
 static int click_on(void) { return click_mode == 2 || (click_mode == 1 && (Q.recording || recording_armed)); }
 
@@ -3095,6 +3119,16 @@ COLD __attribute__((noinline)) static void sx_pad_diag(int q)   /* (diagnostic: 
 #else
 #define sx_pad_diag(q) ((void)0)
 #endif
+/* the ten outer keys (C3..E3 below the 27, G#5..C6 above): on a drum track the sounds, else the notes five keys below / above the 27 (in the scale, octave, chord) */
+static const uint8_t OSND[10] = { 0, 0, 2, 2, 4, 15, 5, 5, 11, 12 }, OSLOT[10] = { 43, 44, 45, 46, 47, 48, 49, 50, 51, 52 };
+static const int8_t OREL[10] = { -5, -4, -3, -2, -1, 27, 28, 29, 30, 31 };   /* (from the key F3, in semitones of the keyboard) */
+COLD static int outer_notes(int i, uint8_t *nts)
+{
+    if (is_drum(trk)) { nts[0] = OSND[i]; return 1; }
+    int nn = notes_for_key(OREL[i] < 0 ? OREL[i] + 12 : OREL[i], nts);   /* (below the 27: an octave up, then back down) */
+    if (OREL[i] < 0) for (int q = 0; q < nn; q++) nts[q] = (uint8_t)(nts[q] >= 12 ? nts[q] - 12 : nts[q]);
+    return nn;
+}
 COLD __attribute__((noinline)) static void smk_pads(void)        /* the pads as the drum kit (a mode of the SMK-37, KNOB BANK + FADER BANK), the pad edges taken here */
 {
     int dt = -1; for (int t = 0; t < NTRK; t++) if (is_drum(t)) { dt = t; break; }
@@ -3108,17 +3142,24 @@ COLD __attribute__((noinline)) static void smk_pads(void)        /* the pads as 
     {   /* the ten outer keys (C3..E3 below the 27, G#5..C6 above), as SLOOP Pro: on the drum track the sounds (a black key is the
          * white key on its left: C3 kick, D3 snare, E3 hat; G#5 cowbell, A5 open hat, B5 crash, C6 ride); on a synth track the
          * notes five keys below / above the 27, in its scale, octave and chord, with the track's own sound */
-        static const uint8_t OSND[10] = { 0, 0, 2, 2, 4, 15, 5, 5, 11, 12 }, OSLOT[10] = { 43, 44, 45, 46, 47, 48, 49, 50, 51, 52 };
-        static const int8_t OREL[10] = { -5, -4, -3, -2, -1, 27, 28, 29, 30, 31 };   /* (from the key F3, in semitones of the keyboard) */
         static uint32_t seen; uint32_t now = (uint32_t)smk_key_extra() & 0x3FFu, on = now & ~seen, off = seen & ~now; seen = now;
         for (int i = 0; i < 10; i++) {
             int k = OSLOT[i];
             if (on & (1u << i)) {
                 t_input = time_ticks(); key_off(k, 0);
+                if (lay() & (1u << BTN_EDIT)) {                      /* ERASE (EDIT held): the note out of the pattern, as the 27 keys do (playing: where the playhead passes, while held) */
+                    uint8_t en[5]; int ne = outer_notes(i, en), any = 0;
+                    layer_used = 1;
+                    if (Q.playing) { oer_on |= (uint16_t)(1u << i); oer_last[i] = -1; }
+                    else {
+                        for (int q = 0; q < ne; q++) if (pattern_has_note(trk, en[q])) { if (!any && !Q.batch) { Q.batch = 1; Q.batch_done = 0; } seq_erase_note(&Q, trk, en[q]); any = 1; }
+                        if (any) say("ERASED");
+                    }
+                    sx_oheld |= (uint16_t)(1u << i); continue;
+                }
                 if (is_drum(trk)) { uint8_t nt = OSND[i]; key_on(k, trk, &nt, 1, 0.8f, latency_frames()); }
                 else {
-                    uint8_t nts[5]; int nn = notes_for_key(OREL[i] < 0 ? OREL[i] + 12 : OREL[i], nts);   /* (below the 27: an octave up, then back down) */
-                    if (OREL[i] < 0) for (int q = 0; q < nn; q++) nts[q] = (uint8_t)(nts[q] >= 12 ? nts[q] - 12 : nts[q]);
+                    uint8_t nts[5]; int nn = outer_notes(i, nts);
                     if (nn) {
                         uint32_t lat = latency_frames();
                         if (!lay() && notes_on()) {                      /* NOTES: the key writes the step edited, a chord in all its notes (as the 27 keys do) */
@@ -3136,9 +3177,14 @@ COLD __attribute__((noinline)) static void smk_pads(void)        /* the pads as 
                         key_on(k, trk, nts, nn, 0.8f, lat);
                     }
                 }
+                if ((lay() & (1u << BTN_ARP)) && key_nn[k]) {          /* ROLL (ARP held): again on the grid while held */
+                    layer_used = 1;
+                    uint32_t now = Q.playing ? Q.tick : roll_clock, iv = ROLL_TICKS[roll_rate];
+                    oroll_on |= (uint16_t)(1u << i); oroll_next[i] = (now / iv + 1u) * iv;
+                }
                 sx_oheld |= (uint16_t)(1u << i);
             }
-            if (off & (1u << i)) { sx_oheld &= (uint16_t)~(1u << i); key_off(k, latency_frames()); }
+            if (off & (1u << i)) { sx_oheld &= (uint16_t)~(1u << i); oroll_on &= (uint16_t)~(1u << i); key_off(k, latency_frames()); }
         }
     }
 }
@@ -3941,11 +3987,33 @@ COLD static void tap_tempo(void)
 }
 /* ERASE (EDIT + a key held) while playing: the note out of each step the playhead passes, as an MPC does: hold the
  * hat's key for a bar and that bar's hats are gone (one undo for the hold) */
-static uint8_t er_on[27], er_n[27], er_note[27][5]; static int16_t er_last[27];
+static uint8_t er_on[27], er_n[27]; static uint8_t er_note[27][5] SX_BOOT;
+#ifdef BOARD_SMK37
+static int8_t er_last[27];                                 /* (a step: 0..127; -1 none) */
+#else
+static int16_t er_last[27];
+#endif
 COLD static void erase_pass(void)
 {
-    if (!Q.playing || !lay_on(BTN_EDIT)) { for (int k = 0; k < 27; k++) er_on[k] = 0; return; }
+    if (!Q.playing || !lay_on(BTN_EDIT)) { for (int k = 0; k < 27; k++) er_on[k] = 0;
+#ifdef BOARD_SMK37
+        oer_on = 0;
+#endif
+        return; }
     uint32_t held = (panel_keys() | ek_held); int st = (int)seq_step_of(&Q, trk), any = 0;
+#ifdef BOARD_SMK37
+    for (int i = 0; i < 10; i++) {                           /* the outer keys held: the same */
+        if (!((oer_on >> i) & 1u)) continue;
+        if (!((sx_oheld >> i) & 1u)) { oer_on &= (uint16_t)~(1u << i); continue; }
+        if (oer_last[i] == st) continue;
+        oer_last[i] = (int8_t)st;
+        uint8_t en[5]; int ne = outer_notes(i, en);
+        for (int j = 0; j < ne; j++) if (seq_step_has(&Q, trk, st, en[j])) {
+            if (!Q.batch) { Q.batch = 1; Q.batch_done = 0; }
+            seq_step_toggle(&Q, trk, st, en[j], 0); any = 1;
+        }
+    }
+#endif
     for (int k = 0; k < 27; k++) {
         if (!er_on[k]) continue;
         if (!((held >> k) & 1u)) { er_on[k] = 0; continue; }
