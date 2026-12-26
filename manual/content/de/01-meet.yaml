@@ -392,9 +392,9 @@ pages:
       - steps:
           small: true
           items:
-          - hold: '[btn:KNOB BANK] und [btn:FADER BANK] **zusammen**. Die Pads wechseln zwischen DRUM KIT und KEYS.'
+          - hold: '[btn:KNOB BANK] und [btn:FADER BANK] **zusammen**. Die Pads wechseln zwischen DRUM KIT und KEYS. Drück noch einmal, dann geht es weiter: FX, SEQ, GLO, SONG, EDIT, SEL, ARP (diese Ebene bleibt offen, ihre Taste blinkt) und zurück zu DRUM KIT.'
           - press: Spiel ein Pad, um zu hören, in welchem Modus du bist.
-      - note: Auf jedem anderen Bildschirm als TRACKS (dem Raster, einer Ebene) sind die Pads immer die 16 weißen Tasten.
+      - note: 'Auf jedem anderen Bildschirm als TRACKS (dem Raster, einer Ebene) sind die Pads die 16 weißen Tasten. Auf der Seite einer Ebene, die mit einem Tipp geöffnet wurde (FX, MIX, SEL, ARP), erledigen die Pads die Arbeit dieser Ebene: Punch-in, Mutes, Tonart, Roll.'
       right:
       - bigcard:
           colour: pink

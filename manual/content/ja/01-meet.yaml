@@ -392,9 +392,9 @@ pages:
       - steps:
           small: true
           items:
-          - hold: '[btn:KNOB BANK] と [btn:FADER BANK] を**いっしょに**。パッドが DRUM KIT と KEYS で切りかわります。'
+          - hold: '[btn:KNOB BANK] と [btn:FADER BANK] を**いっしょに**。パッドが DRUM KIT と KEYS で切りかわります。もう一度押すと続きます：FX、SEQ、GLO、SONG、EDIT、SEL、ARP（そのレイヤーは開いたままで、ボタンが点滅）、そして DRUM KIT にもどります。'
           - press: パッドを弾いて、どちらのモードか聞いてみよう。
-      - note: TRACKS 以外の画面（グリッドやレイヤー）では、パッドはいつも 16 個の白鍵です。
+      - note: 'TRACKS 以外の画面（グリッドやレイヤー）では、パッドは 16 個の白鍵です。タップで開いたレイヤーのページ（FX、MIX、SEL、ARP）では、パッドがそのレイヤーの役目をします：パンチイン、ミュート、キー、ロール。'
       right:
       - bigcard:
           colour: pink

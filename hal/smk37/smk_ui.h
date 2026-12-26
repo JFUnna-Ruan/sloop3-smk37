@@ -7,6 +7,9 @@
 enum { SMKX_KNOB_BANK = 0, SMKX_FADER_BANK, SMKX_PREV, SMKX_NEXT };
 uint32_t smk_extra_buttons(void);        /* bit SMKX_*: held */
 uint32_t smk_extra_edges(uint32_t *released);
+uint32_t smk_pad_keys(void);            /* the key bits held by the pads (KEYS mode), not by the keys */
+void smk_pn_group(int on);              /* 1: "<" ">" are not SELECT's clicks: smk_pn_take gives them (the main screen: the sound groups) */
+int smk_pn_take(void);                  /* "<" ">" pressed since the last call: -1 each "<", +1 each ">" */
 void smk_pad_route(int drum);            /* 1: the pads are a drum kit, not keys (panel_keys leaves them out); 0: keys (the default) */
 uint32_t smk_pad_edges(uint32_t *released);   /* bit pad 0..15: pressed / released since the last call (only while routed as drums) */
 int smk_pad_key(int pad);                /* the key slot (0..26) the pad is as a key */

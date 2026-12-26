@@ -87,7 +87,7 @@
 #ifdef BOARD_SMK37
 # define FW_NAME "Sloop3-Smk37"                                   /* (the SMK-37's build: its name, in the splash, USB and the editor) */
 # undef VERSION
-# define VERSION "3.4.4-SMK37"
+# define VERSION "3.5.2-SMK37"
 # ifdef SMK_ELITE
 #  define SPLASH_VER "SMK-37 ELITE"                              /* (under the logo: the model, as the package reports it; the small font has capitals only) */
 # else
@@ -932,6 +932,17 @@ static int group_of(int pg)                 /* the button whose taps go through 
     if (pg == PG_KIT || pg == PG_DSOUND || pg == PG_STEPS) return BTN_SEQ;
     return -1;
 }
+#ifdef BOARD_SMK37
+/* (3.5.2) a layer's page open by a tap (FX, MIX, SEL, ARP): its pads do the layer's work (PUNCH, mutes, KEY, ROLL), the keys still play */
+COLD static uint32_t pad_layer(void)
+{
+    if (lay() || sticky == PG_SONG || sticky == PG_SONG2) return 0;
+    int g = group_of(sticky);
+    return g == BTN_FX || g == BTN_GLO || g == BTN_SEL || g == BTN_ARP ? 1u << g : 0u;
+}
+#else
+# define pad_layer() 0u
+#endif
 /* (4.0) the page's name and its place among its button's pages: "LFO 2 2/3" (as SLOOP 2.8.5's foot; EDIT 1 and 2: the
  * engine's names; the screens of their own, SONG and the drums', not counted) */
 COLD static void pg_title(char *b, int pg)
@@ -2748,7 +2759,7 @@ COLD static void midi_control(int ch, int t, int cc, int val)
  * 91 (REVERB) and 94 (DELAY) of the track shown. A control acts when it moves (a fader taken over where it stands:
  * the value jumps to it at the first move), so neither a track changed nor the first look at a wheel sets anything. */
 static int sx_pitch = 8192, sx_mod = -1, sx_fad[4] = { -1, -1, -1, -1 };
-static uint8_t sx_padkeys;                    /* the pads: 0 DRUM KIT (the default), 1 KEYS (notes, and the steps on the step pages) */
+static uint8_t sx_padkeys;                    /* the pads: 0 DRUM KIT (the default), 1 KEYS (notes, and the steps on the step pages), 2-8 KEYS with a layer kept open (FX SEQ GLO SONG EDIT SEL ARP) */
 static const uint8_t SX_FAD_CC[4] = { 7, 74, 91, 94 };
 /* the drum kit's pad colours (the notes F3..G5, one pad each; the owner's grouping); the editor can set them (ED_PADCOL) */
 static uint16_t sx_dk[16] = {                                                              /* (the notes F3..G5, one pad each; the owner's grouping) */
@@ -2798,7 +2809,7 @@ COLD __attribute__((noinline)) static void sx_panic(void)
 COLD __attribute__((noinline)) static void sx_reset(void)
 {
     sx_panic();
-    sx_bank = 0; sx_kbank = 0; smk_knob_bank(0); sx_padkeys = 0; sx_kb_combo = 1;
+    sx_bank = 0; sx_kbank = 0; smk_knob_bank(0); if (sx_padkeys >= 2) locked = 0; sx_padkeys = 0; sx_kb_combo = 1;
     for (int i = 0; i < 8; i++) { sx_kv[i] = 64; (void)smk_knob_take(i); }
     for (int t = 0; t < NTRK; t++) { sm_set(&S.trk[t].level, 0.45f); sm_set(&S.trk[t].filt, 0.0f); }   /* (the faders' level and filter: a new project's level, filter off) */
     for (int i = 0; i < 4; i++) sx_fad[i] = -1;
@@ -2919,6 +2930,26 @@ COLD __attribute__((noinline)) static void daw_combo(void)        /* "<" and ">"
         else if (!daw_fire && (uint32_t)(time_ticks() - daw_th) > 1500000u * lsb) { daw_fire = 1; daw_set(!daw_on); }
     } else daw_th = 0;
 }
+COLD static int snd_load(int f);
+/* "<" ">" on the main screen: the sound groups, one after the other, the track's sound the first of the next. (As SELECT's clicks they were the tempo.) */
+COLD static void sx_group_step(int d)
+{
+    static const int16_t GRP[11] = { 1, 2, 3, 4, 5, 6, 7, 9, SB_USER, SB_BANK, SB_FAV };    /* BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS */
+    int c = -2, cur = -1;
+    (void)sb_where(preset_origin(preset_of[trk]), &c);
+    for (int i = 0; i < 11; i++) if (GRP[i] == c) cur = i;
+    int at = cur >= 0 ? cur : d > 0 ? -1 : 11;
+    for (int n = 0; n < 11; n++) {
+        at = (at + (d > 0 ? 1 : 10)) % 11;
+        int cat = GRP[at], f = -1; int16_t o[16];
+        int tot = sb_list(cat, 0, o), pages = (tot + 15) / 16;
+        for (int pg = 0; pg < pages && f < 0; pg++) { sb_list(cat, pg * 16, o); for (int i = 0; i < 16; i++) if (o[i] >= 0) { f = o[i]; break; } }
+        if (f < 0) continue;                                  /* (no sound in that group: the next) */
+        if (!snd_load(f)) continue;
+        sb_cat = (uint8_t)cat; sb_pg = 0;
+        say(sb_cat_name(cat)); return;
+    }
+}
 COLD __attribute__((noinline)) static void smk_controls(void)   /* (noinline: it is flash code; inlined into midi_poll it would take RAM) */
 {
     {   int pd = smk_pedal();                      /* the sustain pedal: CC 64 out, and what KBD HOLD does while it is down */
@@ -2929,6 +2960,11 @@ COLD __attribute__((noinline)) static void smk_controls(void)   /* (noinline: it
     }
     daw_combo();
     if (daw_on) { daw_controls(); return; }
+    {   int on = sticky == PG_TRACKS && !lay() && !is_drum(trk) && hold_step < 0 && !Q.recording && !ft_on && !countin;
+        smk_pn_group(on);
+        int d = smk_pn_take();
+        if (d && on) sx_group_step(d);
+    }
 #ifdef SX_DIAG_LEDS
     {   extern int diag_led; static uint32_t t0; static uint8_t n; static const int8_t L[5] = { 0, 1, 2, 3, 18 };
         if ((uint32_t)(time_ticks() - t0) > 2500000u * lsb) { t0 = time_ticks(); diag_led = L[n]; static char b[12]; b[0]='L';b[1]='E';b[2]='D';b[3]=' ';b[4]=(char)('0'+L[n]/10);b[5]=(char)('0'+L[n]%10);b[6]=0; say(b); n = (uint8_t)((n + 1) % 5); }
@@ -2942,7 +2978,15 @@ COLD __attribute__((noinline)) static void smk_controls(void)   /* (noinline: it
                 else if (!fb_done && (uint32_t)(time_ticks() - fb_t) > 2000000u * lsb) { fb_done = 1; sx_fb_combo = 1; sx_reset(); }
             } else fb_t = 0;
         }
-        if ((pr & 3u) && (held & 3u) == 3u) { sx_padkeys ^= 1u; sx_fb_combo = 1; sx_kb_combo = 1; say(sx_padkeys ? "PADS: KEYS" : "PADS: DRUM KIT"); }   /* KNOB BANK + FADER BANK: the pads' mode */
+        /* the pads' mode (SMK-37): 0 DRUM KIT, 1 KEYS, then a layer kept open each (the locked layer: FX, SEQ, GLO, SONG, EDIT, SEL, ARP), its pads' work with the hands free */
+        {   static const struct { uint8_t b; const char *n; } PL[7] = { { BTN_FX, "PADS: FX" }, { BTN_SEQ, "PADS: SEQ" }, { BTN_GLO, "PADS: GLO" }, { BTN_SAVE, "PADS: SONG" }, { BTN_EDIT, "PADS: EDIT" }, { BTN_SEL, "PADS: SEL" }, { BTN_ARP, "PADS: ARP" } };
+            if (sx_padkeys >= 2 && locked != (1u << PL[sx_padkeys - 2].b)) sx_padkeys = 1;   /* (the layer was let go: by a button, or HOME) */
+            if ((pr & 3u) && (held & 3u) == 3u) {
+                sx_padkeys = (uint8_t)(sx_padkeys >= 8 ? 0 : sx_padkeys + 1); sx_fb_combo = 1; sx_kb_combo = 1;
+                if (sx_padkeys >= 2) { locked = 1u << PL[sx_padkeys - 2].b; layer_used = 1; say(PL[sx_padkeys - 2].n); }
+                else { locked = 0; say(sx_padkeys ? "PADS: KEYS" : "PADS: DRUM KIT"); }
+            }
+        }   /* KNOB BANK + FADER BANK: the pads' mode */
         if (rel & 1u) {                              /* KNOB BANK alone, let go: bank A (the FM-1's knobs) <-> B (the sound's parameters) */
             if (!sx_kb_combo) {
                 sx_kbank ^= 1u; smk_knob_bank(sx_kbank);
@@ -3620,7 +3664,7 @@ COLD static void ed_request(void)
 #ifdef BOARD_SMK37
         {   /* the SMK-37's controls, after the pads (the editor's LIVE page shows them): knob bank, fader bank, pads' mode, the eight knobs' bank-B values,
              * the four faders (255: not read yet), 1 = this block is here */
-            uint8_t *x = q + 16; x[0] = sx_kbank; x[1] = sx_bank; x[2] = sx_padkeys;
+            uint8_t *x = q + 16; x[0] = sx_kbank; x[1] = sx_bank; x[2] = sx_padkeys ? 1 : 0;
             for (int i = 0; i < 8; i++) x[3 + i] = sx_kv[i];
             for (int i = 0; i < 4; i++) x[11 + i] = sx_fad[i] < 0 ? 255 : (uint8_t)sx_fad[i];
             x[15] = 1;
@@ -3738,6 +3782,7 @@ COLD static void leds(void)
     for (int k = 0; k < 27; k++) led_(14 + k, 0);
     uint32_t L = lay();
     if (!L && (sticky == PG_SONG || sticky == PG_SONG2)) L = 1u << BTN_SAVE;
+    L |= pad_layer();            /* (3.5.2: the pads show the layer's work on its tapped page) */
     if (steps_on_keys() || (!L && sticky == PG_STEPS)) {   /* the page's steps, the playhead */
         uint32_t now = Q.playing ? seq_step_of(&Q, trk) : 0xFFFF;
         seq_cells sc; seq_cells_get(&Q, trk, page * 16, is_drum(trk) ? last_note : -1, &sc);   /* (3.4.4: one pass, not 16) */
@@ -3987,6 +4032,18 @@ COLD static void keys(void)
     if (pr | rel) t_input = time_ticks();
     uint32_t L = lay();
     if (!L && (sticky == PG_SONG || sticky == PG_SONG2)) L = 1u << BTN_SAVE;     /* the SONG pages (SAVE tapped): their keys, hands free */
+#ifdef BOARD_SMK37
+    static uint32_t pd_seen;
+    uint32_t pd_now = smk_pad_keys(), pd_pr = pd_now & ~pd_seen, pd_rel = pd_seen & ~pd_now; pd_seen = pd_now;
+    const uint32_t Lpad = L | pad_layer(), pr0 = pr, rel0 = rel, L0 = L;
+#else
+    const uint32_t Lpad = L, pr0 = pr, rel0 = rel, L0 = L, pd_pr = 0, pd_rel = 0;
+#endif
+    for (int pass = 0; pass < 2; pass++) {
+    if (pass && Lpad == L0) break;                          /* (the pads work as the keys do, but on a layer's page: the pads, then the keys) */
+    uint32_t pr = pass ? pr0 & pd_pr : (Lpad == L0 ? pr0 : pr0 & ~pd_pr);
+    uint32_t rel = pass ? rel0 & pd_rel : (Lpad == L0 ? rel0 : rel0 & ~pd_rel);
+    uint32_t L = pass ? Lpad : L0;
     for (int k = 0; k < 27; k++) {
         if ((rel & (1u << k)) && white_of[k] >= 0 && hold_more && page == hold_page) hold_more &= (uint16_t)~(1u << white_of[k]);
         if ((rel & (1u << k)) && hold_step >= 0 && white_of[k] >= 0 && page * 16 + white_of[k] == hold_step) {
@@ -4146,6 +4203,7 @@ COLD static void keys(void)
             uint32_t now = Q.playing ? Q.tick : roll_clock, iv = ROLL_TICKS[roll_rate];
             roll[k].on = 1; roll[k].next = (now / iv + 1u) * iv;
         }
+    }
     }
 }
 COLD static void notes_advance(void)                              /* NOTES: every key let go: the next step */

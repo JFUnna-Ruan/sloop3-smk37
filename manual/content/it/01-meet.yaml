@@ -392,9 +392,9 @@ pages:
       - steps:
           small: true
           items:
-          - hold: '[btn:KNOB BANK] e [btn:FADER BANK] **insieme**. I pad passano da DRUM KIT a KEYS.'
+          - hold: '[btn:KNOB BANK] e [btn:FADER BANK] **insieme**. I pad passano da DRUM KIT a KEYS. Premi ancora e proseguono: FX, SEQ, GLO, SONG, EDIT, SEL, ARP (quel livello resta aperto, il suo tasto lampeggia) e poi di nuovo DRUM KIT.'
           - press: Suona un pad per sentire in quale modalità sei.
-      - note: In qualsiasi schermata diversa da TRACKS (la griglia, un livello) i pad sono sempre i 16 tasti bianchi.
+      - note: 'In qualsiasi schermata diversa da TRACKS (la griglia, un livello) i pad sono i 16 tasti bianchi. Nella pagina di un livello aperta con un tocco (FX, MIX, SEL, ARP) i pad fanno il lavoro di quel livello: punch-in, mute, tonalità, roll.'
       right:
       - bigcard:
           colour: pink

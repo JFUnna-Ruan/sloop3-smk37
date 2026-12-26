@@ -1,6 +1,6 @@
 # Sloop3-Smk37
 
-The firmware is called **Sloop3-Smk37**: SLOOP 3 on the M-Vave SMK-37. It shows that name at the start, in the menu (VERSION 3.4.4-SMK37) and as its USB-MIDI port; the package's product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
+The firmware is called **Sloop3-Smk37**: SLOOP 3 on the M-Vave SMK-37. It shows that name at the start, in the menu (VERSION 3.5.2-SMK37) and as its USB-MIDI port; the package's product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
 
 
 Status: not tested on hardware. It does build for the chip (pi32v2 LLVM, see the main README: `fw/build_smk37.sh toolchain/bin`),
@@ -51,9 +51,16 @@ steps in the step pages) work as in SLOOP Pro's layout. On top, in `fw/main.c` (
 - the pitch wheel bends every track by the BEND range (GLO > MIDI 3), the mod wheel is CC 1,
 - the four faders are CC 7 (LEVEL), 74 (FILTER), 91 (REVERB), 94 (DELAY) of the track shown, taken over where they stand
   (a control acts when it moves).
-- the pads, KNOB BANK + FADER BANK together to change their mode: DRUM KIT (the default: a pad is a drum sound of the first drum
-  track, whatever track is shown; orange, bright while held; on the main screen only) or KEYS (the pads are the 16 white keys:
-  notes, and the steps on the step pages),
+- the pads, KNOB BANK + FADER BANK together to change their mode, and again to go on: DRUM KIT (the default: a pad is a drum sound
+  of the first drum track, whatever track is shown; orange, bright while held; on the main screen only), KEYS (the pads are the 16
+  white keys: notes, and the steps on the step pages), then FX, SEQ, GLO, SONG, EDIT, SEL, ARP (V3.5.2: that layer is kept open, like
+  layer + HOME: its button blinks, the screen says "PADS: FX" and so on, and the pads do that layer's job),
+- `<` / `>` on the main screen (TRACKS, a melodic track): the sound group, BASS, KEYS, ORGAN, PAD, LEAD, PLUCK, STAB, FX, YOURS, DX7,
+  FAVS (V3.5.2; VOICE is left out; the first sound of the next group that has one is loaded, the group name shows on the screen;
+  tempo stays on the SELECT knob),
+- a layer page opened with a plain tap (not held): on FX, GLO, SEL and ARP the pads do that layer's job (punch-in, mutes and solos,
+  key, roll). EDIT, SEQ and SONG pages are left out, so you can play while editing a sound. New in V3.5.2; untested on a unit
+  beyond the pad-mode rotation,
 - K1, the master, starts at 88 % (SLOOP 3 plays 0.5 x^2 of it: 62 % was about 6 dB quieter; there is no pot on the SMK).
 - KNOB BANK alone, let go: bank B of the knobs (again: back to A). Bank A is the FM-1's layout (K1 master, K2 SELECT, K3/K4 algorithm/presets, K5-K8 the dials). In B the eight knobs are controllers of the track shown, kept per knob, 3 a click, starting at 64: K1 CUTOFF (CC 74), K2 RESONANCE (71), K3 ATTACK (73), K4 RELEASE (72), K5 REVERB (91), K6 DELAY (94), K7 GLIDE (5), K8 LEVEL (7); the screen says "B: CUT RES ATK REL". My own choice, not SLOOP Pro's; untested on a unit.
 - Battery: mux C address 7, shown as SLOOP 3's % with the FM-1's conversion (assumption: M-VAVE's own bars sit at about the same raw values on both; the divider is not measured, so the % is approximate). The charger pin (PB1) is never touched; below 10 % (and not on USB) a LOW BATTERY message shows once; unlike the stock firmware nothing stops, and the SMK may switch off unannounced.

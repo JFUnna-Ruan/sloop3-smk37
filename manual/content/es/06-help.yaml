@@ -15,7 +15,7 @@ pages:
       - - Los mandos no cambian los menús
         - Estás en el banco de mandos B. Toca [btn:KNOB BANK] para volver al banco A.
       - - Los pads tocan notas, no baterías (o al revés)
-        - Mantén [btn:KNOB BANK] y [btn:FADER BANK] a la vez para cambiar entre DRUM KIT y KEYS.
+        - Mantén [btn:KNOB BANK] y [btn:FADER BANK] a la vez para cambiar entre DRUM KIT y KEYS. Y otra vez: luego FX, SEQ, GLO, SONG, EDIT, SEL, ARP y vuelta a DRUM KIT.
       - - No hay nada de sonido
         - Sube [knob:MASTER]. Mantén [btn:GLO] y comprueba que nada esté silenciado. ¿Hay un fader abajo del todo? ¿Hay auriculares conectados?
       - - Las teclas hacen cosas raras, un botón parpadea
@@ -50,7 +50,7 @@ pages:
       - h3: Grabar sus pistas
       - p: Por USB el teclado aparece como un dispositivo MIDI llamado **SLOOP 3**, y como audio. Grábalo en GarageBand, Audacity o similar. Mantén MASTER bien alto. Para usar el teclado como controlador MIDI de un programa de música, mantén [btn:<] y [btn:>] juntos 1,5 segundos (modo DAW). Vuelve a mantenerlos para salir. La lista de controles está en el README del proyecto en GitHub.
       - h3: Versión
-      - p: Mantén HOME → SYSTEM → mando 4. Dice **3.4.4-SMK37**.
+      - p: Mantén HOME → SYSTEM → mando 4. Dice **3.5.2-SMK37**.
       right:
       - h3: Rescate
       - table:
@@ -89,7 +89,7 @@ pages:
           - - '[btn:SAVE] en TRACKS'
             - páginas SONG / PROJECT
           - - '[btn:<] [btn:>]'
-            - página atrás / adelante
+            - 'página atrás / adelante (en TRACKS: grupo de sonidos: BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS)'
           - - '[btn:<] + [btn:>]'
             - PANIC
           - - mantén [btn:FADER BANK] 2 s
@@ -111,7 +111,7 @@ pages:
           - - '[btn:FADER BANK]'
             - 'faders: G envolvente · T1–T5 volumen, filtro, reverb, delay · EQ'
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
-            - 'pads: kit de batería / teclas'
+            - 'pads: kit de batería / teclas / FX SEQ GLO SONG EDIT SEL ARP'
       - h3: Arréglalo
       - table:
           style: cs

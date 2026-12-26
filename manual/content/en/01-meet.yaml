@@ -392,9 +392,9 @@ pages:
       - steps:
           small: true
           items:
-          - hold: '[btn:KNOB BANK] and [btn:FADER BANK] **together**. The pads swap between DRUM KIT and KEYS.'
+          - hold: '[btn:KNOB BANK] and [btn:FADER BANK] **together**. The pads swap between DRUM KIT and KEYS. Press again and they go on: FX, SEQ, GLO, SONG, EDIT, SEL, ARP (that layer stays open, its button blinks), then back to DRUM KIT.'
           - press: Play a pad to hear which mode you're in.
-      - note: On any other screen than TRACKS (the grid, a layer) the pads are always the 16 white keys.
+      - note: 'On any other screen than TRACKS (the grid, a layer) the pads are the 16 white keys. On a layer''s page opened with a tap (FX, MIX, SEL, ARP) the pads do that layer''s job: punch-in, mutes, key, roll.'
       right:
       - bigcard:
           colour: pink

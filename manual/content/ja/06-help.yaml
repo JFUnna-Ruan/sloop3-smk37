@@ -15,7 +15,7 @@ pages:
       - - ノブでメニューが変わらない
         - ノブのバンク B にいます。[btn:KNOB BANK] をタップしてバンク A にもどります。
       - - パッドがドラムじゃなく音階を鳴らす（またはその逆）
-        - '[btn:KNOB BANK] と [btn:FADER BANK] をいっしょに押さえて、DRUM KIT と KEYS を切りかえます。'
+        - '[btn:KNOB BANK] と [btn:FADER BANK] をいっしょに押さえて、DRUM KIT と KEYS を切りかえます。続けて押すと、FX、SEQ、GLO、SONG、EDIT、SEL、ARP、そして DRUM KIT にもどります。'
       - - まったく音が出ない
         - '[knob:MASTER] を上げます。[btn:GLO] を押さえて、ミュートされていないか確認します。フェーダーが一番下になっていない？ ヘッドフォンがささっていない？'
       - - 鍵盤が変な動きをする、ボタンがチカチカする
@@ -50,7 +50,7 @@ pages:
       - h3: 曲を録音する
       - p: USB でつなぐと、キーボードは **SLOOP 3** という MIDI デバイスとして、またオーディオとして見えます。GarageBand や Audacity などで録音できます。MASTER は高めにしておきます。 キーボードを音楽ソフトの MIDI コントローラーとして使うには、[btn:<] と [btn:>] を同時に 1.5 秒押し続けます（DAW モード）。もう一度押し続けると戻ります。コントロールの一覧は GitHub のプロジェクトの README にあります。
       - h3: バージョン
-      - p: HOME → SYSTEM → ノブ 4 を押さえます。**3.4.4-SMK37** と出ます。
+      - p: HOME → SYSTEM → ノブ 4 を押さえます。**3.5.2-SMK37** と出ます。
       right:
       - h3: レスキュー
       - table:
@@ -89,7 +89,7 @@ pages:
           - - TRACKS での [btn:SAVE]
             - SONG / PROJECT ページ
           - - '[btn:<] [btn:>]'
-            - ページを戻る / 進む
+            - 'ページを戻る / 進む（TRACKS では音のグループ：BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS）'
           - - '[btn:<] + [btn:>]'
             - PANIC
           - - '[btn:FADER BANK] を 2 秒押さえる'
@@ -111,7 +111,7 @@ pages:
           - - '[btn:FADER BANK]'
             - フェーダー：G エンベロープ · T1–T5 レベル、フィルター、リバーブ、ディレイ · EQ
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
-            - パッド：ドラムキット / 鍵盤
+            - パッド：ドラムキット / 鍵盤 / FX SEQ GLO SONG EDIT SEL ARP
       - h3: なおす
       - table:
           style: cs

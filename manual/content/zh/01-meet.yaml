@@ -392,9 +392,9 @@ pages:
       - steps:
           small: true
           items:
-          - hold: '[btn:KNOB BANK] 和 [btn:FADER BANK] **一起按**。打击垫在 DRUM KIT 和 KEYS 之间切换。'
+          - hold: '[btn:KNOB BANK] 和 [btn:FADER BANK] **一起按**。打击垫在 DRUM KIT 和 KEYS 之间切换。再按一次会继续：FX、SEQ、GLO、SONG、EDIT、SEL、ARP（该层保持打开，它的按钮会闪烁），然后回到 DRUM KIT。'
           - press: 弹一个打击垫，听听你在哪种模式。
-      - note: 在 TRACKS 以外的任何屏幕（网格、图层）上，打击垫始终是 16 个白键。
+      - note: '在 TRACKS 以外的任何屏幕（网格、图层）上，打击垫是 16 个白键。在用点按打开的图层页面（FX、MIX、SEL、ARP）上，打击垫做该图层的工作：punch-in、静音、调、roll。'
       right:
       - bigcard:
           colour: pink

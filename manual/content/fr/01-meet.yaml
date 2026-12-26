@@ -392,9 +392,9 @@ pages:
       - steps:
           small: true
           items:
-          - hold: '[btn:KNOB BANK] et [btn:FADER BANK] **ensemble**. Les pads basculent entre DRUM KIT et KEYS.'
+          - hold: '[btn:KNOB BANK] et [btn:FADER BANK] **ensemble**. Les pads basculent entre DRUM KIT et KEYS. Appuie encore et ils continuent : FX, SEQ, GLO, SONG, EDIT, SEL, ARP (cette couche reste ouverte, son bouton clignote), puis retour à DRUM KIT.'
           - press: Joue un pad pour entendre dans quel mode tu es.
-      - note: Sur tout autre écran que TRACKS (la grille, une couche), les pads sont toujours les 16 touches blanches.
+      - note: 'Sur tout autre écran que TRACKS (la grille, une couche), les pads sont les 16 touches blanches. Sur la page d’une couche ouverte d’un tap (FX, MIX, SEL, ARP), les pads font le travail de cette couche : punch-in, mutes, tonalité, roll.'
       right:
       - bigcard:
           colour: pink

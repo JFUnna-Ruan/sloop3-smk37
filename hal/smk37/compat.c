@@ -124,6 +124,12 @@ uint32_t panel_keys(void)
     if (!drum_route) for (int w = 0; w < 16; w++) if ((p >> w) & 1u) r |= 1u << WHITE_NOTE[w];
     return r;
 }
+uint32_t smk_pad_keys(void)                           /* the key bits that come from the pads (KEYS), apart from the keys' */
+{
+    uint32_t p = smk_hw_state()->pads_down, r = 0;
+    if (!drum_route) for (int w = 0; w < 16; w++) if ((p >> w) & 1u) r |= 1u << WHITE_NOTE[w];
+    return r;
+}
 uint32_t panel_key_edges(uint32_t *released) { uint32_t k = panel_keys(), p = k & ~k_seen; *released = k_seen & ~k; k_seen = k; return p; }
 static uint32_t synth_pend, synth_last;   /* "<" ">" with SEQ held: an OCT- / OCT+ press (then its release the next call): the step page */
 uint32_t panel_button_edges(uint32_t *released)
@@ -133,6 +139,7 @@ uint32_t panel_button_edges(uint32_t *released)
     return p;
 }
 /* "<" and ">" are one SELECT click back / forward (SLOOP Pro: as K2; with SEQ held, the step page) */
+static uint8_t pn_grp; static int pn_acc;
 static int pn_clicks(void)
 {
     static uint32_t seen; uint32_t b = smk_extra_buttons() & 12u, p = b & ~seen; seen = b;
@@ -140,8 +147,11 @@ static int pn_clicks(void)
     if (d && ((panel_buttons() >> BTN_SEQ) & 1u)) {             /* SEQ held: the step page, as the octave buttons do there */
         synth_pend |= 1u << (d < 0 ? BTN_OCT_DOWN : BTN_OCT_UP); return 0;
     }
+    if (pn_grp) { pn_acc += d; return 0; }                       /* (the main screen: the sound groups, not SELECT's clicks: smk_pn_take) */
     return d;
 }
+void smk_pn_group(int on) { pn_grp = (uint8_t)(on != 0); }
+int smk_pn_take(void) { int d = pn_acc; pn_acc = 0; return d; }
 static uint8_t kb_on;
 void smk_knob_bank(int on) { kb_on = (uint8_t)on; }
 int smk_knob_take(int k) { return k >= 0 && k < 8 ? smk_enc_take(smk_hw_state(), k) : 0; }

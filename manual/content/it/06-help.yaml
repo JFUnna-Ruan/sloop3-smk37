@@ -15,7 +15,7 @@ pages:
       - - Le manopole non cambiano i menu
         - Sei nel banco di manopole B. Tocca [btn:KNOB BANK] per tornare al banco A.
       - - I pad suonano note, non batteria (o viceversa)
-        - Tieni premuti [btn:KNOB BANK] e [btn:FADER BANK] insieme per passare tra DRUM KIT e KEYS.
+        - Tieni premuti [btn:KNOB BANK] e [btn:FADER BANK] insieme per passare tra DRUM KIT e KEYS. Ancora e ancora: poi FX, SEQ, GLO, SONG, EDIT, SEL, ARP, e di nuovo DRUM KIT.
       - - Nessun suono
         - Alza [knob:MASTER]. Tieni premuto [btn:GLO] e controlla che nulla sia silenziato. Un fader è tutto giù? Cuffie collegate?
       - - I tasti fanno cose strane, un pulsante lampeggia
@@ -50,7 +50,7 @@ pages:
       - h3: Registrare le loro tracce
       - p: Via USB la tastiera appare come dispositivo MIDI chiamato **SLOOP 3**, e come audio. Registrala in GarageBand, Audacity o simili. Tieni MASTER bello alto. Per usare la tastiera come controller MIDI di un programma musicale, tieni premuti [btn:<] e [btn:>] insieme per 1,5 secondi (modo DAW). Tienili premuti di nuovo per uscire. L'elenco dei controlli è nel README del progetto su GitHub.
       - h3: Versione
-      - p: Tieni premuto HOME → SYSTEM → manopola 4. Dice **3.4.4-SMK37**.
+      - p: Tieni premuto HOME → SYSTEM → manopola 4. Dice **3.5.2-SMK37**.
       right:
       - h3: Soccorso
       - table:
@@ -89,7 +89,7 @@ pages:
           - - '[btn:SAVE] su TRACKS'
             - pagine SONG / PROJECT
           - - '[btn:<] [btn:>]'
-            - pagina indietro / avanti
+            - 'pagina indietro / avanti (su TRACKS: gruppo di suoni: BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS)'
           - - '[btn:<] + [btn:>]'
             - PANIC
           - - tieni [btn:FADER BANK] 2 s
@@ -111,7 +111,7 @@ pages:
           - - '[btn:FADER BANK]'
             - 'fader: G inviluppo · T1–T5 livello, filtro, riverbero, delay · EQ'
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
-            - 'pad: kit di batteria / tasti'
+            - 'pad: kit di batteria / tasti / FX SEQ GLO SONG EDIT SEL ARP'
       - h3: Sistema
       - table:
           style: cs

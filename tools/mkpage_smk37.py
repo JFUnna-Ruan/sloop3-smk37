@@ -16,7 +16,7 @@ def main():
     ap.add_argument("pro"); ap.add_argument("elite"); ap.add_argument("out")
     ap.add_argument("--sloop-pro", required=True)
     ap.add_argument("--app-pro"); ap.add_argument("--app-elite")   # the app-area .bin of each model (offered as a download on the page)
-    ap.add_argument("--version", default="3.4.4-SMK37")
+    ap.add_argument("--version", default="3.5.2-SMK37")
     ap.add_argument("--hero", help="a photo of the SMK-37 Elite (jpg, png or webp) for the top of the page; none: no picture")
     a = ap.parse_args()
     web = Path(a.sloop_pro) / "web"

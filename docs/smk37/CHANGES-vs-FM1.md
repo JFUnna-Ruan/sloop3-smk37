@@ -7,7 +7,7 @@ Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro a
 ## 1. The two models
 - Two packages from one source: **SMK-37 Pro** and **SMK-37 Elite** (`-DSMK_ELITE`). The splash shows the logo with "SMK-37 PRO" or "SMK-37 ELITE" under it.
 - Use a package only on its own model (Pro on Pro, Elite on Elite). Never an FM-1 package on an SMK or the reverse.
-- The firmware is named **Sloop3-Smk37** (menu: VERSION 3.4.4-SMK37; USB-MIDI port). The product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
+- The firmware is named **Sloop3-Smk37** (menu: VERSION 3.5.2-SMK37; USB-MIDI port). The product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
 
 ## 2. Hardware (hal/smk37)
 - Panel: 37 velocity keys, 16 RGB pads (WS2812 over SPI1 DMA), 8 knobs, 4 faders, pitch wheel, mod wheel, sustain pedal, 19 button LEDs, the LCD (no backlight pin), battery.
@@ -25,7 +25,7 @@ Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro a
 - Update route: the M-VAVE updater cannot update a running Sloop3-Smk37; use the mask-ROM route of the installer (OCTAVE− held at power-on, then REC, disk "WL82 UBOOT").
 
 ## 4. Playing
-- Drum kit on the pads by default: 16 pads = the 16 kit sounds. **KNOB BANK + FADER BANK** together switch the pads between DRUM KIT and KEYS.
+- Drum kit on the pads by default: 16 pads = the 16 kit sounds. **KNOB BANK + FADER BANK** together switch the pads between DRUM KIT and KEYS and, pressed again, FX, SEQ, GLO, SONG, EDIT, SEL, ARP (V3.5.2). Also V3.5.2: `<` / `>` step the sound groups (BASS ... FAVS) on TRACKS, and a layer page opened with a tap (FX, GLO, SEL, ARP) gives the pads that layer's job.
 - Pad colours by kind of sound (editable in the editor): kick red, snare and clap white, hats and crash yellow, toms and rim blue, ride and conga green, cowbell purple.
 - Pad layers: SAVE held shows the patterns (pads 0-7), loop (12), song rec (13), track (14), song (15). GLO held shows mutes (0-4), solos (8-12), tap tempo (13), FILL (14), BAR (15) laid out like the screen. FX, HOME and EDIT layers are as on the FM-1.
 - The outer keys play the track's instrument; `<` `>` are one SELECT click back and forward.

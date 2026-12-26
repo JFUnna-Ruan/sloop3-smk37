@@ -15,7 +15,7 @@ pages:
       - - 旋钮不能改变菜单
         - 你在旋钮的 B 组。点按 [btn:KNOB BANK] 回到 A 组。
       - - 打击垫弹的是音符，不是鼓（或者反过来）
-        - 同时按住 [btn:KNOB BANK] 和 [btn:FADER BANK]，在 DRUM KIT 和 KEYS 之间切换。
+        - 同时按住 [btn:KNOB BANK] 和 [btn:FADER BANK]，在 DRUM KIT 和 KEYS 之间切换。继续按：接着是 FX、SEQ、GLO、SONG、EDIT、SEL、ARP，再回到 DRUM KIT。
       - - 完全没有声音
         - 把 [knob:MASTER] 调大。按住 [btn:GLO] 检查有没有被静音。有推子被推到最底吗？插着耳机吗？
       - - 琴键做奇怪的事，有按钮在闪
@@ -50,7 +50,7 @@ pages:
       - h3: 录制他们的曲子
       - p: 通过 USB，键盘会显示为一个名为 **SLOOP 3** 的 MIDI 设备，也会显示为音频设备。可以用 GarageBand、Audacity 之类的软件录制。把 MASTER 开大一些。 想把键盘当作音乐软件的 MIDI 控制器，请同时按住 [btn:<] 和 [btn:>] 1.5 秒（DAW 模式），再按住一次即可退出。控制器列表见 GitHub 上项目的 README。
       - h3: 版本
-      - p: 按住 HOME → SYSTEM → 旋钮 4。它显示 **3.4.4-SMK37**。
+      - p: 按住 HOME → SYSTEM → 旋钮 4。它显示 **3.5.2-SMK37**。
       right:
       - h3: 救援
       - table:
@@ -89,7 +89,7 @@ pages:
           - - TRACKS 上的 [btn:SAVE]
             - SONG / PROJECT 页面
           - - '[btn:<] [btn:>]'
-            - 上一页 / 下一页
+            - '上一页 / 下一页（在 TRACKS 上：音色组 BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS）'
           - - '[btn:<] + [btn:>]'
             - PANIC
           - - 按住 [btn:FADER BANK] 2 秒
@@ -111,7 +111,7 @@ pages:
           - - '[btn:FADER BANK]'
             - 推子：G 包络 · T1–T5 音量、滤波、混响、延迟 · EQ
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
-            - 打击垫：鼓组 / 琴键
+            - 打击垫：鼓组 / 琴键 / FX SEQ GLO SONG EDIT SEL ARP
       - h3: 修复
       - table:
           style: cs

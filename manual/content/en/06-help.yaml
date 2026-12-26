@@ -15,7 +15,7 @@ pages:
       - - The knobs don't change the menus
         - You are in knob bank B. Tap [btn:KNOB BANK] to go back to bank A.
       - - The pads play notes, not drums (or the other way round)
-        - Hold [btn:KNOB BANK] and [btn:FADER BANK] together to swap DRUM KIT and KEYS.
+        - Hold [btn:KNOB BANK] and [btn:FADER BANK] together to swap DRUM KIT and KEYS. Again and again: then FX, SEQ, GLO, SONG, EDIT, SEL, ARP, back to DRUM KIT.
       - - No sound at all
         - Turn up [knob:MASTER]. Hold [btn:GLO] and check nothing is muted. Is a fader all the way down? Headphones plugged in?
       - - The keys do strange things, a button is blinking
@@ -50,7 +50,7 @@ pages:
       - h3: Recording their tracks
       - p: Over USB the keyboard shows up as a MIDI device called **SLOOP 3**, and as audio. Record it in GarageBand, Audacity or similar. Keep MASTER well up. To use the keyboard as a MIDI controller for a music program, hold [btn:<] and [btn:>] together for 1.5 seconds (DAW mode). Hold them again to go back. The list of controls is in the project's README on GitHub.
       - h3: Version
-      - p: Hold HOME → SYSTEM → knob 4. It says **3.4.4-SMK37**.
+      - p: Hold HOME → SYSTEM → knob 4. It says **3.5.2-SMK37**.
       right:
       - h3: Rescue
       - table:
@@ -89,7 +89,7 @@ pages:
           - - '[btn:SAVE] on TRACKS'
             - SONG / PROJECT pages
           - - '[btn:<] [btn:>]'
-            - page back / forward
+            - 'page back / forward (on TRACKS: sound group: BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS)'
           - - '[btn:<] + [btn:>]'
             - PANIC
           - - hold [btn:FADER BANK] 2 s
@@ -111,7 +111,7 @@ pages:
           - - '[btn:FADER BANK]'
             - 'faders: G envelope · T1–T5 level, filter, reverb, delay · EQ'
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
-            - 'pads: drum kit / keys'
+            - 'pads: drum kit / keys / FX SEQ GLO SONG EDIT SEL ARP'
       - h3: Fix it
       - table:
           style: cs

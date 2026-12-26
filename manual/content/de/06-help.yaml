@@ -15,7 +15,7 @@ pages:
       - - Die Regler ändern die Menüs nicht
         - Du bist in Reglerbank B. Tipp [btn:KNOB BANK], um zurück in Bank A zu gehen.
       - - Die Pads spielen Noten statt Drums (oder umgekehrt)
-        - Halte [btn:KNOB BANK] und [btn:FADER BANK] zusammen, um zwischen DRUM KIT und KEYS zu wechseln.
+        - Halte [btn:KNOB BANK] und [btn:FADER BANK] zusammen, um zwischen DRUM KIT und KEYS zu wechseln. Immer wieder: dann FX, SEQ, GLO, SONG, EDIT, SEL, ARP, zurück zu DRUM KIT.
       - - Gar kein Ton
         - Dreh [knob:MASTER] auf. Halte [btn:GLO] und prüf, ob nichts stumm ist. Ist ein Fader ganz unten? Kopfhörer eingesteckt?
       - - Die Tasten machen komische Sachen, eine Taste blinkt
@@ -50,7 +50,7 @@ pages:
       - h3: Ihre Tracks aufnehmen
       - p: Über USB erscheint die Tastatur als MIDI-Gerät namens **SLOOP 3** und als Audio. Nimm sie in GarageBand, Audacity oder Ähnlichem auf. Lass MASTER weit aufgedreht. Um die Tastatur als MIDI-Controller für ein Musikprogramm zu benutzen, halte [btn:<] und [btn:>] 1,5 Sekunden lang zusammen gedrückt (DAW-Modus). Noch einmal halten, um zurückzukehren. Die Liste der Regler steht in der README des Projekts auf GitHub.
       - h3: Version
-      - p: Halte HOME → SYSTEM → Regler 4. Er zeigt **3.4.4-SMK37**.
+      - p: Halte HOME → SYSTEM → Regler 4. Er zeigt **3.5.2-SMK37**.
       right:
       - h3: Rettung
       - table:
@@ -89,7 +89,7 @@ pages:
           - - '[btn:SAVE] auf TRACKS'
             - SONG- / PROJECT-Seiten
           - - '[btn:<] [btn:>]'
-            - Seite zurück / vor
+            - 'Seite zurück / vor (auf TRACKS: Klanggruppe: BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS)'
           - - '[btn:<] + [btn:>]'
             - PANIC
           - - '[btn:FADER BANK] 2 s halten'
@@ -111,7 +111,7 @@ pages:
           - - '[btn:FADER BANK]'
             - 'Fader: G Hüllkurve · T1–T5 Pegel, Filter, Hall, Delay · EQ'
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
-            - 'Pads: Drum-Kit / Tasten'
+            - 'Pads: Drum-Kit / Tasten / FX SEQ GLO SONG EDIT SEL ARP'
       - h3: Reparieren
       - table:
           style: cs

@@ -15,7 +15,7 @@ pages:
       - - Les potards ne changent pas les menus
         - Tu es en banque de potards B. Tape [btn:KNOB BANK] pour revenir à la banque A.
       - - Les pads jouent des notes, pas de la batterie (ou l'inverse)
-        - Maintiens [btn:KNOB BANK] et [btn:FADER BANK] ensemble pour basculer entre DRUM KIT et KEYS.
+        - Maintiens [btn:KNOB BANK] et [btn:FADER BANK] ensemble pour basculer entre DRUM KIT et KEYS. Encore et encore : puis FX, SEQ, GLO, SONG, EDIT, SEL, ARP, retour à DRUM KIT.
       - - Pas de son du tout
         - Monte [knob:MASTER]. Maintiens [btn:GLO] et vérifie que rien n'est coupé. Un fader est-il tout en bas ? Un casque est-il branché ?
       - - Les touches font des choses bizarres, un bouton clignote
@@ -50,7 +50,7 @@ pages:
       - h3: Enregistrer leurs pistes
       - p: En USB, le clavier apparaît comme un périphérique MIDI nommé **SLOOP 3**, et comme audio. Enregistre-le dans GarageBand, Audacity ou similaire. Garde MASTER bien haut. Pour utiliser le clavier comme contrôleur MIDI d'un logiciel de musique, maintiens [btn:<] et [btn:>] ensemble pendant 1,5 seconde (mode DAW). Maintiens-les de nouveau pour en sortir. La liste des commandes est dans le README du projet sur GitHub.
       - h3: Version
-      - p: Maintiens HOME → SYSTEM → potard 4. Il indique **3.4.4-SMK37**.
+      - p: Maintiens HOME → SYSTEM → potard 4. Il indique **3.5.2-SMK37**.
       right:
       - h3: Secours
       - table:
@@ -89,7 +89,7 @@ pages:
           - - '[btn:SAVE] sur TRACKS'
             - pages SONG / PROJECT
           - - '[btn:<] [btn:>]'
-            - page précédente / suivante
+            - 'page précédente / suivante (sur TRACKS : groupe de sons : BASS KEYS ORGAN PAD LEAD PLUCK STAB FX YOURS DX7 FAVS)'
           - - '[btn:<] + [btn:>]'
             - PANIC
           - - maintiens [btn:FADER BANK] 2 s
@@ -111,7 +111,7 @@ pages:
           - - '[btn:FADER BANK]'
             - 'faders : G enveloppe · T1–T5 niveau, filtre, réverb, delay · EQ'
           - - '[btn:KNOB BANK] + [btn:FADER BANK]'
-            - 'pads : kit de batterie / touches'
+            - 'pads : kit de batterie / touches / FX SEQ GLO SONG EDIT SEL ARP'
       - h3: Répare
       - table:
           style: cs

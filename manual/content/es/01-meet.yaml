@@ -392,9 +392,9 @@ pages:
       - steps:
           small: true
           items:
-          - hold: '[btn:KNOB BANK] y [btn:FADER BANK] **a la vez**. Los pads cambian entre DRUM KIT y KEYS.'
+          - hold: '[btn:KNOB BANK] y [btn:FADER BANK] **a la vez**. Los pads cambian entre DRUM KIT y KEYS. Pulsa otra vez y siguen: FX, SEQ, GLO, SONG, EDIT, SEL, ARP (esa capa queda abierta y su botón parpadea) y vuelta a DRUM KIT.'
           - press: Toca un pad para oír en qué modo estás.
-      - note: En cualquier pantalla distinta de TRACKS (la cuadrícula, una capa) los pads son siempre las 16 teclas blancas.
+      - note: 'En cualquier pantalla distinta de TRACKS (la cuadrícula, una capa) los pads son las 16 teclas blancas. En la página de una capa abierta con un toque (FX, MIX, SEL, ARP) los pads hacen el trabajo de esa capa: punch-in, silencios, tonalidad, roll.'
       right:
       - bigcard:
           colour: pink
