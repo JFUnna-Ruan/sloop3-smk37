@@ -15,8 +15,10 @@ test: flashmap build/sound_test build/seq_test build/store_test build/harmony_te
 	mkdir -p build/shots && ./build/ui_shots
 build/harmony_test: tests/harmony_test.c app/harmony.c app/harmony.h
 	mkdir -p build && $(CC) $(CFLAGS) -o $@ tests/harmony_test.c app/harmony.c
-build/level_tool: tests/level_tool.c app/presets.c app/preset_data.c app/presets.h $(ENGINE)
-	mkdir -p build && $(CC) $(CFLAGS) -o $@ tests/level_tool.c app/presets.c app/preset_data.c $(ENGINE) -lm
+build/dx7_default.o: app/dx7_default.c
+	mkdir -p build && $(CC) $(CFLAGS) -DBOARD_SMK37 -c -o $@ app/dx7_default.c
+build/level_tool: tests/level_tool.c app/presets.c app/preset_data.c app/presets.h $(ENGINE) build/dx7_default.o
+	mkdir -p build && $(CC) $(CFLAGS) -o $@ tests/level_tool.c app/presets.c app/preset_data.c $(ENGINE) build/dx7_default.o -lm
 levels: build/level_tool
 	./build/level_tool && python3 tools/mkpresets.py app/preset_data.c
 build/sloop_test: tests/sloop_test.c app/sloopimport.c app/sloop_kinds.c app/store.c app/presets.c app/preset_data.c app/usersnd.c seq/seq.c $(ENGINE)
