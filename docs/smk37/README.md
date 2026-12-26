@@ -58,6 +58,7 @@ steps in the step pages) work as in SLOOP Pro's layout. On top, in `fw/main.c` (
 - `<` / `>` on the main screen (TRACKS, a melodic track): the sound group, BASS, KEYS, ORGAN, PAD, LEAD, PLUCK, STAB, FX, YOURS, DX7,
   FAVS (V3.5.2; VOICE is left out; the first sound of the next group that has one is loaded, the group name shows on the screen;
   tempo stays on the SELECT knob),
+- DX7 in turquoise, like the original's buttons (V3.5.2): the DX7 title of the sound list, and the pads while the track shown plays a DX7 voice,
 - a layer page opened with a plain tap (not held): on FX, GLO, SEL and ARP the pads do that layer's job (punch-in, mutes and solos,
   key, roll). EDIT, SEQ and SONG pages are left out, so you can play while editing a sound. New in V3.5.2; untested on a unit
   beyond the pad-mode rotation,

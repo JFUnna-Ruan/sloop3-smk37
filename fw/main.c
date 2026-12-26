@@ -1289,6 +1289,9 @@ COLD static void sb_view(ui_view *v)                    /* SOUNDS: the category,
     char b[12], *p;
     int cur = preset_origin(preset_of[trk]), np = (sb_n + 15) / 16, drum = is_drum(trk), isfav = 0;
     v->page = UI_LAYER; v->title_col = TRK_COL[trk]; v->cols = 0;
+#ifdef BOARD_SMK37
+    if (sb_cat == SB_BANK) v->title_col = RGB(0, 214, 190);   /* (DX7: the original's turquoise) */
+#endif
     put_s(v->title, sb_cat_name(sb_cat))[0] = 0;
     p = put_u(b, (uint32_t)sb_pg + 1u); *p++ = '/'; p = put_u(p, (uint32_t)(np ? np : 1)); *p = 0;
     p = put_s(v->sub, b);
@@ -3055,6 +3058,7 @@ static uint32_t latency_frames(void);
 static uint16_t smk_pad_base(void)     /* the pads' colour on the play screens: the drum track's while they are the drum kit, else the track shown */
 {
     int dt = -1; for (int t = 0; t < NTRK; t++) if (is_drum(t)) { dt = t; break; }
+    if (!(!sx_padkeys && dt >= 0 && !lay() && sticky == PG_TRACKS) && !is_drum(trk) && preset_origin(preset_of[trk]) >= FB_BASE) return RGB(0, 214, 190);   /* (a DX7 voice: the original's turquoise) */
     return TRK_COL[(!sx_padkeys && dt >= 0 && !lay() && sticky == PG_TRACKS) ? dt : trk];
 }
 #ifdef SX_DIAG_PADS
