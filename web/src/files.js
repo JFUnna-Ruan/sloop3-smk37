@@ -304,7 +304,21 @@ async function refreshInfo() {
   if ($('tab_projects').classList.contains('on')) drawProjects();
   return info;
 }
-async function dlFile(kind, slot, name) { try { log(name + '…'); const d = await fileRead(kind, slot); save(d, name); log(L('got') + name + ' (' + d.length + ' B)', 'ok'); } catch (e) { fail(e); } }
+// Ask for a name and a place before saving (Chrome/Edge: save dialog; other browsers: ask the name, then the usual download)
+async function askSave(name, ext, desc) {
+  if (window.showSaveFilePicker) {
+    try { return { h: await window.showSaveFilePicker({ suggestedName: name, types: [{ description: desc, accept: { 'application/octet-stream': [ext] } }] }) }; }
+    catch (e) { if (e && e.name === 'AbortError') return null; }
+  }
+  const n = prompt(L('nameAsk'), name); if (n === null) return null;
+  let m = n.trim().replace(/[\\/:*?"<>|]/g, '-') || name; if (!m.toLowerCase().endsWith(ext)) m += ext;
+  return { name: m };
+}
+async function putSave(t, bytes) {
+  if (t.h) { const w = await t.h.createWritable(); await w.write(bytes); await w.close(); return t.h.name; }
+  save(bytes, t.name); return t.name;
+}
+async function dlFile(kind, slot, name) { try { const t = await askSave(name, '.s3p', 'SLOOP 3 project'); if (!t) return; log(name + '…'); const d = await fileRead(kind, slot); const nm = await putSave(t, d); log(L('got') + nm + ' (' + d.length + ' B)', 'ok'); } catch (e) { fail(e); } }
 function drawProjects() {
   const P = $('tab_projects'); P.innerHTML = '';
   const c = card(P, L('projTitle'), '', L('projHelp'), 'wide');
@@ -324,13 +338,14 @@ function drawProjects() {
 /* a backup: "S3BK", 1, its count; then each: kind (0 a project, 1 your sounds), place, length (u32), the bytes */
 async function backupAll() {
   try {
+    const t = await askSave('sloop3-backup-' + new Date().toISOString().slice(0, 10) + '.s3b', '.s3b', 'SLOOP 3 backup'); if (!t) return;
     const parts = [];
     if (info.used & 1) { log(L('oneP') + '…'); parts.push([0, 0, await retryBusy(() => fileRead(0, 0), 80)]); }
     try { parts.push([1, 0, await fileRead(1, 0)]); } catch (e) { /* no sounds of yours yet */ }
     let n = 8; for (const p of parts) n += 6 + p[2].length;
     const f = new Uint8Array(n); f.set([0x53, 0x33, 0x42, 0x4B, 1, parts.length, 0, 0]); let o = 8;
     for (const [k, s, d] of parts) { f.set([k, s, ...w32(d.length)], o); f.set(d, o + 6); o += 6 + d.length; }
-    const name = 'sloop3-backup-' + new Date().toISOString().slice(0, 10) + '.s3b'; save(f, name); log(L('bkDone') + name + ' (' + parts.length + ')', 'ok');
+    const name = await putSave(t, f); log(L('bkDone') + name + ' (' + parts.length + ')', 'ok');
   } catch (e) { fail(e); }
 }
 async function restoreAll(f) {

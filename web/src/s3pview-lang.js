@@ -28,3 +28,12 @@ Object.assign(T.ja, { dl: '⇩ 保存済みプロジェクトをファイルへ'
 Object.assign(T.pt, { dl: '⇩ PROJETO GUARDADO PARA FICHEIRO', up: '⇧ FICHEIRO PARA O TECLADO', openP: 'REABRIR O GUARDADO', now: '⇩ PROJETO ATUAL PARA FICHEIRO',
   projD1: 'copia o que o SAVE guardou no teclado para um ficheiro no teu computador.', projD2: 'põe um ficheiro no projeto guardado do teclado (o que lá estava é substituído) e abre-o.', projD3: 'abre outra vez o que está guardado no teclado; o que não está guardado perde-se.', projD4: 'Mostra o que leva um ficheiro de projeto (.s3p). Não se envia nada.',
   projTop: '⇩ PROJETO ATUAL PARA FICHEIRO: o projeto como soa agora, guardado ou não.\nGUARDAR TUDO / RESTAURAR: o projeto e os teus sons num só ficheiro.' });
+Object.assign(T.en, { nameAsk: "File name?" });
+Object.assign(T.es, { nameAsk: "¿Nombre del archivo?" });
+Object.assign(T.fr, { nameAsk: "Nom du fichier ?" });
+Object.assign(T.de, { nameAsk: "Dateiname?" });
+Object.assign(T.it, { nameAsk: "Nome del file?" });
+Object.assign(T.pt, { nameAsk: "Nome do ficheiro?" });
+Object.assign(T.ru, { nameAsk: "Имя файла?" });
+Object.assign(T.zh, { nameAsk: "文件名？" });
+Object.assign(T.ja, { nameAsk: "ファイル名は？" });
