@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only
  * SLOOP 3 editors: a MIDI file (.mid) turned into a project file (.s3p), here in the page (nothing is sent). It goes to the
- * PROJECT PREVIEW, from where it is sent to the keyboard or kept as a file. The project is written as format 2 (tempo,
+ * PROJECT PREVIEW, from where it is sent to the keyboard or kept as a file. The project is written as format 7 (tempo,
  * the 5 tracks, the patterns, the song): the keyboard gives each track its engine's default sound, to be changed after.
  * Channel 10 becomes the drums (GM drums onto the 16 pads); the 4 busiest other channels become tracks 1-4. */
 const M2_LANE = (() => { const m = {}; const add = (l, ...ns) => ns.forEach(n => { m[n] = l; });
@@ -53,8 +53,8 @@ function m2Build(M) {
   if (!use.length) return null;
   let last = 0; for (const u of use) for (const e of u.g.ev) last = Math.max(last, e.at + 1);
   const bpm0 = 60000000 / (M.tempo || 500000), rawBars = Math.ceil(last / barTk);
-  let f = 1;                                                /* a long or slow song: its time shortened f times, its tempo raised f times (it sounds the same) */
-  while (f < 8 && (Math.ceil(rawBars / f) > 64 || bpm0 * f < 30) && bpm0 * f * 2 <= 300) f *= 2;
+  let f = 1;                                                /* a long song: its time packed f times tighter, the tracks' DIV set to 1/f (they run f times slower): it fits whole, at its own tempo */
+  while (f < 8 && Math.ceil(rawBars / f) > 64) f *= 2;
   if (f > 1) for (const u of use) for (const e of u.g.ev) { e.at = Math.round(e.at / f); if (!u.g.dr) e.len = Math.max(8, Math.round(e.len / f)); }
   last = 0; for (const u of use) for (const e of u.g.ev) last = Math.max(last, e.at + 1);
   const bars = Math.max(1, Math.ceil(last / barTk)), maxB = Math.max(1, Math.floor(128 / barSteps)), cutBars = bars > 64;
@@ -95,9 +95,9 @@ function m2Build(M) {
   }
   const { per, cuts } = best, out = [], w8 = v => out.push(v & 255), w16 = v => { w8(v); w8(v >> 8); };
   const wf = v => { const b = new Uint8Array(4); new DataView(b.buffer).setFloat32(0, v, true); out.push(...b); };
-  [0x47, 0x42, 0x50, 0x4A].forEach(w8); w8(2); wf(Math.round(bpm0 * f * 10) / 10);
+  [0x47, 0x42, 0x50, 0x4A].forEach(w8); w8(7); wf(Math.max(30, Math.min(300, Math.round(bpm0 * 10) / 10)));
   for (let t = 0; t < 8; t++) {
-    w8(t === 3 ? 1 : 0); w8(8); w8(1); w8(0); for (let i = 0; i < 16; i++) wf(0);
+    w8(t === 3 ? 1 : 0); w8(8); w8(1); w8(0); for (let i = 0; i < 24; i++) wf(0);
     wf(t === 3 ? 1.0 : 0.5); wf(0.5); wf(0); wf(0.1); w8(0); w8(0); w8(0);
   }
   const pats = []; for (const u of use) per[u.t].uniq.forEach((p, i) => pats.push([u.t, i, p]));
@@ -111,9 +111,16 @@ function m2Build(M) {
     const pat = [0, 1, 2, 3, 4].map(t => per[t] ? per[t].idx[c] : 0), k = pat.join(',');
     if (k !== prev) ent.push([s0, pat]); prev = k; total = e0;
   });
-  w16(ent.length); w16(total);
-  for (const [bar, pat] of ent) { w16(bar); w8(0); for (let t = 0; t < 8; t++) w8(t < 5 ? pat[t] : 0); }
-  return { f: new Uint8Array(out), info: { n: use.reduce((a, u) => a + u.g.ev.length, 0), tracks: use.length, bars: total, C: best.C, dropped: best.drop, cut: best.cut || cutBars, fast: f, bpm: Math.round(bpm0 * f * 10) / 10 } };
+  w16(ent.length); w16(total * f);
+  for (const [bar, pat] of ent) { w16(bar * f); w8(0); for (let t = 0; t < 8; t++) w8(t < 5 ? pat[t] : 0); }
+  w8(0xFF); wf(0.45); wf(0.82); for (let t = 0; t < 8; t++) w8(0xFF);          /* 3: the effects as they come, no sound named */
+  w8(0); for (let t = 0; t < 8; t++) w8(0);                                    /* 4: swing */
+  for (let t = 0; t < 8; t++) { w8(0); w8(0); w8(0); w8(0); w8(64); }          /* 5: harmony (none, transpose 0) */
+  w8(0); w8(0); w8(100); w8(0); for (let t = 0; t < 8; t++) w8(100);           /* 6: dust, duck, the master filter, fade; the track filters (100: none) */
+  const DIVS = { 1: 2, 2: 4, 4: 6, 8: 7 };                                      /* 7: DIV 1/16, 1/8, 1/4, 1/2 of a step: the tracks run f times slower */
+  for (let t = 0; t < 8; t++) { w8(DIVS[f]); w8(100); w8(0); for (let i = 0; i < 8; i++) w8(0); }
+  w8(0);
+  return { f: new Uint8Array(out), info: { n: use.reduce((a, u) => a + u.g.ev.length, 0), tracks: use.length, bars: total * f, C: best.C, dropped: best.drop, cut: best.cut || cutBars, fast: f, bpm: Math.round(bpm0 * 10) / 10 } };
 }
 function midiToProject() {
   pick((d, nm) => {
