@@ -33,7 +33,11 @@ const L2 = L;
 const XB = { FM6: 16 + 27 * 128, KIT: 4 + 16 * 22, SYN: 16 + 4 * (4 + 16 * 22) };
 async function bankRead(which) {
   const len = which ? XB.SYN : XB.FM6, img = new Uint8Array(len);
-  for (let off = 0; off < len;) { const b = await ask(14, [1, which, ...w16(off), ...w16(384)]); const m = b.length - 6; img.set(b.slice(6), off); off += m; if (!m) break; }
+  for (let off = 0, tries = 0; off < len;) {
+    let b; try { b = await ask(14, [1, which, ...w16(off), ...w16(Math.min(384, len - off))]); } catch (e) { if (++tries > 3) throw e; continue; }   /* a lost answer: ask again */
+    if (u16(b, 2) !== off) { if (++tries > 6) throw new Error('bank: out of step'); continue; }                                              /* a late answer to an earlier ask: skip it */
+    const m = Math.min(b.length - 6, len - off); if (m <= 0) break; img.set(b.slice(6, 6 + m), off); off += m; tries = 0;
+  }
   return img;
 }
 /* an image with its header (app/xbank.h), written: begin, the bytes, end (the FM-1 answers once its sector is written) */
