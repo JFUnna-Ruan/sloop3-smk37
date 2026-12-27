@@ -50,7 +50,7 @@ pages:
       - h3: Gravando as faixas
       - p: Por USB o teclado aparece como um dispositivo MIDI chamado **SLOOP 3**, e como áudio. Grave no GarageBand, Audacity ou similar. Mantenha o MASTER bem alto. Para usar o teclado como controlador MIDI de um programa de música, mantenha [btn:<] e [btn:>] juntos por 1,5 segundo (modo DAW). Mantenha-os de novo para sair. A lista de controles está no README do projeto no GitHub. O jack de 3,5 mm é uma saída MIDI (usa um adaptador TRS para DIN, e o outro tipo se não chegar nada). Envia o mesmo MIDI do USB, com ou sem computador. Para outro SLOOP seguir o andamento deste teclado, põe GLO → MIDI 2 → knob 4 CLOCK em OUT (envia o clock, START e STOP por USB e pelo jack) e, na outra unidade, GLO → SYSTEM → knob 2 SYNC em EXT.
       - h3: Versão
-      - p: Segure HOME → SYSTEM → knob 4. Diz **3.5.3-SMK37**.
+      - p: Segure HOME → SYSTEM → knob 4. Diz **3.5.4-SMK37**.
       right:
       - h3: Resgate
       - table:

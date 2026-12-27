@@ -850,7 +850,11 @@ void seq_advance_by(seq_t *s, uint64_t inc)
             uint32_t y = lb;
             if (k->next != SEQ_NONE) {
                 uint32_t c = change_point(s, t, x, a);
+#ifdef BOARD_SMK37
+                if (c <= lb) {       /* (3.5.4: a track with a slow DIV: the bar line is a whole number of its ticks, the block ends on or after it; "<" waited for the block to end a whole DIV step past it, which at a slow tempo it never does: the song did not change patterns) */
+#else
                 if (c < lb) {
+#endif
                     if (c > x) play_range(s, t, x, c);
                     k->cur = k->next; k->next = SEQ_NONE; k->origin = c;
                     if (s->switched) s->switched(s, t);          /* (3.4.2, #24) its sound before its first notes */

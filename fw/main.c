@@ -92,7 +92,7 @@
 #ifdef BOARD_SMK37
 # define FW_NAME "Sloop3-Smk37"                                   /* (the SMK-37's build: its name, in the splash, USB and the editor) */
 # undef VERSION
-# define VERSION "3.5.3-SMK37"
+# define VERSION "3.5.4-SMK37"
 # ifdef SMK_ELITE
 #  define SPLASH_VER "SMK-37 ELITE"                              /* (under the logo: the model, as the package reports it; the small font has capitals only) */
 # else

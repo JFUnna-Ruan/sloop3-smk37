@@ -1,6 +1,6 @@
 # Sloop3-Smk37
 
-The firmware is called **Sloop3-Smk37**: SLOOP 3 on the M-Vave SMK-37. It shows that name at the start, in the menu (VERSION 3.5.3-SMK37) and as its USB-MIDI port; the package's product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
+The firmware is called **Sloop3-Smk37**: SLOOP 3 on the M-Vave SMK-37. It shows that name at the start, in the menu (VERSION 3.5.4-SMK37) and as its USB-MIDI port; the package's product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
 
 
 Status: not tested on hardware. It does build for the chip (pi32v2 LLVM, see the main README: `fw/build_smk37.sh toolchain/bin`),

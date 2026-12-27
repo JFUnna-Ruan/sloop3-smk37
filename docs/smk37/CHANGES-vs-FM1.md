@@ -7,7 +7,7 @@ Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro a
 ## 1. The two models
 - Two packages from one source: **SMK-37 Pro** and **SMK-37 Elite** (`-DSMK_ELITE`). The splash shows the logo with "SMK-37 PRO" or "SMK-37 ELITE" under it.
 - Use a package only on its own model (Pro on Pro, Elite on Elite). Never an FM-1 package on an SMK or the reverse.
-- The firmware is named **Sloop3-Smk37** (menu: VERSION 3.5.3-SMK37; USB-MIDI port). The product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
+- The firmware is named **Sloop3-Smk37** (menu: VERSION 3.5.4-SMK37; USB-MIDI port). The product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
 
 ## 2. Hardware (hal/smk37)
 - Panel: 37 velocity keys, 16 RGB pads (WS2812 over SPI1 DMA), 8 knobs, 4 faders, pitch wheel, mod wheel, sustain pedal, 19 button LEDs, the LCD (no backlight pin), battery.
@@ -88,6 +88,9 @@ KNOB BANK + FADER BANK together switch the pads' bank. Knobs are absolute (0-127
 
 ## DX7 picker: volume levelling (web page, not firmware)
 `dx7-picker.html` ("Sort DX7 banks") has a box, on by default, "Level the volume of the 27 voices when saving". At save it renders each voice offline with the page's port of the FM6 engine (K-weighted, the loudest 400 ms of 2 s, three keys, as `tests/level_tool.c` measures a sound) and moves the output level of the voice's carriers until it matches the median of the factory sounds, to within 0.4 dB. The port agrees with the firmware's engine to about 0.34 dB (600 voices). Voices that are silent are left as they are; voices whose carriers are already at 99 and are still too quiet stay as they are (the page says how many). The saved selection (.json) is not changed, only the .syx. `tests/level_tool.c vmem FILE N` measures voices of a file of 128-byte VMEMs with the real engine.
+
+## V3.5.4: the song changes its parts when a track has a slow DIV
+A track with DIV 1/2, 1/4 or 1/8 never took the song's changes of pattern at a slow tempo: the change waits for a block that ends a whole DIV step after the bar line, and at 35 BPM a block is a little over one tick, so the song stayed on its first patterns (found with a 149-bar song packed 4 times tighter, DIV 1/4: 20 minutes of simulated play, no change). `seq/seq.c`, SMK-37 only (`#ifdef BOARD_SMK37`: the FM-1 firmware is byte for byte the same, hash `b791c8673e01a80d`): the change happens when the block ends on or after the bar line (`c <= lb`). Checked in the sequencer on the PC (the song then passes all its parts), `make test`, `smk_compat_test` 776/0, `flashmap_test`, and the emulator's flash check (0 outside the allowed windows). Known, not changed: the delay's time follows the tempo and glides, so its echoes bend in pitch while the tempo changes (a version that crossfades does not fit the firmware's RAM: 8 bytes in the low RAM, about 200 in the application's).
 
 ## V3.5.3: MIDI on the TRS jack really works; clock out without a computer
 - The TRS MIDI OUT (UART1 TX on PC7) sent nothing up to V3.5.2: `smk_trs_poll` waited for the transmit-pending flag before the first byte, and the flag only rises after a byte has gone. It now sends the first byte at once and waits for the flag only for the next ones (`hal/smk37/uart.c`). Confirmed on an Elite with the other end an FM-1's TRS MIDI IN.
