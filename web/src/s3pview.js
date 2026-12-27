@@ -139,7 +139,9 @@ function s3pCard(P) {
   const r = el('div', 'tools'); r.style.marginTop = '8px';
   if (R) { const sb = button(L('prevSend'), async () => {
     if (!confirm(L('sureP'))) return;
-    try { await fileWrite(0, 0, f); await retryBusy(() => refreshInfo(), 80); log(L('wrote'), 'ok'); } catch (e) { fail(e); }
+    try { await fileWrite(0, 0, f); await retryBusy(() => refreshInfo(), 80); log(L('wrote'), 'ok');
+      if (R.songN > 0) { try { await songRead(); if (!SONG.play) { await layerKey(BTN.SAVE, WHITE_KEY[12]); await songRead(); } if (SONG.play) log(L('songOn'), 'ok'); } catch (e2) { /* the song mode stays as it was */ } }
+    } catch (e) { fail(e); }
   }, 'pri'); sb.disabled = !info; r.appendChild(sb); }
   r.appendChild(button(L('prevClear'), () => { S3P_LAST = null; drawProjects(); }, 'sm')); c.appendChild(r);
 }

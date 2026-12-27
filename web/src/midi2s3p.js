@@ -52,57 +52,68 @@ function m2Build(M) {
   syn.forEach((g, i) => use.push({ t: TRK[i], g })); if (drums) use.push({ t: 3, g: drums });
   if (!use.length) return null;
   let last = 0; for (const u of use) for (const e of u.g.ev) last = Math.max(last, e.at + 1);
-  const bars = Math.max(1, Math.min(64, Math.ceil(last / barTk)));
-  let best = null;
-  for (const C of [1, 2, 4, 8]) {
-    if (C * barSteps > 128) continue;
-    const nch = Math.ceil(bars / C), per = {}; let ok = true, drop = 0;
-    for (const u of use) {
-      const ch = Array.from({ length: nch }, () => []);
-      for (const e of u.g.ev) { const b = Math.floor(e.at / (C * barTk)); if (b < nch) ch[b].push(e); }
-      const uniq = [], idx = [];
-      for (const c of ch) {
-        c.sort((a, b) => a.at - b.at || a.note - b.note);
-        const key = c.map(e => e.at % (C * barTk) + ',' + e.len + ',' + e.note + ',' + e.vel).join(';'); let j = uniq.findIndex(x => x.key === key);
-        if (j < 0) { j = uniq.length; uniq.push({ key, ev: c }); drop += Math.max(0, c.length - 128); }
-        idx.push(j);
+  const bpm0 = 60000000 / (M.tempo || 500000), rawBars = Math.ceil(last / barTk);
+  let f = 1;                                                /* a long or slow song: its time shortened f times, its tempo raised f times (it sounds the same) */
+  while (f < 8 && (Math.ceil(rawBars / f) > 64 || bpm0 * f < 30) && bpm0 * f * 2 <= 300) f *= 2;
+  if (f > 1) for (const u of use) for (const e of u.g.ev) { e.at = Math.round(e.at / f); if (!u.g.dr) e.len = Math.max(8, Math.round(e.len / f)); }
+  last = 0; for (const u of use) for (const e of u.g.ev) last = Math.max(last, e.at + 1);
+  const bars = Math.max(1, Math.ceil(last / barTk)), maxB = Math.max(1, Math.floor(128 / barSteps)), cutBars = bars > 64;
+  const nb = Math.min(bars, 64), byBar = {};                /* each track's notes by bar */
+  for (const u of use) { const a = Array.from({ length: nb }, () => []); for (const e of u.g.ev) { const b = Math.floor(e.at / barTk); if (b < nb) a[b].push(e); } byBar[u.t] = a; }
+  /* a plan: the song cut into chunks [from, to) (the same for every track), each track's chunks made patterns, equal ones shared */
+  const make = cuts => {
+    const per = {}; let drop = 0, ok = true, done = nb;
+    for (const u of use) per[u.t] = { uniq: [], idx: [] };
+    for (let c = 0; c < cuts.length && ok; c++) {
+      const [s0, e0] = cuts[c], add = {};
+      for (const u of use) {
+        const ev = []; for (let b = s0; b < e0; b++) for (const e of byBar[u.t][b]) ev.push({ ...e, at: e.at - s0 * barTk });
+        ev.sort((x, y) => x.at - y.at || x.note - y.note);
+        const key = e0 - s0 + '|' + ev.map(e => e.at + ',' + e.len + ',' + e.note + ',' + e.vel).join(';'), P = per[u.t];
+        let j = P.uniq.findIndex(x => x.key === key);
+        if (j < 0) { if (P.uniq.length >= 8) { ok = false; break; } add[u.t] = { key, ev, steps: (e0 - s0) * barSteps }; j = P.uniq.length; }
+        else add[u.t] = null;
+        add['i' + u.t] = j;
       }
-      if (uniq.length > 8) ok = false;
-      per[u.t] = { uniq, idx };
+      if (!ok) { done = s0; break; }
+      for (const u of use) { const P = per[u.t]; if (add[u.t]) { P.uniq.push(add[u.t]); drop += Math.max(0, add[u.t].ev.length - 128); } P.idx.push(add['i' + u.t]); }
     }
-    if (ok && (!best || drop < best.drop)) best = { C, nch, per, drop };
+    return { cuts: cuts.filter(c => c[0] < done), per, drop, done, cut: !ok };
+  };
+  let best = null;
+  for (const C of [1, 2, 4, 8]) {                            /* equal chunks of C bars: the repeats are shared */
+    if (C > maxB) continue;
+    const cuts = []; for (let b = 0; b < nb; b += C) cuts.push([b, Math.min(nb, b + C)]);
+    const r = make(cuts); r.C = C; if (!best || (!r.cut && best.cut) || (r.cut === best.cut && r.drop < best.drop)) best = r;
   }
-  if (!best) {                                              /* nothing repeats enough: 8 patterns of the longest size, the rest left out */
-    const C = Math.max(1, Math.min(8, Math.floor(128 / barSteps))), nch = Math.min(8, Math.ceil(bars / C)), per = {}; let drop = 0;
-    for (const u of use) {
-      const ch = Array.from({ length: nch }, () => []);
-      for (const e of u.g.ev) { const b = Math.floor(e.at / (C * barTk)); if (b < nch) ch[b].push(e); }
-      per[u.t] = { uniq: ch.map(c => { c.sort((a, b) => a.at - b.at || a.note - b.note); drop += Math.max(0, c.length - 128); return { ev: c }; }), idx: ch.map((_, i) => i) };
-    }
-    best = { C, nch, per, drop, cut: true };
+  if (best.drop || best.cut) {                               /* a dense song: chunks as long as 128 notes a track and 8 bars allow */
+    const cuts = []; let s0 = 0;
+    while (s0 < nb) { let e0 = s0 + 1;
+      while (e0 < nb && e0 - s0 < maxB && use.every(u => { let n = 0; for (let b = s0; b <= e0; b++) n += byBar[u.t][b].length; return n <= 128; })) e0++;
+      cuts.push([s0, e0]); s0 = e0; }
+    const r = make(cuts); r.C = 0; if ((!r.cut && best.cut) || (r.cut === best.cut && r.drop < best.drop)) best = r;
   }
-  const { C, nch, per } = best, cs = C * barSteps, out = [], w8 = v => out.push(v & 255), w16 = v => { w8(v); w8(v >> 8); };
+  const { per, cuts } = best, out = [], w8 = v => out.push(v & 255), w16 = v => { w8(v); w8(v >> 8); };
   const wf = v => { const b = new Uint8Array(4); new DataView(b.buffer).setFloat32(0, v, true); out.push(...b); };
-  [0x47, 0x42, 0x50, 0x4A].forEach(w8); w8(2); wf(Math.round(600000000 / (M.tempo || 500000)) / 10);
+  [0x47, 0x42, 0x50, 0x4A].forEach(w8); w8(2); wf(Math.round(bpm0 * f * 10) / 10);
   for (let t = 0; t < 8; t++) {
     w8(t === 3 ? 1 : 0); w8(8); w8(1); w8(0); for (let i = 0; i < 16; i++) wf(0);
     wf(t === 3 ? 1.0 : 0.5); wf(0.5); wf(0); wf(0.1); w8(0); w8(0); w8(0);
   }
-  const pats = []; let tot = 0;
-  for (const u of use) per[u.t].uniq.forEach((p, i) => { pats.push([u.t, i, p.ev.slice(0, 128).map(e => ({ ...e, at: e.at % (C * barTk) }))]); });
+  const pats = []; for (const u of use) per[u.t].uniq.forEach((p, i) => pats.push([u.t, i, p]));
   w16(pats.length);
-  for (const [t, i, ev] of pats) {
-    w8(t); w8(i); w16(cs); w16(ev.length); w8(0);
-    for (const e of ev) { w16(e.at); w16(Math.min(e.len, cs * 96 - e.at)); w8(e.note); w8(e.vel); w8(0); w8(1); tot++; }
+  for (const [t, i, p] of pats) {
+    const ev = p.ev.slice(0, 128); w8(t); w8(i); w16(p.steps); w16(ev.length); w8(0);
+    for (const e of ev) { w16(e.at); w16(Math.max(1, Math.min(e.len, p.steps * 96 - e.at))); w8(e.note); w8(e.vel); w8(0); w8(1); }
   }
-  const ent = []; let prev = '';
-  for (let b = 0; b < nch; b++) {
-    const pat = [0, 1, 2, 3, 4].map(t => per[t] ? per[t].idx[b] : 0), k = pat.join(',');
-    if (k !== prev) ent.push([b * C, pat]); prev = k;
-  }
-  w16(ent.length); w16(nch * C);
+  const ent = []; let prev = '', total = 0;
+  cuts.forEach(([s0, e0], c) => {
+    const pat = [0, 1, 2, 3, 4].map(t => per[t] ? per[t].idx[c] : 0), k = pat.join(',');
+    if (k !== prev) ent.push([s0, pat]); prev = k; total = e0;
+  });
+  w16(ent.length); w16(total);
   for (const [bar, pat] of ent) { w16(bar); w8(0); for (let t = 0; t < 8; t++) w8(t < 5 ? pat[t] : 0); }
-  return { f: new Uint8Array(out), info: { n: use.reduce((a, u) => a + u.g.ev.length, 0), tracks: use.length, bars: nch * C, C, dropped: best.drop, cut: !!best.cut, more: gs.length - use.length - (drums ? 0 : 0), bpm: Math.round(600000000 / (M.tempo || 500000)) / 10 } };
+  return { f: new Uint8Array(out), info: { n: use.reduce((a, u) => a + u.g.ev.length, 0), tracks: use.length, bars: total, C: best.C, dropped: best.drop, cut: best.cut || cutBars, fast: f, bpm: Math.round(bpm0 * f * 10) / 10 } };
 }
 function midiToProject() {
   pick((d, nm) => {
@@ -111,7 +122,7 @@ function midiToProject() {
       const B = m2Build(M); if (!B) { log(L('m2Bad'), 'bad'); return; }
       const i = B.info, base = (nm || 'song').replace(/\.[^.]*$/, '').replace(/[\\/:*?"<>|]/g, '-') || 'song';
       S3P_LAST = { f: B.f, name: base + '.s3p' };
-      log(s3pFmt(L('m2Done'), { n: i.n, t: i.tracks, b: i.bars, c: i.C, bpm: i.bpm }) + (i.dropped ? ' ' + s3pFmt(L('m2Drop'), { d: i.dropped }) : '') + (i.cut ? ' ' + L('m2Cut') : ''), i.dropped || i.cut ? 'warn' : 'ok');
+      log(s3pFmt(L('m2Done'), { n: i.n, t: i.tracks, b: i.bars, c: i.C, bpm: i.bpm }) + (i.dropped ? ' ' + s3pFmt(L('m2Drop'), { d: i.dropped }) : '') + (i.fast > 1 ? ' ' + s3pFmt(L('m2Fast'), { f: i.fast }) : '') + (i.cut ? ' ' + L('m2Cut') : ''), i.dropped || i.cut ? 'warn' : 'ok');
       drawProjects();
     } catch (e) { fail(e); }
   }, '.mid,.midi');
