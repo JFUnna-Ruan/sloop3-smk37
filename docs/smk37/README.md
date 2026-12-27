@@ -43,6 +43,8 @@ reports its model (identity `SMK-37 Pro_9XY` / `SMK-37 Elite_9XY`) and carries a
 back. Use the package of your model. Checked here: the two packages differ only in those names (and their checksums), and
 both load in fm1-emu. Not checked: any real SDK package, or any unit.
 
+Confirmed on hardware: V3.5.3 on an Elite (the MIDI clock out of the TRS jack to an FM-1); V3.5.4 on an Elite (a song changes its parts) and on a Pro (a user reports it works).
+
 ## Controls (phase 8)
 
 Through compat.c the FM-1's buttons, encoders, 27 keys and the pads (as the 16 white keys in reading order: notes, or the
