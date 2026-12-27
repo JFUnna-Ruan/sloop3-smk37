@@ -25,6 +25,9 @@ SMK_PATCH = [
     ("s.onclick = () => { KD.dest = d; drawMkKit(); };", "s.onclick = () => { if (lock) return; KD.dest = d; drawMkKit(); };\n    if (lock) s.style.cssText = 'cursor:not-allowed;border:1px dashed #9aa0ab;background:transparent;opacity:.55';"),
     ("s.append(el('b', '', kDest(d) + ' '), el('span', 'dim', d === KPAIR ? L('mkBig') : L('mkOne')), el('br'), el('span', un.length ? 'warn' : 'dim', un.length ? un.join(' + ') : (KD.slots ? L('emptySlot') : '')));",
      "s.append(el('b', lock ? 'dim' : '', kDest(d) + ' '), el('span', 'dim', lock ? '' : d === KPAIR ? L('mkBig') : L('mkOne')), el('br'), el('span', lock ? 'dim' : un.length ? 'warn' : 'dim', lock ? L('smkLocked') : un.length ? un.join(' + ') : (KD.slots ? L('emptySlot') : '')));"),
+    ("if (!confirm(L('sureP'))) return; try { await fileWrite(0, 0, f);", "if (!confirm(L('sureP') + s3pText(f))) return; try { await fileWrite(0, 0, f);"),
+    ("d.append(a, b, o); g.appendChild(d);\n  }\n}", "s3pSlot(c, g, d, a, b, o, button(L('prevP'), () => pick((f, nm) => { S3P_LAST = { f, name: nm }; drawProjects(); }, '.s3p'), 'sm'));\n  }\n  if (S3P_LAST) s3pCard(P);\n}"),
+    ("c.appendChild(r);\n  const g = el('div', 'slots');", "c.appendChild(r); s3pTop(c);\n  const g = el('div', 'slots');"),
 ]
 def rd(n):
     with open(os.path.join(SRC, n), encoding='utf-8') as f: return f.read()
@@ -33,8 +36,8 @@ def main():
     smk = '--smk37' in sys.argv                       # SLOOP 3 - SMK-37: its own file, its own title and skin (web/src/editor-smk.css)
     av = [a for a in sys.argv[1:] if a not in ('--smk37', '--fm1x')]
     out = av[0] if av else os.path.join(SRC, '..', 'editor-smk37.html' if smk else 'editor-fm1x.html' if fx else 'editor.html')
-    names = JS[:JS.index('banks.js')] + ['smk.js', 'tracker.js'] + JS[JS.index('banks.js'):] if smk else JS
-    if smk: names = names[:names.index('main.js')] + ['lang-de.js', 'lang-it.js', 'lang-ru.js', 'lang-zh.js', 'lang-ja.js', 'lang-pt.js', 'lang-extra.js'] + names[names.index('main.js'):]
+    names = JS[:JS.index('banks.js')] + ['smk.js', 's3pview.js', 'tracker.js'] + JS[JS.index('banks.js'):] if smk else JS
+    if smk: names = names[:names.index('main.js')] + ['lang-de.js', 'lang-it.js', 'lang-ru.js', 'lang-zh.js', 'lang-ja.js', 'lang-pt.js', 'lang-extra.js', 's3pview-lang.js'] + names[names.index('main.js'):]
     if fx:
         names = JS[:JS.index('banks.js')] + ['fm1x.js', 'tracker.js'] + JS[JS.index('banks.js'):]
         names = names[:names.index('main.js')] + ['lang-de.js', 'lang-it.js', 'lang-ru.js', 'lang-zh.js', 'lang-ja.js', 'lang-pt.js', 'fm1x-post.js'] + names[names.index('main.js'):]
