@@ -41,7 +41,7 @@ One hardware, one firmware, two names. `tools/mkfwsc_smk37.py ... --model both` 
 reports its model (identity `SMK-37 Pro_9XY` / `SMK-37 Elite_9XY`) and carries an update loader of that model's name
 (`ota-SMK-37 Pro_900` / `ota-SMK-37 Elite_900`), so M-Vave's updater still takes each unit's own factory package
 back. Use the package of your model. Checked here: the two packages differ only in those names (and their checksums), and
-both load in fm1-emu. Not checked: any real SDK package, or any unit.
+both load in fm1-emu. Installed and working on real units (see below).
 
 Confirmed on hardware: V3.5.3 on an Elite (the MIDI clock out of the TRS jack to an FM-1); V3.5.4 on an Elite (a song changes its parts) and on a Pro (a user reports it works).
 
