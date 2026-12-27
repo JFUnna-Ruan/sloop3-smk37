@@ -8,7 +8,7 @@
 #include "smk_ui.h"
 #define TRS_N 64u                                          /* bytes; a byte that does not fit is dropped (never blocks) */
 static uint8_t ring[TRS_N]; static volatile uint8_t head, tail;
-static uint8_t up;
+static uint8_t up, busy;
 #if !__STDC_HOSTED__
 #define UT1_CON0 (*(volatile uint32_t *)0x12100u)
 #define UT1_CON1 (*(volatile uint32_t *)0x12104u)
@@ -32,13 +32,14 @@ void trs_midi_open(void)
     __asm__ volatile("csync" ::: "memory");
     UT1_CON0 |= 1u;                                        /* enabled, transmit only */
     __asm__ volatile("csync" ::: "memory");
-    head = tail = 0; up = 1;
+    head = tail = 0; up = 1; busy = 0;
 }
 void smk_trs_poll(void)                                    /* from the panel tick (RAM) */
 {
-    if (!up || head == tail || !(UT1_CON0 & 0x8000u)) return;   /* nothing, or the last byte not gone yet */
+    if (!up || head == tail) return;                       /* nothing */
+    if (busy) { if (!(UT1_CON0 & 0x8000u)) return; busy = 0; }   /* the last byte not gone yet (TPND is 0 until a first byte has gone: no byte, no wait) */
     UT1_CON0 |= 0x2000u;                                   /* clear TPND */
-    UT1_BUF = ring[tail]; tail = (uint8_t)((tail + 1u) % TRS_N);
+    UT1_BUF = ring[tail]; tail = (uint8_t)((tail + 1u) % TRS_N); busy = 1;
     __asm__ volatile("csync" ::: "memory");
 }
 #else

@@ -1,6 +1,6 @@
 # Sloop3-Smk37
 
-The firmware is called **Sloop3-Smk37**: SLOOP 3 on the M-Vave SMK-37. It shows that name at the start, in the menu (VERSION 3.5.2-SMK37) and as its USB-MIDI port; the package's product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
+The firmware is called **Sloop3-Smk37**: SLOOP 3 on the M-Vave SMK-37. It shows that name at the start, in the menu (VERSION 3.5.3-SMK37) and as its USB-MIDI port; the package's product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
 
 
 Status: not tested on hardware. It does build for the chip (pi32v2 LLVM, see the main README: `fw/build_smk37.sh toolchain/bin`),
@@ -81,7 +81,7 @@ owner of this port prefers losing an FX to losing an instrument).
 - **Sustain pedal:** the rest level is read at power-on (either polarity); down when 450+ away, up within 250, three equal readings in a row; down for over 120 s without a change: the new rest. Down keeps the notes let go sounding (KBD HOLD's mechanism, synth tracks with the arp off) and sends CC 64. Not tested on a unit.
 - **Outer keys:** drum sounds of the drum track on every screen: C3 kick, C#3 clap, D3 snare, D#3 rim, E3 hat; G#5 cowbell, A5 open hat, A#5 tom, B5 crash, C6 ride. They share key slots with some black keys (F#3...), so a black key and an outer key pressed together can end each other's note.
 - **`<` `>`:** one SELECT click back / forward.
-- **TRS MIDI OUT:** UART1 TX on PC7 at 31250 baud, every MIDI message the firmware sends, with or without a computer. "Analysis, unconfirmed on a unit" in the kit.
+- **TRS MIDI OUT:** UART1 TX on PC7 at 31250 baud, every MIDI message the firmware sends, with or without a computer. V3.5.3: confirmed on an Elite (the MIDI clock reached an FM-1 on its TRS MIDI IN, with the SMK-37 as master). In V3.5.2 and before it sent nothing: the transmitter waited for a flag that only appears after the first byte has gone. The MIDI clock out (GLO > MIDI 2 > CLOCK) now also goes out on this jack with no computer connected.
 - **Not done:** USR3 and USR4 are not removed from the SAMPLE/GRAIN/SLICE/TEXTURE source lists (that would change value ranges shared with the FM-1 and its editor): there they read "--" and make no sound.
 - RAM: the CRC-32 table is a 16-entry nibble table on the SMK (the FM-1 keeps the byte table).
 

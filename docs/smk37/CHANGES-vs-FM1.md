@@ -7,7 +7,7 @@ Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro a
 ## 1. The two models
 - Two packages from one source: **SMK-37 Pro** and **SMK-37 Elite** (`-DSMK_ELITE`). The splash shows the logo with "SMK-37 PRO" or "SMK-37 ELITE" under it.
 - Use a package only on its own model (Pro on Pro, Elite on Elite). Never an FM-1 package on an SMK or the reverse.
-- The firmware is named **Sloop3-Smk37** (menu: VERSION 3.5.2-SMK37; USB-MIDI port). The product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
+- The firmware is named **Sloop3-Smk37** (menu: VERSION 3.5.3-SMK37; USB-MIDI port). The product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
 
 ## 2. Hardware (hal/smk37)
 - Panel: 37 velocity keys, 16 RGB pads (WS2812 over SPI1 DMA), 8 knobs, 4 faders, pitch wheel, mod wheel, sustain pedal, 19 button LEDs, the LCD (no backlight pin), battery.
@@ -89,3 +89,7 @@ KNOB BANK + FADER BANK together switch the pads' bank. Knobs are absolute (0-127
 ## DX7 picker: volume levelling (web page, not firmware)
 `dx7-picker.html` ("Sort DX7 banks") has a box, on by default, "Level the volume of the 27 voices when saving". At save it renders each voice offline with the page's port of the FM6 engine (K-weighted, the loudest 400 ms of 2 s, three keys, as `tests/level_tool.c` measures a sound) and moves the output level of the voice's carriers until it matches the median of the factory sounds, to within 0.4 dB. The port agrees with the firmware's engine to about 0.34 dB (600 voices). Voices that are silent are left as they are; voices whose carriers are already at 99 and are still too quiet stay as they are (the page says how many). The saved selection (.json) is not changed, only the .syx. `tests/level_tool.c vmem FILE N` measures voices of a file of 128-byte VMEMs with the real engine.
 
+## V3.5.3: MIDI on the TRS jack really works; clock out without a computer
+- The TRS MIDI OUT (UART1 TX on PC7) sent nothing up to V3.5.2: `smk_trs_poll` waited for the transmit-pending flag before the first byte, and the flag only rises after a byte has gone. It now sends the first byte at once and waits for the flag only for the next ones (`hal/smk37/uart.c`). Confirmed on an Elite with the other end an FM-1's TRS MIDI IN.
+- The clock out (CLOCK = OUT, SYNC INT) used to run only with a computer on USB. On the SMK-37 it now runs always (`CLK_PORT_READY` in `fw/main.c`), so the clock, START and STOP reach the TRS jack, and USB too when a host is there. The screen says "CLOCK ON USB + TRS". Two units: the SMK-37 as master (GLO > MIDI 2 > CLOCK OUT), an FM-1 as follower (GLO > SYSTEM > SYNC EXT, cable from the SMK-37's jack to the FM-1's MIDI jack; if nothing arrives, the other TRS type). The SMK-37 has no MIDI IN, and the FM-1 build does not send on its jack, so only this direction.
+- The FM-1 build is unchanged (hash `b791c8673e01a80d`).

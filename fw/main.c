@@ -92,7 +92,7 @@
 #ifdef BOARD_SMK37
 # define FW_NAME "Sloop3-Smk37"                                   /* (the SMK-37's build: its name, in the splash, USB and the editor) */
 # undef VERSION
-# define VERSION "3.5.2-SMK37"
+# define VERSION "3.5.3-SMK37"
 # ifdef SMK_ELITE
 #  define SPLASH_VER "SMK-37 ELITE"                              /* (under the logo: the model, as the package reports it; the small font has capitals only) */
 # else
@@ -639,10 +639,17 @@ static int ext_on(uint32_t now) { return MC.sync == MIDI_SYNC_EXT && mclk_alive(
 /* the clock out (CLK ON, SYNC INT): 24 pulses a beat at the tempo, stopped too (the other gear knows the tempo
  * before PLAY); START with the downbeat's pulse, STOP */
 static uint8_t co_play; static uint32_t co_pulse; static float co_acc;
+#ifdef BOARD_SMK37
+#define CLK_MSG "CLOCK ON USB + TRS"
+#define CLK_PORT_READY() 1                                       /* (the TRS jack always listens: no computer needed) */
+#else
+#define CLK_MSG "CLOCK SENT ON USB"
+#define CLK_PORT_READY() usb_midi_ready()
+#endif
 static void clock_out_block(void)
 {
-    if (!MC.clk_out || ext_on(blk_t) || !usb_midi_ready()) {
-        if (co_play && usb_midi_ready()) midi_out(0xFC, 0, 0, 1);
+    if (!MC.clk_out || ext_on(blk_t) || !CLK_PORT_READY()) {
+        if (co_play && CLK_PORT_READY()) midi_out(0xFC, 0, 0, 1);
         co_play = 0; co_acc = 0.0f; return;
     }
     if (Q.playing) {
@@ -5182,7 +5189,7 @@ COLD static void encoders(void)
                 say(MC.out == MIDI_OUT_KEYS ? "OUT: THE KEYS" : MC.out == MIDI_OUT_SEQ ? "OUT: KEYS, SEQUENCER, ARP" : "MIDI OUT OFF"); }
             if (f == 2) { MC.sync = (uint8_t)(d > 0 ? MIDI_SYNC_EXT : MIDI_SYNC_INT);
                 say(MC.sync == MIDI_SYNC_EXT ? "FOLLOWS THE MIDI CLOCK (USB, TRS)" : "INTERNAL TEMPO"); }
-            if (f == 3) { MC.clk_out = (uint8_t)(d > 0); say(MC.clk_out ? "CLOCK SENT ON USB" : "CLOCK OUT OFF"); }
+            if (f == 3) { MC.clk_out = (uint8_t)(d > 0); say(MC.clk_out ? CLK_MSG : "CLOCK OUT OFF"); }
             if (f == 4) { MC.dmap = (uint8_t)(d > 0 ? MIDI_DMAP_PADS : MIDI_DMAP_GM); say(MC.dmap ? "DRUMS: NOTES 36 TO 51" : "DRUMS: GM NOTES (36 KICK, 38 SNARE)"); }
             if (f == 5) { int x = m_rmch + d; m_rmch = (uint8_t)(x < 0 ? 0 : x > 16 ? 16 : x); say(m_rmch ? "REMOTE: CC 102-115 = THE BUTTONS" : "REMOTE OFF"); }
             if (f == 6) { int x = m_fxch + d; m_fxch = (uint8_t)(x < 0 ? 0 : x > 16 ? 16 : x); say(m_fxch ? "FX CH: NOTES 53-79 = THE PUNCH-INS" : "FX CH OFF"); }
