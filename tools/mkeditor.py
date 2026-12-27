@@ -36,10 +36,10 @@ def main():
     smk = '--smk37' in sys.argv                       # SLOOP 3 - SMK-37: its own file, its own title and skin (web/src/editor-smk.css)
     av = [a for a in sys.argv[1:] if a not in ('--smk37', '--fm1x')]
     out = av[0] if av else os.path.join(SRC, '..', 'editor-smk37.html' if smk else 'editor-fm1x.html' if fx else 'editor.html')
-    names = JS[:JS.index('banks.js')] + ['smk.js', 's3pview.js', 'tracker.js'] + JS[JS.index('banks.js'):] if smk else JS
+    names = JS[:JS.index('banks.js')] + ['smk.js', 's3pview.js', 'midi2s3p.js', 'tracker.js'] + JS[JS.index('banks.js'):] if smk else JS
     if smk: names = names[:names.index('main.js')] + ['lang-de.js', 'lang-it.js', 'lang-ru.js', 'lang-zh.js', 'lang-ja.js', 'lang-pt.js', 'lang-extra.js', 's3pview-lang.js'] + names[names.index('main.js'):]
     if fx:
-        names = JS[:JS.index('banks.js')] + ['fm1x.js', 's3pview.js', 'tracker.js'] + JS[JS.index('banks.js'):]
+        names = JS[:JS.index('banks.js')] + ['fm1x.js', 's3pview.js', 'midi2s3p.js', 'tracker.js'] + JS[JS.index('banks.js'):]
         names = names[:names.index('main.js')] + ['lang-de.js', 'lang-it.js', 'lang-ru.js', 'lang-zh.js', 'lang-ja.js', 'lang-pt.js', 's3pview-lang.js', 'fm1x-post.js'] + names[names.index('main.js'):]
     js = '\n'.join(rd(n).replace('SMK-37', 'FM-1') if (fx and not smk and n.startswith('s3pview')) else rd(n) for n in names)
     js += '\n' + rd('s3-mobile.js')

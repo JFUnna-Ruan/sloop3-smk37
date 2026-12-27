@@ -100,3 +100,5 @@ KNOB BANK + FADER BANK together switch the pads' bank. Knobs are absolute (0-127
 Saving a project (or a backup) from the editor now asks for the name and the folder (save dialog in Chrome/Edge; in other browsers it asks the name and downloads).
 
 `editor-fm1.html` (FM-1 editor) now has the same Projects page (preview, SEND TO THE FM-1, clearer buttons, save asks name and folder) and an SMK-37 button at the top that opens the SMK-37 editor (the SMK-37 editor already had an FM-1 button). Web only.
+
+Editors (SMK-37 and FM-1), PROJECTS page: **MIDI FILE TO PROJECT** turns a .mid into a project in the preview, in the page (`web/src/midi2s3p.js`; written as project format 2, checked with the firmware's own loader): channel 10 is the drums (GM drums onto the 16 pads), the 4 busiest other channels the tracks, tempo and time signature read, the song cut into patterns (repeats shared; up to 64 bars, 8 patterns a track, 128 notes a pattern, with a warning for what does not fit). Web only.

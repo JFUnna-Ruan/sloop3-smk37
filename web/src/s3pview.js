@@ -147,7 +147,7 @@ function s3pCard(P) {
 function s3pSlot(c, g, d, a, b, o, pv) {
   g.style.display = 'block'; d.style.cssText = 'width:100%;max-width:none;box-sizing:border-box';
   const gr = el('div'); gr.style.cssText = 'display:flex;flex-direction:column;gap:2px;margin-top:8px';
-  for (const [btn, k] of [[a, 'projD1'], [b, 'projD2'], [o, 'projD3'], [pv, 'projD4']]) {
+  for (const [btn, k] of [[a, 'projD1'], [b, 'projD2'], [o, 'projD3'], [pv, 'projD4'], [button(L('midiB'), midiToProject, 'sm'), 'projD5']]) {
     const t = el('div', 'dim', L(k)); t.style.cssText = 'font-size:12px;margin:0 0 8px 4px'; btn.style.alignSelf = 'flex-start'; gr.append(btn, t);
   }
   d.appendChild(gr); g.appendChild(d);
