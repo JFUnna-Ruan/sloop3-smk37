@@ -22,6 +22,8 @@
 
 The M-VAVE updater cannot update a running Sloop3-Smk37: update through the same route.
 
+The third-party USB utility **M-Flasher** (asks for a `.fwsc`) also installs and verifies the `.fwsc` packages: tested on an Elite, with the Elite package. It does not recognise SLOOP 3 and shows "Firmware: unknown / Model not certain"; that is harmless. The Pro package runs exactly the same firmware as the Elite one (only the model name it reports differs). Make the full backup first, as always.
+
 ## Safety
 The tools never write the boot area (0x00000-0x03FFF), BTIF (0xC0000-0xC0FFF), the factory calibration (0xC1000-0xC1FFF), the stock resources (0xF4000-0xFDFFF) or key_mac (0xFF000-0xFFFFF). Packages built with `--emu-test` are for the emulator only and must never be written to a unit.
 
