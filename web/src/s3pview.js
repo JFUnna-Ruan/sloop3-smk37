@@ -133,11 +133,12 @@ function s3pCard(P) {
       tb.appendChild(tr);
     }
     c.appendChild(tb);
+    try { const TP = tlRead(f); if (TP) tlCard(c, TP); } catch (e) { /* no timeline for a file this page cannot read */ }
     if (!NAMES.presets.length) c.appendChild(el('div', 'dim', L('prevNoNames')));
     if (R.ver > 17) c.appendChild(el('div', 'warn', s3pFmt(L('prevNew'), { v: R.ver })));
   }
   const r = el('div', 'tools'); r.style.marginTop = '8px';
-  if (R) { const sb = button(L('prevSend'), async () => {
+  if (R && !S3P_LAST.live) { const sb = button(L('prevSend'), async () => {
     if (!confirm(L('sureP'))) return;
     try { await fileWrite(0, 0, f); await retryBusy(() => refreshInfo(), 80); log(L('wrote'), 'ok');
       if (R.songN > 0) { try { await songRead(); if (!SONG.play) { await layerKey(BTN.SAVE, WHITE_KEY[12]); await songRead(); } if (SONG.play) log(L('songOn'), 'ok'); } catch (e2) { /* the song mode stays as it was */ } }
@@ -149,7 +150,7 @@ function s3pCard(P) {
 function s3pSlot(c, g, d, a, b, o, pv) {
   g.style.display = 'block'; d.style.cssText = 'width:100%;max-width:none;box-sizing:border-box';
   const gr = el('div'); gr.style.cssText = 'display:flex;flex-direction:column;gap:2px;margin-top:8px';
-  for (const [btn, k] of [[a, 'projD1'], [b, 'projD2'], [o, 'projD3'], [pv, 'projD4'], [button(L('midiB'), midiToProject, 'sm'), 'projD5'], [button(L('sloopB'), sloopSongToProject, 'sm'), 'projD6']]) {
+  for (const [btn, k] of [[a, 'projD1'], [b, 'projD2'], [o, 'projD3'], [pv, 'projD4'], [button(L('midiB'), midiToProject, 'sm'), 'projD5'], [button(L('sloopB'), sloopSongToProject, 'sm'), 'projD6'], [button(L('tlLive'), tlLive, 'sm'), 'projD7']]) {
     const t = el('div', 'dim', L(k)); t.style.cssText = 'font-size:12px;margin:0 0 8px 4px'; btn.style.alignSelf = 'flex-start'; gr.append(btn, t);
   }
   d.appendChild(gr); g.appendChild(d);

@@ -17,9 +17,22 @@ function draw(t) {
   if (!info) return;
   if (t === 'sound') soundLoad(); else if (t === 'seq') rollLoad(); else if (t === 'song') songRead(); else if (t === 'library' && !LIB.f) libRead();
 }
+/* the side bar: the tabs in groups (a group folds with a click, and stays so) */
+const TGROUPS = [['grpPlay', ['live', 'mixer']], ['grpMake', ['seq', 'tracker', 'arr', 'song']],
+  ['grpSounds', ['sound', 'library', 'samples', 'mkkit', 'kits', 'drumsynth', 'fm6']], ['grpProj', ['projects', 'padcol', 'settings', 'theme']]];
+function tabsFolded() { try { return JSON.parse(localStorage.getItem('sloop3.fold') || '{}'); } catch (e) { return {}; } }
 function drawTabs() {
-  const n = $('tabs'); n.innerHTML = '';
-  for (const [k, ic] of TABS) { const b = el('button'); b.dataset.t = k; b.append(el('i', '', ic), el('span', '', L('tab_' + k))); b.onclick = () => showTab(k); if (k === tab) b.classList.add('on'); n.appendChild(b); }
+  const n = $('tabs'); n.innerHTML = ''; const fold = tabsFolded(), have = TABS.map(x => x[0]), used = new Set();
+  const groups = TGROUPS.map(([g, ks]) => [g, ks.filter(k => have.includes(k))]);
+  const rest = have.filter(k => !TGROUPS.some(g => g[1].includes(k))); if (rest.length) groups.push(['grpProj', rest]);
+  for (const [g, ks] of groups) {
+    if (!ks.length) continue;
+    const open = !fold[g] || ks.includes(tab), h = el('div', 'tgrp', (open ? '▾ ' : '▸ ') + L(g));
+    h.onclick = () => { const f = tabsFolded(); f[g] = open ? 1 : 0; try { localStorage.setItem('sloop3.fold', JSON.stringify(f)); } catch (e) {} drawTabs(); };
+    n.appendChild(h);
+    if (!open) continue;
+    for (const k of ks) { const x = TABS.find(y => y[0] === k); const b = el('button'); b.dataset.t = k; b.append(el('i', '', x[1]), el('span', '', L('tab_' + k))); b.onclick = () => showTab(k); if (k === tab) b.classList.add('on'); n.appendChild(b); }
+  }
 }
 function words2() {
   document.documentElement.lang = lang;
