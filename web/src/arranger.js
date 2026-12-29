@@ -6,37 +6,37 @@
  * right edge to resize; Delete joins it to the one before; the last edge sets the song's length. Nothing goes to the keyboard until SEND.
  * The notes come from the project now on the keyboard (timeline.js's reader); the song's export as MIDI is timeline.js's. */
 const ARR_T = {
-  en: {  grpPlay: 'Play', grpMake: 'Compose', grpSounds: 'Sounds', grpProj: 'Project', tab_arr: 'Arranger', arrHelp: 'The song with all the tracks at once. Click a block, then 1-8 picks its pattern, M mutes it, Delete joins it to the one before; double-click splits a block at the bar; drag a block\'s right edge to resize it (the last one sets the song\'s length). Nothing goes to the keyboard until SEND TO THE KEYBOARD.',
+  en: { arrSecB: 'SECTION', arrSecT: 'Section', arrSecN: 'Name', arrSecD: 'DELETE SECTION', arrSecH: 'Click a section label to name it; drag its right edge to resize.', arrSecP: ['Intro','Verse','Chorus','Bridge','Outro'],  grpPlay: 'Play', grpMake: 'Compose', grpSounds: 'Sounds', grpProj: 'Project', tab_arr: 'Arranger', arrHelp: 'The song with all the tracks at once. Click a block, then 1-8 picks its pattern, M mutes it, Delete joins it to the one before; double-click splits a block at the bar; drag a block\'s right edge to resize it (the last one sets the song\'s length). Nothing goes to the keyboard until SEND TO THE KEYBOARD.',
     arrRead: 'READ FROM THE KEYBOARD', arrSend: 'SEND TO THE KEYBOARD', arrZoom: 'Zoom', arrMore: '+4 BARS', arrStart: 'START A SONG', arrBars: '{n} bars', arrNone: 'No song on the keyboard yet: START A SONG puts the patterns of each track in 4 bars.', arrSel: '{t} · bars {a}-{b}',
     arrPat: 'Pattern', arrMute: 'MUTE', arrSplit: 'SPLIT', arrDel: 'JOIN TO THE PREVIOUS', arrOpen: 'OPEN IN THE SEQUENCER', arrSent: 'Song sent: {n} entries, {b} bars.', arrMany: 'Too many bar changes for the keyboard ({n}; 96 at most): join some blocks.', arrDirty: 'Not sent yet', arrNeed: 'Connect the keyboard to see its song as an arrangement.', arrPick: 'Click a block to edit it.' },
-  fr: {  grpPlay: 'Jouer', grpMake: 'Composer', grpSounds: 'Sons', grpProj: 'Projet', tab_arr: 'Arrangeur', arrHelp: 'Le morceau avec toutes les pistes à la fois. Clique un bloc, puis 1-8 choisit son pattern, M le met en sourdine, Suppr le joint au précédent ; double-clic coupe un bloc à la mesure ; tire le bord droit d\'un bloc pour le redimensionner (le dernier fixe la longueur du morceau). Rien ne part vers le clavier avant ENVOYER AU CLAVIER.',
+  fr: { arrSecB: 'SECTION', arrSecT: 'Section', arrSecN: 'Nom', arrSecD: 'SUPPRIMER LA SECTION', arrSecH: 'Clique une étiquette de section pour la nommer ; tire son bord droit pour la redimensionner.', arrSecP: ['Intro','Couplet','Refrain','Pont','Outro'],  grpPlay: 'Jouer', grpMake: 'Composer', grpSounds: 'Sons', grpProj: 'Projet', tab_arr: 'Arrangeur', arrHelp: 'Le morceau avec toutes les pistes à la fois. Clique un bloc, puis 1-8 choisit son pattern, M le met en sourdine, Suppr le joint au précédent ; double-clic coupe un bloc à la mesure ; tire le bord droit d\'un bloc pour le redimensionner (le dernier fixe la longueur du morceau). Rien ne part vers le clavier avant ENVOYER AU CLAVIER.',
     arrRead: 'LIRE DU CLAVIER', arrSend: 'ENVOYER AU CLAVIER', arrZoom: 'Zoom', arrMore: '+4 MESURES', arrStart: 'COMMENCER UN MORCEAU', arrBars: '{n} mesures', arrNone: 'Pas encore de morceau sur le clavier : COMMENCER UN MORCEAU met les patterns de chaque piste sur 4 mesures.', arrSel: '{t} · mesures {a}-{b}',
     arrPat: 'Pattern', arrMute: 'SOURDINE', arrSplit: 'COUPER', arrDel: 'JOINDRE AU PRÉCÉDENT', arrOpen: 'OUVRIR DANS LE SÉQUENCEUR', arrSent: 'Morceau envoyé : {n} entrées, {b} mesures.', arrMany: 'Trop de changements de mesure pour le clavier ({n} ; 96 au plus) : joins des blocs.', arrDirty: 'Pas encore envoyé', arrNeed: 'Connecte le clavier pour voir son morceau en arrangement.', arrPick: 'Clique un bloc pour le modifier.' },
-  es: {  grpPlay: 'Tocar', grpMake: 'Componer', grpSounds: 'Sonidos', grpProj: 'Proyecto', tab_arr: 'Arreglo', arrHelp: 'La canción con todas las pistas a la vez. Haz clic en un bloque, luego 1-8 elige su patrón, M lo silencia, Supr lo une al anterior; doble clic parte un bloque en el compás; arrastra el borde derecho de un bloque para cambiar su largo (el último fija el largo de la canción). Nada va al teclado hasta MANDAR AL TECLADO.',
+  es: { arrSecB: 'SECCIÓN', arrSecT: 'Sección', arrSecN: 'Nombre', arrSecD: 'BORRAR SECCIÓN', arrSecH: 'Haz clic en una etiqueta de sección para nombrarla; arrastra su borde derecho para cambiar su largo.', arrSecP: ['Intro','Estrofa','Estribillo','Puente','Final'],  grpPlay: 'Tocar', grpMake: 'Componer', grpSounds: 'Sonidos', grpProj: 'Proyecto', tab_arr: 'Arreglo', arrHelp: 'La canción con todas las pistas a la vez. Haz clic en un bloque, luego 1-8 elige su patrón, M lo silencia, Supr lo une al anterior; doble clic parte un bloque en el compás; arrastra el borde derecho de un bloque para cambiar su largo (el último fija el largo de la canción). Nada va al teclado hasta MANDAR AL TECLADO.',
     arrRead: 'LEER DEL TECLADO', arrSend: 'MANDAR AL TECLADO', arrZoom: 'Zoom', arrMore: '+4 COMPASES', arrStart: 'EMPEZAR UNA CANCIÓN', arrBars: '{n} compases', arrNone: 'Aún no hay canción en el teclado: EMPEZAR UNA CANCIÓN pone los patrones de cada pista en 4 compases.', arrSel: '{t} · compases {a}-{b}',
     arrPat: 'Patrón', arrMute: 'SILENCIAR', arrSplit: 'PARTIR', arrDel: 'UNIR AL ANTERIOR', arrOpen: 'ABRIR EN EL SECUENCIADOR', arrSent: 'Canción enviada: {n} entradas, {b} compases.', arrMany: 'Demasiados cambios de compás para el teclado ({n}; 96 como máximo): une algunos bloques.', arrDirty: 'Sin mandar aún', arrNeed: 'Conecta el teclado para ver su canción como arreglo.', arrPick: 'Haz clic en un bloque para editarlo.' },
-  de: {  grpPlay: 'Spielen', grpMake: 'Komponieren', grpSounds: 'Klänge', grpProj: 'Projekt', tab_arr: 'Arrangement', arrHelp: 'Der Song mit allen Spuren auf einmal. Block anklicken, dann wählt 1-8 sein Pattern, M schaltet ihn stumm, Entf verbindet ihn mit dem vorigen; Doppelklick teilt einen Block am Takt; den rechten Rand eines Blocks ziehen, um ihn zu verlängern (der letzte bestimmt die Songlänge). Nichts geht an die Tastatur, bis AN DIE TASTATUR SENDEN gedrückt wird.',
+  de: { arrSecB: 'ABSCHNITT', arrSecT: 'Abschnitt', arrSecN: 'Name', arrSecD: 'ABSCHNITT LÖSCHEN', arrSecH: 'Abschnittsetikett anklicken, um es zu benennen; den rechten Rand ziehen, um die Länge zu ändern.', arrSecP: ['Intro','Strophe','Refrain','Bridge','Outro'],  grpPlay: 'Spielen', grpMake: 'Komponieren', grpSounds: 'Klänge', grpProj: 'Projekt', tab_arr: 'Arrangement', arrHelp: 'Der Song mit allen Spuren auf einmal. Block anklicken, dann wählt 1-8 sein Pattern, M schaltet ihn stumm, Entf verbindet ihn mit dem vorigen; Doppelklick teilt einen Block am Takt; den rechten Rand eines Blocks ziehen, um ihn zu verlängern (der letzte bestimmt die Songlänge). Nichts geht an die Tastatur, bis AN DIE TASTATUR SENDEN gedrückt wird.',
     arrRead: 'VON DER TASTATUR LESEN', arrSend: 'AN DIE TASTATUR SENDEN', arrZoom: 'Zoom', arrMore: '+4 TAKTE', arrStart: 'SONG BEGINNEN', arrBars: '{n} Takte', arrNone: 'Noch kein Song auf der Tastatur: SONG BEGINNEN legt die Patterns jeder Spur auf 4 Takte.', arrSel: '{t} · Takte {a}-{b}',
     arrPat: 'Pattern', arrMute: 'STUMM', arrSplit: 'TEILEN', arrDel: 'MIT DEM VORIGEN VERBINDEN', arrOpen: 'IM SEQUENCER ÖFFNEN', arrSent: 'Song gesendet: {n} Einträge, {b} Takte.', arrMany: 'Zu viele Taktwechsel für die Tastatur ({n}; höchstens 96): Blöcke verbinden.', arrDirty: 'Noch nicht gesendet', arrNeed: 'Verbinde die Tastatur, um den Song als Arrangement zu sehen.', arrPick: 'Einen Block anklicken, um ihn zu bearbeiten.' },
-  it: {  grpPlay: 'Suonare', grpMake: 'Comporre', grpSounds: 'Suoni', grpProj: 'Progetto', tab_arr: 'Arrangiamento', arrHelp: 'Il brano con tutte le tracce insieme. Clicca un blocco, poi 1-8 sceglie il suo pattern, M lo silenzia, Canc lo unisce al precedente; doppio clic divide un blocco alla battuta; trascina il bordo destro di un blocco per ridimensionarlo (l\'ultimo fissa la lunghezza del brano). Nulla va alla tastiera finché non premi INVIA ALLA TASTIERA.',
+  it: { arrSecB: 'SEZIONE', arrSecT: 'Sezione', arrSecN: 'Nome', arrSecD: 'ELIMINA SEZIONE', arrSecH: "Clicca l'etichetta di una sezione per darle un nome; trascina il bordo destro per ridimensionarla.", arrSecP: ['Intro','Strofa','Ritornello','Ponte','Outro'],  grpPlay: 'Suonare', grpMake: 'Comporre', grpSounds: 'Suoni', grpProj: 'Progetto', tab_arr: 'Arrangiamento', arrHelp: 'Il brano con tutte le tracce insieme. Clicca un blocco, poi 1-8 sceglie il suo pattern, M lo silenzia, Canc lo unisce al precedente; doppio clic divide un blocco alla battuta; trascina il bordo destro di un blocco per ridimensionarlo (l\'ultimo fissa la lunghezza del brano). Nulla va alla tastiera finché non premi INVIA ALLA TASTIERA.',
     arrRead: 'LEGGI DALLA TASTIERA', arrSend: 'INVIA ALLA TASTIERA', arrZoom: 'Zoom', arrMore: '+4 BATTUTE', arrStart: 'INIZIA UN BRANO', arrBars: '{n} battute', arrNone: 'Ancora nessun brano sulla tastiera: INIZIA UN BRANO mette i pattern di ogni traccia su 4 battute.', arrSel: '{t} · battute {a}-{b}',
     arrPat: 'Pattern', arrMute: 'MUTO', arrSplit: 'DIVIDI', arrDel: 'UNISCI AL PRECEDENTE', arrOpen: 'APRI NEL SEQUENCER', arrSent: 'Brano inviato: {n} voci, {b} battute.', arrMany: 'Troppi cambi di battuta per la tastiera ({n}; massimo 96): unisci dei blocchi.', arrDirty: 'Non ancora inviato', arrNeed: 'Collega la tastiera per vedere il suo brano come arrangiamento.', arrPick: 'Clicca un blocco per modificarlo.' },
-  pt: {  grpPlay: 'Tocar', grpMake: 'Compor', grpSounds: 'Sons', grpProj: 'Projeto', tab_arr: 'Arranjo', arrHelp: 'A música com todas as pistas de uma vez. Clica num bloco, depois 1-8 escolhe o seu pattern, M silencia-o, Del une-o ao anterior; duplo clique parte um bloco no compasso; arrasta a borda direita de um bloco para mudar o tamanho (o último define a duração da música). Nada vai para o teclado até MANDAR PARA O TECLADO.',
+  pt: { arrSecB: 'SECÇÃO', arrSecT: 'Secção', arrSecN: 'Nome', arrSecD: 'APAGAR SECÇÃO', arrSecH: 'Clica na etiqueta de uma secção para lhe dar nome; arrasta a borda direita para mudar o tamanho.', arrSecP: ['Intro','Estrofe','Refrão','Ponte','Final'],  grpPlay: 'Tocar', grpMake: 'Compor', grpSounds: 'Sons', grpProj: 'Projeto', tab_arr: 'Arranjo', arrHelp: 'A música com todas as pistas de uma vez. Clica num bloco, depois 1-8 escolhe o seu pattern, M silencia-o, Del une-o ao anterior; duplo clique parte um bloco no compasso; arrasta a borda direita de um bloco para mudar o tamanho (o último define a duração da música). Nada vai para o teclado até MANDAR PARA O TECLADO.',
     arrRead: 'LER DO TECLADO', arrSend: 'MANDAR PARA O TECLADO', arrZoom: 'Zoom', arrMore: '+4 COMPASSOS', arrStart: 'COMEÇAR UMA MÚSICA', arrBars: '{n} compassos', arrNone: 'Ainda não há música no teclado: COMEÇAR UMA MÚSICA põe os patterns de cada pista em 4 compassos.', arrSel: '{t} · compassos {a}-{b}',
     arrPat: 'Pattern', arrMute: 'SILENCIAR', arrSplit: 'PARTIR', arrDel: 'UNIR AO ANTERIOR', arrOpen: 'ABRIR NO SEQUENCIADOR', arrSent: 'Música enviada: {n} entradas, {b} compassos.', arrMany: 'Demasiadas mudanças de compasso para o teclado ({n}; 96 no máximo): une alguns blocos.', arrDirty: 'Ainda não enviado', arrNeed: 'Liga o teclado para ver a música como arranjo.', arrPick: 'Clica num bloco para o editar.' },
-  ru: {  grpPlay: 'Игра', grpMake: 'Сочинение', grpSounds: 'Звуки', grpProj: 'Проект', tab_arr: 'Аранжировка', arrHelp: 'Песня со всеми дорожками сразу. Нажмите блок, затем 1-8 выбирает паттерн, M отключает звук, Del присоединяет к предыдущему; двойной щелчок делит блок по такту; потяните правый край блока, чтобы изменить длину (последний задаёт длину песни). На клавиатуру ничего не уходит, пока вы не нажмёте ОТПРАВИТЬ НА КЛАВИАТУРУ.',
+  ru: { arrSecB: 'РАЗДЕЛ', arrSecT: 'Раздел', arrSecN: 'Имя', arrSecD: 'УДАЛИТЬ РАЗДЕЛ', arrSecH: 'Нажмите метку раздела, чтобы назвать его; потяните правый край, чтобы изменить длину.', arrSecP: ['Intro','Куплет','Припев','Бридж','Outro'],  grpPlay: 'Игра', grpMake: 'Сочинение', grpSounds: 'Звуки', grpProj: 'Проект', tab_arr: 'Аранжировка', arrHelp: 'Песня со всеми дорожками сразу. Нажмите блок, затем 1-8 выбирает паттерн, M отключает звук, Del присоединяет к предыдущему; двойной щелчок делит блок по такту; потяните правый край блока, чтобы изменить длину (последний задаёт длину песни). На клавиатуру ничего не уходит, пока вы не нажмёте ОТПРАВИТЬ НА КЛАВИАТУРУ.',
     arrRead: 'ПРОЧИТАТЬ С КЛАВИАТУРЫ', arrSend: 'ОТПРАВИТЬ НА КЛАВИАТУРУ', arrZoom: 'Масштаб', arrMore: '+4 ТАКТА', arrStart: 'НАЧАТЬ ПЕСНЮ', arrBars: '{n} тактов', arrNone: 'На клавиатуре ещё нет песни: НАЧАТЬ ПЕСНЮ ставит паттерны каждой дорожки на 4 такта.', arrSel: '{t} · такты {a}-{b}',
     arrPat: 'Паттерн', arrMute: 'ЗВУК ВЫКЛ', arrSplit: 'РАЗДЕЛИТЬ', arrDel: 'ПРИСОЕДИНИТЬ К ПРЕДЫДУЩЕМУ', arrOpen: 'ОТКРЫТЬ В СЕКВЕНСОРЕ', arrSent: 'Песня отправлена: записей {n}, тактов {b}.', arrMany: 'Слишком много смен такта для клавиатуры ({n}; не больше 96): объедините блоки.', arrDirty: 'Ещё не отправлено', arrNeed: 'Подключите клавиатуру, чтобы увидеть песню как аранжировку.', arrPick: 'Нажмите блок, чтобы изменить его.' },
-  zh: {  grpPlay: '演奏', grpMake: '创作', grpSounds: '声音', grpProj: '项目', tab_arr: '编曲', arrHelp: '同时显示所有轨道的歌曲。点击一个块，然后按 1-8 选择模式，M 静音，Delete 并入前一块；双击在该小节处拆分；拖动块的右边缘调整长度（最后一块决定歌曲长度）。点“发送到键盘”之前不会发送任何内容。',
+  zh: { arrSecB: '段落', arrSecT: '段落', arrSecN: '名称', arrSecD: '删除段落', arrSecH: '点击段落标签可命名；拖动右边缘调整长度。', arrSecP: ['Intro','主歌','副歌','桥段','Outro'],  grpPlay: '演奏', grpMake: '创作', grpSounds: '声音', grpProj: '项目', tab_arr: '编曲', arrHelp: '同时显示所有轨道的歌曲。点击一个块，然后按 1-8 选择模式，M 静音，Delete 并入前一块；双击在该小节处拆分；拖动块的右边缘调整长度（最后一块决定歌曲长度）。点“发送到键盘”之前不会发送任何内容。',
     arrRead: '从键盘读取', arrSend: '发送到键盘', arrZoom: '缩放', arrMore: '+4 小节', arrStart: '开始一首歌', arrBars: '{n} 小节', arrNone: '键盘上还没有歌曲：“开始一首歌”会把各轨道的模式放进 4 小节。', arrSel: '{t} · 第 {a}-{b} 小节',
     arrPat: '模式', arrMute: '静音', arrSplit: '拆分', arrDel: '并入前一块', arrOpen: '在音序器中打开', arrSent: '歌曲已发送：{n} 项，{b} 小节。', arrMany: '小节切换太多，键盘放不下（{n}；最多 96）：请合并一些块。', arrDirty: '尚未发送', arrNeed: '连接键盘后才能以编曲方式查看歌曲。', arrPick: '点击一个块进行编辑。' },
-  ja: {  grpPlay: '演奏', grpMake: '作曲', grpSounds: 'サウンド', grpProj: 'プロジェクト', tab_arr: 'アレンジ', arrHelp: '全トラックを同時に見るソングです。ブロックをクリックして、1-8 でパターン、M でミュート、Delete で前のブロックに結合。ダブルクリックでその小節で分割、ブロックの右端をドラッグで長さ変更（最後のブロックがソングの長さ）。「キーボードに送る」まで何も送られません。',
+  ja: { arrSecB: 'セクション', arrSecT: 'セクション', arrSecN: '名前', arrSecD: 'セクションを削除', arrSecH: 'セクションのラベルをクリックして名前を付け、右端をドラッグで長さを変えます。', arrSecP: ['Intro','Aメロ','サビ','ブリッジ','Outro'],  grpPlay: '演奏', grpMake: '作曲', grpSounds: 'サウンド', grpProj: 'プロジェクト', tab_arr: 'アレンジ', arrHelp: '全トラックを同時に見るソングです。ブロックをクリックして、1-8 でパターン、M でミュート、Delete で前のブロックに結合。ダブルクリックでその小節で分割、ブロックの右端をドラッグで長さ変更（最後のブロックがソングの長さ）。「キーボードに送る」まで何も送られません。',
     arrRead: 'キーボードから読む', arrSend: 'キーボードに送る', arrZoom: 'ズーム', arrMore: '+4 小節', arrStart: 'ソングを始める', arrBars: '{n} 小節', arrNone: 'キーボードにソングがまだありません。「ソングを始める」で各トラックのパターンを 4 小節に置きます。', arrSel: '{t} · {a}-{b} 小節',
     arrPat: 'パターン', arrMute: 'ミュート', arrSplit: '分割', arrDel: '前に結合', arrOpen: 'シーケンサーで開く', arrSent: 'ソングを送りました：{n} 項目、{b} 小節。', arrMany: '小節の切り替えが多すぎます（{n}、最大 96）：ブロックを結合してください。', arrDirty: '未送信', arrNeed: 'キーボードを接続すると、ソングをアレンジで見られます。', arrPick: 'ブロックをクリックして編集します。' },
 };
 for (const l in ARR_T) Object.assign(T[l], ARR_T[l]);
-const ARR = { hd: null, P: null, clips: [[], [], [], [], []], len: 0, sel: null, px: 26, dirty: false, drag: null, info: null, ph: null, cv: null, sc: null, lab: null, bar: null };
-const ARR_HH = 26, ARR_RH = 64, ARR_COL = ['#4d7cf0', '#4cc36d', '#f0c040', '#f07030', '#b070e0'];
+const ARR = { secs: [], ssel: -1, hd: null, P: null, clips: [[], [], [], [], []], len: 0, sel: null, px: 26, dirty: false, drag: null, info: null, ph: null, cv: null, sc: null, lab: null, bar: null };
+const ARR_HH = 46, ARR_SH = 18, ARR_RH = 64, ARR_SC = ['#5ec878', '#4d9cf0', '#f07050', '#c070e0', '#e0b040'], ARR_COL = ['#4d7cf0', '#4cc36d', '#f0c040', '#f07030', '#b070e0'];
 const arrTracks = () => SHOWN.filter(t => t < 5);
 function arrFromSong() {                                                /* each track's blocks from the song's entries (a block: the entries in a row with the same pattern and mute) */
   const E = SONG.e.slice().sort((a, b) => a.bar - b.bar); ARR.clips = [[], [], [], [], []]; ARR.len = 0; ARR.sel = null;
@@ -62,11 +62,19 @@ function arrToSong() {                                                  /* the e
   }
   return { e: E, len: B.length ? B[B.length - 1] : 0 };
 }
+function arrSecLoad() { try { ARR.secs = JSON.parse(localStorage.getItem('sloop3.secs') || '[]').filter(x => x && x.e > x.s); } catch (e) { ARR.secs = []; } }
+function arrSecSave() { try { localStorage.setItem('sloop3.secs', JSON.stringify(ARR.secs)); } catch (e) {} }
+const arrSecCol = n => { const P = L('arrSecP'); const i = P.findIndex(x => x.toLowerCase() === (n || '').toLowerCase()); return ARR_SC[(i < 0 ? n.length : i) % 5]; };
+function arrSecAdd() {
+  const end = Math.max(0, ...ARR.secs.map(x => x.e)), P = L('arrSecP'), nm = P[Math.min(ARR.secs.length, P.length - 1)] || L('arrSecT');
+  const s0 = end >= ARR.len ? Math.max(0, ARR.len - 4) : end, e0 = Math.min(Math.max(ARR.len, s0 + 1), s0 + 8);
+  ARR.secs.push({ s: s0, e: e0, name: nm }); ARR.ssel = ARR.secs.length - 1; arrSecSave(); arrBar(); arrDraw();
+}
 function arrTidy(t) {                                                   /* neighbours with the same pattern and mute are one block */
   const c = ARR.clips[t]; for (let k = c.length - 1; k > 0; k--) if (c[k - 1].pat === c[k].pat && c[k - 1].mute === c[k].mute && c[k - 1].e === c[k].s) { c[k - 1].e = c[k].e; c.splice(k, 1); }
 }
 const arrBlock = () => ARR.sel ? ARR.clips[ARR.sel.t][ARR.sel.k] : null;
-function arrSelect(t, k) { ARR.sel = k === null ? null : { t, k }; arrBar(); arrDraw(); }
+function arrSelect(t, k) { ARR.ssel = -1; ARR.sel = k === null ? null : { t, k }; arrBar(); arrDraw(); }
 function arrChanged() { ARR.dirty = true; arrBar(); arrDraw(); }
 function arrSetPat(p) { const c = arrBlock(); if (!c) return; const { t } = ARR.sel, s = c.s; c.pat = p; arrTidy(t); const k = ARR.clips[t].findIndex(x => x.s <= s && s < x.e); ARR.sel = { t, k }; arrChanged(); }
 function arrToggleMute() { const c = arrBlock(); if (!c) return; const { t } = ARR.sel, s = c.s; c.mute ^= 1; arrTidy(t); ARR.sel = { t, k: ARR.clips[t].findIndex(x => x.s <= s && s < x.e) }; arrChanged(); }
@@ -81,6 +89,13 @@ function arrJoin() {                                                    /* the b
 }
 function arrBar() {                                                     /* the bar of what is selected */
   const b = ARR.bar; if (!b) return; b.innerHTML = '';
+  const sx = ARR.secs[ARR.ssel];
+  if (sx && !arrBlock()) {
+    const ni = el('input'); ni.type = 'text'; ni.value = sx.name; ni.maxLength = 24; ni.style.width = '150px'; ni.oninput = () => { sx.name = ni.value; arrSecSave(); arrDraw(); };
+    const pr = select(L('arrSecP').map((n, i) => [i, n]), -1, v => { sx.name = L('arrSecP')[+v]; ni.value = sx.name; arrSecSave(); arrDraw(); });
+    b.append(el('b', '', L('arrSecT') + ' · ' + (sx.s + 1) + '-' + sx.e + '  '), ni, pr, button(L('arrSecD'), () => { ARR.secs.splice(ARR.ssel, 1); ARR.ssel = -1; arrSecSave(); arrBar(); arrDraw(); }, 'sm'), el('span', 'dim', ' ' + L('arrSecH')));
+    return;
+  }
   const c = arrBlock();
   if (!c) { b.appendChild(el('span', 'dim', L('arrPick'))); if (ARR.dirty) b.appendChild(el('b', '', '  ● ' + L('arrDirty'))); return; }
   const { t } = ARR.sel;
@@ -99,10 +114,15 @@ function arrDraw() {
   const fg = getComputedStyle(document.body).color || '#ddd';
   g.fillStyle = 'rgba(128,128,128,.10)'; g.fillRect(0, 0, W, H);
   g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(ARR.len * PX, 0, W - ARR.len * PX, H);                 /* past the end of the song */
+  ARR.secs.forEach((x, i) => {
+    const x0 = x.s * PX + 1, w = (x.e - x.s) * PX - 2, sel = i === ARR.ssel; g.fillStyle = arrSecCol(x.name); g.globalAlpha = sel ? 1 : .8; g.fillRect(x0, 1, w, ARR_SH - 2); g.globalAlpha = 1;
+    g.fillStyle = '#000'; g.save(); g.beginPath(); g.rect(x0, 0, w, ARR_SH); g.clip(); g.font = 'bold 11px sans-serif'; g.fillText(x.name.toUpperCase(), x0 + 5, ARR_SH / 2 + 1); g.restore(); g.font = '11px sans-serif';
+    if (sel) { g.strokeStyle = '#fff'; g.lineWidth = 2; g.strokeRect(x0, 1, w, ARR_SH - 2); g.lineWidth = 1; }
+  });
   const step = PX >= 22 ? 1 : PX >= 12 ? 2 : 4;
   for (let b = 0; b <= bars; b++) {
-    const x = b * PX + .5, big = b % 4 === 0; g.strokeStyle = big ? 'rgba(128,128,128,.55)' : 'rgba(128,128,128,.2)'; g.beginPath(); g.moveTo(x, big ? 2 : ARR_HH - 6); g.lineTo(x, H); g.stroke();
-    if (b % (step === 1 ? 4 : 4 * step) === 0 || (step === 1 && b % 4 === 0)) { g.fillStyle = fg; g.globalAlpha = .75; g.fillText(String(b + 1), x + 3, ARR_HH / 2); g.globalAlpha = 1; }
+    const x = b * PX + .5, big = b % 4 === 0; g.strokeStyle = big ? 'rgba(128,128,128,.55)' : 'rgba(128,128,128,.2)'; g.beginPath(); g.moveTo(x, big ? ARR_SH + 2 : ARR_HH - 6); g.lineTo(x, H); g.stroke();
+    if (b % (step === 1 ? 4 : 4 * step) === 0 || (step === 1 && b % 4 === 0)) { g.fillStyle = fg; g.globalAlpha = .75; g.fillText(String(b + 1), x + 3, ARR_SH + (ARR_HH - ARR_SH) / 2); g.globalAlpha = 1; }
   }
   TT.forEach((t, ri) => {
     const y0 = ARR_HH + ri * ARR_RH, col = ARR_COL[ri % 5], dv = ARR.P ? ARR.P.div[t] : 2, num = TL_NUM[dv], den = TL_DEN[dv];
@@ -134,6 +154,7 @@ function arrPlayhead() {
 }
 function arrHit(ev) {
   const r = ARR.cv.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, TT = arrTracks(), ri = Math.floor((y - ARR_HH) / ARR_RH);
+  if (y < ARR_SH) { for (let i = 0; i < ARR.secs.length; i++) if (Math.abs(x - ARR.secs[i].e * ARR.px) <= 5) return { x, y, sec: i, edge: true }; for (let i = 0; i < ARR.secs.length; i++) if (x >= ARR.secs[i].s * ARR.px && x < ARR.secs[i].e * ARR.px) return { x, y, sec: i }; return { x, y, band: true, bar: Math.floor(x / ARR.px) }; }
   if (ri < 0 || ri >= TT.length) return { x, y };
   const t = TT[ri], A = ARR.clips[t];
   for (let k = 0; k < A.length; k++) if (Math.abs(x - A[k].e * ARR.px) <= 5) return { x, y, t, k, edge: true };
@@ -142,12 +163,19 @@ function arrHit(ev) {
 }
 function arrEvents(cv) {
   cv.onmousedown = ev => {
-    const h = arrHit(ev); if (h.t === undefined) return;
+    const h = arrHit(ev);
+    if (h.sec !== undefined) { ARR.ssel = h.sec; ARR.sel = null; if (h.edge) ARR.drag = { sec: h.sec }; arrBar(); arrDraw(); ev.preventDefault(); return; }
+    if (h.band) { ARR.ssel = -1; arrBar(); arrDraw(); return; }
+    if (h.t === undefined) return;
     if (h.edge) { ARR.drag = { t: h.t, k: h.k }; ARR.sel = { t: h.t, k: h.k }; arrBar(); arrDraw(); ev.preventDefault(); return; }
     if (h.k !== undefined) arrSelect(h.t, h.k);
   };
   cv.ondblclick = ev => { const h = arrHit(ev); if (h.k !== undefined && !h.edge) arrSplitAt(h.t, h.k, h.bar); };
   cv.onmousemove = ev => {
+    if (ARR.drag && ARR.drag.sec !== undefined) {
+      const x = ARR.secs[ARR.drag.sec], nx = ARR.secs[ARR.drag.sec + 1], b = Math.round(arrHit(ev).x / ARR.px), v = Math.min(Math.max(b, x.s + 1), nx && nx.s >= x.s ? nx.s : 9999);
+      if (v !== x.e) { x.e = v; arrSecSave(); arrDraw(); } return;
+    }
     if (ARR.drag) {
       const { t, k } = ARR.drag, A = ARR.clips[t], b = Math.round(arrHit(ev).x / ARR.px), last = k === A.length - 1;
       if (last) {                                                       /* the song's end: every track's last block follows */
@@ -159,7 +187,7 @@ function arrEvents(cv) {
       }
       return;
     }
-    const h = arrHit(ev); cv.style.cursor = h.edge ? 'col-resize' : h.k !== undefined ? 'pointer' : 'default';
+    const h = arrHit(ev); cv.style.cursor = h.edge ? 'col-resize' : h.k !== undefined || h.sec !== undefined ? 'pointer' : 'default';
   };
   const up = () => { if (ARR.drag) { ARR.drag = null; arrBar(); } };
   cv.onmouseup = up; cv.onmouseleave = up;
@@ -183,6 +211,7 @@ async function arrSend() {
     log(s3pFmt(L('arrSent'), { n: SONG.e.length, b: SONG.len }), 'ok'); arrBar(); arrDraw();
   } catch (e) { fail(e); }
 }
+arrSecLoad();
 async function arrLoad() {                                              /* the song and the patterns' notes, from the keyboard */
   if (!info) return;
   try {
@@ -200,8 +229,9 @@ function drawArr(keep) {
   const r = el('div', 'tools');
   const sb = button(L('arrSend'), arrSend, 'pri'); const zm = el('input'); zm.type = 'range'; zm.min = 10; zm.max = 70; zm.value = ARR.px; zm.style.width = '110px'; zm.oninput = () => { ARR.px = +zm.value; arrDraw(); };
   r.append(button(L('arrRead'), arrLoad), sb, el('span', 'dim', L('arrZoom')), zm,
+    button(L('arrSecB'), arrSecAdd, 'sm'),
     button(L('arrMore'), () => { for (const a of ARR.clips) if (a.length) a[a.length - 1].e += 4; ARR.len += 4; arrChanged(); }, 'sm'));
-  if (ARR.P) r.appendChild(button(L('tlMidi'), () => { const S = arrToSong(); tlExport(Object.assign({}, ARR.P, { ent: S.e, len: S.len })); }, 'sm'));
+  if (ARR.P) r.appendChild(button(L('tlMidi'), () => { const S = arrToSong(); tlExport(Object.assign({}, ARR.P, { ent: S.e, len: S.len, secs: ARR.secs })); }, 'sm'));
   c.appendChild(r);
   ARR.bar = el('div', 'tools'); ARR.bar.style.cssText = 'margin:6px 0;min-height:30px;align-items:center'; c.appendChild(ARR.bar);
   if (!ARR.len) { c.appendChild(el('div', 'dim', L('arrNone'))); c.appendChild(button(L('arrStart'), arrStart, 'pri')); ARR.cv = null; return; }

@@ -114,7 +114,8 @@ function tlMidi(P) {
   const M = tlModel(P), trks = [], vl = v => { const o = [v & 127]; while ((v >>= 7)) o.unshift((v & 127) | 128); return o; };
   const bytes = a => Array.from(a), meta = (ty, d) => [0xFF, ty, ...vl(d.length), ...d];
   const us = Math.round(60000000 / Math.min(Math.max(P.bpm || 120, 20), 400));
-  const cond = [0, ...meta(0x51, [us >> 16 & 255, us >> 8 & 255, us & 255]), 0, ...meta(0x58, [4, 2, 24, 8]), 0, ...meta(0x2F, [])];
+  const cond = [0, ...meta(0x51, [us >> 16 & 255, us >> 8 & 255, us & 255]), 0, ...meta(0x58, [4, 2, 24, 8])];
+  { let at = 0; for (const x of (P.secs || []).slice().sort((a, b) => a.s - b.s)) { const tk = x.s * TL_BAR; cond.push(...vl(tk - at), ...meta(0x06, bytes(new TextEncoder().encode(x.name))));  at = tk; } cond.push(0, ...meta(0x2F, [])); }
   trks.push(cond);
   for (let t = 0; t < 5; t++) {
     if (!M.rows[t].length) continue;
