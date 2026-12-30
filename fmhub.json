@@ -1,8 +1,10 @@
 {
-  "what": "SLOOP 3 groovebox firmware for the M-VAVE SMK-37: 5 tracks, 8 patterns each, song mode, drum kits and sample slots, FM6 and synth sounds, and a web editor and installer. Port of isod89's SLOOP 3. Tested on an Elite; one user reports it working on a Pro.",
+  "what": "SLOOP 3 groovebox firmware for the M-VAVE SMK-37: 5 tracks, song mode, drum kits, FM6 and synth sounds, an editable DAW-mode MIDI map, web editor and installer. Port of isod89's SLOOP 3. Tested on an Elite; the Pro runs the same firmware.",
   "author": "jfunna-ruan",
   "displayname": "Sloop3-Smk37",
-  "kinds": "groove",
+  "kinds": [
+    "groove"
+  ],
   "play": "https://jfunna-ruan.github.io/sloop3-smk37/",
   "editor": "https://jfunna-ruan.github.io/sloop3-smk37/editor.html",
   "cheat": "https://jfunna-ruan.github.io/sloop3-smk37/manual/pdf/smk37-beatlab-en.pdf",
