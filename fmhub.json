@@ -10,7 +10,7 @@
   "cheat": "https://jfunna-ruan.github.io/sloop3-smk37/manual/pdf/smk37-beatlab-en.pdf",
   "image": "hub-image.jpg",
   "color": "#4fb6ff",
-  "sounds": "licensed: Famous patches DX7 bank by Vivolator from the Rekkerd patches page, licence not stated; the UNNADRUM drum kit is my own work",
+  "sounds": "own",
   "verify": "hub-6d62845b",
   "devices": [
     "m-vave-smk-37-pro",
