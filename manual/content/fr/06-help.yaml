@@ -50,7 +50,7 @@ pages:
       - h3: Enregistrer leurs pistes
       - p: En USB, le clavier apparaît comme un périphérique MIDI nommé **SLOOP 3**, et comme audio. Enregistre-le dans GarageBand, Audacity ou similaire. Garde MASTER bien haut. Pour utiliser le clavier comme contrôleur MIDI d'un logiciel de musique, maintiens [btn:<] et [btn:>] ensemble pendant 1,5 seconde (mode DAW). Maintiens-les de nouveau pour en sortir. La liste des commandes est dans le README du projet sur GitHub. La prise jack 3,5 mm est une sortie MIDI (utilise un adaptateur TRS vers DIN, et l'autre type si rien n'arrive). Elle envoie le même MIDI que l'USB, avec ou sans ordinateur. Pour qu'un autre SLOOP suive le tempo de ce clavier, mets GLO → MIDI 2 → potard 4 CLOCK sur OUT (il envoie l'horloge, START et STOP par USB et par la prise) et, sur l'autre appareil, GLO → SYSTEM → potard 2 SYNC sur EXT.
       - h3: Version
-      - p: Maintiens HOME → SYSTEM → potard 4. Il indique **3.5.7-SMK37**.
+      - p: Maintiens HOME → SYSTEM → potard 4. Il indique **3.5.8-SMK37**.
       right:
       - h3: Secours
       - table:

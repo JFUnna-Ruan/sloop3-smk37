@@ -50,7 +50,7 @@ pages:
       - h3: 录制他们的曲子
       - p: 通过 USB，键盘会显示为一个名为 **SLOOP 3** 的 MIDI 设备，也会显示为音频设备。可以用 GarageBand、Audacity 之类的软件录制。把 MASTER 开大一些。 想把键盘当作音乐软件的 MIDI 控制器，请同时按住 [btn:<] 和 [btn:>] 1.5 秒（DAW 模式），再按住一次即可退出。控制器列表见 GitHub 上项目的 README。 3.5 毫米插孔是 MIDI 输出（使用 TRS 转 DIN 转接头，没有信号时换另一种类型）。它发送与 USB 相同的 MIDI，有无电脑都可以。要让另一台 SLOOP 跟随本键盘的速度，把 GLO → MIDI 2 → 旋钮 4 CLOCK 设为 OUT（通过 USB 和插孔发送时钟、START 和 STOP），并在另一台上把 GLO → SYSTEM → 旋钮 2 SYNC 设为 EXT。
       - h3: 版本
-      - p: 按住 HOME → SYSTEM → 旋钮 4。它显示 **3.5.7-SMK37**。
+      - p: 按住 HOME → SYSTEM → 旋钮 4。它显示 **3.5.8-SMK37**。
       right:
       - h3: 救援
       - table:

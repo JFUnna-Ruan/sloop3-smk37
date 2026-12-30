@@ -93,9 +93,12 @@ function mmDiagram() {                                                  /* the k
     T(x, 82, 9, INK, 'FADER ' + (i + 1), 'middle'); T(x, 97, 11, G, 'CC ' + m[19 + i], 'middle', 1);
     a('<rect x="' + (x - 3) + '" y="104" width="6" height="62" rx="3" fill="#1a1f27"/><rect x="' + (x - 14) + '" y="' + (118 + (i % 2) * 14) + '" width="28" height="15" rx="4" fill="' + ORG + '"/>'); T(x, 182, 11, O, 'CC ' + m[23 + i], 'middle', 1);
   }
-  a('<rect x="795" y="203" width="230" height="40" rx="6" fill="#343a45"/>');
-  for (let i = 0; i < 12; i++) a('<rect x="' + (800 + (i % 6) * 37.5) + '" y="' + (208 + Math.floor(i / 6) * 17) + '" width="34" height="14" rx="3" fill="#4a5361"/>');
-  T(910, 257, 8, DIM, 'no function in DAW mode', 'middle');
+  a('<rect x="795" y="200" width="230" height="56" rx="6" fill="#343a45"/>');
+  [['ARP', 118], ['NOTE REP', 119], ['SCALE', 85], ['CHORD', 86], ['GLOBE', 0], ['BT', 88], ['PATCH', 0], ['PARA', 114], ['FX', 113], ['SEQ', 112], ['SEQ PLAY', 115], ['SEQ REC', 117]].forEach(([t, c], i) => {
+    const x = 799 + (i % 6) * 37.5, y = 204 + Math.floor(i / 6) * 26;
+    a('<rect x="' + x + '" y="' + y + '" width="35" height="23" rx="3" fill="#4a5361"/>'); T(x + 17.5, y + 9, 5.6, INK, t, 'middle'); T(x + 17.5, y + 19, 8.5, c ? G : DIM, c ? 'CC ' + c : 'menu', 'middle', 1);
+  });
+  T(910, 268, 8, DIM, 'buttons: CC 127 when pressed, 0 when let go', 'middle');
   T(58, 296, 8, DIM, '37 KEYS, C3 (48) TO C6 (84) AT THE NORMAL OCTAVE');
   const kx0 = 58, nw = 22, kw = (1022 - kx0) / nw, wn = [0, 2, 4, 5, 7, 9, 11];
   for (let i = 0; i < nw; i++) { const n = 48 + 12 * Math.floor(i / 7) + wn[i % 7], cx = (kx0 + i * kw + (kw - 1.5) / 2).toFixed(1);

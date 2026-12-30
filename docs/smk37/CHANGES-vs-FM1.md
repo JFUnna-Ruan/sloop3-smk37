@@ -7,7 +7,7 @@ Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro a
 ## 1. The two models
 - Two packages from one source: **SMK-37 Pro** and **SMK-37 Elite** (`-DSMK_ELITE`). The splash shows the logo with "SMK-37 PRO" or "SMK-37 ELITE" under it.
 - Use a package only on its own model (Pro on Pro, Elite on Elite). Never an FM-1 package on an SMK or the reverse.
-- The firmware is named **Sloop3-Smk37** (menu: VERSION 3.5.7-SMK37; USB-MIDI port). The product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
+- The firmware is named **Sloop3-Smk37** (menu: VERSION 3.5.8-SMK37; USB-MIDI port). The product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
 
 ## 2. Hardware (hal/smk37)
 - Panel: 37 velocity keys, 16 RGB pads (WS2812 over SPI1 DMA), 8 knobs, 4 faders, pitch wheel, mod wheel, sustain pedal, 19 button LEDs, the LCD (no backlight pin), battery.
@@ -88,6 +88,13 @@ KNOB BANK + FADER BANK together switch the pads' bank. Knobs are absolute (0-127
 
 ## DX7 picker: volume levelling (web page, not firmware)
 `dx7-picker.html` ("Sort DX7 banks") has a box, on by default, "Level the volume of the 27 voices when saving". At save it renders each voice offline with the page's port of the FM6 engine (K-weighted, the loudest 400 ms of 2 s, three keys, as `tests/level_tool.c` measures a sound) and moves the output level of the voice's carriers until it matches the median of the factory sounds, to within 0.4 dB. The port agrees with the firmware's engine to about 0.34 dB (600 voices). Voices that are silent are left as they are; voices whose carriers are already at 99 and are still too quiet stay as they are (the page says how many). The saved selection (.json) is not changed, only the .syx. `tests/level_tool.c vmem FILE N` measures voices of a file of 128-byte VMEMs with the real engine.
+
+## V3.5.8: the panel buttons as controllers, a steadier mod wheel
+- **DAW mode, panel buttons**: each sends a CC (127 when pressed, 0 when let go) on the controls' channel, and does nothing else on the unit. The numbers are SLOOP Pro's, so LEVIATHAN uses them as they are: SEQ PLAY 115, SEQ REC 117, SEQ 112, FX 113, PARA 114, ARP 118, NOTE REPEAT 119, SCALE 85, CHORD 86, BT 88. GLOBE (GLO) and PATCH (HOME) keep their SLOOP jobs, so GLO > DAW MAP stays open in DAW mode. The numbers are fixed (not in the map).
+- **Mod wheel**: a hysteresis (up at 12, back to 0 under 6). A wheel resting near the old threshold (8) flipped between 0 and 8 all the time and filled the MIDI stream.
+- The editor's diagram (MIDI MAP > "Open the diagram in a window") shows the buttons' CC numbers.
+- With LEVIATHAN 0.17 (a patch for Sloop3-Smk37: it reads the map from the keyboard): the pads play the drums, K1-K8 turn the selected instrument, the faders set the volumes of tracks 1-4, `<` `>` change track and the buttons run the transport and the main actions. Tested on an Elite.
+- The FM-1 build is unchanged (hash `b791c8673e01a80d`).
 
 ## V3.5.7: DAW MAP on the keyboard, and remappable SYNTH controls
 - **GLO > DAW MAP** (SMK-37 only): the whole map is edited on the unit, with no computer. KNOB 1 picks the item (channels, K1-K8 A/B, faders A/B, pads A/B with note names, MOD, `<`, `>`, SYNTH K1-K8, SYNTH F1-F4), KNOB 2 sets its value, KNOB 4 turned right brings back the defaults. A change is kept 1.5 s after the last one.

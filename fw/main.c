@@ -93,7 +93,7 @@
 #ifdef BOARD_SMK37
 # define FW_NAME "Sloop3-Smk37"                                   /* (the SMK-37's build: its name, in the splash, USB and the editor) */
 # undef VERSION
-# define VERSION "3.5.7-SMK37"
+# define VERSION "3.5.8-SMK37"
 # ifdef SMK_ELITE
 #  define SPLASH_VER "SMK-37 ELITE"                              /* (under the logo: the model, as the package reports it; the small font has capitals only) */
 # else
@@ -3043,7 +3043,7 @@ COLD __attribute__((noinline)) static void daw_controls(void)     /* (smk_contro
     }
     int p = smk_pitch_value();
     if (p != daw_pitch) { daw_pitch = (int16_t)p; midi_out((uint8_t)(0xE0 | sx_mm[1]), (uint8_t)(p & 127), (uint8_t)(p >> 7), 3); }
-    int m = smk_mod_value(); if (m < 8) m = 0;
+    int m = smk_mod_value(); if (daw_mod ? m < 6 : m < 12) m = 0;   /* (3.5.8) a hysteresis: a wheel resting near 8 flipped 0 <-> 8 all the time */
     if (m - daw_mod >= 2 || daw_mod - m >= 2 || (!m && daw_mod)) { daw_mod = (uint8_t)m; midi_out((uint8_t)(0xB0 | sx_mm[1]), sx_mm[59], (uint8_t)m, 3); }
 }
 COLD static void dm_poll(void)
@@ -4464,13 +4464,36 @@ COLD static void open_page(int b)
     grp_last[b] = (uint8_t)at;
     sticky = l[at];
 }
+#ifdef BOARD_SMK37
+/* (3.5.8) DAW mode: the panel buttons are controllers too: each press sends a CC (127, and 0 when let go) on the controls' channel and does nothing else.
+ * The numbers are SLOOP Pro's, so that LEVIATHAN (and any DAW learning them) can use them: SEQ PLAY 115, SEQ REC 117, SEQ 112, FX 113, PARA 114,
+ * ARP 118, NOTE REPEAT 119, SCALE 85, CHORD 86, BT 88. GLOBE (GLO) and PATCH (HOME) keep their SLOOP jobs, so GLO > DAW MAP and the menus stay open. */
+static const struct { uint8_t b, cc; } DAWB[10] = { { BTN_PLAY, 115 }, { BTN_REC, 117 }, { BTN_SEQ, 112 }, { BTN_FX, 113 }, { BTN_EDIT, 114 },
+                                                    { BTN_ARP, 118 }, { BTN_LFO, 119 }, { BTN_SEL, 85 }, { BTN_ENV, 86 }, { BTN_SAVE, 88 } };
+static uint32_t daw_btn_mask(void) { uint32_t m = 0; for (int i = 0; i < 10; i++) m |= 1u << DAWB[i].b; return m; }
+COLD static void daw_btn(uint32_t *pr, uint32_t *rel)
+{
+    for (int i = 0; i < 10; i++) {
+        uint32_t bit = 1u << DAWB[i].b;
+        if (*pr & bit) midi_out((uint8_t)(0xB0 | sx_mm[1]), DAWB[i].cc, 127, 3);
+        if (*rel & bit) midi_out((uint8_t)(0xB0 | sx_mm[1]), DAWB[i].cc, 0, 3);
+    }
+    *pr &= ~daw_btn_mask(); *rel &= ~daw_btn_mask();
+}
+#endif
 COLD static void buttons(void)
 {
     uint32_t rel, pr = panel_button_edges(&rel);
+#ifdef BOARD_SMK37
+    if (daw_on) daw_btn(&pr, &rel);
+#endif
     pr |= rm_pr | eb_pr; rel |= rm_rel | eb_rel; rm_pr = rm_rel = eb_pr = eb_rel = 0;   /* (REMOTE: the buttons over MIDI; the editor's) */
     if (!m_rmch) rm_held = 0;
     if (pr | rel) t_input = time_ticks();
     held_btn = panel_buttons() | rm_held | eb_held;
+#ifdef BOARD_SMK37
+    if (daw_on) held_btn &= ~daw_btn_mask();
+#endif
     if (t_octup) {                                                   /* NOTES: OCT+ held, the sheet; let go soon, an octave */
         int g = grid_on();                                           /* (3.3.8) the DRUMS grid: the hit's sheet; let go soon, the next page */
         if (!notes_on() && !g) t_octup = 0;
