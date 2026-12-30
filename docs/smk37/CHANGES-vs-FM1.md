@@ -19,7 +19,7 @@ Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro a
 ## 3. Flash and memory
 - App area `[0x4000:0x9D000)` = 626,688 bytes. Sample bank moved 16 KB later on the SMK only (`FM_BANK_REL` 0x49400; FM-1 0x45400), to make room for the DX7 table.
 - Factory kit **UNNADRUM** (sampled, 16 zones, 81,562 bytes) stored in the app area at 0x78000 (`FM_KIT_REL`). It takes the place of the **CHIP** kit; it is read in place and does not use a USR slot.
-- FM6 bank sector 0x9D000; a built-in bank of 27 DX7 voices (from `sloop3-fm6-bank_1.syx`) is used when the unit has no bank of its own. Your own saved bank, or SLOOP 2.8's, takes priority.
+- FM6 bank sector 0x9D000; a built-in bank of 27 blank voices ("INIT VOICE"; no third-party patches in the firmware) is used when the unit has no bank of its own; load DX7 banks from the editor. Your own saved bank, or SLOOP 2.8's, takes priority.
 - Sample slots: **USR1 and USR2** (80 KB each, about 7 s). USR1+2 as one kit. USR3, USR4 and USR3+4 are shown in red and cannot be chosen.
 - Write guards (compile time and driver): the SMK's windows are 0x9D000-0xBB000 and 0xC2000-0xEA000. Never written: 0x00000-0x03FFF (boot), 0xC0000-0xC0FFF (BTIF), 0xC1000-0xC1FFF (factory calibration), 0xF4000-0xFDFFF (stock resources), 0xFF000-0xFFFFF (key_mac).
 - Update route: the M-VAVE updater cannot update a running Sloop3-Smk37; use the mask-ROM route of the installer (OCTAVE− held at power-on, then REC, disk "WL82 UBOOT").
@@ -38,7 +38,7 @@ Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro a
 
 ## 5. Sound and behaviour
 - Instruments +9 dB (not the drums) so they sit with the drums.
-- The 27 built-in DX7 voices each carry their own gain (V3.5.2), measured as heard (K-weighted, three keys) so that they match the factory sounds' median: before, at one gain, they ranged from -16.6 to +12.9 dB. B12 is held at -13 dB and B27 at +9 dB (its peak). Your own DX7 bank keeps the one gain, 0.75.
+- The 27 DX7 voices of the earlier built-in bank each carried their own gain (V3.5.2; that bank is now blank, the editor's DX7 picker still levels the voices you load), measured as heard (K-weighted, three keys) so that they match the factory sounds' median: before, at one gain, they ranged from -16.6 to +12.9 dB. B12 is held at -13 dB and B27 at +9 dB (its peak). Your own DX7 bank keeps the one gain, 0.75.
 - FX sends start at 0.
 - The arp tempo and track 3 bug fixed (PROB=0).
 - TRACKS page: the engine tag is shortened to fit instead of dropped.
@@ -90,6 +90,8 @@ KNOB BANK + FADER BANK together switch the pads' bank. Knobs are absolute (0-127
 `dx7-picker.html` ("Sort DX7 banks") has a box, on by default, "Level the volume of the 27 voices when saving". At save it renders each voice offline with the page's port of the FM6 engine (K-weighted, the loudest 400 ms of 2 s, three keys, as `tests/level_tool.c` measures a sound) and moves the output level of the voice's carriers until it matches the median of the factory sounds, to within 0.4 dB. The port agrees with the firmware's engine to about 0.34 dB (600 voices). Voices that are silent are left as they are; voices whose carriers are already at 99 and are still too quiet stay as they are (the page says how many). The saved selection (.json) is not changed, only the .syx. `tests/level_tool.c vmem FILE N` measures voices of a file of 128-byte VMEMs with the real engine.
 
 ## V3.5.8: the panel buttons as controllers, a steadier mod wheel
+
+The built-in FM6 bank is now 27 blank voices ("INIT VOICE"): the firmware carries no third-party DX7 patches. Load banks from the editor. Same version number; packages and pages rebuilt.
 - **DAW mode, panel buttons**: each sends a CC (127 when pressed, 0 when let go) on the controls' channel, and does nothing else on the unit. The numbers are SLOOP Pro's, so LEVIATHAN uses them as they are: SEQ PLAY 115, SEQ REC 117, SEQ 112, FX 113, PARA 114, ARP 118, NOTE REPEAT 119, SCALE 85, CHORD 86, BT 88. GLOBE (GLO) and PATCH (HOME) keep their SLOOP jobs, so GLO > DAW MAP stays open in DAW mode. The numbers are fixed (not in the map).
 - **Mod wheel**: a hysteresis (up at 12, back to 0 under 6). A wheel resting near the old threshold (8) flipped between 0 and 8 all the time and filled the MIDI stream.
 - The editor's diagram (MIDI MAP > "Open the diagram in a window") shows the buttons' CC numbers.
