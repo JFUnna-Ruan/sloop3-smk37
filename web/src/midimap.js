@@ -111,15 +111,20 @@ function mmDiagram() {                                                  /* the k
   T(30, 708, 8, DIM, 'Sloop3-Smk37. Unofficial, at your own risk. SLOOP 3 is GPL-3.0; the SMK-37 is a product of M-VAVE.');
   a('</svg>'); return o.join('');
 }
-function mmOpenDiagram() {                                              /* in a window of its own: it fits the window, with buttons for the picture */
-  const svg = mmDiagram(), name = 'SMK-37 DAW MIDI map';
-  const w = window.open('', 'smkmapwin', 'width=1180,height=830');
-  const page = '<!doctype html><meta charset="utf-8"><title>' + name + '</title><style>html,body{margin:0;background:#161b23;height:100%}body{display:flex;flex-direction:column}#b{padding:8px;display:flex;gap:8px}#b button{font:600 13px sans-serif;padding:6px 12px;border-radius:6px;border:1px solid #556;background:#2b3340;color:#e8edf4;cursor:pointer}#v{flex:1;min-height:0}#v svg{width:100%;height:100%}</style><div id="b"><button id="p">PNG</button><button id="s">SVG</button></div><div id="v">' + svg + '</div><script>' +
-    'function sv(b,n){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;a.click();}' +
-    'var S=document.querySelector("svg").outerHTML;document.getElementById("s").onclick=function(){sv(new Blob([S],{type:"image/svg+xml"}),"' + name + '.svg");};' +
-    'document.getElementById("p").onclick=function(){var i=new Image();i.onload=function(){var c=document.createElement("canvas");c.width=2160;c.height=1436;c.getContext("2d").drawImage(i,0,0,2160,1436);c.toBlob(function(b){sv(b,"' + name + '.png");});};i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(S);};<\/script>';
-  if (!w) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); a.download = name + '.svg'; a.click(); return; }
-  w.document.open(); w.document.write(page); w.document.close();
+function mmPng(cb) {                                                    /* the diagram as a standard PNG picture */
+  const i = new Image();
+  i.onload = () => { const c = document.createElement('canvas'); c.width = 2160; c.height = 1436; const x = c.getContext('2d'); x.fillStyle = '#161b23'; x.fillRect(0, 0, 2160, 1436); x.drawImage(i, 0, 0, 2160, 1436); c.toBlob(cb, 'image/png'); };
+  i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(mmDiagram());
+}
+function mmOpenDiagram() {                                              /* a picture in a window of its own (a PNG), or downloaded if the browser does not let a window open */
+  const name = 'SMK-37 DAW MIDI map', w = window.open('', 'smkmapwin', 'width=1180,height=830');
+  mmPng(blob => {
+    const u = URL.createObjectURL(blob);
+    if (!w) { const a = document.createElement('a'); a.href = u; a.download = name + '.png'; a.click(); return; }
+    w.document.open();
+    w.document.write('<!doctype html><meta charset="utf-8"><title>' + name + '</title><style>html,body{margin:0;height:100%;background:#161b23}body{display:flex;flex-direction:column}#b{padding:8px}#b a{font:600 13px sans-serif;padding:6px 12px;border-radius:6px;border:1px solid #556;background:#2b3340;color:#e8edf4;text-decoration:none}img{flex:1;min-height:0;object-fit:contain;width:100%}</style><div id="b"><a href="' + u + '" download="' + name + '.png">PNG</a></div><img src="' + u + '">');
+    w.document.close();
+  });
 }
 function drawMidiMap() {
   const P = $('tab_midimap'); P.innerHTML = '';
