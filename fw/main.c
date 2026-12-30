@@ -2993,6 +2993,13 @@ COLD __attribute__((noinline)) static void daw_keys(void)         /* (keys(), in
             daw_pn[q] = (uint8_t)n; midi_out((uint8_t)(0x90 | sx_mm[2]), (uint8_t)n, (uint8_t)(v > 0 ? v : 100), 3);
         }
     }
+    {   /* (3.5.7) aftertouch: the hardest held pad's pressure as channel pressure on the pads' channel, when it moves by 2 or more, at most every 10 ms; 0 once all are let go */
+        static uint8_t at_last; static uint32_t at_t;
+        int mx = 0, held = 0;
+        for (int q = 0; q < 16; q++) if (daw_pn[q]) { held = 1; int pr = smk_pad_pressure(q); if (pr > mx) mx = pr; }
+        if (held) { if ((mx >= (int)at_last + 2 || mx + 2 <= (int)at_last) && (uint32_t)(time_ticks() - at_t) >= 10000u * lsb) { at_last = (uint8_t)mx; at_t = time_ticks(); midi_out((uint8_t)(0xD0 | sx_mm[2]), at_last, 0, 2); } }
+        else if (at_last) { at_last = 0; midi_out((uint8_t)(0xD0 | sx_mm[2]), 0, 0, 2); }
+    }
 }
 COLD __attribute__((noinline)) static void daw_controls(void)     /* (smk_controls(), in DAW mode: the rest of the panel as controllers) */
 {
