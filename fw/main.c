@@ -93,7 +93,7 @@
 #ifdef BOARD_SMK37
 # define FW_NAME "Sloop3-Smk37"                                   /* (the SMK-37's build: its name, in the splash, USB and the editor) */
 # undef VERSION
-# define VERSION "3.5.6-SMK37"
+# define VERSION "3.5.7-SMK37"
 # ifdef SMK_ELITE
 #  define SPLASH_VER "SMK-37 ELITE"                              /* (under the logo: the model, as the package reports it; the small font has capitals only) */
 # else
@@ -224,6 +224,26 @@ COLD static void color_apply(void)
 }
 static const char *const PAD[16] = { "KICK", "KICK2", "SNARE", "CLAP", "HAT", "OPEN", "PEDAL", "RIM",
                                      "SNR 2", "TOM L", "TOM H", "CRASH", "RIDE", "SHAKE", "CONGA", "BELL" };
+#ifdef BOARD_SMK37
+/* the DAW mode's MIDI map (V3.5.6) and the SYNTH controls' (V3.5.7): the channels (keys, controls, pads: 0-15), the 16 knobs' CCs (banks A, B), the 8 faders' CCs, the 32 pads'
+ * notes (bank A: bottom row 36.., top row 44..; bank B: +16), the mod wheel's CC, the CCs of "<" and ">" (62 bytes); then the CC each of the knobs K1-K8 (bank A) and the
+ * faders (T1-T5) drives in SYNTH mode (12 bytes: the sound's parameter that CC means). The defaults are what they always did. */
+#define MM_N 62
+#define MM_N2 74
+static uint8_t sx_mm[MM_N2];
+COLD static void mm_def(uint8_t *m)
+{
+    m[0] = 0; m[1] = 0; m[2] = 9;
+    for (int i = 0; i < 8; i++) { m[3 + i] = (uint8_t)(70 + i); m[11 + i] = (uint8_t)(102 + i); }
+    for (int i = 0; i < 4; i++) { m[19 + i] = (uint8_t)(20 + i); m[23 + i] = (uint8_t)(24 + i); }
+    for (int q = 0; q < 16; q++) { m[27 + q] = (uint8_t)(q >= 8 ? 36 + (q - 8) : 44 + q); m[43 + q] = (uint8_t)(m[27 + q] + 16); }
+    m[59] = 1; m[60] = 110; m[61] = 111;
+    static const uint8_t SK[12] = { 74, 71, 73, 72, 91, 94, 5, 7, 7, 74, 91, 94 };   /* K1 CUTOFF, K2 RESONANCE, K3 ATTACK, K4 RELEASE, K5 REVERB, K6 DELAY, K7 GLIDE, K8 LEVEL; faders LEVEL, FILTER, REVERB, DELAY */
+    for (int i = 0; i < 12; i++) m[62 + i] = SK[i];
+}
+COLD static int mm_ok(const uint8_t *m, int n) { if (m[0] > 15 || m[1] > 15 || m[2] > 15) return 0; for (int i = 3; i < n; i++) if (m[i] > 127) return 0; return 1; }
+static uint8_t dm_sel, dm_dirty; static uint32_t dm_t;   /* GLO > DAW MAP: the control shown; a change waiting to be kept */
+#endif
 /* the pages; what KNOB 1..4 turn on each sound page (the VA engine's parameters, engine/va.c; -2: the unison's
  * voices, -1: nothing); a drum kit has four */
 enum { PG_TRACKS, PG_STEPS, PG_OSC, PG_FILTER, PG_VOICE, PG_ENV, PG_ENVDEST, PG_FX, PG_KIT, PG_GLOBAL, PG_SONG,
@@ -233,6 +253,7 @@ enum { PG_TRACKS, PG_STEPS, PG_OSC, PG_FILTER, PG_VOICE, PG_ENV, PG_ENVDEST, PG_
        PG_PAT, PG_AFLT, PG_VOICE2, PG_TFLT, PG_SYS, PG_GDRUM, PG_PRESETS, PG_SAVEPAT, PG_TOOLS, PG_PROJ,
 #ifdef BOARD_SMK37
        PG_MEQ,                                              /* (SMK-37) GLO > EQ: the master's LOW MID HIGH */
+       PG_DMAP,                                             /* (SMK-37) GLO > DAW MAP: the MIDI map of DAW mode, and the SYNTH controls' */
 #endif
        PG_NPG };
 /* (4.0) each button's pages, in SLOOP 2.8.5's order: tapped again, the next; SELECT, the previous / next (it stops at
@@ -243,7 +264,7 @@ static const uint8_t GRP_EDIT[6] = { PG_OSC, PG_FILTER, PG_AFLT, PG_VOICE, PG_VO
                      GRP_LFO[3] = { PG_LFO, PG_LFO3, PG_LFODEST }, GRP_ENV[2] = { PG_ENV, PG_ENVDEST },
                      GRP_SEL[2] = { PG_SEL, PG_SEL2 }, GRP_ARP[2] = { PG_ARP, PG_ARP2 },
 #ifdef BOARD_SMK37
-                     GRP_GLO[10] = { PG_GLOBAL, PG_MASTER, PG_MEQ, PG_SYS, PG_GDRUM, PG_TEX1, PG_TEX2, PG_MIDI, PG_MIDI2, PG_GREC },
+                     GRP_GLO[11] = { PG_GLOBAL, PG_MASTER, PG_MEQ, PG_SYS, PG_GDRUM, PG_TEX1, PG_TEX2, PG_MIDI, PG_MIDI2, PG_DMAP, PG_GREC },
 #else
                      GRP_GLO[9] = { PG_GLOBAL, PG_MASTER, PG_SYS, PG_GDRUM, PG_TEX1, PG_TEX2, PG_MIDI, PG_MIDI2, PG_GREC },
 #endif
@@ -255,7 +276,7 @@ static const char *const PG_NAME[PG_NPG] = { "TRACKS", "GRID", "", "", "VOICE", 
     "LFO 2", "INSERT", "INSERT 2", "SLICER", "USER", "TEXTURE", "TEXTURE 2", "SONG", "SOUNDS", "REV/CHO", "REC",
     "PATTERN", "FILTER", "VOICE 2", "FILTER", "SYSTEM", "DRUMS", "PRESETS", "PATTERNS", "TOOLS", "PROJECT"
 #ifdef BOARD_SMK37
-    , "EQ"
+    , "EQ", "DAW MAP"
 #endif
 };
 /* the sound's pages (SLOOP's model, engine.h SP_*): EDIT 1/4 and 2/4 the engine's eight (its own names, engdesc.c),
@@ -360,6 +381,38 @@ static uint32_t lsb = 60;
 
 static char *put_u(char *p, uint32_t v) { char t[12]; int n = 0; do { t[n++] = (char)('0' + v % 10); v /= 10; } while (v); while (n) *p++ = t[--n]; return p; }
 static char *put_s(char *p, const char *s) { while (*s) *p++ = *s++; return p; }
+#ifdef BOARD_SMK37
+/* GLO > DAW MAP: the map's items as the page names them (an item is an index of sx_mm) */
+static const char *dm_group(int s) { return s < 3 ? "CHANNEL" : s < 11 ? "KNOBS A" : s < 19 ? "KNOBS B" : s < 23 ? "FADERS A" : s < 27 ? "FADERS B" : s < 43 ? "PADS A" : s < 59 ? "PADS B" : s < 62 ? "OTHERS" : s < 70 ? "SYNTH K" : "SYNTH F"; }
+COLD static void dm_name(char *b, int s)
+{
+    char *p = b;
+    if (s < 3) p = put_s(p, s == 0 ? "KEYS" : s == 1 ? "CONTROLS" : "PADS");
+    else if (s < 19) { p = put_u(put_s(p, "K"), (uint32_t)((s - 3) % 8 + 1)); p = put_s(p, s < 11 ? " A" : " B"); }
+    else if (s < 27) { p = put_u(put_s(p, "F"), (uint32_t)((s - 19) % 4 + 1)); p = put_s(p, s < 23 ? " A" : " B"); }
+    else if (s < 59) { p = put_u(put_s(p, "PAD "), (uint32_t)((s - 27) % 16 + 1)); p = put_s(p, s < 43 ? " A" : " B"); }
+    else if (s < 62) p = put_s(p, s == 59 ? "MOD" : s == 60 ? "<" : ">");
+    else if (s < 70) p = put_u(put_s(p, "SYN K"), (uint32_t)(s - 61));
+    else p = put_u(put_s(p, "SYN F"), (uint32_t)(s - 69));
+    *p = 0;
+}
+COLD static void dm_val(char *b, int s)
+{
+    static const char *const NN[12] = { "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" };
+    int v = sx_mm[s]; char *p = b;
+    if (s < 3) p = put_u(p, (uint32_t)v + 1u);
+    else if (s >= 27 && s < 59) { p = put_u(p, (uint32_t)v); p = put_s(put_s(p, " "), NN[v % 12]); p = put_u(p, (uint32_t)(v / 12 - 1 < 0 ? 0 : v / 12 - 1)); }
+    else if (s >= 62) {                                  /* the sound's parameter that CC means (SLOOP's map) */
+        static const struct { uint8_t cc; const char *n; } CCN[] = { { 1, "LFO PIT" }, { 5, "GLIDE" }, { 7, "LEVEL" }, { 10, "PAN" }, { 71, "RESO" }, { 72, "RELEASE" }, { 73, "ATTACK" }, { 74, "CUTOFF" },
+            { 75, "DECAY" }, { 76, "LFO RT" }, { 91, "REVERB" }, { 93, "CHORUS" }, { 94, "DELAY" } };
+        const char *n = 0; for (unsigned i = 0; i < sizeof CCN / sizeof CCN[0]; i++) if (CCN[i].cc == v) n = CCN[i].n;
+        if (n) p = put_s(p, n); else p = put_s(put_u(put_s(p, "CC "), (uint32_t)v), " NONE");
+    } else p = put_u(p, (uint32_t)v);
+    *p = 0;
+}
+/* a change waiting 1.5 s is kept on the unit, with the pad colours (as ED_PADCOL's) */
+COLD static void dm_poll(void);
+#endif
 static char *put_i(char *p, int v) { if (v > 0) *p++ = '+'; else if (v < 0) { *p++ = '-'; v = -v; } return put_u(p, (uint32_t)v); }
 static float clamp01(float v) { return v < 0.0f ? 0.0f : v > 1.0f ? 1.0f : v; }
 COLD static int clampi(int v, int lo, int hi) { return v < lo ? lo : v > hi ? hi : v; }
@@ -933,7 +986,7 @@ static int grp_of(int b, const uint8_t **l)  /* (4.0) a button's pages */
     case BTN_SEL: *l = GRP_SEL; return 2;
     case BTN_ARP: *l = GRP_ARP; return 2;
     #ifdef BOARD_SMK37
-    case BTN_GLO: *l = GRP_GLO; return 10;
+    case BTN_GLO: *l = GRP_GLO; return 11;
 #else
     case BTN_GLO: *l = GRP_GLO; return 9;
 #endif
@@ -1913,6 +1966,12 @@ COLD static void fill_view(ui_view *v)
             eq_text(b, S.eq[1].tgt); knob(v, 1, "MID", b, (int)(S.eq[1].tgt * 50.0f + 50.5f), 0);
             eq_text(b, S.eq[2].tgt); knob(v, 2, "HIGH", b, (int)(S.eq[2].tgt * 50.0f + 50.5f), 0);
             v->knob[3].label = 0;
+        } else if (pg == PG_DMAP) {                              /* (SMK-37) GLO > DAW MAP: CONTROL, VALUE, GROUP, RESET */
+            v->page = UI_GENERIC;
+            dm_name(b, dm_sel); knob(v, 0, "CONTROL", b, dm_sel * 100 / (MM_N2 - 1), 0);
+            dm_val(b, dm_sel); knob(v, 1, "VALUE", b, (int)sx_mm[dm_sel] * 100 / (dm_sel < 3 ? 15 : 127), 0);
+            knob(v, 2, "GROUP", dm_group(dm_sel), -1, 0);
+            knob(v, 3, "RESET", "TURN >", -1, 0);
 #endif
         } else if (pg == PG_TFLT) {                              /* (4.0) FX > FILTER: the track's one-knob filter */
             v->page = UI_GENERIC;
@@ -2804,7 +2863,6 @@ COLD static void midi_control(int ch, int t, int cc, int val)
  * the value jumps to it at the first move), so neither a track changed nor the first look at a wheel sets anything. */
 static int sx_pitch = 8192, sx_mod = -1, sx_fad[4] = { -1, -1, -1, -1 };
 static uint8_t sx_padkeys;                    /* the pads: 0 DRUM KIT (the default), 1 KEYS (notes, and the steps on the step pages), 2-8 KEYS with a layer kept open (FX SEQ GLO SONG EDIT SEL ARP) */
-static const uint8_t SX_FAD_CC[4] = { 7, 74, 91, 94 };
 /* the drum kit's pad colours (the notes F3..G5, one pad each; the owner's grouping); the editor can set them (ED_PADCOL) */
 static uint16_t sx_dk[16] = {                                                              /* (the notes F3..G5, one pad each; the owner's grouping) */
     RGB(255, 40, 40), RGB(255, 40, 40),                                                        /* F3 KICK, G3 KICK 2: red */
@@ -2821,31 +2879,20 @@ static uint16_t sx_dk[16] = {                                                   
 /* the pad colours kept on the unit (V3.5.3): 34 bytes after the sounds bank's theme ("PC" and the 16 colours); a bank without them is read as before */
 #define SX_FILE (US_FILE + 34)
 #define SX_FILE2 (SX_FILE + 64)                  /* V3.5.6: and the DAW mode's MIDI map after them ("MM" and 62 bytes) */
-#define BANK_LEN_OK(n) (US_LEN_OK(n) || (n) == SX_FILE || (n) == SX_FILE2)
-#define BANK_FILE SX_FILE2
-#define BANK_KEEP(n) ((n) == BANK_FILE || (n) == SX_FILE || (n) == US_FILE)
-/* the DAW mode's MIDI map: the channels (keys, controls, pads: 0-15), the 16 knobs' CCs (banks A, B), the 8 faders' CCs, the 32 pads' notes
- * (bank A: bottom row 36.., top row 44..; bank B: +16), the mod wheel's CC, the CCs of "<" and ">". The defaults are what it always sent. */
-#define MM_N 62
-static uint8_t sx_mm[MM_N];
-COLD static void mm_def(uint8_t *m)
-{
-    m[0] = 0; m[1] = 0; m[2] = 9;
-    for (int i = 0; i < 8; i++) { m[3 + i] = (uint8_t)(70 + i); m[11 + i] = (uint8_t)(102 + i); }
-    for (int i = 0; i < 4; i++) { m[19 + i] = (uint8_t)(20 + i); m[23 + i] = (uint8_t)(24 + i); }
-    for (int q = 0; q < 16; q++) { m[27 + q] = (uint8_t)(q >= 8 ? 36 + (q - 8) : 44 + q); m[43 + q] = (uint8_t)(m[27 + q] + 16); }
-    m[59] = 1; m[60] = 110; m[61] = 111;
-}
-COLD static int mm_ok(const uint8_t *m) { if (m[0] > 15 || m[1] > 15 || m[2] > 15) return 0; for (int i = 3; i < MM_N; i++) if (m[i] > 127) return 0; return 1; }
-COLD static void sx_pc_put(uint8_t *b) { b[SX_FILE] = 'M'; b[SX_FILE + 1] = 'M'; for (int i = 0; i < MM_N; i++) b[SX_FILE + 2 + i] = sx_mm[i]; b[US_FILE] = 'P'; b[US_FILE + 1] = 'C'; for (int i = 0; i < 16; i++) { b[US_FILE + 2 + 2 * i] = (uint8_t)sx_dk[i]; b[US_FILE + 3 + 2 * i] = (uint8_t)(sx_dk[i] >> 8); } }
-COLD static void sx_pc_get(const uint8_t *b, int n) { mm_def(sx_mm); if (n == SX_FILE2 && b[SX_FILE] == 'M' && b[SX_FILE + 1] == 'M' && mm_ok(b + SX_FILE + 2)) for (int i = 0; i < MM_N; i++) sx_mm[i] = b[SX_FILE + 2 + i];
-    if ((n == SX_FILE || n == SX_FILE2) && b[US_FILE] == 'P' && b[US_FILE + 1] == 'C') for (int i = 0; i < 16; i++) sx_dk[i] = (uint16_t)(b[US_FILE + 2 + 2 * i] | b[US_FILE + 3 + 2 * i] << 8); }
+#define SX_FILE3 (SX_FILE2 + 14)                 /* V3.5.7: and the SYNTH controls' ("M2" and 12 bytes) */
+#define BANK_LEN_OK(n) (US_LEN_OK(n) || (n) == SX_FILE || (n) == SX_FILE2 || (n) == SX_FILE3)
+#define BANK_FILE SX_FILE3
+#define BANK_KEEP(n) ((n) == BANK_FILE || (n) == SX_FILE2 || (n) == SX_FILE || (n) == US_FILE)
+COLD static void sx_pc_put(uint8_t *b) { b[SX_FILE] = 'M'; b[SX_FILE + 1] = 'M'; for (int i = 0; i < MM_N; i++) b[SX_FILE + 2 + i] = sx_mm[i]; b[SX_FILE2] = 'M'; b[SX_FILE2 + 1] = '2'; for (int i = 0; i < 12; i++) b[SX_FILE2 + 2 + i] = sx_mm[MM_N + i]; b[US_FILE] = 'P'; b[US_FILE + 1] = 'C'; for (int i = 0; i < 16; i++) { b[US_FILE + 2 + 2 * i] = (uint8_t)sx_dk[i]; b[US_FILE + 3 + 2 * i] = (uint8_t)(sx_dk[i] >> 8); } }
+COLD static void sx_pc_get(const uint8_t *b, int n) { mm_def(sx_mm); if ((n == SX_FILE2 || n == SX_FILE3) && b[SX_FILE] == 'M' && b[SX_FILE + 1] == 'M' && mm_ok(b + SX_FILE + 2, MM_N)) for (int i = 0; i < MM_N; i++) sx_mm[i] = b[SX_FILE + 2 + i];
+    if (n == SX_FILE3 && b[SX_FILE2] == 'M' && b[SX_FILE2 + 1] == '2') { int ok = 1; for (int i = 0; i < 12; i++) ok &= b[SX_FILE2 + 2 + i] <= 127; if (ok) for (int i = 0; i < 12; i++) sx_mm[MM_N + i] = b[SX_FILE2 + 2 + i]; }
+    if ((n == SX_FILE || n == SX_FILE2 || n == SX_FILE3) && b[US_FILE] == 'P' && b[US_FILE + 1] == 'C') for (int i = 0; i < 16; i++) sx_dk[i] = (uint16_t)(b[US_FILE + 2 + 2 * i] | b[US_FILE + 3 + 2 * i] << 8); }
 #define bank_put(b) (us_fav_put(b), sx_pc_put(b))
                                                                       /* G5 COWBELL: purple */
 static uint8_t kb_eff;                                  /* (bank B at work: on the main screen) */
 static uint8_t sx_bank, sx_fb_combo, sx_kbank, sx_kb_combo;   /* sx_kbank: KNOB BANK B (the eight knobs as sound parameters) */
 static uint8_t sx_kv[8] = { 64, 64, 64, 64, 64, 64, 64, 64 };
-static const uint8_t SX_KCC[8] = { 74, 71, 73, 72, 91, 94, 5, 7 };   /* K1 CUTOFF, K2 RESONANCE, K3 ATTACK, K4 RELEASE, K5 REVERB, K6 DELAY, K7 GLIDE, K8 LEVEL */          /* FADER BANK: A LEVEL, B FILTER, C REVERB, D DELAY (CCs 7, 74, 91, 94), E the ENV of the track shown */
+/* (K1-K8: the CCs of sx_mm[62..69]; the faders T1-T5: sx_mm[70..73]) */
 COLD static int notes_for_key(int k, uint8_t *out);
 /* the mod wheel: vibrato, as SLOOP Pro's: 0 to about 1 semitone, on top of nothing but the sound's own value. The LFO-to-pitch
  * parameter is -64..63 (0 = none): CC1's 0..127 over that range (midi_control) would put the wheel at rest on -64, a wide
@@ -2992,6 +3039,13 @@ COLD __attribute__((noinline)) static void daw_controls(void)     /* (smk_contro
     int m = smk_mod_value(); if (m < 8) m = 0;
     if (m - daw_mod >= 2 || daw_mod - m >= 2 || (!m && daw_mod)) { daw_mod = (uint8_t)m; midi_out((uint8_t)(0xB0 | sx_mm[1]), sx_mm[59], (uint8_t)m, 3); }
 }
+COLD static void dm_poll(void)
+{
+    if (!dm_dirty || (uint32_t)(time_ticks() - dm_t) < 1500000u * lsb) return;
+    if (saving || !us_bank()) return;                         /* (busy: next time) */
+    bank_put(sbuf);
+    if (!store_sounds_begin(sbuf, BANK_FILE)) { saving = 1; saving_shown = 0; saving_snd = 1; dm_dirty = 0; }
+}
 COLD __attribute__((noinline)) static void daw_combo(void)        /* "<" and ">" held 1.5 s: SYNTH <-> DAW (a tap of both is PANIC, as ever) */
 {
     if ((smk_extra_buttons() & 12u) == 12u) {
@@ -3027,7 +3081,7 @@ COLD __attribute__((noinline)) static void smk_controls(void)   /* (noinline: it
             if (!pd && kh_n && !(kh_trk >= 0 && arpc[kh_trk].hold)) kh_release();
         }
     }
-    daw_combo();
+    daw_combo(); dm_poll();
     if (daw_on) { daw_controls(); return; }
     {   int on = sticky == PG_TRACKS && !lay() && !is_drum(trk) && hold_step < 0 && !Q.recording && !ft_on && !countin;
         smk_pn_group(on);
@@ -3084,7 +3138,7 @@ COLD __attribute__((noinline)) static void smk_controls(void)   /* (noinline: it
     if (kb_eff)                                      /* bank B: each knob a controller of the track shown, 3 a click, kept per knob */
         for (int i = 0; i < 8; i++) {
             int c = smk_knob_take(i);
-            if (c) { int v = (int)sx_kv[i] + c * 3; v = v < 0 ? 0 : v > 127 ? 127 : v; if (v != sx_kv[i]) { sx_kv[i] = (uint8_t)v; midi_control(0, trk, SX_KCC[i], v); } }
+            if (c) { int v = (int)sx_kv[i] + c * 3; v = v < 0 ? 0 : v > 127 ? 127 : v; if (v != sx_kv[i]) { sx_kv[i] = (uint8_t)v; midi_control(0, trk, sx_mm[MM_N + i], v); } }
         }
     int p = smk_pitch_value();
     if (p != sx_pitch) {
@@ -3119,7 +3173,7 @@ COLD __attribute__((noinline)) static void smk_controls(void)   /* (noinline: it
             } else if (sx_bank > 0) {                       /* T1..T5: the faders are LEVEL, FILTER, REVERB, DELAY (CCs 7, 74, 91, 94) of that track (T5 the drums) */
                 int t = POS[sx_bank - 1];
                 if (sx_bank == 5) for (int q = 0; q < NTRK; q++) if (is_drum(q)) { t = q; break; }
-                midi_control(0, t, SX_FAD_CC[i], v);
+                midi_control(0, t, sx_mm[MM_N + 8 + i], v);
             } else if (!is_drum(trk)) {              /* G (general): ATTACK, DECAY, SUSTAIN, RELEASE of the track shown, as CC_PARAM does */
                 static const uint8_t EP[4] = { SP_ATK, SP_DEC, SP_SUS, SP_REL };
                 base[trk][EP[i]] = S.trk[trk].patch.p[EP[i]] = (float)v * (1.0f / 127.0f); edited(trk);
@@ -3438,7 +3492,7 @@ COLD static void ed_request(void)
             if (sbuf[0] != 'S' || sbuf[1] != '3' || sbuf[2] != 'U' || sbuf[3] != 'S') { ed_err(ED_ERR_FILE); return; }
 #ifdef BOARD_SMK37
             uint32_t wl = ed_wr.total;
-            if (wl == US_FILE) { sx_pc_put(sbuf); wl = SX_FILE2; }     /* (a bank from the editor keeps the pad colours the unit has) */
+            if (wl == US_FILE) { sx_pc_put(sbuf); wl = SX_FILE3; }     /* (a bank from the editor keeps the pad colours the unit has) */
 #else
 # define wl ed_wr.total
 #endif
@@ -3669,15 +3723,16 @@ COLD static void ed_request(void)
         ed_send(cmd, 32); return;
     case ED_MIDIMAP:                                          /* the DAW mode's MIDI map (62 bytes, see sx_mm): set when 62 bytes come (valid), always read back; kept on the unit with the pad colours */
         if (n >= MM_N) {
-            if (!mm_ok(r)) { ed_err(ED_ERR_BAD); return; }
-            int ch = 0; for (int i = 0; i < MM_N; i++) { ch |= r[i] != sx_mm[i]; sx_mm[i] = r[i]; }
+            int m = n >= MM_N2 ? MM_N2 : MM_N;
+            if (!mm_ok(r, m)) { ed_err(ED_ERR_BAD); return; }
+            int ch = 0; for (int i = 0; i < m; i++) { ch |= r[i] != sx_mm[i]; sx_mm[i] = r[i]; }
             if (ch && !saving && us_bank()) {
                 bank_put(sbuf);
                 if (!store_sounds_begin(sbuf, BANK_FILE)) { saving = 1; saving_shown = 0; saving_snd = 1; }
             }
         }
-        for (int i = 0; i < MM_N; i++) r[i] = sx_mm[i];
-        ed_send(cmd, MM_N); return;
+        for (int i = 0; i < MM_N2; i++) r[i] = sx_mm[i];
+        ed_send(cmd, MM_N2); return;
 #endif
     case ED_HOME: {                                           /* the device's settings: read, or one set (id, value) */
         if (n >= 2) {
@@ -5261,6 +5316,13 @@ COLD static void encoders(void)
         if (pg == PG_MEQ) {                                   /* (SMK-37) GLO > EQ: LOW MID HIGH (1 dB a click) */
             gb_smooth *f = kn == 0 ? &S.eq[0] : kn == 1 ? &S.eq[1] : &S.eq[2];
             if (kn >= 0 && kn <= 2) { float x = (float)(int)(f->tgt * 12.0f + (f->tgt >= 0.0f ? 0.5f : -0.5f)) + (float)da; x = x < -12.0f ? -12.0f : x > 12.0f ? 12.0f : x; sm_set(f, x / 12.0f); }
+            if (e == ENC_PRESETS) choose_preset(d);
+            continue;
+        }
+        if (pg == PG_DMAP) {                                  /* (SMK-37) GLO > DAW MAP: knob 1 the control, 2 its value, 4 (turned up) the defaults */
+            if (kn == 0) { int x = (int)dm_sel + d; dm_sel = (uint8_t)(x < 0 ? 0 : x >= MM_N2 ? MM_N2 - 1 : x); }
+            if (kn == 1) { int x = (int)sx_mm[dm_sel] + da, hi = dm_sel < 3 ? 15 : 127; x = x < 0 ? 0 : x > hi ? hi : x; if (x != sx_mm[dm_sel]) { sx_mm[dm_sel] = (uint8_t)x; dm_dirty = 1; dm_t = time_ticks(); } }
+            if (kn == 3 && d > 0) { mm_def(sx_mm); dm_dirty = 1; dm_t = time_ticks(); say("DAW MAP AND SYNTH CONTROLS: DEFAULTS"); }
             if (e == ENC_PRESETS) choose_preset(d);
             continue;
         }

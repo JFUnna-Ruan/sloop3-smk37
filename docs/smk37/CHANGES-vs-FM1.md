@@ -7,7 +7,7 @@ Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro a
 ## 1. The two models
 - Two packages from one source: **SMK-37 Pro** and **SMK-37 Elite** (`-DSMK_ELITE`). The splash shows the logo with "SMK-37 PRO" or "SMK-37 ELITE" under it.
 - Use a package only on its own model (Pro on Pro, Elite on Elite). Never an FM-1 package on an SMK or the reverse.
-- The firmware is named **Sloop3-Smk37** (menu: VERSION 3.5.6-SMK37; USB-MIDI port). The product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
+- The firmware is named **Sloop3-Smk37** (menu: VERSION 3.5.7-SMK37; USB-MIDI port). The product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
 
 ## 2. Hardware (hal/smk37)
 - Panel: 37 velocity keys, 16 RGB pads (WS2812 over SPI1 DMA), 8 knobs, 4 faders, pitch wheel, mod wheel, sustain pedal, 19 button LEDs, the LCD (no backlight pin), battery.
@@ -88,6 +88,12 @@ KNOB BANK + FADER BANK together switch the pads' bank. Knobs are absolute (0-127
 
 ## DX7 picker: volume levelling (web page, not firmware)
 `dx7-picker.html` ("Sort DX7 banks") has a box, on by default, "Level the volume of the 27 voices when saving". At save it renders each voice offline with the page's port of the FM6 engine (K-weighted, the loudest 400 ms of 2 s, three keys, as `tests/level_tool.c` measures a sound) and moves the output level of the voice's carriers until it matches the median of the factory sounds, to within 0.4 dB. The port agrees with the firmware's engine to about 0.34 dB (600 voices). Voices that are silent are left as they are; voices whose carriers are already at 99 and are still too quiet stay as they are (the page says how many). The saved selection (.json) is not changed, only the .syx. `tests/level_tool.c vmem FILE N` measures voices of a file of 128-byte VMEMs with the real engine.
+
+## V3.5.7: DAW MAP on the keyboard, and remappable SYNTH controls
+- **GLO > DAW MAP** (SMK-37 only): the whole map is edited on the unit, with no computer. KNOB 1 picks the item (channels, K1-K8 A/B, faders A/B, pads A/B with note names, MOD, `<`, `>`, SYNTH K1-K8, SYNTH F1-F4), KNOB 2 sets its value, KNOB 4 turned right brings back the defaults. A change is kept 1.5 s after the last one.
+- **SYNTH controls** (`ED_MIDIMAP` now 74 bytes; an older 62-byte editor or firmware still works): which sound parameter each knob K1-K8 (bank A) and fader F1-F4 (T1-T5) drives in SYNTH mode, among CUTOFF, RESONANCE, ATTACK, RELEASE, DECAY, LFO RATE, LFO > PITCH, GLIDE, LEVEL, PAN, REVERB, CHORUS, DELAY (the CCs the engine understands). These are internal assignments, not MIDI messages sent out. Defaults are the old fixed ones. The editor's MIDI MAP page has a new "SYNTH mode" card.
+- Persistence: a third block in the sounds bank record, **"M2" and 12 bytes** after the "MM" block (`SX_FILE3`); banks of V3.5.3 to V3.5.6 are read as before and take the defaults.
+- The FM-1 build is unchanged (hash `b791c8673e01a80d`). Tested on an Elite: favourites, pad colours, your sounds (a saved, modified instrument comes back with its envelope) and a power cycle.
 
 ## V3.5.6: the MIDI map of DAW mode (editable)
 What the SMK-37 sends in DAW mode (GLO > MIDI > MODE, or `<` and `>` held 1.5 s) can now be changed in the editor's **MIDI MAP** page (SMK-37 editor only): the channel of the keys, of the controls (knobs, faders, wheels, `<` `>`) and of the pads (defaults 1, 1, 10), the CC of each knob (banks A and B: 70-77 and 102-109), of each fader (A and B: 20-23 and 24-27), of the mod wheel (1) and of `<` and `>` (110, 111), and the note of each of the 32 pads (bank A: bottom row 36-43, top row 44-51; bank B: +16). The defaults are what it always sent, so nothing changes if the map is not touched. SYNTH mode is not affected.
