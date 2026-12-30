@@ -50,7 +50,7 @@ pages:
       - h3: Recording their tracks
       - p: Over USB the keyboard shows up as a MIDI device called **SLOOP 3**, and as audio. Record it in GarageBand, Audacity or similar. Keep MASTER well up. To use the keyboard as a MIDI controller for a music program, hold [btn:<] and [btn:>] together for 1.5 seconds (DAW mode). Hold them again to go back. The list of controls is in the project's README on GitHub. The 3.5 mm jack is a MIDI output (use a TRS-to-DIN adapter, and the other type if nothing arrives). It sends the same MIDI as USB, with or without a computer. To make another SLOOP follow this keyboard's tempo, set GLO → MIDI 2 → knob 4 CLOCK to OUT (it sends the clock, START and STOP on USB and on the jack) and, on the other unit, GLO → SYSTEM → knob 2 SYNC to EXT.
       - h3: Version
-      - p: Hold HOME → SYSTEM → knob 4. It says **3.5.4-SMK37**.
+      - p: Hold HOME → SYSTEM → knob 4. It says **3.5.6-SMK37**.
       right:
       - h3: Rescue
       - table:

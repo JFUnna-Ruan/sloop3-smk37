@@ -4448,7 +4448,7 @@ function draw(t) {
 }
 /* the side bar: the tabs in groups (a group folds with a click, and stays so) */
 const TGROUPS = [['grpPlay', ['live', 'mixer']], ['grpMake', ['seq', 'tracker', 'arr', 'song']],
-  ['grpSounds', ['sound', 'library', 'samples', 'mkkit', 'kits', 'drumsynth', 'fm6']], ['grpProj', ['projects', 'padcol', 'settings', 'theme']]];
+  ['grpSounds', ['sound', 'library', 'samples', 'mkkit', 'kits', 'drumsynth', 'fm6']], ['grpProj', ['projects', 'padcol', 'midimap', 'settings', 'theme']]];
 function tabsFolded() { try { return JSON.parse(localStorage.getItem('sloop3.fold') || '{}'); } catch (e) { return {}; } }
 function drawTabs() {
   const n = $('tabs'); n.innerHTML = ''; const fold = tabsFolded(), have = TABS.map(x => x[0]), used = new Set();

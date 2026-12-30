@@ -78,6 +78,7 @@
 #ifndef BOARD_SMK37
 # define BANK_LEN_OK(n) US_LEN_OK(n)
 # define BANK_FILE US_FILE
+# define BANK_KEEP(n) ((n) == BANK_FILE || (n) == US_FILE)
 # define bank_put(b) us_fav_put(b)
 #endif
 #include "../app/xbank.h"
@@ -92,7 +93,7 @@
 #ifdef BOARD_SMK37
 # define FW_NAME "Sloop3-Smk37"                                   /* (the SMK-37's build: its name, in the splash, USB and the editor) */
 # undef VERSION
-# define VERSION "3.5.4-SMK37"
+# define VERSION "3.5.6-SMK37"
 # ifdef SMK_ELITE
 #  define SPLASH_VER "SMK-37 ELITE"                              /* (under the logo: the model, as the package reports it; the small font has capitals only) */
 # else
@@ -2819,10 +2820,26 @@ static uint16_t sx_dk[16] = {                                                   
     RGB(170, 90, 255) }; 
 /* the pad colours kept on the unit (V3.5.3): 34 bytes after the sounds bank's theme ("PC" and the 16 colours); a bank without them is read as before */
 #define SX_FILE (US_FILE + 34)
-#define BANK_LEN_OK(n) (US_LEN_OK(n) || (n) == SX_FILE)
-#define BANK_FILE SX_FILE
-COLD static void sx_pc_put(uint8_t *b) { b[US_FILE] = 'P'; b[US_FILE + 1] = 'C'; for (int i = 0; i < 16; i++) { b[US_FILE + 2 + 2 * i] = (uint8_t)sx_dk[i]; b[US_FILE + 3 + 2 * i] = (uint8_t)(sx_dk[i] >> 8); } }
-COLD static void sx_pc_get(const uint8_t *b, int n) { if (n == SX_FILE && b[US_FILE] == 'P' && b[US_FILE + 1] == 'C') for (int i = 0; i < 16; i++) sx_dk[i] = (uint16_t)(b[US_FILE + 2 + 2 * i] | b[US_FILE + 3 + 2 * i] << 8); }
+#define SX_FILE2 (SX_FILE + 64)                  /* V3.5.6: and the DAW mode's MIDI map after them ("MM" and 62 bytes) */
+#define BANK_LEN_OK(n) (US_LEN_OK(n) || (n) == SX_FILE || (n) == SX_FILE2)
+#define BANK_FILE SX_FILE2
+#define BANK_KEEP(n) ((n) == BANK_FILE || (n) == SX_FILE || (n) == US_FILE)
+/* the DAW mode's MIDI map: the channels (keys, controls, pads: 0-15), the 16 knobs' CCs (banks A, B), the 8 faders' CCs, the 32 pads' notes
+ * (bank A: bottom row 36.., top row 44..; bank B: +16), the mod wheel's CC, the CCs of "<" and ">". The defaults are what it always sent. */
+#define MM_N 62
+static uint8_t sx_mm[MM_N];
+COLD static void mm_def(uint8_t *m)
+{
+    m[0] = 0; m[1] = 0; m[2] = 9;
+    for (int i = 0; i < 8; i++) { m[3 + i] = (uint8_t)(70 + i); m[11 + i] = (uint8_t)(102 + i); }
+    for (int i = 0; i < 4; i++) { m[19 + i] = (uint8_t)(20 + i); m[23 + i] = (uint8_t)(24 + i); }
+    for (int q = 0; q < 16; q++) { m[27 + q] = (uint8_t)(q >= 8 ? 36 + (q - 8) : 44 + q); m[43 + q] = (uint8_t)(m[27 + q] + 16); }
+    m[59] = 1; m[60] = 110; m[61] = 111;
+}
+COLD static int mm_ok(const uint8_t *m) { if (m[0] > 15 || m[1] > 15 || m[2] > 15) return 0; for (int i = 3; i < MM_N; i++) if (m[i] > 127) return 0; return 1; }
+COLD static void sx_pc_put(uint8_t *b) { b[SX_FILE] = 'M'; b[SX_FILE + 1] = 'M'; for (int i = 0; i < MM_N; i++) b[SX_FILE + 2 + i] = sx_mm[i]; b[US_FILE] = 'P'; b[US_FILE + 1] = 'C'; for (int i = 0; i < 16; i++) { b[US_FILE + 2 + 2 * i] = (uint8_t)sx_dk[i]; b[US_FILE + 3 + 2 * i] = (uint8_t)(sx_dk[i] >> 8); } }
+COLD static void sx_pc_get(const uint8_t *b, int n) { mm_def(sx_mm); if (n == SX_FILE2 && b[SX_FILE] == 'M' && b[SX_FILE + 1] == 'M' && mm_ok(b + SX_FILE + 2)) for (int i = 0; i < MM_N; i++) sx_mm[i] = b[SX_FILE + 2 + i];
+    if ((n == SX_FILE || n == SX_FILE2) && b[US_FILE] == 'P' && b[US_FILE + 1] == 'C') for (int i = 0; i < 16; i++) sx_dk[i] = (uint16_t)(b[US_FILE + 2 + 2 * i] | b[US_FILE + 3 + 2 * i] << 8); }
 #define bank_put(b) (us_fav_put(b), sx_pc_put(b))
                                                                       /* G5 COWBELL: purple */
 static uint8_t kb_eff;                                  /* (bank B at work: on the main screen) */
@@ -2880,8 +2897,8 @@ COLD __attribute__((noinline)) static void daw_set(int on)
     on = on != 0;
     if (on == daw_on) return;
     if (!on) {                                               /* back to SYNTH: what is held is let go, the knobs and faders as before */
-        for (int k = 0; k < 37; k++) if (daw_nt[k]) { midi_out(0x80, daw_nt[k], 64, 3); daw_nt[k] = 0; }
-        for (int q = 0; q < 16; q++) if (daw_pn[q]) { midi_out(0x89, daw_pn[q], 64, 3); daw_pn[q] = 0; }
+        for (int k = 0; k < 37; k++) if (daw_nt[k]) { midi_out((uint8_t)(0x80 | sx_mm[0]), daw_nt[k], 64, 3); daw_nt[k] = 0; }
+        for (int q = 0; q < 16; q++) if (daw_pn[q]) { midi_out((uint8_t)(0x80 | sx_mm[2]), daw_pn[q], 64, 3); daw_pn[q] = 0; }
         smk_knob_bank(sx_kbank); for (int i = 0; i < 8; i++) (void)smk_knob_take(i);
         for (int i = 0; i < 4; i++) sx_fad[i] = -1;
         sx_kb_combo = sx_fb_combo = 1; daw_on = 0; say("SYNTH MODE");
@@ -2900,33 +2917,33 @@ COLD __attribute__((noinline)) static void daw_keys(void)         /* (keys(), in
     smk_pad_route(1);                                        /* (the pads are not keys) */
     uint32_t rel, pr = panel_key_edges(&rel); ek_pr = ek_rel = 0;
     for (int k = 0; k < 27; k++) {
-        if (rel & (1u << k)) if (daw_nt[k]) { midi_out(0x80, daw_nt[k], 64, 3); daw_nt[k] = 0; }
+        if (rel & (1u << k)) if (daw_nt[k]) { midi_out((uint8_t)(0x80 | sx_mm[0]), daw_nt[k], 64, 3); daw_nt[k] = 0; }
         if (pr & (1u << k)) {
             int n = 53 + k + 12 * daw_oct, v = smk_key_velocity(k);
-            if (daw_nt[k]) midi_out(0x80, daw_nt[k], 64, 3);
+            if (daw_nt[k]) midi_out((uint8_t)(0x80 | sx_mm[0]), daw_nt[k], 64, 3);
             daw_nt[k] = 0;
-            if (n >= 0 && n < 128) { daw_nt[k] = (uint8_t)n; midi_out(0x90, (uint8_t)n, (uint8_t)(v > 0 ? v : 100), 3); }
+            if (n >= 0 && n < 128) { daw_nt[k] = (uint8_t)n; midi_out((uint8_t)(0x90 | sx_mm[0]), (uint8_t)n, (uint8_t)(v > 0 ? v : 100), 3); }
         }
     }
     {   static uint16_t seen; uint16_t now = (uint16_t)((uint32_t)smk_key_extra() & 0x3FFu), on = (uint16_t)(now & ~seen), off = (uint16_t)(seen & ~now); seen = now;
         for (int i = 0; i < 10; i++) {                       /* the ten outer keys: C3..E3 (48..52), G#5..C6 (80..84) */
             uint8_t *d = &daw_nt[27 + i];
-            if ((off >> i) & 1u) if (*d) { midi_out(0x80, *d, 64, 3); *d = 0; }
+            if ((off >> i) & 1u) if (*d) { midi_out((uint8_t)(0x80 | sx_mm[0]), *d, 64, 3); *d = 0; }
             if ((on >> i) & 1u) {
                 int n = (i < 5 ? 48 + i : 75 + i) + 12 * daw_oct;
-                if (*d) midi_out(0x80, *d, 64, 3);
+                if (*d) midi_out((uint8_t)(0x80 | sx_mm[0]), *d, 64, 3);
                 *d = 0;
-                if (n >= 0 && n < 128) { *d = (uint8_t)n; midi_out(0x90, (uint8_t)n, 100, 3); }
+                if (n >= 0 && n < 128) { *d = (uint8_t)n; midi_out((uint8_t)(0x90 | sx_mm[0]), (uint8_t)n, 100, 3); }
             }
         }
     }
     uint32_t prel, ppr = smk_pad_edges(&prel);
     for (int q = 0; q < 16; q++) {                           /* the pads, channel 10: bottom row 36.., top row 44.., bank B 16 more */
-        if (prel & (1u << q)) if (daw_pn[q]) { midi_out(0x89, daw_pn[q], 64, 3); daw_pn[q] = 0; }
+        if (prel & (1u << q)) if (daw_pn[q]) { midi_out((uint8_t)(0x80 | sx_mm[2]), daw_pn[q], 64, 3); daw_pn[q] = 0; }
         if (ppr & (1u << q)) {
-            int n = (q >= 8 ? 36 + (q - 8) : 44 + q) + (daw_pb ? 16 : 0), v = smk_pad_velocity(q);
-            if (daw_pn[q]) midi_out(0x89, daw_pn[q], 64, 3);
-            daw_pn[q] = (uint8_t)n; midi_out(0x99, (uint8_t)n, (uint8_t)(v > 0 ? v : 100), 3);
+            int n = sx_mm[27 + (daw_pb ? 16 : 0) + q], v = smk_pad_velocity(q);
+            if (daw_pn[q]) midi_out((uint8_t)(0x80 | sx_mm[2]), daw_pn[q], 64, 3);
+            daw_pn[q] = (uint8_t)n; midi_out((uint8_t)(0x90 | sx_mm[2]), (uint8_t)n, (uint8_t)(v > 0 ? v : 100), 3);
         }
     }
 }
@@ -2935,17 +2952,17 @@ COLD __attribute__((noinline)) static void daw_controls(void)     /* (smk_contro
     uint32_t rel, pr = smk_extra_edges(&rel), held = smk_extra_buttons();
     if ((held & 12u) == 12u) daw_cmb = 1;
     if (!daw_cmb) {                                          /* "<" ">": CC 110, 111, a tap when let go */
-        if (rel & 4u) { midi_out(0xB0, 110, 127, 3); midi_out(0xB0, 110, 0, 3); }
-        if (rel & 8u) { midi_out(0xB0, 111, 127, 3); midi_out(0xB0, 111, 0, 3); }
+        if (rel & 4u) { midi_out((uint8_t)(0xB0 | sx_mm[1]), sx_mm[60], 127, 3); midi_out((uint8_t)(0xB0 | sx_mm[1]), sx_mm[60], 0, 3); }
+        if (rel & 8u) { midi_out((uint8_t)(0xB0 | sx_mm[1]), sx_mm[61], 127, 3); midi_out((uint8_t)(0xB0 | sx_mm[1]), sx_mm[61], 0, 3); }
     }
     if (!(held & 12u)) daw_cmb = 0;
-    if ((pr & 3u) && (held & 3u) == 3u) { daw_pb ^= 1u; sx_fb_combo = 1; sx_kb_combo = 1; say(daw_pb ? "PADS: BANK B (NOTES 52-67)" : "PADS: BANK A (NOTES 36-51)"); }
+    if ((pr & 3u) && (held & 3u) == 3u) { daw_pb ^= 1u; sx_fb_combo = 1; sx_kb_combo = 1; say(daw_pb ? "PADS: BANK B" : "PADS: BANK A"); }
     if (rel & 1u) {                                          /* KNOB BANK alone, let go: knobs A <-> B (CC 70-77 / 102-109) */
-        if (!sx_kb_combo) { daw_kb ^= 1u; say(daw_kb ? "KNOBS: BANK B (CC 102-109)" : "KNOBS: BANK A (CC 70-77)"); }
+        if (!sx_kb_combo) { daw_kb ^= 1u; say(daw_kb ? "KNOBS: BANK B" : "KNOBS: BANK A"); }
         sx_kb_combo = 0;
     }
     if ((rel >> SMKX_FADER_BANK) & 1u) {                     /* FADER BANK alone, let go: faders A <-> B (CC 20-23 / 24-27) */
-        if (!sx_fb_combo) { daw_fb ^= 1u; for (int i = 0; i < 4; i++) daw_fl[i] = -1; say(daw_fb ? "FADERS: BANK B (CC 24-27)" : "FADERS: BANK A (CC 20-23)"); }
+        if (!sx_fb_combo) { daw_fb ^= 1u; for (int i = 0; i < 4; i++) daw_fl[i] = -1; say(daw_fb ? "FADERS: BANK B" : "FADERS: BANK A"); }
         sx_fb_combo = 0;
     }
     {   static uint8_t prev; uint32_t b = panel_raw_buttons() & 3u, np = b & ~(uint32_t)prev; prev = (uint8_t)b;   /* OCT-, OCT+: the octave */
@@ -2959,7 +2976,7 @@ COLD __attribute__((noinline)) static void daw_controls(void)     /* (smk_contro
         int c = smk_knob_take(i);
         if (c) {
             uint8_t *kv = &daw_kv[daw_kb * 8 + i]; int v = (int)*kv + c * 2; v = v < 0 ? 0 : v > 127 ? 127 : v;
-            if (v != *kv) { *kv = (uint8_t)v; midi_out(0xB0, (uint8_t)((daw_kb ? 102 : 70) + i), (uint8_t)v, 3); }
+            if (v != *kv) { *kv = (uint8_t)v; midi_out((uint8_t)(0xB0 | sx_mm[1]), sx_mm[3 + daw_kb * 8 + i], (uint8_t)v, 3); }
         }
     }
     uint32_t now = time_ticks();
@@ -2968,12 +2985,12 @@ COLD __attribute__((noinline)) static void daw_controls(void)     /* (smk_contro
     for (int i = 0; i < 4; i++) {
         int v = smk_fader_value(i);
         if (daw_fl[i] < 0) { daw_fl[i] = (int8_t)v; continue; }
-        if (v - daw_fl[i] >= 2 || daw_fl[i] - v >= 2 || ((v == 0 || v == 127) && v != daw_fl[i])) { daw_fl[i] = (int8_t)v; midi_out(0xB0, (uint8_t)((daw_fb ? 24 : 20) + i), (uint8_t)v, 3); }
+        if (v - daw_fl[i] >= 2 || daw_fl[i] - v >= 2 || ((v == 0 || v == 127) && v != daw_fl[i])) { daw_fl[i] = (int8_t)v; midi_out((uint8_t)(0xB0 | sx_mm[1]), sx_mm[19 + daw_fb * 4 + i], (uint8_t)v, 3); }
     }
     int p = smk_pitch_value();
-    if (p != daw_pitch) { daw_pitch = (int16_t)p; midi_out(0xE0, (uint8_t)(p & 127), (uint8_t)(p >> 7), 3); }
+    if (p != daw_pitch) { daw_pitch = (int16_t)p; midi_out((uint8_t)(0xE0 | sx_mm[1]), (uint8_t)(p & 127), (uint8_t)(p >> 7), 3); }
     int m = smk_mod_value(); if (m < 8) m = 0;
-    if (m - daw_mod >= 2 || daw_mod - m >= 2 || (!m && daw_mod)) { daw_mod = (uint8_t)m; midi_out(0xB0, 1, (uint8_t)m, 3); }
+    if (m - daw_mod >= 2 || daw_mod - m >= 2 || (!m && daw_mod)) { daw_mod = (uint8_t)m; midi_out((uint8_t)(0xB0 | sx_mm[1]), sx_mm[59], (uint8_t)m, 3); }
 }
 COLD __attribute__((noinline)) static void daw_combo(void)        /* "<" and ">" held 1.5 s: SYNTH <-> DAW (a tap of both is PANIC, as ever) */
 {
@@ -3421,7 +3438,7 @@ COLD static void ed_request(void)
             if (sbuf[0] != 'S' || sbuf[1] != '3' || sbuf[2] != 'U' || sbuf[3] != 'S') { ed_err(ED_ERR_FILE); return; }
 #ifdef BOARD_SMK37
             uint32_t wl = ed_wr.total;
-            if (wl == US_FILE) { sx_pc_put(sbuf); wl = SX_FILE; }     /* (a bank from the editor keeps the pad colours the unit has) */
+            if (wl == US_FILE) { sx_pc_put(sbuf); wl = SX_FILE2; }     /* (a bank from the editor keeps the pad colours the unit has) */
 #else
 # define wl ed_wr.total
 #endif
@@ -3650,6 +3667,17 @@ COLD static void ed_request(void)
         }
         for (int i = 0; i < 16; i++) { r[2 * i] = (uint8_t)sx_dk[i]; r[2 * i + 1] = (uint8_t)(sx_dk[i] >> 8); }
         ed_send(cmd, 32); return;
+    case ED_MIDIMAP:                                          /* the DAW mode's MIDI map (62 bytes, see sx_mm): set when 62 bytes come (valid), always read back; kept on the unit with the pad colours */
+        if (n >= MM_N) {
+            if (!mm_ok(r)) { ed_err(ED_ERR_BAD); return; }
+            int ch = 0; for (int i = 0; i < MM_N; i++) { ch |= r[i] != sx_mm[i]; sx_mm[i] = r[i]; }
+            if (ch && !saving && us_bank()) {
+                bank_put(sbuf);
+                if (!store_sounds_begin(sbuf, BANK_FILE)) { saving = 1; saving_shown = 0; saving_snd = 1; }
+            }
+        }
+        for (int i = 0; i < MM_N; i++) r[i] = sx_mm[i];
+        ed_send(cmd, MM_N); return;
 #endif
     case ED_HOME: {                                           /* the device's settings: read, or one set (id, value) */
         if (n >= 2) {
@@ -5431,7 +5459,7 @@ COLD __attribute__((noinline)) static void boot_flash(void)
         {                                                 /* your sounds: ours, else SLOOP 2.8's user presets (once); first (3.1.2):
                                                            * a project's tracks on one of them are known as such when it loads */
             int n = store_sounds_load(sbuf, sizeof sbuf);
-            if (n != BANK_FILE && n != US_FILE && (n == US_LEN || n == US_FILE_FV || us_from_sloop(flash_read, sbuf + 4096, sbuf) >= 0)) {   /* (a bank without favourites or theme: SLOOP's, once) */
+            if (!BANK_KEEP(n) && (n == US_LEN || n == US_FILE_FV || us_from_sloop(flash_read, sbuf + 4096, sbuf) >= 0)) {   /* (a bank without favourites or theme: SLOOP's, once) */
                 int had = n == US_FILE_FV;
                 us_from_bytes(sbuf, had ? n : US_LEN);        /* (the places used: the favourites check them) */
                 if (!had) sloop_favs(flash_read, sbuf + 8000, us_fav);   /* its favourites */
