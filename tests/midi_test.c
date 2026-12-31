@@ -45,6 +45,12 @@ int main(void)
     CHECK(midi_track_of(&c, 0, 2, 5) == 0 && midi_track_of(&c, 3, 2, 5) == 4 && midi_track_of(&c, 4, 2, 5) == MIDI_DRUM_TRACK, "channels 1, 4, 5: the synths shown 1 and 4, the drums shown 5th");
     CHECK(midi_track_of(&c, 9, 0, 5) == MIDI_DRUM_TRACK, "channel 10: the drums");
     CHECK(midi_track_of(&c, 12, 2, 5) == 2, "channel 13: the track selected");
+    /* 3.4.7, issue #66: the channels chosen */
+    c.ch[0] = 6; c.ch[1] = 6; c.ch[MIDI_DRUM_TRACK] = 11;
+    CHECK(midi_track_of(&c, 6, 3, 5) == 0 && midi_track_of(&c, 6, 1, 5) == 1, "two tracks on channel 7: the selected one, else the first");
+    CHECK(midi_track_of(&c, 11, 0, 5) == MIDI_DRUM_TRACK && midi_track_of(&c, 9, 0, 5) == 0 && midi_track_of(&c, 4, 2, 5) == 2, "the drums on 12 only");
+    c.ch[2] = 200; midi_cfg_check(&c); CHECK(c.ch[2] == midi_ch_of_track(2) && c.ch[0] == 6, "a channel out of range");
+    midi_cfg_default(&c); CHECK(c.ch[0] == 0 && c.ch[4] == 3 && c.ch[3] == 9, "the channels at first");
     c.in = MIDI_IN_SEL; CHECK(midi_track_of(&c, 0, 4, 5) == 4 && midi_track_of(&c, 9, 4, 5) == 4, "SEL: all to the track selected");
     c.in = MIDI_IN_OFF; CHECK(midi_track_of(&c, 0, 4, 5) == -1, "OFF");
     CHECK(midi_ch_of_track(0) == 0 && midi_ch_of_track(3) == 9 && midi_ch_of_track(4) == 3, "out channels: synth 4 on 4, the drums on 10");

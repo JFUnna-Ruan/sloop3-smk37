@@ -12,6 +12,7 @@ const char *const midi_dmap_name[MIDI_DMAP_N] = { "GM", "PADS" };
 void midi_cfg_default(midi_cfg *c)
 {
     c->in = MIDI_IN_TRACKS; c->sync = MIDI_SYNC_INT; c->out = MIDI_OUT_KEYS; c->clk_out = 0; c->dmap = MIDI_DMAP_GM;
+    for (int t = 0; t < 5; t++) c->ch[t] = (uint8_t)midi_ch_of_track(t);
 }
 void midi_cfg_check(midi_cfg *c)
 {
@@ -20,6 +21,7 @@ void midi_cfg_check(midi_cfg *c)
     if (c->out >= MIDI_OUT_N) c->out = MIDI_OUT_KEYS;
     c->clk_out = c->clk_out ? 1 : 0;
     if (c->dmap >= MIDI_DMAP_N) c->dmap = MIDI_DMAP_GM;
+    for (int t = 0; t < 5; t++) if (c->ch[t] > 15) c->ch[t] = (uint8_t)midi_ch_of_track(t);
 }
 
 /* ---------------------------------------------------------------- bytes */
@@ -95,11 +97,13 @@ int midi_track_of(const midi_cfg *c, int ch, int sel, int ntrk)
 {
     if (c->in == MIDI_IN_OFF || ch < 0 || ch > 15) return -1;
     if (c->in == MIDI_IN_SEL) return sel;
-    if (ch == 9) return MIDI_DRUM_TRACK;
-    if (ch < ntrk) return ch < 5 ? MIDI_SHOWN[ch] : ch;
+    /* (3.4.7, issue #66) the track on that channel; several on it: the one selected, else the first shown */
+    if (sel >= 0 && sel < 5 && c->ch[sel] == ch) return sel;
+    for (int i = 0; i < 5 && i < ntrk; i++) if (c->ch[MIDI_SHOWN[i]] == ch) return MIDI_SHOWN[i];
+    if (ch == 4 && c->ch[MIDI_DRUM_TRACK] == 9) return MIDI_DRUM_TRACK;   /* (their place on the screen, as before) */
     return sel;
 }
-/* the synths shown 1-4 on channels 1-4, the drums on 10 (and on 5, their place on the screen) */
+/* where each track starts: the synths shown 1-4 on channels 1-4, the drums on 10 (and on 5, their place on the screen) */
 int midi_ch_of_track(int t) { return t == MIDI_DRUM_TRACK ? 9 : t < 5 ? MIDI_SHOWN[t] : t; }
 
 /* the 16 sounds (fw/main.c PAD): KICK KICK2 SNARE CLAP HAT OPEN PEDAL RIM SNR2 TOM-L TOM-H CRASH RIDE SHAKE CONGA BELL */

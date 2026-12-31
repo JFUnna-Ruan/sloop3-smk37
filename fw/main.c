@@ -250,7 +250,7 @@ enum { PG_TRACKS, PG_STEPS, PG_OSC, PG_FILTER, PG_VOICE, PG_ENV, PG_ENVDEST, PG_
        PG_LFO, PG_SEL, PG_ARP, PG_LFODEST, PG_MASTER, PG_PLAY, PG_ARP2, PG_FX2, PG_DSOUND, PG_SEL2, PG_MIDI, PG_MIDI2, PG_NOTES,
        PG_LFO3, PG_INS, PG_INSMIX, PG_SLC, PG_USER, PG_TEX1, PG_TEX2, PG_SONG2, PG_SND, PG_FX3, PG_GREC,
        /* (4.0, as SLOOP 2.8.5) */
-       PG_PAT, PG_AFLT, PG_VOICE2, PG_TFLT, PG_SYS, PG_GDRUM, PG_PRESETS, PG_SAVEPAT, PG_TOOLS, PG_PROJ,
+       PG_PAT, PG_AFLT, PG_VOICE2, PG_TFLT, PG_SYS, PG_GDRUM, PG_PRESETS, PG_SAVEPAT, PG_TOOLS, PG_PROJ, PG_MIDICH,                       /* (3.4.7, issue #66) PG_MIDICH: each track's MIDI channel */
 #ifdef BOARD_SMK37
        PG_MEQ,                                              /* (SMK-37) GLO > EQ: the master's LOW MID HIGH */
        PG_DMAP,                                             /* (SMK-37) GLO > DAW MAP: the MIDI map of DAW mode, and the SYNTH controls' */
@@ -264,9 +264,9 @@ static const uint8_t GRP_EDIT[6] = { PG_OSC, PG_FILTER, PG_AFLT, PG_VOICE, PG_VO
                      GRP_LFO[3] = { PG_LFO, PG_LFO3, PG_LFODEST }, GRP_ENV[2] = { PG_ENV, PG_ENVDEST },
                      GRP_SEL[2] = { PG_SEL, PG_SEL2 }, GRP_ARP[2] = { PG_ARP, PG_ARP2 },
 #ifdef BOARD_SMK37
-                     GRP_GLO[11] = { PG_GLOBAL, PG_MASTER, PG_MEQ, PG_SYS, PG_GDRUM, PG_TEX1, PG_TEX2, PG_MIDI, PG_MIDI2, PG_DMAP, PG_GREC },
+                     GRP_GLO[12] = { PG_GLOBAL, PG_MASTER, PG_MEQ, PG_SYS, PG_GDRUM, PG_TEX1, PG_TEX2, PG_MIDI, PG_MIDICH, PG_MIDI2, PG_DMAP, PG_GREC },
 #else
-                     GRP_GLO[9] = { PG_GLOBAL, PG_MASTER, PG_SYS, PG_GDRUM, PG_TEX1, PG_TEX2, PG_MIDI, PG_MIDI2, PG_GREC },
+                     GRP_GLO[10] = { PG_GLOBAL, PG_MASTER, PG_SYS, PG_GDRUM, PG_TEX1, PG_TEX2, PG_MIDI, PG_MIDICH, PG_MIDI2, PG_GREC },
 #endif
                      GRP_SAVE[4] = { PG_PRESETS, PG_USER, PG_SAVEPAT, PG_TOOLS },   /* (as SLOOP 2.8.5; 4.0.7: PROJECT only after SONG) */
                      GRP_SEQ[3] = { PG_NOTES, PG_PAT, PG_SONG2 },                    /* a synth track (SONG: a screen of its own) */
@@ -274,7 +274,7 @@ static const uint8_t GRP_EDIT[6] = { PG_OSC, PG_FILTER, PG_AFLT, PG_VOICE, PG_VO
 static const char *const PG_NAME[PG_NPG] = { "TRACKS", "GRID", "", "", "VOICE", "ENV", "ENV DEST", "FX", "KIT", "GLOBAL", "SONG",
     "LFO", "SEL", "ARP", "LFO DEST", "MASTER", "PLUS", "ARP 2", "DLY", "SOUND", "SEL 2", "MIDI", "MIDI 2", "NOTES",
     "LFO 2", "INSERT", "INSERT 2", "SLICER", "USER", "TEXTURE", "TEXTURE 2", "SONG", "SOUNDS", "REV/CHO", "REC",
-    "PATTERN", "FILTER", "VOICE 2", "FILTER", "SYSTEM", "DRUMS", "PRESETS", "PATTERNS", "TOOLS", "PROJECT"
+    "PATTERN", "FILTER", "VOICE 2", "FILTER", "SYSTEM", "DRUMS", "PRESETS", "PATTERNS", "TOOLS", "PROJECT", "MIDI CH"
 #ifdef BOARD_SMK37
     , "EQ", "DAW MAP"
 #endif
@@ -538,7 +538,7 @@ static void out_note(gb_owner o, int t, int n, int vel, int on)
     if (is_drum(t)) n = midi_drum_out(n, MC.dmap);
     if (n < 0 || n > 127) return;
     vel = vel < 1 ? 1 : vel > 127 ? 127 : vel;
-    midi_out((uint8_t)((on ? 0x90 : 0x80) | midi_ch_of_track(t)), (uint8_t)n, (uint8_t)(on ? vel : 64), 3);
+    midi_out((uint8_t)((on ? 0x90 : 0x80) | MC.ch[t]), (uint8_t)n, (uint8_t)(on ? vel : 64), 3);
 }
 static void play_on(gb_owner o, int t, int n, float vel) { snd_note_on(&S, o, t, n, vel); out_note(o, t, n, (int)(vel * 127.0f + 0.5f), 1); }
 static void play_off(gb_owner o, int t, int n) { snd_note_off(&S, o, t, n); out_note(o, t, n, 0, 0); }
@@ -1995,11 +1995,15 @@ COLD static void fill_view(ui_view *v)
             knob_n(v, 1, "LEVEL", level_of(trk), level_of(trk));
             knob_n(v, 2, "REVERB", v->send_rev, v->send_rev);
             { int pan = (int)(S.trk[trk].pan.tgt * 100.0f + 0.5f) - 50; *put_i(b, pan) = 0; knob(v, 3, "PAN", b, pan + 50, 0); }
+        } else if (pg == PG_MIDICH) {                         /* (3.4.7, issue #66) each synth's channel (the drums': GLO > DRUMS) */
+            v->page = UI_GENERIC;
+            static const char *const TN[4] = { "TRK 1", "TRK 2", "TRK 3", "TRK 4" };
+            for (int i = 0; i < 4; i++) knob_n(v, i, TN[i], MC.ch[POS[i]] + 1, MC.ch[POS[i]] * 100 / 15);
         } else if (pg == PG_GDRUM) {                             /* (4.0) GLO > DRUMS: CH LVL REV DLY */
             v->page = UI_GENERIC;
             int dt = 0; while (dt < NTRK - 1 && !is_drum(dt)) dt++;
             const gb_track *mk = &S.trk[dt];
-            knob(v, 0, "CH", "10", -1, 0);
+            knob_n(v, 0, "CH", MC.ch[dt] + 1, MC.ch[dt] * 100 / 15);
             knob_n(v, 1, "LVL", level_of(dt), level_of(dt));
             int rv = (int)(mk->send_rev.tgt * 100.0f + 0.5f), dl = (int)(mk->send_dly.tgt * 100.0f + 0.5f);
             knob_n(v, 2, "REV", rv, rv); knob_n(v, 3, "DLY", dl, dl);
@@ -2162,6 +2166,7 @@ COLD static void proj_extra(project_extra *xp)
         x.harm[t][3] = h ? h->chord : 0; x.harm[t][4] = (uint8_t)(64 + (h ? h->transpose : 0));
     }
     x.midi[0] = MC.in; x.midi[1] = MC.sync; x.midi[2] = MC.out; x.midi[3] = MC.clk_out; x.midi[4] = MC.dmap;
+    for (int t = 0; t < 5; t++) x.midi[t] |= (uint8_t)((MC.ch[t] ^ midi_ch_of_track(t)) << 4);   /* (3.4.7: the channels, against where they start: 0 in an older file) */
     x.midi[5] = (uint8_t)(rec_mode | rec_keep << 1 | 4u);   /* (bit 2, 3.4.7: chosen since REC follows the track) */ x.midi[6] = rec_bars; x.midi[7] = rec_count;   /* (the REC screen's, kept with them; 3.3.6: bit 1 REC KEEP) */
     memset(x.home, 0xFF, sizeof x.home);
     for (int i = 0; i < HS_MHOLD; i++) x.home[i] = hs[i];
@@ -2275,6 +2280,7 @@ COLD static void load_after(project_extra *xp)
         if (x.tex[0] != 0xFF) for (int i = 0; i < 7; i++) S.tx[i] = x.tex[i];   /* (TEXTURE: the project's) */
         { static const uint8_t FX0[4] = { 70, 90, 60, 40 }; for (int i = 0; i < 4; i++) fxv[i] = x.fxv[i] <= 127 ? x.fxv[i] : FX0[i]; fxv_apply(); }
         if (!midi_kept && x.midi[0] != 0xFF) {             /* the MIDI settings: the device's, taken at power-on only */
+            for (int t = 0; t < 5; t++) { MC.ch[t] = (uint8_t)((x.midi[t] >> 4) ^ midi_ch_of_track(t)); x.midi[t] &= 15u; }
             MC.in = x.midi[0]; MC.sync = x.midi[1]; MC.out = x.midi[2]; MC.clk_out = x.midi[3]; MC.dmap = x.midi[4];
             rec_mode = (uint8_t)(x.midi[5] & 1u); rec_keep = (uint8_t)(!(x.midi[5] & 4u) || (x.midi[5] & 2u)); rec_bars = x.midi[6] == 2 || x.midi[6] == 4 ? x.midi[6] : 1; rec_count = x.midi[7] == 1;
             midi_cfg_check(&MC);
@@ -3090,7 +3096,7 @@ COLD __attribute__((noinline)) static void smk_controls(void)   /* (noinline: it
 {
     {   int pd = smk_pedal();                      /* the sustain pedal: CC 64 out, and what KBD HOLD does while it is down */
         if (pd != sx_ped) {
-            sx_ped = (uint8_t)pd; midi_out((uint8_t)(0xB0 | (daw_on ? 0 : midi_ch_of_track(trk))), 64, pd ? 127 : 0, 3);
+            sx_ped = (uint8_t)pd; midi_out((uint8_t)(0xB0 | (daw_on ? 0 : MC.ch[trk])), 64, pd ? 127 : 0, 3);
             if (!pd && kh_n && !(kh_trk >= 0 && arpc[kh_trk].hold)) kh_release();
         }
     }
@@ -3296,6 +3302,19 @@ COLD static void select_track(int t)
     if (rec_keep) { seq_record(&Q, 1, trk); p = put_s(b, "REC TRACK "); }
     else p = put_s(b, "REC STOPPED · TRACK ");
     p = put_u(p, (uint32_t)POS[trk] + 1u); *p = 0; say(b);
+}
+/* (3.4.7, issue #66) track t's MIDI channel, 0..15: what sounds on the old one ends first */
+COLD static void ch_set(int t, int c)
+{
+    if (c < 0 || c > 15 || c == MC.ch[t]) return;
+    midi_all_off(-1);
+    if (MC.out != MIDI_OUT_OFF && usb_midi_ready()) midi_out((uint8_t)(0xB0 | MC.ch[t]), 123, 0, 3);
+    MC.ch[t] = (uint8_t)c;
+}
+COLD static void ch_turn(int t, int d)
+{
+    int c = MC.ch[t] + d; ch_set(t, c < 0 ? 0 : c > 15 ? 15 : c);
+    if (MC.in != MIDI_IN_TRACKS) say("FOR MIDI IN: SET IN TO TRACKS");
 }
 COLD static void midi_program(int t, int pc, int bank)
 {
@@ -3760,6 +3779,7 @@ COLD static void ed_request(void)
             case 41: if (v < NDIV) dly_div = v; break;
             case 42: case 43: case 44: case 45: if (v <= 127) { fxv[id - 42] = (uint8_t)v; fxv_apply(); } break;
             case 46: rec_mode = (uint8_t)(v == 1); break; case 47: rec_bars = (uint8_t)(v == 2 || v == 4 ? v : 1); break; case 48: rec_count = (uint8_t)(v == 1); break; case 49: rec_keep = (uint8_t)(v == 1); break;
+            case 50: case 51: case 52: case 53: case 54: ch_set(id - 50, v - 1); break;   /* (3.4.7: a track's channel, 1..16) */
             default: break;
             }
             midi_cfg_check(&MC);
@@ -3771,7 +3791,8 @@ COLD static void ed_request(void)
         o[14] = rec_mode; o[15] = rec_bars; o[16] = rec_count; o[17] = (uint8_t)cal_ok; o[18] = (uint8_t)ml_count(); o[19] = HS_N;
         for (int i = 0; i < HS_N; i++) o[20 + i] = HS_MAX[i];
         o[20 + HS_N] = rec_keep;                              /* (3.3.6, after the maxima: GLO REC 6/6) */
-        ed_send(cmd, 32 + 20 + HS_N + 1); return;
+        for (int t = 0; t < 5; t++) o[21 + HS_N + t] = (uint8_t)(MC.ch[t] + 1);   /* (3.4.7) */
+        ed_send(cmd, 32 + 20 + HS_N + 1 + 5); return;
     }
     case ED_NAMES: {                                          /* lists: 0 the factory sounds, 1 the kits, 2 yours, 3 the kinds */
         if (n < 2) { ed_err(ED_ERR_BAD); return; }
@@ -5396,9 +5417,11 @@ COLD static void encoders(void)
             if (e == ENC_PRESETS) choose_preset(d);
             continue;
         }
+        if (pg == PG_MIDICH) { if (kn >= 0 && kn < 4) ch_turn(POS[kn], d); if (e == ENC_PRESETS) choose_preset(d); continue; }
         if (pg == PG_GDRUM) {                                  /* (4.0) GLO > DRUMS: CH, LVL, REV, DLY of the drum track */
             int dt = 0; while (dt < NTRK - 1 && !is_drum(dt)) dt++;
             gb_track *mk = &S.trk[dt];
+            if (kn == 0) ch_turn(dt, d);
             if (kn == 1) sm_set(&mk->level, clamp01(mk->level.tgt + 0.01f * (float)da));
             if (kn == 2) sm_set(&mk->send_rev, clamp01(mk->send_rev.tgt + 0.01f * (float)da));
             if (kn == 3) sm_set(&mk->send_dly, clamp01(mk->send_dly.tgt + 0.01f * (float)da));
