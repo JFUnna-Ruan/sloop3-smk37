@@ -11,3 +11,17 @@ Suggested by a user (Dec 2026), thinking of Propellerhead ReBirth: see and set w
 
 ## Considered and left as it is
 - One fader per track for the volume: there are 5 tracks and 4 faders, so FADER BANK keeps stepping through the tracks (T1 to T5), each with the same four controls (LEVEL, FILTER, REVERB, DELAY).
+
+## Ideas from comparing with another SMK-37 firmware (Oscuro, changelog of Dec 2026)
+Only ideas, written from its public changelog (https://kartun83.github.io/oscuro-firmware/changelog/). Nothing of its code was looked at and none must be copied: its licence is not stated on that page. Sizes are guesses.
+
+- **Mapping files for DAWs (small).** Ready-made controller scripts or mapping files for Bitwig, Reaper, Ableton or FL Studio that match DAW mode's default map (knobs, faders, pads, the panel buttons' CCs). Documentation and files only, no firmware change.
+- **DAW feedback on the screen (large).** A Mixer or Device screen on the keyboard that follows the DAW. Needs messages from the DAW to the keyboard (USB MIDI) and a protocol both sides know.
+- **Arpeggiator, a gate per step (medium).** Step windows with their own gate length.
+- **Strum and humanize (small to medium).** A small random timing and velocity change, and a strum for chords.
+- **Euclidean fill for steps (small to medium).** Fill a pattern from "hits in N steps".
+- **Tune A4 (small).** A reference pitch setting (for example 427 to 453 Hz).
+- **MIDI Thru (small to medium).** Send what comes in by USB out of the TRS jack.
+- **Check first:** what the harmony and chord code already covers, before adding a "harmony helper" or comping rhythms.
+- **Bluetooth MIDI or clock (unknown, risky).** The unit has Bluetooth, but this firmware does not use it. The Bluetooth pairing region of the flash (`0xC0000-0xC0FFF`) is one we never write. It would need the radio's interface to be understood first. Not a near-term idea.
+- **Not possible here:** a TRS MIDI input on the SMK-37 (the jack is output only, see `01-hardware.md` in the port kit).
