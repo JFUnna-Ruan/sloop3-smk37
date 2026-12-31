@@ -13,7 +13,7 @@ Suggested by a user (Dec 2026), thinking of Propellerhead ReBirth: see and set w
 - One fader per track for the volume: there are 5 tracks and 4 faders, so FADER BANK keeps stepping through the tracks (T1 to T5), each with the same four controls (LEVEL, FILTER, REVERB, DELAY).
 
 ## Ideas from comparing with another SMK-37 firmware (Oscuro, changelog of Dec 2026)
-Only ideas, written from its public changelog (https://kartun83.github.io/oscuro-firmware/changelog/). Nothing of its code was looked at and none must be copied: its licence is not stated on that page. Sizes are guesses.
+Only ideas, written from its public changelog (https://kartun83.github.io/oscuro-firmware/changelog/). Oscuro is closed source (its licence is "All rights reserved", no source published, no modification or reverse engineering allowed). Nothing of its code or binaries was looked at and none must be: only ideas from its public changelog are taken. Sizes are guesses.
 
 - **Mapping files for DAWs (small).** Ready-made controller scripts or mapping files for Bitwig, Reaper, Ableton or FL Studio that match DAW mode's default map (knobs, faders, pads, the panel buttons' CCs). Documentation and files only, no firmware change.
 - **DAW feedback on the screen (large).** A Mixer or Device screen on the keyboard that follows the DAW. Needs messages from the DAW to the keyboard (USB MIDI) and a protocol both sides know.
