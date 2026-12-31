@@ -47,14 +47,31 @@ const ED = { INFO: 1, SOUND: 2, SET: 3, DESC: 4, READ: 5, WBEGIN: 6, WDATA: 7, W
 let out = null, inp = null, waiting = null, queue = Promise.resolve();
 function onMsg(e) {
   const d = e.data; if (d.length < 6 || d[0] !== 0xF0 || d[1] !== 0x7D || d[2] !== 0x53 || d[3] !== 0x33) return;
-  const w = waiting; waiting = null; if (w) w(d[4], unpack(d.slice(5, d.length - 1)));
+  const w = waiting, b = unpack(d.slice(5, d.length - 1)); if (!w || !answers(w, d[4], b)) return;
+  waiting = null; w.done(d[4], b);
+}
+/* (3.4.5, issue #65: "Refused: offset is out of bounds", "bad request") is it the answer to that request? One that came
+ * twice or late, or another tab's, was taken for the next one's, and every one after it was off by one: the command,
+ * and what the FM-1 says back (the part, the place in it), must be the request's */
+function answers(w, c, b) {
+  const q = w.raw; if (c === 0) return true; if (c !== w.cmd) return false;
+  const at = (i, n) => { for (let k = 0; k < n; k++) if (b[i + k] !== (q[i + k] & 255)) return false; return true; };
+  switch (c) {
+    case ED.READ: return at(0, 6);
+    case ED.NAMES: return at(0, 3);
+    case ED.LIVE: return at(0, 1);
+    case ED.WDATA: return u32(b, 4) === u32(q, 0) + q.length - 4;
+    case ED.PATTERN: return at(0, 1) && u16(b, 8) === u16(q, 2);
+    case ED.BANK: return at(0, 1) && (q[0] === 1 ? at(1, 3) : q[0] === 3 ? b[1] === q[1] && u16(b, 2) === u16(q, 2) + q.length - 4 : true);
+  }
+  return true;
 }
 /* one request at a time: its answer (the same command), or an error */
 let ask = function (cmd, raw = []) {
   const p = queue.then(() => new Promise((res, rej) => {
     if (!out) { rej(new Error(L('timeout'))); return; }
     const t = setTimeout(() => { waiting = null; rej(new Error(L('timeout'))); }, 3000);
-    waiting = (c, b) => { clearTimeout(t); if (c === 0) rej(new Error(L('err')[b[0]] || ('code ' + b[0]))); else res(b); };
+    waiting = { cmd, raw, done: (c, b) => { clearTimeout(t); if (c === 0) rej(new Error(L('err')[b[0]] || ('code ' + b[0]))); else res(b); } };
     out.send(frame(cmd, raw));
   }));
   queue = p.catch(() => {});

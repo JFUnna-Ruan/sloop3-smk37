@@ -7,13 +7,13 @@ set -eu
 TC=${1:-${PI32V2_LLVM:-toolchain/bin}}
 O=build/fw-smk37; rm -rf $O; mkdir -p $O/o
 CF="-DBOARD_SMK37 ${SMK_ELITE:+-DSMK_ELITE} ${BOOT_DIAG:+-DBOOT_DIAG} ${SX_DIAG_WHEELS:+-DSX_DIAG_WHEELS} ${SX_DIAG_NOMOD:+-DSX_DIAG_NOMOD} ${SX_DIAG_NOSAVE:+-DSX_DIAG_NOSAVE} ${SX_DIAG_PADS:+-DSX_DIAG_PADS} ${SX_DIAG_LEDS:+-DSX_DIAG_LEDS} -mcpu=ac791n -O2 -ffreestanding -fno-builtin -ffunction-sections -fdata-sections -Wall -Wextra -Wno-unused-parameter"
-for f in engine/sound.c engine/fx.c engine/common.c engine/va.c engine/drum.c engine/fm.c engine/lofi.c engine/pd.c engine/wheel.c engine/noise.c engine/voice.c engine/trio.c engine/phys.c engine/fm6.c engine/sample.c engine/grain.c engine/trackfx.c engine/texture.c engine/engines.c core/libc.c hal/fm1/audio.c; do
+for f in engine/sound.c engine/fx.c engine/common.c engine/va.c engine/drum.c engine/fm.c engine/lofi.c engine/pd.c engine/wheel.c engine/noise.c engine/voice.c engine/trio.c engine/phys.c engine/fm6.c engine/sample.c engine/grain.c engine/trackfx.c engine/engines.c core/libc.c hal/fm1/audio.c; do
   "$TC/clang" $CF -c $f -o $O/o/$(basename $f .c).o
 done
 # the interface and the projects: small rather than fast (they run between audio blocks, with time to spare); the
 # master bus too (its loops run once a block, on the mix: not per voice); the hardware's drivers
 for f in engine/drumkits.c engine/fm6_patches.c engine/slice.c hal/fm1/irq.c hal/fm1/cpu1.c hal/fm1/flash.c hal/fm1/usb.c hal/smk37/uart.c hal/fm1/sys.c \
-         engine/master.c seq/seq.c app/store.c app/harmony.c app/arp.c app/midi.c app/psound.c fw/main.c; do
+         engine/master.c engine/texture.c seq/seq.c app/store.c app/harmony.c app/arp.c app/midi.c app/psound.c fw/main.c; do
   "$TC/clang" $(echo "$CF" | sed 's/-O2/-Os/') -c $f -o $O/o/$(basename $f .c).o
 done
 # what runs seldom, or once a screen: the smallest (3.1.6: the room for the visualiser)
@@ -26,7 +26,7 @@ done
 "$TC/clang" -mcpu=ac791n -c hal/fm1/irq.S -o $O/o/irq_s.o
 RT=$(dirname "$TC")/lib/clang/23/lib/pi32v2/libclang_rt.builtins.a
 # the firmware itself, linked for RAM as the RAM apps
-"$TC/ld.lld" -T fw/ram.ld --gc-sections -o $O/ram.elf $O/o/*.o "$RT"
+"$TC/ld.lld" -O2 -T fw/ram.ld --gc-sections -o $O/ram.elf $O/o/*.o "$RT"
 "$TC/llvm-objcopy" -O binary --only-section=.entry --only-section=.text --only-section=.data $O/ram.elf $O/ram.bin
 "$TC/llvm-objcopy" -O binary --only-section=.xtext $O/ram.elf $O/xcode.bin
 # the entry's own words (hal/fm1/ramapp_start.S) on a word: a word stored off it faults at the very start (3.0)

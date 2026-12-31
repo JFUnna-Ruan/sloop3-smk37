@@ -358,7 +358,7 @@ static int click_mode;                      /* 0 OFF, 1 REC (while a track recor
 /* the REC screen (REC armed, stopped), as SLOOP's: MODE (an empty project: LIBRE, a free take; TEMPO, at the tempo
  * set), BARS (the track's loop: 1, 2 or 4 bars), START (NOTE: the first note starts it; COUNT-IN: PLAY, a bar of
  * clicks, then it records), QUANT (the track's grid pull: ON, or OFF: as played). Kept as the MIDI settings are */
-static uint8_t rec_mode, rec_bars = 1, rec_count, rec_keep;   /* rec_bars: 1, 2, 4; rec_keep (3.3.6, GLO REC 6/6): a track changed while recording, the take goes on there (else REC stops) */
+static uint8_t rec_mode, rec_bars = 1, rec_count, rec_keep = 1;   /* (3.4.7: rec_keep on at first, as SLOOP 2.8.5: REC follows the track chosen) */   /* rec_bars: 1, 2, 4; rec_keep (3.3.6, GLO REC 6/6): a track changed while recording, the take goes on there (else REC stops) */
 static int countin, cin_trk; static uint32_t cin_ticks;     /* the count-in under way, its track, its ticks so far */
 static int project_empty(void);
 static const char *const CLICK_NAME[3] = { "OFF", "REC", "ON" };
@@ -653,9 +653,9 @@ static void job_voices(uint32_t arg) { (void)arg; snd_render_voices(&S, &busB, 1
 /* as SLOOP's menu has them: SCREEN and LIGHTS (KNOB ACCEL; LIGHTS, KEYS, NOTES), AUDIO (SPEAKER LOWCUT, USB AUDIO, USB
  * RATE, FILTER RESO), SEQ and SYSTEM (DRUM PREVIEW, 2ND CORE, MIDI LEARN CLEAR, HARDWARE CALIBRATION). Kept with the
  * projects (project_extra.home), taken at power-on only */
-enum { HS_ACCEL, HS_LIGHTS, HS_KEYS, HS_NOTES, HS_LOWCUT, HS_USB, HS_RATE, HS_RESO, HS_DPREV, HS_CORE2, HS_N };
-static uint8_t hs[HS_N] = { 1, 0, 0, 0, 0, 0, 0, 0, 0, 1 };
-static const uint8_t HS_MAX[HS_N] = { 1, 3, 3, 1, 1, 1, 2, 10, 1, 1 };
+enum { HS_ACCEL, HS_LIGHTS, HS_KEYS, HS_NOTES, HS_LOWCUT, HS_USB, HS_RATE, HS_RESO, HS_DPREV, HS_CORE2, HS_MHOLD, HS_N };   /* (home[10] on is the calibration's: HS_MHOLD is kept at home[79], 3.4.6) */
+static uint8_t hs[HS_N] = { 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0 };
+static const uint8_t HS_MAX[HS_N] = { 1, 3, 3, 1, 1, 1, 2, 10, 1, 1, 1 };
 static uint8_t cal_ok, cal_btn[14], cal_enc[7]; static int8_t cal_dir[7];   /* the calibration (panel_map) */
 static int home_sec, home_last = 1, home_key_used;     /* HOME held: the menu, sections 1..5 (the last one: home_last) */
 static uint32_t t_home;
@@ -793,7 +793,7 @@ static uint8_t dm_mode;                                    /* (3.3.8) EDIT's whi
 COLD static void new_project(int with_loop)
 {
     quiet_begin();
-    dm_live = 0;                                           /* (the live mutes: a performance's, not the project's) */
+    dm_live = 0; chain_on = 0;                             /* (the live mutes, a chain: a performance's, not the project's) */
     seq_init(&Q, rate_hz, 92.0f, &HIST);
     Q.note_on = sq_on; Q.note_off = sq_off; Q.locks = sq_locks; Q.switched = sq_switched;
     for (int t = 0; t < NTRK; t++) Q.t[t].quant = 100;   /* (3.3.7) a take on the steps, as SLOOP 2.8 recorded (QUANT OFF: as played) */
@@ -1280,8 +1280,8 @@ static const char *const FORCE[5] = { "GHOST", "SOFT", "NORM", "HARD", "ACC" };
 #define HOME_NSEC 6
 static const char *const HOME_SEC[HOME_NSEC] = { "PROJECT", "SCREEN", "LIGHTS", "AUDIO", "SEQ", "SYSTEM" };
 static const int8_t HOME_ROW[HOME_NSEC][4] = { { -1, -1, -1, -1 }, { -4, HS_ACCEL, -1, -1 }, { HS_LIGHTS, HS_KEYS, HS_NOTES, -1 },
-                                       { HS_LOWCUT, HS_USB, HS_RATE, HS_RESO }, { HS_DPREV, -1, -1, -1 }, { HS_CORE2, -3, -2, -5 } };   /* (-5: the version, 3.4.0) */
-static const char *const HS_LABEL[HS_N] = { "KNOB ACCEL", "LIGHTS", "KEYS", "NOTES", "SPEAKER LOWCUT", "USB AUDIO", "USB RATE", "FILTER RESO", "DRUM PREVIEW", "2ND CORE" };
+                                       { HS_LOWCUT, HS_USB, HS_RATE, HS_RESO }, { HS_DPREV, HS_MHOLD, -1, -1 }, { HS_CORE2, -3, -2, -5 } };   /* (-5: the version, 3.4.0) */
+static const char *const HS_LABEL[HS_N] = { "KNOB ACCEL", "LIGHTS", "KEYS", "NOTES", "SPEAKER LOWCUT", "USB AUDIO", "USB RATE", "FILTER RESO", "DRUM PREVIEW", "2ND CORE", "MUTE HOLD" };
 COLD static const char *home_value(int i, char *b)
 {
     static const char *const LV[4] = { "OFF", "LOW", "MID", "HIGH" }, *const KY[4] = { "OFF", "C KEYS", "WHITE", "ALL" };
@@ -1434,6 +1434,7 @@ COLD static void fill_view(ui_view *v)
     v->bpm = (uint16_t)(Q.bpm + 0.5f);
     v->octave = (int8_t)(is_drum(trk) ? 0 : oct); v->hot_k = (uint8_t)((uint32_t)(now - t_hot) < 1000000u * lsb ? hot_k : 255u);
     v->pat_badge = (int8_t)Q.t[trk].cur; v->pat_next = (uint8_t)(Q.t[trk].next != SEQ_NONE ? Q.t[trk].next : 255u);
+    v->song = (uint8_t)(Q.song_play != 0);
     v->locked = (uint8_t)(locked != 0); v->head_r[0] = 0; v->dpage = 0;
     { uint32_t lt = Q.song_play ? 0 : seq_loop_ticks(&Q); v->bar = (uint16_t)((lt ? Q.tick % lt : Q.tick) / SEQ_BAR + 1u); }   /* (4.0.9, issues #1 #5: the bar loops with the loop) */
     v->beat = (uint8_t)(Q.tick / (4 * SEQ_TPS) % 4u + 1u);
@@ -1627,7 +1628,7 @@ COLD static void fill_view(ui_view *v)
                 knob(v, 0, "LINE", DG_ROW[dg_row], dg_row * 20, 0);
                 if (!has) knob(v, 1, DG_ROW[dg_row], "--", -1, 0);
                 else if (dg_row == 0) { p = put_s(b, "X"); p = put_u(p, (uint32_t)rr); *p = 0; knob(v, 1, "RATCHET", b, (rr - 1) * 33, 0); }
-                else if (dg_row == 1) { int nd = 0; seq_step_get(&Q, trk, dg_cur, 0, 0, &nd); int n64 = nd * 64 / SEQ_TPS; *put_i(b, n64) = 0; knob(v, 1, "NUDGE", b, 50 + n64 * 50 / 32, 0); }
+                else if (dg_row == 1) { int nd = 0; seq_step_get(&Q, trk, dg_cur, 0, 0, &nd); int n64 = seq_nudge64(nd); *put_i(b, n64) = 0; knob(v, 1, "NUDGE", b, 50 + n64 * 50 / 32, 0); }
                 else if (dg_row == 2) { int c = 0; seq_step_info(&Q, trk, dg_cur, &c, 0); knob(v, 1, "FILL", c == SEQ_FILL ? "FILL" : c == SEQ_NOFILL ? "NO FILL" : "NORMAL", c == SEQ_FILL ? 50 : c == SEQ_NOFILL ? 100 : 0, 0); }
                 else if (dg_row == 3) { *put_u(b, (uint32_t)dg_cur + 1u) = 0; knob(v, 1, "STEP", b, dg_cur * 100 / (steps > 1 ? steps - 1 : 1), 0); }
                 else knob(v, 1, DG_ROW[dg_row], "OCT+", -1, 1);
@@ -1683,7 +1684,7 @@ COLD static void fill_view(ui_view *v)
                 for (int i = 0; i < chain_n && p < v->sub + 30; i++) { if (i) p = put_s(p, "→"); p = put_u(p, chain[i] + 1u); }
                 *p = 0;
             }
-            else put_s(v->sub, scope_one ? "TAP: PATTERN · HOLD: SAVE · TRACK" : "TAP: PATTERN · HOLD: SAVE")[0] = 0;
+            else put_s(v->sub, scope_one ? "TAP: PLAY · TRACK" : "TAP: PLAY · ALL")[0] = 0;
             for (int i = 0; i < SEQ_NPAT; i++) {
                 *put_u(b, (uint32_t)i + 1) = 0;
                 if (i == k->cur) tile(v, i, b, T_ON, 0, TRK_COL[trk]);
@@ -1807,7 +1808,7 @@ COLD static void fill_view(ui_view *v)
                 knob(v, 0, "LINE", NE_ROW[ne_row], ne_row * 20, 0);
                 if (sel < 0) knob(v, 1, NE_ROW[ne_row], "--", -1, 0);
                 else if (ne_row == 0) { int sl = seq_step_flags(&Q, trk, ne_step) & SEQ_SLIDE; knob(v, 1, "SLIDE", sl ? "ON" : "OFF", sl ? 100 : 0, 0); }
-                else if (ne_row == 1) { int nd = 0; seq_step_get(&Q, trk, ne_step, 0, 0, &nd); int n64 = nd * 64 / SEQ_TPS; *put_i(b, n64) = 0; knob(v, 1, "NUDGE", b, 50 + n64 * 50 / 32, 0); }
+                else if (ne_row == 1) { int nd = 0; seq_step_get(&Q, trk, ne_step, 0, 0, &nd); int n64 = seq_nudge64(nd); *put_i(b, n64) = 0; knob(v, 1, "NUDGE", b, 50 + n64 * 50 / 32, 0); }
                 else if (ne_row == 2) { int c = 0; seq_step_info(&Q, trk, ne_step, &c, 0); knob(v, 1, "FILL", c == SEQ_FILL ? "FILL" : c == SEQ_NOFILL ? "NO FILL" : "NORMAL", c == SEQ_FILL ? 50 : c == SEQ_NOFILL ? 100 : 0, 0); }
                 else if (ne_row == 3) { *put_u(b, (uint32_t)ne_step + 1u) = 0; knob(v, 1, "STEP", b, ne_step * 100 / (pp->steps > 1 ? pp->steps - 1 : 1), 0); }
                 else knob(v, 1, NE_ROW[ne_row], "OCT+", -1, 1);
@@ -2161,12 +2162,14 @@ COLD static void proj_extra(project_extra *xp)
         x.harm[t][3] = h ? h->chord : 0; x.harm[t][4] = (uint8_t)(64 + (h ? h->transpose : 0));
     }
     x.midi[0] = MC.in; x.midi[1] = MC.sync; x.midi[2] = MC.out; x.midi[3] = MC.clk_out; x.midi[4] = MC.dmap;
-    x.midi[5] = (uint8_t)(rec_mode | rec_keep << 1); x.midi[6] = rec_bars; x.midi[7] = rec_count;   /* (the REC screen's, kept with them; 3.3.6: bit 1 REC KEEP) */
+    x.midi[5] = (uint8_t)(rec_mode | rec_keep << 1 | 4u);   /* (bit 2, 3.4.7: chosen since REC follows the track) */ x.midi[6] = rec_bars; x.midi[7] = rec_count;   /* (the REC screen's, kept with them; 3.3.6: bit 1 REC KEEP) */
     memset(x.home, 0xFF, sizeof x.home);
-    for (int i = 0; i < HS_N; i++) x.home[i] = hs[i];
+    for (int i = 0; i < HS_MHOLD; i++) x.home[i] = hs[i];
+    x.home[79] = hs[HS_MHOLD];                            /* (3.4.6) */
     for (int i = 0; i < 7; i++) x.tex[i] = S.tx[i];
     for (int i = 0; i < 4; i++) x.fxv[i] = fxv[i];
     x.tex[7] = 0;
+    x.home[77] = (uint8_t)click_mode;                     /* (3.4.5, issue #55: CLICK kept) */
     x.home[40] = m_rmch; x.home[41] = m_fxch; x.home[42] = m_bend; x.home[75] = scr_color; x.home[76] = (uint8_t)(0x80u | vis_style);   /* (3.3.6: bit 7, one of the six) */
     for (int i = 0; i < ML_N; i++) { x.home[43 + 2 * i] = (uint8_t)(ml_tab[i] & 0xFF); x.home[44 + 2 * i] = (uint8_t)(ml_tab[i] >> 8); }
     if (cal_ok) { x.home[10] = 1; for (int i = 0; i < 14; i++) x.home[11 + i] = cal_btn[i]; for (int i = 0; i < 7; i++) { x.home[25 + i] = cal_enc[i]; x.home[32 + i] = (uint8_t)(cal_dir[i] > 0); } }
@@ -2211,13 +2214,15 @@ COLD static void fm6_bank_poll(void)
 COLD static void home_apply(void)
 {
     S.lowcut = (uint8_t)(hs[HS_LOWCUT] ? 2 : 0); S.flt_q = 0.75f + 0.45f * (float)hs[HS_RESO];
-    S.usb_full = hs[HS_USB]; usb_audio_rate(hs[HS_RATE]);
+    S.usb_full = hs[HS_USB]; seq_mute_hold = hs[HS_MHOLD]; usb_audio_rate(hs[HS_RATE]);
 }
 static int home_had;                                  /* the settings came from a project (else: SLOOP's, at power-on) */
 COLD static void home_from(const uint8_t *h)
 {
     home_had = 1;
-    for (int i = 0; i < HS_N; i++) hs[i] = h[i] <= HS_MAX[i] ? h[i] : hs[i];
+    for (int i = 0; i < HS_MHOLD; i++) hs[i] = h[i] <= HS_MAX[i] ? h[i] : hs[i];
+    hs[HS_MHOLD] = h[79] == 1;
+    if (h[77] <= 2) click_mode = h[77];
     if (h[40] <= 16) m_rmch = h[40];
     if (h[41] <= 16) m_fxch = h[41];
     if (h[42] >= 1 && h[42] <= 12) m_bend = h[42];
@@ -2240,7 +2245,7 @@ COLD static void load_after(project_extra *xp);
 COLD static void load_project(int w)
 {
     (void)w;
-    dm_live = 0;
+    dm_live = 0; chain_on = 0; Q.switch_now = 0;
     if (sbuf_held()) { say_bad("EDITOR BUSY"); return; }
     quiet_begin();
     uint32_t n = 0, crc = 0;
@@ -2271,7 +2276,7 @@ COLD static void load_after(project_extra *xp)
         { static const uint8_t FX0[4] = { 70, 90, 60, 40 }; for (int i = 0; i < 4; i++) fxv[i] = x.fxv[i] <= 127 ? x.fxv[i] : FX0[i]; fxv_apply(); }
         if (!midi_kept && x.midi[0] != 0xFF) {             /* the MIDI settings: the device's, taken at power-on only */
             MC.in = x.midi[0]; MC.sync = x.midi[1]; MC.out = x.midi[2]; MC.clk_out = x.midi[3]; MC.dmap = x.midi[4];
-            rec_mode = (uint8_t)(x.midi[5] & 1u); rec_keep = (uint8_t)((x.midi[5] >> 1) & 1u); rec_bars = x.midi[6] == 2 || x.midi[6] == 4 ? x.midi[6] : 1; rec_count = x.midi[7] == 1;
+            rec_mode = (uint8_t)(x.midi[5] & 1u); rec_keep = (uint8_t)(!(x.midi[5] & 4u) || (x.midi[5] & 2u)); rec_bars = x.midi[6] == 2 || x.midi[6] == 4 ? x.midi[6] : 1; rec_count = x.midi[7] == 1;
             midi_cfg_check(&MC);
         }
         if (!midi_kept && x.home[0] != 0xFF) home_from(x.home);   /* the device's settings, as the MIDI's */
@@ -2635,6 +2640,7 @@ COLD static void transport(int on)                       /* PLAY, and the clock 
 {
     if (on) {
         if (Q.playing) return;
+        if (chain_on && chain_n >= 2 && !Q.song_play) { chain_pos = 0; seq_queue(&Q, scope_one ? trk : -1, chain[0]); }   /* (3.4.5: a chain from its first pattern) */
         seq_play(&Q, 1);
         if (recording_armed) { seq_record(&Q, 1, trk); recording_armed = 0; }
         mclk_start(&MK);                             /* (following a clock: from its next pulse, the downbeat) */
@@ -3932,6 +3938,13 @@ static void step_write(int st, int on)
     for (int i = 0; i < last_chord_n[trk]; i++)
         if (on != seq_step_has(&Q, trk, st, last_chord[trk][i])) seq_step_toggle(&Q, trk, st, last_chord[trk][i], 100);
 }
+/* (3.4.5, issue #33: "erasing a step from the keys does nothing") the step held let go untouched: cleared, as SLOOP 2.8.5's
+ * SEQ + a set step. On a synth track every note of it, not only the last one played */
+static void step_clear(int st)
+{
+    if (is_drum(trk)) { step_write(st, 0); return; }
+    int nt; for (int i = 0; i < 16 && seq_step_get(&Q, trk, st, &nt, 0, 0); i++) seq_step_toggle(&Q, trk, st, nt, 0);
+}
 static uint32_t t_half;                     /* when the last half started (for the recording's delay) */
 static uint32_t latency_frames(void)
 {
@@ -4158,7 +4171,7 @@ COLD static void pat_go(int w, int held)
     if (ctap_n < SEQ_NPAT) ctap[ctap_n++] = (uint8_t)w;   /* (several tapped while SAVE is held: a chain, as SLOOP 2.8.5) */
     if (ctap_n >= 2) {
         chain_n = ctap_n; for (int i = 0; i < ctap_n; i++) chain[i] = ctap[i];
-        chain_on = 1; chain_pos = 0; Q.switch_now = 1; seq_song_play(&Q, 0); seq_queue(&Q, scope_one ? trk : -1, chain[0]);
+        chain_on = 1; chain_pos = 0; seq_song_play(&Q, 0); seq_queue(&Q, scope_one ? trk : -1, chain[0]);
         char c[40], *q = put_s(c, "CHAIN ");
         for (int i = 0; i < chain_n && q < c + 30; i++) { if (i) q = put_s(q, " "); q = put_u(q, chain[i] + 1u); }
         *q = 0; say(c);
@@ -4257,7 +4270,7 @@ COLD static void keys(void)
     for (int k = 0; k < 27; k++) {
         if ((rel & (1u << k)) && white_of[k] >= 0 && hold_more && page == hold_page) hold_more &= (uint16_t)~(1u << white_of[k]);
         if ((rel & (1u << k)) && hold_step >= 0 && white_of[k] >= 0 && page * 16 + white_of[k] == hold_step) {
-            if (hold_erase) step_write(hold_step, 0);
+            if (hold_erase) step_clear(hold_step);
             hold_step = -1; hold_more = 0; Q.batch = 0;
         }
         if ((rel & (1u << k)) && (L & (1u << BTN_GLO)) && white_of[k] == 10) seq_fill(&Q, 0);
@@ -4298,7 +4311,7 @@ COLD static void keys(void)
             hold_more = 0;
             hold_step = st;
             Q.batch = 1; Q.batch_done = 0;                   /* (the step's edits from now: one undo) */
-            if (seq_step_has(&Q, trk, st, last_chord[trk][0])) hold_erase = 1;
+            if (seq_step_has(&Q, trk, st, is_drum(trk) ? last_chord[trk][0] : -1)) hold_erase = 1;   /* (3.4.5: a synth's step with any note) */
             else { step_write(st, 1); hold_erase = 0; }
             continue;
         }
@@ -4503,7 +4516,7 @@ COLD static void buttons(void)
     if (ne_sheet && !notes_on()) ne_sheet = 0;
     if (dg_sheet && !grid_on()) dg_sheet = 0;
     if (!lay_on(BTN_SEQ) && hold_step >= 0) {                        /* SEQ let go before the step's key */
-        if (hold_erase) step_write(hold_step, 0);
+        if (hold_erase) step_clear(hold_step);
         hold_step = -1; hold_more = 0; Q.batch = 0;
     }
     if (!lay_on(BTN_EDIT) && hold_step < 0 && sticky != PG_NOTES) Q.batch = 0;   /* (an ERASE hold: one undo; NOTES: a note) */
@@ -4951,7 +4964,7 @@ COLD static void encoders(void)
                 }
                 else if (kn == 3) {
                     int nd = 0; seq_step_get(&Q, trk, st, 0, 0, &nd);
-                    int n64 = nd * 64 / SEQ_TPS + d; n64 = n64 < -32 ? -32 : n64 > 31 ? 31 : n64;
+                    int n64 = seq_nudge64(nd) + d; n64 = n64 < -32 ? -32 : n64 > 31 ? 31 : n64;
                     seq_step_nudge(&Q, trk, st, n64 * SEQ_TPS / 64);
                 }
             }
@@ -5055,7 +5068,7 @@ COLD static void encoders(void)
                 if (dg_row == 0) seq_hit_set(&Q, trk, dg_cur, n, -1, r + d);
                 else if (dg_row == 1) {
                     int nd = 0; seq_step_get(&Q, trk, dg_cur, 0, 0, &nd);
-                    int n64 = nd * 64 / SEQ_TPS + d; n64 = n64 < -32 ? -32 : n64 > 31 ? 31 : n64;
+                    int n64 = seq_nudge64(nd) + d; n64 = n64 < -32 ? -32 : n64 > 31 ? 31 : n64;
                     seq_step_nudge(&Q, trk, dg_cur, n64 * SEQ_TPS / 64);
                 } else if (dg_row == 2) {
                     static const uint8_t FC[3] = { SEQ_ALWAYS, SEQ_FILL, SEQ_NOFILL };
@@ -5165,7 +5178,7 @@ COLD static void encoders(void)
                 if (ne_row == 0) seq_step_flag(&Q, trk, ne_step, SEQ_SLIDE, d > 0);
                 else if (ne_row == 1) {
                     int nd = 0; seq_step_get(&Q, trk, ne_step, 0, 0, &nd);
-                    int n64 = nd * 64 / SEQ_TPS + d; n64 = n64 < -32 ? -32 : n64 > 31 ? 31 : n64;
+                    int n64 = seq_nudge64(nd) + d; n64 = n64 < -32 ? -32 : n64 > 31 ? 31 : n64;
                     seq_step_nudge(&Q, trk, ne_step, n64 * SEQ_TPS / 64);
                 } else if (ne_row == 2) {
                     static const uint8_t FC[3] = { SEQ_ALWAYS, SEQ_FILL, SEQ_NOFILL };
@@ -5909,10 +5922,13 @@ int app_main(uint32_t arg)
             if ((uint32_t)(time_ticks() - t_ui) < 60000u * lsb) continue;
         }
         if (chain_on && chain_n >= 2 && Q.playing && !Q.song_play) {   /* (the quick chain: in RAM, a save does not stop it) */
-            int rt = scope_one ? trk : 0; Q.lead = (uint8_t)rt;          /* (3.3.7: its pattern's end is the change point) */
-            if (Q.t[rt].next == SEQ_NONE) { chain_pos = (uint8_t)((chain_pos + 1u) % chain_n); seq_queue(&Q, scope_one ? trk : -1, chain[chain_pos]); }
+            int rt = scope_one ? trk : 0; Q.lead = (uint8_t)(scope_one ? trk : SEQ_LEAD_LONGEST);   /* (3.3.7: its pattern's end is the change point; 3.4.5, #58: every track, the longest's) */
+            if (Q.t[rt].next == SEQ_NONE) { Q.switch_now = 1; chain_pos = (uint8_t)((chain_pos + 1u) % chain_n); seq_queue(&Q, scope_one ? trk : -1, chain[chain_pos]); }
         }
-        if (saving && (store_erasing() || (uint32_t)(time_ticks() - t_half) < half_ticks - 1300u * lsb)) {   /* a save: one flash operation at a time, never a wait; (3.3.8) a page only with 1.3 ms left before the next half */
+        /* (3.4.5) a sound that takes 78 to 85 % of the time never left those 1.3 ms: the save stood at SAVING until STOP. Waited for 0.1 s, a step is done with what is left */
+        static uint32_t t_step;
+        if (saving && (store_erasing() || (uint32_t)(time_ticks() - t_half) < half_ticks - 1300u * lsb || (uint32_t)(time_ticks() - t_step) > 100000u * lsb)) {
+            t_step = time_ticks();   /* a save: one flash operation at a time, never a wait; (3.3.8) a page only with 1.3 ms left before the next half */
             crumb_at(W_SAVE);
             int r; TWP("store_step", r = store_step());
             if (r == 3) { if (ed_wr.on && ed_wr.kind == 0) TWP("ed_proj_pump", ed_proj_pump()); else TWP("proj_feed", proj_feed()); }   /* (the flash idle, the window on: its next part) */

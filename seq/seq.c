@@ -423,6 +423,9 @@ SEQ_COLD int seq_step_get(const seq_t *s, int trk, int step, int *note, int *vel
     }
     return 0;
 }
+/* a nudge in ticks as the knobs show it, in 64ths of a step, rounded to the nearest: a 64th is 1.5 ticks, so
+ * read back truncated, a click's 1 or 4 ticks gave 0 or 2 again and the NUDGE knob never moved */
+SEQ_COLD int seq_nudge64(int ticks) { return (ticks * 64 + (ticks >= 0 ? SEQ_TPS / 2 : -SEQ_TPS / 2)) / SEQ_TPS; }
 SEQ_COLD void seq_step_note(seq_t *s, int trk, int step, int delta)
 {
     seq_pat *p = cur(s, trk);
@@ -539,13 +542,18 @@ static void all_off(seq_t *s, int trk)
     for (int i = 0; i < 8; i++) k->rat[i].on = 0;
     if (k->lock_step >= 0) { k->lock_step = -1; if (s->locks) s->locks(s, trk, 0, 0); }
 }
+/* the queued pattern taken. (3.4.6, asked for on YouTube) another pattern: the track is heard again, as SLOOP 2.8.5's sections
+ * did, unless MUTE HOLD is on or a song plays (its lines have their own mutes); the same pattern again: as it is */
+uint8_t seq_mute_hold;
+__attribute__((noinline)) static int unmutes(const seq_t *s, const seq_track *k) { return k->next != SEQ_NONE && k->next != k->cur && !seq_mute_hold && !s->song_play; }
+__attribute__((noinline)) static void take_next(seq_t *s, seq_track *k) { if (unmutes(s, k)) k->mute = 0; k->cur = k->next; k->next = SEQ_NONE; }
 void seq_play(seq_t *s, int on)
 {
     for (int t = 0; t < SEQ_NTRK; t++) all_off(s, t);
     s->pos = 0; s->tick = 0; s->fill_bar = 0;
     for (int t = 0; t < SEQ_NTRK; t++) {
         seq_track *k = &s->t[t];
-        if (k->next != SEQ_NONE) { k->cur = k->next; k->next = SEQ_NONE; }
+        if (k->next != SEQ_NONE) take_next(s, k);
         k->origin = 0;
     }
     s->playing = on;
@@ -572,14 +580,14 @@ void seq_queue(seq_t *s, int trk, int pat)   /* (in RAM: the main loop's quick c
     if (pat < 0 || pat >= SEQ_NPAT) return;
     if (trk < 0 && s->playing) {                     /* (3.3.7) every track: if one changes, all start together at the
                                                         change point (one already on it too): never out of step */
-        int any = 0; for (int t = 0; t < SEQ_NTRK; t++) if (s->t[t].cur != pat) any = 1;
+        int any = s->switch_now; for (int t = 0; t < SEQ_NTRK; t++) if (s->t[t].cur != pat) any = 1;   /* (3.4.5: a chain's next, the same one too) */
         for (int t = 0; t < SEQ_NTRK; t++) s->t[t].next = any ? (uint8_t)pat : SEQ_NONE;
         return;
     }
     for (int t = 0; t < SEQ_NTRK; t++) {
         if (trk >= 0 && t != trk) continue;
-        if (!s->playing) { s->t[t].cur = (uint8_t)pat; s->t[t].next = SEQ_NONE; }
-        else s->t[t].next = s->t[t].cur == pat ? SEQ_NONE : (uint8_t)pat;
+        if (!s->playing) { s->t[t].next = (uint8_t)pat; take_next(s, &s->t[t]); }
+        else s->t[t].next = s->t[t].cur == pat && !s->switch_now ? SEQ_NONE : (uint8_t)pat;
     }
 }
 void seq_mute(seq_t *s, int trk, int on) { s->t[trk].mute = (uint8_t)(on != 0); }
@@ -710,19 +718,28 @@ uint32_t seq_loop_ticks(const seq_t *s)
     for (int t = 0; t < SEQ_NTRK; t++) { const seq_track *k = &s->t[t]; uint32_t g = global_of(k, (uint32_t)k->pat[k->cur].steps * SEQ_TPS); if (g > m) m = g; }
     return m;
 }
-static uint32_t change_point(const seq_t *s, int trk, uint32_t a, uint32_t g)
+/* where a queued change happens, from the sequencer's tick g on: the same moment for every track (3.4.5: found once a
+ * block, before any track changes: the lead's own change moved it for the tracks after it) */
+static uint32_t change_tick(const seq_t *s, uint32_t g)
 {
-    const seq_track *k = &s->t[trk];
     if (s->switch_now && !s->song_play) {
-        /* (3.3.7) at the end of the lead track's pattern, the same moment for every track (each its own end: tracks
-         * of other lengths drifted apart) */
+        /* (3.3.7) at the end of the lead track's pattern (each its own end: tracks of other lengths drifted apart)
+         * (3.4.5, issue #58: "a chain plays only the first bar of each pattern") track 1's pattern was the lead: one
+         * bar, unless you wrote on that track. Now the longest one that has notes (none has: the longest) */
         const seq_track *l = &s->t[s->lead < SEQ_NTRK ? s->lead : 0];
+        if (s->lead == SEQ_LEAD_LONGEST) {
+            uint32_t m = 0;
+            for (int t = 0; t < SEQ_NTRK; t++) {
+                const seq_track *k = &s->t[t]; const seq_pat *p = &k->pat[k->cur];
+                uint32_t n = global_of(k, plen(k)) | (p->n ? 0x80000000u : 0u);
+                if (n > m) { m = n; l = k; }
+            }
+        }
         uint32_t la = local_of(l, g), len = plen(l), r = (la - l->origin) % len;
-        uint32_t c = local_of(k, global_of(l, r ? la + len - r : la));
-        return c > a ? c : a;
+        if (la <= l->origin) return global_of(l, l->origin + len);     /* (it has just begun: at its end, not now) */
+        return global_of(l, r ? la + len - r : la);
     }
-    uint32_t c = local_of(k, (g + SEQ_BAR - 1) / SEQ_BAR * SEQ_BAR);   /* the sequencer's next bar */
-    return c > a ? c : a;
+    return (g + SEQ_BAR - 1) / SEQ_BAR * SEQ_BAR;                       /* the sequencer's next bar */
 }
 
 /* ---------------------------------------------------------------- the song */
@@ -734,7 +751,7 @@ uint32_t seq_song_bar(const seq_t *s)
 static void song_capture(seq_t *s, uint32_t bar)                /* what plays from this bar, if it changed */
 {
     seq_song_ev e; e.bar = (uint16_t)(bar - s->song_start); e.mute = 0;
-    for (int t = 0; t < SEQ_NTRK; t++) { e.pat[t] = s->t[t].next != SEQ_NONE ? s->t[t].next : s->t[t].cur; if (s->t[t].mute) e.mute |= (uint8_t)(1u << t); }
+    for (int t = 0; t < SEQ_NTRK; t++) { e.pat[t] = s->t[t].next != SEQ_NONE ? s->t[t].next : s->t[t].cur; if (s->t[t].mute && !unmutes(s, &s->t[t])) e.mute |= (uint8_t)(1u << t); }
     if (s->song_n) {
         seq_song_ev *l = &s->song[s->song_n - 1];
         if (l->mute == e.mute && !memcmp(l->pat, e.pat, SEQ_NTRK)) return;
@@ -843,20 +860,24 @@ void seq_advance_by(seq_t *s, uint64_t inc)
     /* a bar line in this block: the song first (its changes are then queued for that very line) */
     uint32_t line = (a + SEQ_BAR - 1) / SEQ_BAR * SEQ_BAR;
     if (line < b && (s->song_rec || s->song_play)) song_bar(s, line / SEQ_BAR);
+    uint32_t cg = change_tick(s, a);
     for (int t = 0; t < SEQ_NTRK; t++) {
         seq_track *k = &s->t[t];
         uint32_t x = local_of(k, a), lb = local_of(k, b);
         while (x < lb) {
             uint32_t y = lb;
             if (k->next != SEQ_NONE) {
-                uint32_t c = change_point(s, t, x, a);
+                uint32_t c = local_of(k, cg); if (c < x) c = x;
 #ifdef BOARD_SMK37
                 if (c <= lb) {       /* (3.5.4: a track with a slow DIV: the bar line is a whole number of its ticks, the block ends on or after it; "<" waited for the block to end a whole DIV step past it, which at a slow tempo it never does: the song did not change patterns) */
 #else
                 if (c < lb) {
 #endif
                     if (c > x) play_range(s, t, x, c);
-                    k->cur = k->next; k->next = SEQ_NONE; k->origin = c;
+                    /* (3.4.5) the same pattern again (a chain's 2 2): it starts again only if it is not at its start by
+                     * itself (its loops go on being counted: the conditions 1 in 2, 2 in 4...) */
+                    if (k->next != k->cur || (c - k->origin) % plen(k)) k->origin = c;
+                    take_next(s, k);
                     if (s->switched) s->switched(s, t);          /* (3.4.2, #24) its sound before its first notes */
                     x = c;
                     continue;

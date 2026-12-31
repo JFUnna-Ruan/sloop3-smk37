@@ -5,7 +5,7 @@ words({
   fsyx: 'Save as .syx', put: 'Into the slot selected', fillall: 'Fill the slots from the one selected', bempty: 'empty', bclear: 'Empty this slot',
   bhear: 'Hear it', bsrc: ['nothing yet', 'SLOOP 2.8\'s', 'yours'], ysrc: ['the defaults', 'SLOOP 2.8\'s', 'yours'], fsaved: 'FM6 bank saved on the FM-1. There: turn PRESETS to the DX7 category (or EDIT 6/6, SOUNDS): the voices by name.',
   bplaced: ' voices put in B1 and on. Now: Save the bank to the FM-1.', bmore: ' (The file has more voices than the 27 slots: the rest is in the list, to put by hand.)', bunsaved: '● not saved on the FM-1 yet',
-  ysaved: 'SYN kits saved on the FM-1.', ysave: 'Save the kits to the FM-1', crush: 'crush', kitN: 'SYN', btracks: ' track(s) play it',
+  ysaved: 'SYN kits saved on the FM-1.', ysave: 'Save the kits to the FM-1', crush: 'crush', kitN: 'SYN', btracks: ' track(s) play it', bnone: 'no track plays this slot yet. Save the bank to the FM-1, then choose the voice on a track: SOUNDS, category DX7.',
   fhelp: 'Load a .syx: into an empty bank its voices go to B1-B27 at once; then Save. On the FM-1 they are in SOUNDS (turn PRESETS, or EDIT 6/6), category DX7, by name. Changes are heard at once on the tracks that play that slot (FM6, PTCH B1-B27); they stay only once saved. SLOOP 2.8\'s bank is never written: saving makes one of SLOOP 3\'s own.',
   yhelp: 'Each change is heard at once (the drum track on that SYN kit); ▶ plays the sound. They stay only once saved. SLOOP 2.8\'s kits are never written.',
   nosyx: 'Not DX7 voices: a 32-voice bank (4104 bytes) or a single voice (163 bytes).', bgot: ' voices in the file', op: 'OP', voices: 'voices of the file',
@@ -19,7 +19,7 @@ words({
   fsyx: 'Enregistrer en .syx', put: 'Dans la case choisie', fillall: 'Remplir les cases depuis celle choisie', bempty: 'vide', bclear: 'Vider cette case',
   bhear: 'Écouter', bsrc: ['rien encore', 'celle de SLOOP 2.8', 'la tienne'], ysrc: ['ceux d\'origine', 'ceux de SLOOP 2.8', 'les tiens'], fsaved: 'Banque FM6 enregistrée sur le FM-1. Là-bas : tourne PRESETS jusqu\'à la catégorie DX7 (ou EDIT 6/6, SOUNDS) : les voix par leur nom.',
   bplaced: ' voix mises en B1 et suivantes. Maintenant : Enregistrer la banque sur le FM-1.', bmore: ' (Le fichier a plus de voix que les 27 cases : le reste est dans la liste, à placer à la main.)', bunsaved: '● pas encore enregistrée sur le FM-1',
-  ysaved: 'Kits SYN enregistrés sur le FM-1.', ysave: 'Enregistrer les kits sur le FM-1', crush: 'crush', kitN: 'SYN', btracks: ' piste(s) la jouent',
+  ysaved: 'Kits SYN enregistrés sur le FM-1.', ysave: 'Enregistrer les kits sur le FM-1', crush: 'crush', kitN: 'SYN', btracks: ' piste(s) la jouent', bnone: 'aucune piste ne joue encore cette case. Enregistre la banque sur le FM-1, puis choisis la voix sur une piste : SOUNDS, catégorie DX7.',
   fhelp: 'Charge un .syx : dans une banque vide ses voix vont en B1-B27 d\'un coup ; puis Enregistrer. Sur le FM-1 elles sont dans SOUNDS (tourne PRESETS, ou EDIT 6/6), catégorie DX7, par leur nom. Les changements s\'entendent tout de suite sur les pistes qui jouent cette case (FM6, PTCH B1-B27) ; ils restent une fois enregistrés. La banque de SLOOP 2.8 n\'est jamais écrite : enregistrer crée celle de SLOOP 3.',
   yhelp: 'Chaque changement s\'entend tout de suite (la piste de batterie sur ce kit SYN) ; ▶ joue le son. Ils restent une fois enregistrés. Les kits de SLOOP 2.8 ne sont jamais écrits.',
   nosyx: 'Pas des voix DX7 : une banque de 32 voix (4104 octets) ou une voix seule (163 octets).', bgot: ' voix dans le fichier', op: 'OP', voices: 'voix du fichier',
@@ -31,6 +31,8 @@ words({
 }, {"fm6": "Tu banco FM6 (B1-B27)", "syn": "Tus kits SYN (SYN1-4)", "bread": "Leer del FM-1", "bload": "Cargar voces DX7 (.syx)", "fsave": "Guardar el banco en el FM-1", "fsyx": "Guardar como .syx", "put": "En la casilla elegida", "fillall": "Rellenar las casillas desde la elegida", "bempty": "vacía", "bclear": "Vaciar esta casilla", "bhear": "Escuchar", "bsrc": ["todavía nada", "el de SLOOP 2.8", "el tuyo"], "ysrc": ["los de origen", "los de SLOOP 2.8", "los tuyos"], "fsaved": "Banco FM6 guardado en el FM-1. Allí: gira PRESETS hasta la categoría DX7 (o EDIT 6/6, SOUNDS): las voces por su nombre.", "bplaced": " voces puestas en B1 y siguientes. Ahora: Guardar el banco en el FM-1.", "bmore": " (El archivo tiene más voces que las 27 casillas: el resto está en la lista, para colocarlo a mano.)", "bunsaved": "● todavía no guardado en el FM-1", "ysaved": "Kits SYN guardados en el FM-1.", "ysave": "Guardar los kits en el FM-1", "btracks": " pista(s) lo tocan", "fhelp": "Carga un .syx: en un banco vacío sus voces van a B1-B27 de golpe; después, Guardar. En el FM-1 están en SOUNDS (gira PRESETS, o EDIT 6/6), categoría DX7, por su nombre. Los cambios se oyen enseguida en las pistas que tocan esa casilla (FM6, PTCH B1-B27); se quedan una vez guardados. El banco de SLOOP 2.8 nunca se escribe: guardar crea el de SLOOP 3.", "yhelp": "Cada cambio se oye enseguida (la pista de batería con ese kit SYN); ▶ toca el sonido. Se quedan una vez guardados. Los kits de SLOOP 2.8 nunca se escriben.", "nosyx": "No son voces DX7: un banco de 32 voces (4104 bytes) o una voz suelta (163 bytes).", "bgot": " voces en el archivo", "voices": "voces del archivo", "theme": "Tu tema de colores", "themeHelp": "Cinco tonos, el fondo, el acento, un color para cada una de las 5 pistas: luego HOME > SCREEN > COLOR (YOURS) en el FM-1, o COLOR en Ajustes.\nLas vistas previas muestran la pantalla principal y una página de sonido como las dibuja el FM-1.", "tget": "Leer del FM-1", "tsend": "Enviar al FM-1", "tok": "Tema enviado: COLOR > YOURS.", "tname": "nombre", "tlab": ["tono 1", "tono 2", "tono 3", "tono 4", "texto", "fondo", "acento", "pista 1", "pista 2", "pista 3", "pista 4"], "tTracks": "Las pistas (como las muestra el FM-1)", "tTrk": ["pista 1", "pista 2", "pista 3", "pista 4", "batería (5)"], "tScreen": "La pantalla", "tOther": "Otro", "tShadeUse": ["líneas, separadores", "lo apagado, pasos vacíos", "etiquetas", "texto secundario", "valores, curvas"], "tHiUse": "se conserva con el tema (SLOOP 2.8.5 lo usaba)", "tPrevHome": "Vista previa: la pantalla principal", "tPrevPage": "Vista previa: una página de sonido (ENV)"});
 const L2 = L;
 const XB = { FM6: 16 + 27 * 128, KIT: 4 + 16 * 22, SYN: 16 + 4 * (4 + 16 * 22) };
+/* (3.4.5, #65) a part of a bank asked again, a bank written again from its start, when an answer is lost or the FM-1 is busy */
+async function again(fn, n = 3) { for (;;) try { return await fn(); } catch (e) { if (!--n) throw e; await sleep(300); } }
 async function bankRead(which) {
   const len = which ? XB.SYN : XB.FM6, img = new Uint8Array(len);
   for (let off = 0, tries = 0; off < len;) {
@@ -45,9 +47,14 @@ async function bankWrite(which, img) {
   img.set([0x53, 0x33, which ? 0x53 : 0x46, which ? 0x59 : 0x36, 1, 0, which ? 4 : 27, 0], 0);
   if (which) img.set([0, 0, 0, 0], 8);
   img.set(w32(crc32(img.slice(16))), 12);
-  await ask(14, [2, which, ...w16(img.length)]);
-  for (let off = 0; off < img.length; off += 380) await ask(14, [3, which, ...w16(off), ...img.slice(off, off + 380)]);
-  await ask(14, [4, which]);
+  liveBusy++;
+  try {
+    await again(async () => {
+      await ask(14, [2, which, ...w16(img.length)]);
+      for (let off = 0; off < img.length; off += 380) await ask(14, [3, which, ...w16(off), ...img.slice(off, off + 380)]);
+      await ask(14, [4, which]);
+    });
+  } finally { liveBusy--; }
 }
 /* ---- DX7 voices: the packed 128 bytes (VMEM) <-> their values */
 const OPF = [['R1', 99], ['R2', 99], ['R3', 99], ['R4', 99], ['L1', 99], ['L2', 99], ['L3', 99], ['L4', 99], ['BP', 99], ['LD', 99], ['RD', 99], ['LC', 3], ['RC', 3],
@@ -102,6 +109,14 @@ function fName(k) { return (F.used >>> k) & 1 ? vUnpack(fVoice(k)).name || '?' :
 let fTry = 0;
 function dxName(k) { return F.img && (F.used >>> k) & 1 ? fName(k) : 'DX7 ' + (k + 1); }   /* (a sound numbered 2000 + k: the FM-1's SOUNDS, 3.2) */
 async function fRead() { const i = await ask(14, [0]); F.src = i[1]; F.img = await bankRead(0); F.used = u32(F.img, 8) & 0x7FFFFFF; F.dirty = false; }
+/* (3.4.5, #65) heard: the voice sent to the tracks that play its slot, then a note on the first of them; none: said how */
+async function fHear(k) {
+  const b = await ask(14, [6, k, ...fVoice(k)]); await live(0);
+  const t = LV ? LV.t.findIndex((x, i) => i !== DRUM_T && (x.preset & 0x7FFF) === 2000 + k) : -1;
+  if (!b[2]) { log('B' + (k + 1) + ': ' + L('bnone'), 'bad'); return; }
+  log('B' + (k + 1) + ': ' + b[2] + L('btracks'), 'ok');
+  if (t >= 0) { noteOut(t, 60, 100, 1); await sleep(700); noteOut(t, 60, 0, 0); }
+}
 function fChanged() { F.dirty = true; if (F.info) fInfo(); F.used |= 1 << F.sel; clearTimeout(fTry); fTry = setTimeout(() => ask(14, [6, F.sel, ...fVoice(F.sel)]).catch(fail), 120); drawFm6Slots(); }
 function fInfo() { F.info.textContent = !F.img ? '' : F.dirty ? L('bunsaved') : L('bsrc')[F.src] || ''; F.info.style.color = F.dirty ? 'var(--warn, #ffb84d)' : ''; }
 function drawFm6() {
@@ -141,7 +156,7 @@ function drawFm6Edit() {
   const v = used ? vUnpack(fVoice(k)) : null, row = el('div', 'row'); row.appendChild(el('b', '', 'B' + (k + 1)));
   if (used) {
     const nm = el('input', 'txt'); nm.maxLength = 10; nm.value = v.name; nm.oninput = () => { v.name = nm.value; fVoice(k).set(vPack(v)); fChanged(); };
-    row.append(nm, button(L('bhear'), () => ask(14, [6, k, ...fVoice(k)]).then(b => log('B' + (k + 1) + ': ' + b[2] + L('btracks'))).catch(fail), 'sm'),
+    row.append(nm, button(L('bhear'), () => fHear(k).catch(fail), 'sm'),
       button(L('bclear'), () => { F.used &= ~(1 << k); fVoice(k).fill(0); F.dirty = true; fInfo(); drawFm6Slots(); drawFm6Edit(); }, 'sm red'));
   }
   E.appendChild(row); if (!used) return;

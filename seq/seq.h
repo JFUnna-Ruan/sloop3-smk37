@@ -77,7 +77,8 @@ typedef struct seq {
     uint64_t pos;                        /* absolute position, ticks << 16 */
     uint32_t tick;                       /* absolute tick of pos */
     uint8_t switch_now;                  /* a queued change waits for: 0 the next bar, 1 the current pattern's end */
-    uint8_t lead;                        /* (3.3.7) the track in the hands: with switch_now, its pattern's end is every track's */
+    uint8_t lead;                        /* (3.3.7) with switch_now, the end of this track's pattern is every track's
+                                          * (3.4.5: SEQ_LEAD_LONGEST, the longest pattern that has notes) */
     /* recording: the keys held, their notes' start */
     struct { uint8_t on, note, vel; uint32_t start; } held[SEQ_HELD];
     seq_hist *hist;                      /* undo / redo (kept apart: it is big), or none */
@@ -104,6 +105,7 @@ typedef struct seq {
 } seq_t;
 
 #define SEQ_NONE 0xFF
+#define SEQ_LEAD_LONGEST 0xFE
 
 void seq_init(seq_t *s, float rate, float bpm, seq_hist *hist);
 void seq_set_bpm(seq_t *s, float bpm);
@@ -129,6 +131,7 @@ int seq_add(seq_t *s, int trk, uint32_t tick, uint32_t len, int note, int vel); 
 int seq_count(const seq_t *s, int trk);                  /* events in the current pattern */
 /* live */
 void seq_mute(seq_t *s, int trk, int on);
+extern uint8_t seq_mute_hold;                             /* (3.4.6) 0: a track's mute ends when it takes another pattern (SLOOP 2.8.5's sections); 1: it stays */
 void seq_record(seq_t *s, int on, int trk);              /* a take starts (one undo step) / ends */
 void seq_key(seq_t *s, int note, int vel, int down, uint32_t latency_frames);   /* writes it if recording */
 /* per step (the current pattern): locks, condition, ratchet (undoable edits) */
@@ -163,6 +166,7 @@ int seq_step_get(const seq_t *s, int trk, int step, int *note, int *vel, int *nu
 void seq_step_note(seq_t *s, int trk, int step, int delta);   /* every note of the step, semitones */
 void seq_step_vel(seq_t *s, int trk, int step, int vel);
 void seq_step_nudge(seq_t *s, int trk, int step, int nudge);  /* off the grid, in ticks (-47 .. +47) */
+int seq_nudge64(int ticks);                                   /* a nudge in ticks, as the nearest 64th of a step (the knobs') */
 void seq_set_swing(seq_t *s, int trk, int swing);             /* trk < 0: the global swing */
 void seq_shift(seq_t *s, int trk, int dir);                   /* every step one later (dir > 0) / earlier */
 void seq_resize(seq_t *s, int trk, int dir);                  /* x2 (a copy after itself) / half */

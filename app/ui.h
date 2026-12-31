@@ -50,7 +50,7 @@ enum { NR_SEL = 1, NR_ACC = 2, NR_SLIDE = 4, NR_SOFT = 8, NR_GHOST = 16 };
 typedef struct { uint8_t num, pat, flags, at; uint16_t bars; } ui_songrow;
 enum { SR_SEL = 1, SR_MIX = 2, SR_EMPTY = 4, SR_PLAY = 8, SR_MUTE = 16 };
 typedef struct {
-    uint8_t page, ntrk, trk, blink;
+    uint8_t page, ntrk, trk, blink, song;   /* (song: SONG on, playing or not; 3.4.7) */
     /* top bar */
     uint16_t bpm, bar; uint8_t beat, playing, recording, armed;
     char status[16]; uint16_t status_col;

@@ -73,13 +73,13 @@ static int wm(const char *s) { gfx_condense(CX_S); int r = gfx_text_w(&font_m, s
 static void tsc(int cx, int y, const char *s, uint16_t c) { ts(cx - ws(s) / 2, y, s, c); }
 static void tsr(int rx, int y, const char *s, uint16_t c) { ts(rx - ws(s), y, s, c); }
 /* s cut to n characters and to w px (b holds 24) */
-static const char *cut(char *b, const char *s, int n, int w)   /* (n characters: a UTF-8 one is never split) */
+static const char *cutn(char *b, int cap, const char *s, int n, int w)   /* (n characters: a UTF-8 one is never split; cap: b's bytes) */
 {
     int i = 0, c = 0;
     if (!s) s = "";
     while (s[i] && c < n) {
         int l = ((uint8_t)s[i] & 0xE0) == 0xC0 ? 2 : ((uint8_t)s[i] & 0xF0) == 0xE0 ? 3 : 1;
-        if (i + l > 23) break;
+        if (i + l > cap - 1) break;
         for (int k = 0; k < l && s[i]; k++, i++) b[i] = s[i];
         c++;
     }
@@ -90,6 +90,9 @@ static const char *cut(char *b, const char *s, int n, int w)   /* (n characters:
     while (i && ws(b) > w) { do i--; while (i && ((uint8_t)b[i] & 0xC0) == 0x80); b[i] = 0; }
     return b;
 }
+static const char *cut(char *b, const char *s, int n, int w) { return cutn(b, 24, s, n, w); }
+/* (3.4.5, issue #49: "26/3" for 26/37) a message whole: 24 bytes cut the longer ones, the narrow letters had the room */
+#define CUTMSG(b, s) cutn(b, (int)sizeof(b), s, 40, 232)
 static void rect(int x, int y, int w, int h, uint16_t c) { if (w > 0 && h > 0) gfx_fill(x, y, w, h, c); }
 static void frame1(int x, int y, int w, int h, uint16_t c)
 {
@@ -121,11 +124,11 @@ static int hot(const ui_view *v, int k) { return v->knob[k].hot || v->hot_k == k
 /* the battery: three bars, a host there (USB) they fill in turn; x the right edge (4.0.2, Sam: the icon only) */
 static void battery(const ui_view *v, int rx, int y)
 {
-    int bx = rx - 19, lvl = v->batt_usb ? 1 + (v->batt_usb - 1) % 3 : v->batt > 100 ? 0 : v->batt >= 60 ? 3 : v->batt >= 30 ? 2 : v->batt >= 8 ? 1 : 0;
+    int bx = rx - 19, lvl = v->batt_usb ? 1 + (v->batt_usb - 1) % 3 : v->batt > 100 ? 0 : v->batt >= 60 ? 3 : v->batt >= 30 ? 2 : 1;
     uint16_t c = C_GRAY;
     rect(bx, y + 4, 17, 1, c); rect(bx, y + 12, 17, 1, c); rect(bx, y + 4, 1, 9, c); rect(bx + 16, y + 4, 1, 9, c);
     rect(bx + 17, y + 6, 2, 5, c);
-    for (int k = 0; k < lvl; k++) rect(bx + 2 + k * 5, y + 6, 3, 5, !v->batt_usb && v->batt < 15 ? (v->blink ? TE_RED : C_DIM) : C_HI);
+    for (int k = 0; k < lvl; k++) rect(bx + 2 + k * 5, y + 6, 3, 5, !v->batt_usb && v->batt < 15 ? TE_RED : C_HI);   /* (3.4.7: steady: it blinked, a redraw each time) */
 }
 static void dial3(int cx, int cy, int r, int t, int val, uint16_t c, uint16_t needle);
 /* the dial strip of the live screens and the layers, from y0: KNOB 1 .. 4, a dial, its label, its value (white while
@@ -134,9 +137,9 @@ static void dials(const ui_view *v, int y0, const char *msg, int bad)
 {
     if (!gfx_visible(0, y0, GFX_W, GFX_H - y0)) return;
     if (msg && msg[0]) {
-        char b[32];
+        char b[64];
         rect(0, y0 + 10, 240, 32, bad ? TE_RED : WHITE);
-        tsc(120, y0 + 18, cut(b, msg, 29, 232), bad ? WHITE : RGB(0, 0, 0));
+        tsc(120, y0 + 18, CUTMSG(b, msg), bad ? WHITE : RGB(0, 0, 0));
         return;
     }
     for (int k = 0; k < 4; k++) {
@@ -147,7 +150,7 @@ static void dials(const ui_view *v, int y0, const char *msg, int bad)
         if (kn->dial && kn->bar >= 0) dial3(cx, y0 + 12, 11, 4, kn->bar, ui_knob_col[k], hot(v, k) ? RGB(255, 210, 60) : WHITE);   /* (4.0.1: SLOOP 3's dials) */
         else gfx_rframe(cx - 11, y0 + 1, 22, 22, 11, 2, gfx_mix(BG, ui_knob_col[k], 12));
         tsc(cx, y0 + 24, cut(b, kn->label, 7, 58), G3);
-        tsc(cx, y0 + 40, cut(b, kn->value, 7, 58), hot(v, k) ? WHITE : G4);
+        tsc(cx, y0 + 41, cut(b, kn->value, 7, 58), hot(v, k) ? WHITE : G4);
     }
 }
 static void play_icon(int x, int y, int playing)
@@ -165,8 +168,9 @@ static void te_header(const ui_view *v, const char *title, uint16_t tc)
     tl(4, 4, b, G4);
     ts(4 + wl(b) + 4, 20, "BPM", G3);
     play_icon(104, 6, v->playing);
-    if (v->playing) { char *p = put_u(b, v->bar); *p++ = '.'; *put_u(p, v->beat) = 0; ts(122, 5, b, WHITE); }
-    else ts(122, 5, v->status[0] == 'S' && v->status[1] == ' ' ? "SONG" : "LOOP", G3);
+    /* (3.4.7) SONG on: said while stopped too (it said LOOP), the bar in SONG's colour while it plays */
+    if (v->playing) { char *p = put_u(b, v->bar); *p++ = '.'; *put_u(p, v->beat) = 0; ts(122, 5, b, v->song ? RGB(80, 220, 255) : WHITE); }
+    else ts(122, 5, v->song ? "SONG" : "LOOP", v->song ? RGB(80, 220, 255) : G3);
     for (int k = 0; k < 4; k++) rect(104 + k * 9, 26, 7, 7, v->playing && v->beat == k + 1 ? (k ? WHITE : TE_RED) : G2);
     if (v->recording || v->armed) {
         disc(224, 12, 8, v->recording || v->blink ? TE_RED : dimc(TE_RED));
@@ -201,7 +205,7 @@ static void te_header(const ui_view *v, const char *title, uint16_t tc)
 
 /* ---------------------------------------------------------------- the sound's pages */
 #define H_HEAD 20
-#define Y_LABEL 26
+#define Y_LABEL 24                     /* (3.4.7: 2 px up, off the values) */
 #define Y_VALUE 44
 #define Y_GAUGE 64
 #define Y_SEP_END 70
@@ -213,9 +217,9 @@ static void te_header(const ui_view *v, const char *title, uint16_t tc)
 static void draw_head(const ui_view *v, const char *msg, int bad)
 {
     if (!gfx_visible(0, 0, GFX_W, H_HEAD + 1)) return;
-    char b[24];
+    char b[64];
     rect(0, H_HEAD, 240, 1, C_LINE);
-    if (msg && msg[0]) { ts(4, 1, cut(b, msg, 29, 232), bad ? TE_RED : C_HI); return; }
+    if (msg && msg[0]) { ts(4, 1, CUTMSG(b, msg), bad ? TE_RED : C_HI); return; }
     if (v->playing) for (int i = 0; i < 5; i++) rect(4 + i * 2, 4 + i, 2, 10 - 2 * i, WHITE);
     else rect(4, 5, 8, 8, C_HI);
     if (v->recording || v->armed) disc(21, 9, 4, v->recording || v->blink ? TE_RED : C_GRAY);
@@ -463,7 +467,7 @@ static void page_tracks(const ui_view *v)
         rect(198, y + sy + 2, 38, 5, G1);
         if (!silent) rect(198, y + sy + 2, v->level[i] * 38 / 100, 5, sel ? col : G3);
     }
-    dials(v, 184, v->toast ? v->toast : v->info, v->toast && v->toast_kind);
+    dials(v, 182, v->toast ? v->toast : v->info, v->toast && v->toast_kind);
 }
 
 /* ---------------------------------------------------------------- DRUMS (grid, kit, sound) */
@@ -476,11 +480,11 @@ static void page_drums(const ui_view *v)
     if (gfx_visible(0, 40, GFX_W, 44)) {
         rect(2, 44, 34, 34, dc);
         tsc(19, 53, "KIT", RGB(0, 0, 0));
-        { const char *kn = v->sound[v->trk] ? v->sound[v->trk] : "DRUMS"; cut(b, kn, 12, 140); if (wl(b) <= 140) tl(44, 46, b, WHITE); else if (wm(b) <= 140) tm(44, 52, b, WHITE); else ts(44, 54, b, WHITE); }
-        ts(194, 41, "GRID", page == 0 ? WHITE : G3);
-        ts(194, 55, "KIT", page == 1 ? WHITE : G3);
-        ts(194, 69, "SOUND", page == 2 ? WHITE : G3);
-        rect(188, 45 + page * 14, 3, 9, dc);
+        { const char *kn = v->sound[v->trk] ? v->sound[v->trk] : "DRUMS"; cut(b, kn, 12, 128); if (wl(b) <= 128) tl(44, 46, b, WHITE); else if (wm(b) <= 128) tm(44, 52, b, WHITE); else ts(44, 54, b, WHITE); }
+        ts(180, 41, "GRID", page == 0 ? WHITE : G3);
+        ts(180, 55, "KIT", page == 1 ? WHITE : G3);
+        ts(180, 69, "SOUND", page == 2 ? WHITE : G3);
+        rect(174, 45 + page * 14, 3, 9, dc);
     }
     if (gfx_visible(0, 84, GFX_W, 100)) {               /* KIT, SOUND: the 16 pads, lit on each hit (the GRID: page_drums3) */
         for (int i = 0; i < 16; i++) {
@@ -491,7 +495,7 @@ static void page_drums(const ui_view *v)
             tsc(x + 28, y + 4, v->pad_names ? cut(b, v->pad_names[i], 6, 54) : "", lit ? RGB(0, 0, 0) : i == v->drum_sel ? WHITE : G3);
         }
     }
-    dials(v, 184, v->toast ? v->toast : v->info, v->toast && v->toast_kind);
+    dials(v, 182, v->toast ? v->toast : v->info, v->toast && v->toast_kind);
 }
 
 /* ---------------------------------------------------------------- REC: armed, its count-in, a free take */
@@ -555,7 +559,7 @@ static void page_rec(const ui_view *v)
         }
     }
     rec_rows(v, 106);
-    dials(v, 184, v->toast ? v->toast : v->info, v->toast && v->toast_kind);
+    dials(v, 182, v->toast ? v->toast : v->info, v->toast && v->toast_kind);
 }
 
 /* ---------------------------------------------------------------- the layers: 16 tiles as the 16 white keys */
@@ -673,7 +677,7 @@ static void page_song(const ui_view *v)
         }
         if (!v->sg_n) tsc(120, 100, "EMPTY: SAVE + 14, PLAY", G3);
     }
-    dials(v, 184, 0, 0);
+    dials(v, 182, 0, 0);
 }
 
 /* ---------------------------------------------------------------- the menu (HOME held), SLOOP 2.8.5's */
@@ -681,10 +685,10 @@ static void page_menu(const ui_view *v)
 {
     static const char *const MS[5] = { "SCREEN", "LIGHTS", "AUDIO", "SEQ", "SYSTEM" };
     int sec = v->dpage % 5;
-    char b[24];
+    char b[64];
     if (gfx_visible(0, 0, GFX_W, 21)) {
         const char *m = v->toast ? v->toast : v->info;
-        if (m && m[0]) ts(4, 1, cut(b, m, 29, 232), C_HI);
+        if (m && m[0]) ts(4, 1, CUTMSG(b, m), C_HI);
         else { ts(4, 1, "MENU", C_HI); char *p = b; const char *q = MS[sec]; while (*q) *p++ = *q++; *p++ = ' '; p = put_u(p, (uint32_t)sec + 1u); *p++ = '/'; *p++ = '5'; *p = 0; tsr(236, 1, b, C_GRAY); }
         rect(0, H_HEAD, 240, 1, C_LINE);
     }
@@ -704,7 +708,7 @@ static void page_menu(const ui_view *v)
         char kk[3] = { 'K', (char)('1' + r), 0 };
         int xv = ts(14, y, kk, ui_knob_col[r]);
         ts(xv + 6, y, cut(b, k->label, 22, 236 - xv - 6), cur ? WHITE : C_GRAY);
-        if (k->value[0] && wl(k->value) <= 222) tl(14, y + 16, k->value, cur ? WHITE : C_HI);
+        if (k->value[0] && wm(k->value) <= 222) tm(14, y + 19, k->value, cur ? WHITE : C_HI);   /* (3.4.7: font_m; font_l touched its label and the bottom) */
         else if (k->value[0]) ts(14, y + 24, k->value, cur ? WHITE : C_HI);
         else ts(14, y + 24, "TURN RIGHT", cur ? WHITE : C_DIM);
     }
@@ -796,7 +800,7 @@ static void footer3(const ui_view *v)
         else if (k->dial) gfx_rframe(x + 18, top, 24, 24, 12, 2, gfx_mix(BG, kc, 12));
         else gfx_rfill(x + 8, top + 9, 44, 5, 2, kc);
         fit3(&font_s, x + 2, top + 26, 56, font_s.cap, k->label, k->hot ? YEL : DIM, 1);
-        fit3(&font_m, x + 2, top + 40, 56, font_m.cap, k->value, k->hot ? YEL : TXT, 1);   /* (3.3.6: 2 px up, the battery's line under) */
+        fit3(&font_s, x + 2, top + 43, 56, font_s.cap, k->value, k->hot ? YEL : TXT, 1);   /* (3.4.7: font_s; font_m covered its label) */
     }
 }
 
@@ -991,7 +995,7 @@ void ui_draw(const ui_view *v)
     if (v->page == UI_VIS) {
         vis_draw();
         const char *m = v->toast ? v->toast : v->info;
-        if (m && m[0] && gfx_visible(0, 0, GFX_W, 20)) { char b[32]; rect(0, 0, 240, 20, BG); ts(4, 2, cut(b, m, 29, 232), C_HI); }
+        if (m && m[0] && gfx_visible(0, 0, GFX_W, 20)) { char b[64]; rect(0, 0, 240, 20, BG); ts(4, 2, CUTMSG(b, m), C_HI); }
         saved_banner(v);
         return;
     }
@@ -999,8 +1003,8 @@ void ui_draw(const ui_view *v)
     gfx_fill(0, 0, GFX_W, GFX_H, BG);
     switch (v->page) {
     case UI_TRACKS: page_tracks(v); break;
-    case UI_LAYER: if (v->cols == 5) { layer_title3(v); tiles3(v); footer3(v); } else { layer_title(v); tiles(v); dials(v, 184, 0, 0); } break;
-    case UI_PUNCH: layer_title(v); punch_tiles(v); dials(v, 184, 0, 0); break;
+    case UI_LAYER: if (v->cols == 5) { layer_title3(v); tiles3(v); footer3(v); } else { layer_title(v); tiles(v); dials(v, 182, 0, 0); } break;
+    case UI_PUNCH: layer_title(v); punch_tiles(v); dials(v, 182, 0, 0); break;
     case UI_DRUMS: page_drums3(v); footer3(v); if ((v->toast || v->info) && gfx_visible(0, 0, GFX_W, 40)) info_line3(v->toast ? v->toast : v->info, 0, 2, GFX_W, 36); break;
     case UI_NOTES: page_notes3(v); footer3(v); if ((v->toast || v->info) && gfx_visible(0, 0, GFX_W, 40)) info_line3(v->toast ? v->toast : v->info, 0, 2, GFX_W, 36); break;
     case UI_KIT: if (is_drum_v(v)) page_drums(v); else page_frame(v); break;

@@ -65,8 +65,8 @@ static void polymeter_test(void)
 
 static void switch_test(void)
 {
-    printf("a pattern change waits for the bar; mutes stay through it\n");
-    reset(120.0f);
+    printf("a pattern change waits for the bar; mutes stay through it (MUTE HOLD), or end with it\n");
+    reset(120.0f); seq_mute_hold = 1;
     seq_step_toggle(&S, 0, 0, 36, 100);                        /* pattern 0: a kick on 1 */
     seq_queue(&S, 0, 1); seq_step_toggle(&S, 0, 8, 38, 100); seq_queue(&S, 0, 0);   /* pattern 1: a snare on 9 */
     seq_step_toggle(&S, 1, 0, 50, 100); seq_step_toggle(&S, 1, 4, 50, 100); seq_copy(&S, 1, 0, 1);
@@ -85,7 +85,20 @@ static void switch_test(void)
     CHECK(S.t[1].mute == 1 && ons(1, -1) == 0, "the mute was lost (%d notes on a muted track)", ons(1, -1));
     seq_mute(&S, 1, 0); run_to(4 * SEQ_BAR);
     CHECK(ons(1, -1) > 0, "the unmuted track stayed silent");
-    seq_play(&S, 0);
+    /* 3.4.6: as SLOOP 2.8.5's sections: another pattern, and the track is heard from its first note; the same one: muted still */
+    seq_mute_hold = 0; seq_mute(&S, 1, 1); run_to(4 * SEQ_BAR + 10); nlog = 0;
+    seq_queue(&S, -1, 1); run_to(6 * SEQ_BAR);
+    CHECK(S.t[1].mute == 1 && ons(1, -1) == 0, "the same pattern asked for: unmuted");
+    run_to(6 * SEQ_BAR + 10); seq_queue(&S, -1, 0); nlog = 0; run_to(7 * SEQ_BAR - 1);
+    CHECK(S.t[1].cur == 1 && S.t[1].mute == 1 && ons(1, -1) == 0, "unmuted before the change");
+    run_to(8 * SEQ_BAR - 1);
+    CHECK(S.t[1].cur == 0 && S.t[1].mute == 0 && ons(1, -1) == 2, "another pattern: %d notes of 2, mute %d", ons(1, -1), S.t[1].mute);
+    seq_mute(&S, 0, 1); seq_mute(&S, 1, 1); seq_queue(&S, 0, 1); run_to(9 * SEQ_BAR + 1);
+    CHECK(S.t[0].mute == 0 && S.t[1].mute == 1, "one track's pattern changed: %d %d", S.t[0].mute, S.t[1].mute);
+    seq_play(&S, 0); seq_queue(&S, -1, 2);
+    CHECK(S.t[1].mute == 0, "stopped: still muted");
+    seq_mute(&S, 1, 1); seq_play(&S, 1); seq_play(&S, 0);
+    CHECK(S.t[1].mute == 1, "PLAY and STOP lost a mute");
 }
 
 static void record_test(void)
@@ -341,6 +354,19 @@ static void sloop_test(void)
     seq_play(&S, 1); nlog = 0; run_to(SEQ_BAR + 1);
     int at = -1; for (int i = 0; i < nlog; i++) if (log_[i].on && log_[i].note == 51) { at = (int)log_[i].tick; break; }
     CHECK(at >= 4 * SEQ_TPS - 20 && at < 4 * SEQ_TPS - 20 + 8, "a nudged step played at %d", at);
+    /* the NUDGE knob, a click at a time as fw/main.c turns it: every 64th reached, both ways */
+    for (int dir = 1; dir >= -1; dir -= 2) {
+        reset(120.0f); seq_step_toggle(&S, 1, 4, 48, 100);
+        int ok = 1, last = 0;
+        for (int c = 0; c < 40 && ok; c++) {
+            int nd = 0; seq_step_get(&S, 1, 4, 0, 0, &nd);
+            int n64 = seq_nudge64(nd) + dir; n64 = n64 < -32 ? -32 : n64 > 31 ? 31 : n64;
+            seq_step_nudge(&S, 1, 4, n64 * SEQ_TPS / 64);
+            seq_step_get(&S, 1, 4, 0, 0, &nd); last = seq_nudge64(nd);
+            if (last != dir * (c < 31 ? c + 1 : 31)) ok = 0;
+        }
+        CHECK(ok, "NUDGE a click at a time (%+d): stuck at %d", dir, last);
+    }
     /* swing: the second step of each pair late by half a step at 100 */
     reset(120.0f);
     for (int st = 0; st < 4; st++) seq_step_toggle(&S, 2, st, 60, 100);
@@ -552,6 +578,34 @@ static void loop_stack_test(void)
     CHECK(pos_of(0) == 2 && pos_of(1) == 2, "steps %d and %d (2 and 2)", pos_of(0), pos_of(1));
     seq_play(&S, 0);
 }
+/* (3.4.5, issue #58) a chain as fw/main.c runs it: each pattern whole, to the end of the longest track's (track 1's is a
+ * bar, empty), one repeated (1 2 2) played as many times */
+static void chain_test(void)
+{
+    static const int CH[3] = { 0, 1, 1 }, BARS[3] = { 4, 2, 2 };
+    for (int bi = 0; bi < 3; bi++) {
+        static const float BPM[3] = { 40.0f, 120.0f, 240.0f };
+        reset(BPM[bi]);
+        for (int t = 0; t < SEQ_NTRK; t++) for (int p = 0; p < SEQ_NPAT; p++) S.t[t].pat[p].steps = 16;
+        S.t[2].pat[0].steps = 64; S.t[2].pat[1].steps = 32; S.t[3].pat[0].steps = 12; S.t[3].pat[1].steps = 12;
+        S.t[4].pat[0].steps = 128;                                 /* (longer still, but nothing in it) */
+        seq_add(&S, 2, 0, 40, 60, 100); S.t[2].cur = 1; seq_add(&S, 2, 0, 40, 62, 100); S.t[2].cur = 0;
+        seq_play(&S, 1);
+        int pos = 0, seen = 0, bad = 0; uint32_t start = 0;
+        while (seen < 7) {
+            if (S.t[0].next == SEQ_NONE) {                          /* (the main loop's) */
+                if (seen || S.tick || S.t[0].next == SEQ_NONE) { S.switch_now = 1; S.lead = SEQ_LEAD_LONGEST; pos = (pos + 1) % 3; seq_queue(&S, -1, CH[pos]); }
+            }
+            while (S.t[0].next != SEQ_NONE) seq_advance(&S, 64);
+            uint32_t want = start + (uint32_t)BARS[(pos + 2) % 3] * SEQ_BAR;
+            if (S.tick < want || S.tick > want + 8u) { bad++; if (bad < 4) printf("   chain: change %d at tick %u, not %u (%.0f BPM)\n", seen, S.tick, want, BPM[bi]); }
+            for (int t = 0; t < SEQ_NTRK; t++) if (S.t[t].cur != CH[pos]) bad++;
+            start = want; seen++;
+        }
+        CHECK(!bad, "a chain 1 2 2 at %.0f BPM: %d wrong", BPM[bi], bad);
+        seq_play(&S, 0);
+    }
+}
 /* (3.4.4) the screen's cells in one pass: as the per-step functions said, on random full patterns (wrap-around,
  * several notes a step, locks, a page past the end) */
 static void cells_test(void)
@@ -592,7 +646,7 @@ static void cells_test(void)
 }
 int main(void)
 {
-    cells_test(); add_test(); div_test(); swing_switch_test();
+    cells_test(); chain_test(); add_test(); div_test(); swing_switch_test();
     timing_test(); polymeter_test(); switch_test(); record_test(); edit_test(); step_test(); song_test(); song_hand_test(); move_test(); lenmax_test(); put_test(); sloop_test(); accent_slide_test(); loop_stack_test();
     printf("%d checks, %d failed\n", checks, fails);
     return fails != 0;
