@@ -2,12 +2,12 @@
 
 Sloop3-Smk37 is SLOOP 3 (`isod89/sloop3-fm1`) ported to the M-VAVE SMK-37 (Pro and Elite). This page lists what differs from the FM-1 build. Everything is at your own risk; nothing here has been tested on more than one unit.
 
-**The FM-1 build is unchanged.** Every change to shared code is guarded by `BOARD_SMK37` or is macro-identical for the FM-1: the FM-1 firmware's `build/fw/fw.area` SHA-256 prefix stays `b791c8673e01a80d`.
+**The FM-1 build up to V3.5.8 was unchanged** (`build/fw/fw.area` SHA-256 prefix `b791c8673e01a80d`). **From V3.5.9 it is not**: the shared code now takes SLOOP 3.4.5-3.4.7 from isod89/sloop3-fm1 (their own changes, not guarded by `BOARD_SMK37`), the limiter and the interrupt stack (384 bytes). The FM-1 build still compiles; its prefix is now `491e3e505a6ddd7a`. This repository does not publish FM-1 packages.
 
 ## 1. The two models
 - Two packages from one source: **SMK-37 Pro** and **SMK-37 Elite** (`-DSMK_ELITE`). The splash shows the logo with "SMK-37 PRO" or "SMK-37 ELITE" under it.
 - Use a package only on its own model (Pro on Pro, Elite on Elite). Never an FM-1 package on an SMK or the reverse.
-- The firmware is named **Sloop3-Smk37** (menu: VERSION 3.5.8-SMK37; USB-MIDI port). The product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
+- The firmware is named **Sloop3-Smk37** (menu: VERSION 3.5.9-SMK37; USB-MIDI port). The product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
 
 ## 2. Hardware (hal/smk37)
 - Panel: 37 velocity keys, 16 RGB pads (WS2812 over SPI1 DMA), 8 knobs, 4 faders, pitch wheel, mod wheel, sustain pedal, 19 button LEDs, the LCD (no backlight pin), battery.
@@ -88,6 +88,19 @@ KNOB BANK + FADER BANK together switch the pads' bank. Knobs are absolute (0-127
 
 ## DX7 picker: volume levelling (web page, not firmware)
 `dx7-picker.html` ("Sort DX7 banks") has a box, on by default, "Level the volume of the 27 voices when saving". At save it renders each voice offline with the page's port of the FM6 engine (K-weighted, the loudest 400 ms of 2 s, three keys, as `tests/level_tool.c` measures a sound) and moves the output level of the voice's carriers until it matches the median of the factory sounds, to within 0.4 dB. The port agrees with the firmware's engine to about 0.34 dB (600 voices). Voices that are silent are left as they are; voices whose carriers are already at 99 and are still too quiet stay as they are (the page says how many). The saved selection (.json) is not changed, only the .syx. `tests/level_tool.c vmem FILE N` measures voices of a file of 128-byte VMEMs with the real engine.
+
+## V3.5.9: SLOOP 3.4.5 to 3.4.7 (isod89), a MIDI channel per track, the limiters
+
+Base now SLOOP 3.4.7 (it was 3.4.4 plus the 3.4.5 tempo fix). Tested on an Elite: the mute, MUTE HOLD, saving and reloading, the MIDI channels (keyboard and editor), REC following the track, the step erase. The two limiters were tested only in the emulator and on the PC (sound tests), not yet by ear.
+- **A mute ends with its pattern** (3.4.6): a muted track is heard again when it takes another pattern, as in SLOOP 2.8. HOME > SEQ > **MUTE HOLD** keeps the mute as before. With SONG on, each song line has its own mutes, so the setting does nothing there.
+- **REC follows the track** (3.4.7, GLO > REC > TRACK: KEEP on by default): changing track while recording carries the take on in the new one. SONG is shown on the main screen while SONG is on.
+- **MIDI channel per track** (3.4.7, issue #66): GLO > **MIDI CH** (tracks 1-4), the drums' in GLO > DRUMS > CH. In and out; saved in each project (an old project keeps the default channels 1-4 and 10). The editor has them in SETTINGS > MIDI. MIDI IN must be on TRACKS to receive.
+- **Sequencer** (3.4.5): a chain plays each pattern to the end of the longest track and starts from its first pattern; SEQ + a step held and let go untouched clears it (every note of it on a synth track); NUDGE moves one step at a time; CLICK is saved with the project; long messages are not cut at 24 bytes.
+- **Saving a heavy project** (3.4.5): a sound taking 78 to 85 % of the time never left the 1.3 ms the save waited for, and it stood at SAVING until STOP.
+- **Limiter** (3.4.5, as SLOOP 2.6): down at once, and it waits 35 ms after the last peak before it comes back up. Before, it came up between the cycles of a loud bass and went down again at each, a buzz at the bass's pitch. **USB AUDIO FULL** has its own limiter (it clipped).
+- **Editor**: the answers to a request are matched to it (a late answer taken for the next one gave "offset is out of bounds / bad request"); the MIDI channels and MUTE HOLD.
+- **Memory**: the code was 360 bytes over. `texture.c` is compiled for size as upstream does, the second core's stack is 3584 bytes (its deepest measured 2.3-2.7 KB) and the interrupts' 384 (deepest 156 + 28). `tools/stackcheck.py` checks these rooms.
+- **Not taken from 3.4.5-3.4.7**: the mix rebalance and KEYS +5 dB (the SMK already has its own +9 dB on the instruments), the second core's fault check, the sample bank's move, the FM-1's faded screens.
 
 ## V3.5.8: the panel buttons as controllers, a steadier mod wheel
 

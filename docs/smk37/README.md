@@ -1,6 +1,6 @@
 # Sloop3-Smk37
 
-The firmware is called **Sloop3-Smk37**: SLOOP 3 on the M-Vave SMK-37. It shows that name at the start, in the menu (VERSION 3.5.8-SMK37) and as its USB-MIDI port; the package's product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
+The firmware is called **Sloop3-Smk37**: SLOOP 3 on the M-Vave SMK-37. It shows that name at the start, in the menu (VERSION 3.5.9-SMK37) and as its USB-MIDI port; the package's product string `SMK-37 Pro_9xx` is only what the SMK's update loader checks.
 
 
 Status: not tested on hardware. It does build for the chip (pi32v2 LLVM, see the main README: `fw/build_smk37.sh toolchain/bin`),
@@ -115,5 +115,5 @@ python jluboottool.py --device <device> --chip wl82 "read 0x4000 0x99000 check.b
 - **Save**: the project check (CRC) on the SMK now masks each byte to 8 bits; before, every autosave ended in SAVE FAILED.
 - SYSTEM page, knob 4 (with USB MIDI connected): `<load>% L<late> P<pitch> M<mod>` for wheel/CPU diagnostics.
 
-- **Every change from the FM-1 firmware**: see [CHANGES-vs-FM1.md](CHANGES-vs-FM1.md). The FM-1 build is unchanged (hash b791c8673e01a80d).
+- **Every change from the FM-1 firmware**: see [CHANGES-vs-FM1.md](CHANGES-vs-FM1.md). The FM-1 build changed from V3.5.9 (shared code from SLOOP 3.4.7; hash now 491e3e505a6ddd7a).
 - **Bug fixes**: see [BUGFIXES.md](BUGFIXES.md) (drum pads cutting the arpeggio of a held key).

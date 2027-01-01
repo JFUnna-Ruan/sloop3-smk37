@@ -5,7 +5,7 @@
 > **Unofficial. At your own risk. No warranty.** Tested on one SMK-37 **Elite**. The **Pro** and the **Elite** run the same firmware (they differ in the keys and faders); the two packages only differ in the name the keyboard reports. Make the full flash backup before you install.
 
 ## What is here
-- The firmware source (this repository; `hal/smk37/` is the SMK-37 port). The FM-1 build is unchanged: its `fw.area` SHA-256 prefix stays `b791c8673e01a80d`.
+- The firmware source (this repository; `hal/smk37/` is the SMK-37 port). The FM-1 build changed from V3.5.9 (it takes the shared code of SLOOP 3.4.7): its `fw.area` SHA-256 prefix is now `491e3e505a6ddd7a` (before: `b791c8673e01a80d`).
 - **[docs/smk37/CHANGES-vs-FM1.md](docs/smk37/CHANGES-vs-FM1.md): every change from the FM-1 firmware.**
 - [docs/smk37/README.md](docs/smk37/README.md): the port's notes.
 - `web/editor-smk37.html`: the web editor **SLOOP 3 - SMK-37** (build it with `python3 tools/mkeditor.py --smk37`). Languages: English, Français, Español, Deutsch, Italiano, Português, Русский, 中文, 日本語.
