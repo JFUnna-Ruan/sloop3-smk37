@@ -10,13 +10,13 @@
 - [docs/smk37/README.md](docs/smk37/README.md): the port's notes.
 - `web/editor-smk37.html`: the web editor **SLOOP 3 - SMK-37** (build it with `python3 tools/mkeditor.py --smk37`). Languages: English, Français, Español, Deutsch, Italiano, Русский, 中文, 日本語.
 - `web/installer-smk37.tmpl.html` and `tools/release_smk37.sh`: the installer page and the release script.
-- The packages (installer page, `.fwsc`, app areas, `instalar.bat`) are release assets, not in the source tree.
+- The packages (installer page, `.fwsc`, app areas, `install.bat`) are release assets, not in the source tree.
 
 ## Install (summary)
 1. Connect the keyboard straight to the computer (USB data cable). Chrome or Edge.
 2. Make the full 1 MiB flash backup first (the installer page explains how).
 3. Use the package for **your model only** (Pro on Pro, Elite on Elite). Never an FM-1 package on an SMK or the reverse.
-4. Power off, power on holding OCTAVE−, then REC: the disk "WL82 UBOOT" appears. Then use the installer page, or `instalar.bat` on Windows.
+4. Power off, power on holding OCTAVE−, then REC: the disk "WL82 UBOOT" appears. Then use the installer page, or `install.bat` on Windows.
 
 The M-VAVE updater cannot update a running Sloop3-Smk37: update through the same route.
 
