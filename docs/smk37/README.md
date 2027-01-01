@@ -98,7 +98,7 @@ The emulator showed that every button, key and encoder was read one column early
 
 ## Updating from a running Sloop3-Smk37 (mask-ROM route)
 
-From 3.5.10 the installer page updates a running Sloop3-Smk37 directly (save your project first). A 3.5.9 or older build does not answer the page, so it goes in through the chip's
+From 3.5.10 the installer page updates a running Sloop3-Smk37 directly (save your project first). M-Flasher (v0.13.0) with the `.fwsc` package also installs it (tested on an Elite, over the stock firmware and over SHRUB). A 3.5.9 or older build does not answer the page, so it goes in through the chip's
 mask-ROM bootloader (docs/02 of the kit, 5.1), after the full flash backup. Use this route once to reach 3.5.10:
 1. Power off. Hold OCTAVE- alone and power on: the RESCUE screen. Press REC: the keyboard becomes the USB disk `WL82 UBOOT`.
 2. With `jl-uboot-tool` (an elevated console on Windows), in whole sectors, and only the app area:

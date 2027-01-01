@@ -21,9 +21,9 @@
 4. On the M-VAVE firmware or SLOOP Pro: open the installer page and press Install. On a keyboard already running Sloop3-Smk37 **3.5.10 or later**: the same, one click (save your project first; unsaved work is lost).
 5. On a keyboard running Sloop3-Smk37 **3.5.9 or older** (it cannot update itself), once: power off, power on holding OCTAVE−, then REC: the disk "WL82 UBOOT" appears. Then use `install.bat` on Windows (see [docs/smk37/README.md](docs/smk37/README.md)).
 
-The M-VAVE updater cannot update a running Sloop3-Smk37: use the installer page.
+The M-VAVE updater cannot update a running Sloop3-Smk37: use the installer page or M-Flasher.
 
-The third-party USB utility **M-Flasher** (asks for a `.fwsc`) also installs and verifies the `.fwsc` packages: tested on an Elite, with the Elite package. It does not recognise SLOOP 3 and shows "Firmware: unknown / Model not certain"; that is harmless. The Pro package runs exactly the same firmware as the Elite one (only the model name it reports differs). Make the full backup first, as always.
+**M-Flasher** (third-party USB utility, v0.13.0, Windows/macOS/Linux) also works, with the `.fwsc` package: choose the file, Review & Flash, and it verifies the write. Tested on an SMK-37 Elite: stock firmware 016 to Sloop3-Smk37, Sloop3-Smk37 to SHRUB and to stock 016 and back, no RESCUE needed. It does not recognise SLOOP 3 and shows "Model not certain"; that is harmless. It can also put the stock or another firmware back over Sloop3-Smk37. The Pro package runs exactly the same firmware as the Elite one (only the model name it reports differs). Make the full backup first, as always.
 
 ## Safety
 The tools never write the boot area (0x00000-0x03FFF), BTIF (0xC0000-0xC0FFF), the factory calibration (0xC1000-0xC1FFF), the stock resources (0xF4000-0xFDFFF) or key_mac (0xFF000-0xFFFFF). Packages built with `--emu-test` are for the emulator only and must never be written to a unit.
