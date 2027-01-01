@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """SMK-37: reads fm1-emu's FM1_FLASH_TRACE (stderr lines "flash cmd 20 addr 0c2000 bytes 4") and fails if the firmware
 erased or programmed anything outside the two windows core/flashmap.h allows on the SMK-37 (BOARD_SMK37):
-0x9D000..0xBB000 and 0xC2000..0xEA000.  Boot, BTIF, USRTRIM (the factory calibration), the stock resources and key_mac
+0x9D000..0xC0000 and 0xC2000..0xEA000.  Boot, BTIF, USRTRIM (the factory calibration), the stock resources and key_mac
 are never inside them.   FM1_FLASH_TRACE=1 fm1-emu --fwsc X.fwsc ... 2>&1 | tools/smk37_flashcheck.py"""
 import re, sys
-WINDOWS = [(0x9D000, 0xBB000), (0xC2000, 0xEA000)]
+WINDOWS = [(0x9D000, 0xC0000), (0xC2000, 0xEA000)]   # (3.5.10: 0xBB000-0xBFFFF is the update's staging area)
 PROTECTED = [(0x00000, 0x04000, "boot"), (0xC0000, 0xC1000, "BTIF"), (0xC1000, 0xC2000, "USRTRIM"),
              (0xF4000, 0xFE000, "USR resources"), (0xFF000, 0x100000, "key_mac")]
 def ok(a, e): return any(lo <= a and e <= hi for lo, hi in WINDOWS)

@@ -18,7 +18,7 @@ for f in engine/drumkits.c engine/fm6_patches.c engine/slice.c hal/fm1/irq.c hal
 done
 # what runs seldom, or once a screen: the smallest (3.1.6: the room for the visualiser)
 for f in hal/smk37/board.c hal/smk37/compat.c hal/smk37/panel.c hal/smk37/smk_logic.c engine/slice_scan.c app/demo_song.c app/fonts.c app/presets.c app/preset_data.c app/sloopimport.c app/sloop_kinds.c app/usersnd.c \
-         app/xbank.c app/dx7_default.c app/engdesc.c app/project.c app/gfx.c app/vis.c app/ui.c app/edproto.c; do
+         app/xbank.c app/dx7_default.c app/engdesc.c app/project.c app/gfx.c app/vis.c app/ui.c app/edproto.c app/ota.c; do
   "$TC/clang" $(echo "$CF" | sed 's/-O2/-Oz/') -c $f -o $O/o/$(basename $f .c).o
 done
 "$TC/clang" -mcpu=ac791n -c hal/fm1/ramapp_start.S -o $O/o/start.o

@@ -18,4 +18,5 @@ uint32_t cpu1_jobs(void);                /* the jobs it has done */
 uint32_t cpu1_misreads(void);            /* the jobs it refused (check word wrong) */
 uint32_t cpu1_core_id(void);             /* the core number CPU1 read (cnum): 1 */
 void cpu0_traps_quiet(void);             /* CPU0: no divide or float traps, no write limits 0, 1 (3.3.2), first thing */
+void sys_update_mode(const uint8_t *parm112);   /* (3.5.10) the update loader: its 112-byte record into the retained RAM and a reset; no return */
 void sys_download_mode(void);            /* the soft key: the chip's USB download mode (M-Flasher); no return */

@@ -18,9 +18,10 @@
 1. Connect the keyboard straight to the computer (USB data cable). Chrome or Edge.
 2. Make the full 1 MiB flash backup first (the installer page explains how).
 3. Use the package for **your model only** (Pro on Pro, Elite on Elite). Never an FM-1 package on an SMK or the reverse.
-4. Power off, power on holding OCTAVE−, then REC: the disk "WL82 UBOOT" appears. Then use the installer page, or `install.bat` on Windows.
+4. On the M-VAVE firmware or SLOOP Pro: open the installer page and press Install. On a keyboard already running Sloop3-Smk37 **3.5.10 or later**: the same, one click (save your project first; unsaved work is lost).
+5. On a keyboard running Sloop3-Smk37 **3.5.9 or older** (it cannot update itself), once: power off, power on holding OCTAVE−, then REC: the disk "WL82 UBOOT" appears. Then use `install.bat` on Windows (see [docs/smk37/README.md](docs/smk37/README.md)).
 
-The M-VAVE updater cannot update a running Sloop3-Smk37: update through the same route.
+The M-VAVE updater cannot update a running Sloop3-Smk37: use the installer page.
 
 The third-party USB utility **M-Flasher** (asks for a `.fwsc`) also installs and verifies the `.fwsc` packages: tested on an Elite, with the Elite package. It does not recognise SLOOP 3 and shows "Firmware: unknown / Model not certain"; that is harmless. The Pro package runs exactly the same firmware as the Elite one (only the model name it reports differs). Make the full backup first, as always.
 

@@ -84,6 +84,9 @@
 #include "../app/xbank.h"
 #include "../hal/fm1/usb.h"
 #ifdef BOARD_SMK37
+#include "../app/ota.h"                                      /* (3.5.10) the update from this firmware (the installer page) */
+#endif
+#ifdef BOARD_SMK37
 #include "../hal/smk37/smk_ui.h"
 #endif
 #include "../hal/fm1/uart.h"
@@ -93,7 +96,7 @@
 #ifdef BOARD_SMK37
 # define FW_NAME "Sloop3-Smk37"                                   /* (the SMK-37's build: its name, in the splash, USB and the editor) */
 # undef VERSION
-# define VERSION "3.5.9-SMK37"
+# define VERSION "3.5.10SMK37"                                  /* (no hyphen: the screen shows 9 characters, "3.5.10SMK") */
 # ifdef SMK_ELITE
 #  define SPLASH_VER "SMK-37 ELITE"                              /* (under the logo: the model, as the package reports it; the small font has capitals only) */
 # else
@@ -2714,6 +2717,110 @@ static uint32_t ed_t_last;           /* (3.1.1) the editor's last request: a tra
 COLD static void sbuf_used(void) { ed_rd.ok = 0; }
 /* sbuf needed elsewhere: a save, the editor's transfer, its read of a file (2 s since its last request) */
 COLD static int vis_busy(void) { return saving || sbuf_held() || (ed_rd.ok && (uint32_t)(time_ticks() - ed_t_last) < 2000000u * lsb); }
+#ifdef BOARD_SMK37
+/* ---------------------------------------------------------------- (3.5.10) the update from this firmware (app/ota.c)
+ * The installer page sends "enter upgrade"; the firmware then pulls the package from it, stages the package's update
+ * loader in the stock VM's last five sectors, writes the record and resets into the loader. The sound and the second core
+ * are stopped first: the session owns the flash, the USB and sbuf (the project buffer). The hooks below are RAM code (the
+ * flash window is off while the flash works); app/ota.c runs from the window. A failure shows its code and reboots. */
+#define OTA_BOUNCE (sbuf + OTA_BUF_N)                        /* 512 bytes after the update's buffers: the flash's own RAM pages */
+#define OTA_CLOCK ((uint32_t *)(sbuf + OTA_BUF_N + 512u))    /* its clock: the last tick, the milliseconds, the rest of a millisecond */
+COLD static void ota_pump(void) { sys_wdt_feed(); usb_midi_poll(); if (ed_tx_n) ed_pump(); }
+COLD int ota_hook_send(const uint8_t *p, uint32_t n)
+{
+    uint32_t t0 = time_ticks();
+    if (n > sizeof ed_tx) return -1;
+    while (ed_tx_n) { ota_pump(); if ((uint32_t)(time_ticks() - t0) > 1000000u * lsb) return -1; }
+    for (uint32_t i = 0; i < n; i++) ed_tx[i] = p[i];
+    ed_tx_n = n; ed_tx_at = 0;
+    while (ed_tx_n) { ota_pump(); if ((uint32_t)(time_ticks() - t0) > 1000000u * lsb) { ed_tx_n = ed_tx_at = 0; return -1; } }
+    return 0;
+}
+COLD int ota_hook_frame(uint8_t *rx, uint32_t cap, const uint8_t **p, uint32_t *n)
+{
+    uint8_t pk[4]; midi_msg m;
+    if (mp_usb.sxe != rx) { mp_usb.sxe = rx; mp_usb.sxe_cap = cap; mp_usb.sx = 0; mp_usb.sxn = 0; mp_usb.sx_len = 0; }
+    for (int k = 0; k < 8 && usb_midi_take(pk); k++) {
+        int nb = midi_usb_bytes(pk);
+        for (int i = 0; i < nb; i++)
+            if (midi_byte(&mp_usb, pk[1 + i], &m) == MIDI_SYSEX && mp_usb.sx_len >= 2u && mp_usb.sx_len <= cap) { *p = rx + 1; *n = mp_usb.sx_len - 2u; return 1; }
+    }
+    return 0;
+}
+COLD uint32_t ota_hook_ms(void)                                   /* (time_ticks wraps in 72 s: the session counts its own milliseconds) */
+{
+    uint32_t *c = OTA_CLOCK, now = time_ticks(), per = 1000u * lsb, r = c[2] + (uint32_t)(now - c[0]);
+    c[0] = now; c[1] += r / per; c[2] = r % per;
+    return c[1];
+}
+COLD void ota_hook_idle(void) { ota_pump(); }
+/* the flash's own steps: RAM, and back with the window on (the code that called them runs from the window) */
+__attribute__((noinline)) static int ota_ram_op(uint32_t a, const void *p, uint32_t n)   /* n = 0: a sector's erase */
+{ flash_wait_idle(); if (n ? flash_program_start(a, p, n) : flash_erase_start(a)) return -1; flash_wait_idle(); return 0; }
+COLD int ota_hook_erase(uint32_t off)
+{
+    if (off < FM_OTA_AT || off + 0x1000u > FM_OTA_END || (off & 0xFFFu)) return -1;
+    return ota_ram_op(off, 0, 0);
+}
+COLD int ota_hook_prog(uint32_t off, const void *src, uint32_t n)
+{
+    const uint8_t *s = (const uint8_t *)src; uint8_t *pg = OTA_BOUNCE;
+    if (off < FM_OTA_AT || off + n < off || off + n > FM_OTA_END) return -1;
+    while (n) {
+        uint32_t k = 256u - (off & 255u); if (k > n) k = n;
+        for (uint32_t i = 0; i < k; i++) pg[i] = s[i];
+        if (ota_ram_op(off, pg, k)) return -1;
+        off += k; s += k; n -= k;
+    }
+    return 0;
+}
+COLD int ota_hook_read(uint32_t off, void *dst, uint32_t n)   /* (whole words into a RAM page, then the bytes asked for) */
+{
+    uint8_t *d = (uint8_t *)dst, *pg = OTA_BOUNCE;
+    while (n) {
+        uint32_t k = n > 512u ? 512u : n;
+        if (flash_read(off, pg, (k + 3u) & ~3u)) return -1;
+        for (uint32_t i = 0; i < k; i++) d[i] = pg[i];
+        off += k; d += k; n -= k;
+    }
+    return 0;
+}
+COLD void ota_hook_commit(const uint8_t *parm) { usb_midi_close(); sys_update_mode(parm); }
+COLD static void ota_screen(const char *a, const char *b)
+{
+    for (int i = 0; i < NTILES; i++) {
+        int tx = (i % (GFX_W / TILE_W)) * TILE_W, ty = (i / (GFX_W / TILE_W)) * TILE_H;
+        while (lcd_tile_busy()) ota_pump();
+        gfx_target(tilebuf, tx, ty, TILE_W, TILE_H);
+        gfx_fill(0, 0, GFX_W, GFX_H, 0);
+        gfx_text_c(&font_m, GFX_W / 2, 86, "UPDATE", 0xFFFFu);
+        gfx_text_c(&font_s, GFX_W / 2, 128, a, 0xFFFFu);
+        if (b) gfx_text_c(&font_s, GFX_W / 2, 152, b, 0xFFFFu);
+        gfx_finish(tilebuf, TILE_W * TILE_H);
+        lcd_tile_start(tx, ty, TILE_W, TILE_H, tilebuf);
+    }
+    while (lcd_tile_busy()) ota_pump();
+}
+COLD void ota_hook_show(uint32_t step, int32_t code)
+{
+    static const char *const STEP[] = { "", "PACKAGE", "PACKAGE", "LOADER", "CONFIRM", "UPDATING..." };
+    if (step < 9u) { ota_screen(STEP[step < 6u ? step : 0], 0); return; }
+    char b[16] = "FAILED  -"; uint32_t k = 9, v = (uint32_t)-code;
+    if (v >= 10u) b[k++] = (char)('0' + v / 10u);
+    b[k++] = (char)('0' + v % 10u); b[k] = 0;
+    ota_screen(b, "NOTHING WRITTEN");
+}
+COLD __attribute__((noinline)) static void ota_go(void)
+{
+    uint32_t *c = OTA_CLOCK;
+    ed_pending = 0;
+    audio_stop(); cpu1_stop();                               /* the sound and the second core: stopped (a failure reboots) */
+    c[0] = time_ticks(); c[1] = c[2] = 0;
+    ota_session(sbuf);                                       /* returns only when nothing was committed: its code is on the screen */
+    for (uint32_t t = time_ticks(); (uint32_t)(time_ticks() - t) < 3000000u * lsb;) ota_pump();
+    SYS_RESET();
+}
+#endif
 static int ed_job(uint32_t sector, uint32_t off, const uint8_t *d, uint32_t n, int erase)
 {
     if (store_raw_begin(sector, off, d, n, erase)) return -1;
@@ -3391,6 +3498,13 @@ static void midi_poll(void)
 COLD static void ed_request(void)
 {
     uint32_t n = 0;
+#ifdef BOARD_SMK37
+    if (ed_pending >= 2u && ota_handshake(ed_rx + 1, ed_pending - 2u, ed_raw)) { ed_pending = 0; return; }   /* (3.5.10) the installer page asks who we are */
+    if (ota_is_upgrade(ed_rx, ed_pending)) {                 /* ... and tells us to update: once nothing else holds the flash or sbuf */
+        if (!saving && !sbuf_held() && flash_xip_on()) ota_go();   /* (returns only to reboot) */
+        return;                                              /* (held: asked again next round) */
+    }
+#endif
     int cmd = ed_parse(ed_rx, ed_pending, ed_raw, sizeof ed_raw, &n);
     ed_pending = 0;
     if (cmd < 0) return;

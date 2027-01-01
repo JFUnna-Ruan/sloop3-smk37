@@ -181,3 +181,20 @@ void sys_download_mode(void)
     CSYNC();
     SYS_RESET();
 }
+
+/* (3.5.10) the update loader: app/ota.c has staged it and written its record to the flash; the record goes to the
+ * retained RAM too (0x01C7FD88, 112 bytes; the second-stage bootloader reads either) and the core resets, as M-Vave's
+ * own firmware does. The second core is held first; the top of RAM is write-protected: opened as for the download mode */
+void sys_update_mode(const uint8_t *parm)
+{
+    sys_wdt_stop();
+    cpu1_stop();
+    int was = dbg_open();
+    C0_WR_LIMIT_EN &= ~4u;
+    dbg_close(was);
+    volatile uint8_t *r = (volatile uint8_t *)(uintptr_t)0x01C7FD80u;
+    for (int i = 0; i < 8; i++) r[i] = 0;                   /* (no "usb_update_mode" left) */
+    for (int i = 0; i < 112; i++) r[8 + i] = parm[i];
+    CSYNC();
+    SYS_RESET();
+}

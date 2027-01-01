@@ -50,7 +50,7 @@ pages:
       - h3: Registrare le loro tracce
       - p: Via USB la tastiera appare come dispositivo MIDI chiamato **SLOOP 3**, e come audio. Registrala in GarageBand, Audacity o simili. Tieni MASTER bello alto. Per usare la tastiera come controller MIDI di un programma musicale, tieni premuti [btn:<] e [btn:>] insieme per 1,5 secondi (modo DAW). Tienili premuti di nuovo per uscire. L'elenco dei controlli è nel README del progetto su GitHub. Il jack da 3,5 mm è un'uscita MIDI (usa un adattatore TRS-DIN, e l'altro tipo se non arriva nulla). Invia lo stesso MIDI dell'USB, con o senza computer. Perché un altro SLOOP segua il tempo di questa tastiera, imposta GLO → MIDI 2 → manopola 4 CLOCK su OUT (invia il clock, START e STOP via USB e dal jack) e, sull'altra unità, GLO → SYSTEM → manopola 2 SYNC su EXT.
       - h3: Versione
-      - p: Tieni premuto HOME → SYSTEM → manopola 4. Dice **3.5.9-SMK37**.
+      - p: Tieni premuto HOME → SYSTEM → manopola 4. Dice **3.5.10SMK37**.
       right:
       - h3: Soccorso
       - table:

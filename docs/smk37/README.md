@@ -90,7 +90,7 @@ owner of this port prefers losing an FX to losing an instrument).
 ## Recovery (phase 16)
 - **RESCUE:** hold OCTAVE- alone while powering on. REC there restarts the chip into its USB download mode (the mask-ROM UBOOT: a disk appears, write a backup or a package with the JieLi tools); PLAY starts with an empty project. (Until phase 16 this did not work on the SMK: the raw button read returned 0.) Both octave buttons at power-on also open RESCUE: the FM-1's calibration does not exist here.
 - **UBOOT by MIDI:** the SysEx `F0 22 24 35 7D F7` over USB restarts the chip into the same download mode.
-- **Not implemented:** the app does not answer the identity query (`F0 00 32 45 00 00 00 40 7F F7`) or the "enter upgrade" command (`F0 22 24 35 7F F7`), so M-VAVE's updater and SLOOP Pro's installer cannot talk to a running Sloop3-Smk37. To change firmware from it: RESCUE or the UBOOT SysEx, then the mask-ROM route of the kit's docs/02 (section 4/5). An update that starts from the running app would need the update record and the loader hand-over (SLOOP Pro's firmware/src/ota.c); not written, because it writes flash outside the guarded windows.
+- **Update from the running firmware (3.5.10):** the app answers the updater's handshake and the "enter upgrade" command (`F0 22 24 35 7F F7`), so the installer page updates a running Sloop3-Smk37 (see CHANGES-vs-FM1.md, "V3.5.10"). M-VAVE's own updater still gets no answer (it wants its own package). The 3.5.9 and older builds do not have this: they go in through RESCUE, below.
 
 ## Matrix columns (phase 16)
 The emulator showed that every button, key and encoder was read one column early (OCTAVE- read as ">", FX as ARP, SEQ PLAY not at all): the rows read at tick t were filed under the column shifted at t - 2, but the kit's codes (docs/01 5.2: "with this order the codes apply unchanged") name a column by the tick its rows are read in, one after the one shifted (SMK_ROW_LAG 1). The PC tests used a chip model with the same mistake, so they passed; they now place a contact one column before the code's. Checked in the emulator: OCTAVE-, FX and SEQ PLAY now read as themselves, and holding OCTAVE- at power-on opens RESCUE.
@@ -98,8 +98,8 @@ The emulator showed that every button, key and encoder was read one column early
 
 ## Updating from a running Sloop3-Smk37 (mask-ROM route)
 
-A running Sloop3-Smk37 does not answer M-VAVE's updater or the installer page, so a new build goes in through the chip's
-mask-ROM bootloader (docs/02 of the kit, 5.1), after the full flash backup:
+From 3.5.10 the installer page updates a running Sloop3-Smk37 directly (save your project first). A 3.5.9 or older build does not answer the page, so it goes in through the chip's
+mask-ROM bootloader (docs/02 of the kit, 5.1), after the full flash backup. Use this route once to reach 3.5.10:
 1. Power off. Hold OCTAVE- alone and power on: the RESCUE screen. Press REC: the keyboard becomes the USB disk `WL82 UBOOT`.
 2. With `jl-uboot-tool` (an elevated console on Windows), in whole sectors, and only the app area:
 ```
