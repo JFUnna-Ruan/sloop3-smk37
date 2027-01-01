@@ -84,9 +84,9 @@ def depth(f, ind_ok=True):
     memo[f] = (F[f]["frame"] + best, [f"{f}({F[f]['frame']})"] + path)
     return memo[f]
 
-# (the rooms: fw/ram.ld's .stack, 512 bytes for the interrupts (ssp), the rest the main stack; hal/fm1/cpu1_entry.S)
-ROOTS = [("app_main", "core 0, main stack", 0x1C00), ("irq_tick", "core 0, the tick's interrupt (+28 its entry)", 0x200),
-         ("job_voices", "core 2", int(__import__("os").environ.get("STACK_CPU1", 6144)))]
+# (the rooms: fw/ram.ld's .stack, 384 bytes for the interrupts (ssp; 3.5.9), the rest the main stack; hal/fm1/cpu1_entry.S)
+ROOTS = [("app_main", "core 0, main stack", 0x1C00), ("irq_tick", "core 0, the tick's interrupt (+28 its entry)", 0x180),
+         ("job_voices", "core 2", int(__import__("os").environ.get("STACK_CPU1", 3328)))]
 bad = 0
 for r, what, room in ROOTS:
     d, p = depth(r)

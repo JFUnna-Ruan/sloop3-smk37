@@ -278,7 +278,8 @@ typedef struct gb_sound {
     int16_t *rev_line[8]; uint32_t rev_n[8], rev_pos[8];
     float rev_lp[8], rev_fb, rev_damp;
     /* the limiter */
-    float lim_gain, lim_env;
+    float lim_gain, lim_env;                  /* (3.4.5: lim_env the peak the gain fits, held lim_hold blocks) */
+    float ulim_gain, ulim_env; uint8_t lim_hold, ulim_hold;   /* (the same for USB AUDIO FULL) */
     float mix_gain;                 /* (3.4.2, issue #16) the mix before the limiter: 1 (snd_init), the FM-1's 2 (fw/main.c) */
     uint8_t lowcut;                                    /* HOME > AUDIO SPEAKER: the speaker's low cut (12 dB/oct ~110 Hz), the drums' lows carried up;
                                                         * 2 (4.0.2): the drums' only, the firmware cuts the DAC's out itself (the USB audio stays whole) */

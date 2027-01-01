@@ -583,6 +583,22 @@ static float duck_gain(const gb_sound *s, float pos)
     float x = 1.0f - pos / len, att = pos < 88.0f ? pos * (1.0f / 88.0f) : 1.0f;   /* (2 ms down: no click) */
     return 1.0f - 0.85f * s->duck * x * x * att;
 }
+/* the limiter's gain for a block whose peak is pk (3.4.5, as SLOOP 2.6's): down at once; it waits 35 ms after the last
+ * peak near the highest before it comes back up (~46 ms). Before, it came up at once between a bass's own cycles and went
+ * down again at each: a buzz at the bass's pitch, as soon as a bass was loud enough to reach it (issue #7) */
+#define LIM_CEIL 0.891f                                                /* -1 dBFS */
+#define LIM_HOLD 24u
+static __attribute__((noinline)) float limit(float *env, uint8_t *hold, float pk)
+{
+    float e = *env;
+    if (pk * 1.0625f >= e && pk > LIM_CEIL * 0.94f) *hold = LIM_HOLD;
+    if (*hold) (*hold)--;
+    else if (e > LIM_CEIL) e -= (e - LIM_CEIL) * (1.0f / 32.0f) + 1e-4f;
+    if (e < LIM_CEIL) e = LIM_CEIL;
+    if (pk > e) { e = pk; *hold = LIM_HOLD; }
+    *env = e;
+    return LIM_CEIL / e;
+}
 /* SPEAKER (HOME > AUDIO, with the low cut, 3.1.3): a drum track's lows, which the FM-1's small speaker cannot play
  * (an 808 kick: 50 Hz), carried up as their harmonics: the low band (two poles at 140 Hz) rectified and softly
  * limited (its 2nd, 4th... harmonics), its own lows taken out (two poles at 120 Hz), added. The kick is heard again
@@ -708,7 +724,13 @@ GB_HOT void snd_mix(gb_sound *s, gb_bus *b, const gb_bus *other, int32_t *out)
     /* the master and the limiter: the whole block is known before it is played, so the gain is lowered before
      * the peak arrives (a block of look-ahead, no added latency) */
     if (s->usb_full)                                                   /* (USB AUDIO FULL: the mix, MASTER all the way up) */
-        for (int n = 0; n < GB_BLOCK; n++) { s->usb_l[n] = gb_clampf(ml[n], -1.0f, 1.0f); s->usb_r[n] = gb_clampf(mr[n], -1.0f, 1.0f); }
+    {                                                                  /* (3.4.5: its own limiter, as 2.8.5; it clipped) */
+        float pk = 0.0f;
+        for (int n = 0; n < GB_BLOCK; n++) pk = gb_maxf(pk, gb_maxf(gb_absf(ml[n]), gb_absf(mr[n])));
+        float g0 = s->ulim_gain > 0.0f ? s->ulim_gain : 1.0f, g1 = limit(&s->ulim_env, &s->ulim_hold, pk), dg = (g1 - g0) * (1.0f / GB_BLOCK);
+        for (int n = 0; n < GB_BLOCK; n++) { float g = g0 + dg * (float)(n + 1); s->usb_l[n] = gb_clampf(ml[n] * g, -1.0f, 1.0f); s->usb_r[n] = gb_clampf(mr[n] * g, -1.0f, 1.0f); }
+        s->ulim_gain = g1;
+    }
     /* (3.4.2, issue #16: "3.4 is 6 to 9 dB quieter than 2.8.5", measured) the mix 6 dB up before the limiter: as loud
      * as before 3.4.0, its peaks still held at the ceiling (the DAC 6 dB under it since 4.0.9: fw/main.c), as 2.8.5's
      * limiter holds its own; a quiet mix is louder, a loud one is limited, never clipped */
@@ -730,9 +752,8 @@ GB_HOT void snd_mix(gb_sound *s, gb_bus *b, const gb_bus *other, int32_t *out)
         }
         s->lc[0] = gb_flush(a); s->lc[1] = gb_flush(b2); s->lc[2] = gb_flush(c); s->lc[3] = gb_flush(d);
     }
-    const float ceil_ = 0.891f;                                        /* -1 dBFS */
-    float want = pk > ceil_ ? ceil_ / pk : 1.0f;
-    float g0 = s->lim_gain, g1 = want < g0 ? want : g0 + (want - g0) * 0.02f;   /* down at once, up slowly (~70 ms) */
+    const float ceil_ = LIM_CEIL;
+    float g0 = s->lim_gain, g1 = limit(&s->lim_env, &s->lim_hold, pk);
     float dg = (g1 - g0) * (1.0f / GB_BLOCK);
     /* the soft knee is needed only when something can still pass the ceiling (the first samples of a sudden
      * peak, as the gain comes down): known for the whole block, so the usual block has no test per sample */
