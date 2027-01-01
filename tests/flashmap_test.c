@@ -15,15 +15,16 @@ int main(void)
     static const struct { uint32_t lo, hi; const char *what; } P[] = {
         { 0x00000u, 0x04000u, "boot" }, { 0xC0000u, 0xC1000u, "BTIF" }, { 0xC1000u, 0xC2000u, "USRTRIM (calibration)" },
         { 0xF4000u, 0xFE000u, "USR stock resources" }, { 0xFE000u, 0xFF000u, "unlisted" }, { 0xFF000u, 0x100000u, "key_mac" },
-        { 0x04000u, 0x9D000u, "app area (the update loader's)" }, { 0xEA000u, 0xF4000u, "outside the sample window" },
-        { 0xBB000u, 0xC0000u, "update staging" } };
+        { 0x04000u, 0x9D000u, "app area (the update loader's)" }, { 0xEA000u, 0xF4000u, "outside the sample window" } };   /* (3.5.10) the update staging 0xBB000-0xBFFFF is writable by design, up to BTIF */
     for (uint32_t s = 0; s < 0x100000u; s += 0x1000u) {                      /* every sector, erase and a page program */
         int hit = 0; for (unsigned i = 0; i < sizeof P / sizeof *P; i++) if (s >= P[i].lo && s < P[i].hi) { hit = 1;
             CHECK(!fm_write_ok(s, 4096u), "sector %05X (%s) is writable", s, P[i].what);
             CHECK(!fm_write_ok(s, 256u), "page %05X (%s) is writable", s, P[i].what); }
         if (!hit) CHECK(fm_write_ok(s, 4096u), "sector %05X is in a window but refused", s);
     }
-    CHECK(!fm_write_ok(0xBA000u, 0x2000u), "a write crossing the end of the store window");
+    CHECK(!fm_write_ok(0xBF000u, 0x2000u), "a write crossing the end of the update window into BTIF");
+    CHECK(!fm_write_ok(0x9C000u, 0x2000u), "a write crossing the start of the update window from the app area");
+    CHECK(fm_write_ok(0xBF000u, 0x1000u) && fm_write_ok(0xBB000u, 0x1000u), "the update window's first and last sectors");
     CHECK(!fm_write_ok(0xE9000u, 0x2000u), "a write crossing the end of the sample window");
     CHECK(!fm_write_ok(0xFFFFFFF0u, 0x20u), "an address that wraps");
     CHECK(fm_write_ok(0xC2000u, 4096u) && fm_write_ok(0xE9000u, 4096u), "the window's first and last sectors");
