@@ -40,10 +40,10 @@ kbd{background:#4b4f57;border-radius:4px;padding:0 5px}
 <div class="small dim" style="margin:8px 0"><span data-t="where"></span> <a href="https://bobbyblues.recup.ch/yamaha_dx7/dx7_patches.html" target="_blank" rel="noopener">Bobby DX7</a><span data-t="terms"></span></div>
 <div id="status" class="small dim" style="margin:8px 0"></div>
 <div class="row"><input type="search" id="q" data-ph="search" style="flex:2;min-width:140px"><select id="fAuth"></select><select id="fAlg"></select><select id="fCat"></select><button id="bCatHelp" class="sm" type="button">ⓘ</button><select id="fSort"></select></div>
-<div class="row small"><label><input type="checkbox" id="fInit" checked style="width:auto"> <span data-t="hideInit"></span></label><span class="grow"></span><span id="count" class="dim"></span></div>
+<div class="row small"><label><input type="checkbox" id="fInit" checked style="width:auto"> <span data-t="hideInit"></span></label><span class="grow"></span><button id="bConfAll" class="sm" type="button"></button><span id="count" class="dim"></span></div>
 <div id="list"><div id="spacer"></div></div>
 <div id="info" class="dim" style="margin-top:8px"></div>
-<div class="row small"><span data-t="catLbl"></span><select id="cCat"></select><button id="bCatHelp2" class="sm" type="button">ⓘ</button></div>
+<div class="row small"><span data-t="catLbl"></span><select id="cCat"></select><button id="bCatHelp2" class="sm" type="button">ⓘ</button><button id="bConf" class="sm" type="button" data-t="bConf"></button></div>
 <div class="row"><button id="bAdd" class="pri" data-t="add"></button><label class="small"><input type="checkbox" id="play" checked style="width:auto"> <span data-t="playOnPick"></span></label><span class="grow"></span>
 <span class="small dim" data-t="octave"></span><button class="sm" id="oDn">−</button><b id="oct">4</b><button class="sm" id="oUp">+</button><button id="bTest" class="sm" data-t="test"></button></div>
 <div class="small dim" data-t="keys"></div><div id="midi" class="small dim"></div>
@@ -232,6 +232,17 @@ const T2 = {
  zh:{bSaveLib:'保存音色库',bOpenLib:'打开音色库',remember:'在此浏览器中记住音色库',allCat:'全部类别',chkCat:'⚠ 由参数推测（请检查）',sCat:'排序：类别',catLbl:'类别：',guessed:'类别由参数推测：请检查',libSaved:'音色库已保存：{f}（{n} 个音色）',libOpened:'已打开音色库：新增 {n} 个音色',libErr:'无法打开音色库：',libPack:'正在准备音色库…',remembered:'已在此浏览器中记住音色库。',noLib:'还没有可保存的音色库。',drop:'把包含 DX7 .syx 音色库的 ZIP 或文件夹，或已保存的音色库（.dx7lib）拖到这里'},
  ja:{bSaveLib:'ライブラリを保存',bOpenLib:'ライブラリを開く',remember:'このブラウザーにライブラリを記憶',allCat:'すべてのカテゴリ',chkCat:'⚠ パラメーターから推定（要確認）',sCat:'並び順：カテゴリ',catLbl:'カテゴリ：',guessed:'カテゴリはパラメーターから推定したものです。確認してください',libSaved:'ライブラリを保存しました：{f}（{n} ボイス）',libOpened:'ライブラリを開きました：新しいボイス {n} 個',libErr:'ライブラリを開けませんでした：',libPack:'ライブラリを準備中…',remembered:'このブラウザーにライブラリを記憶しました。',noLib:'保存するライブラリがまだありません。',drop:'DX7 の .syx バンクが入った ZIP またはフォルダ、または保存したライブラリ（.dx7lib）をここにドロップ'}};
 for (const l in T2) Object.assign(T[l], T2[l]);
+const T3 = {
+ es:{bConf:'✓ Confirmar',bConfAll:'Confirmar las {n} mostradas',sure:'Pulsa otra vez para confirmar las {n} mostradas',confd:'Confirmadas: {n}'},
+ en:{bConf:'✓ Confirm',bConfAll:'Confirm the {n} shown',sure:'Press again to confirm the {n} shown',confd:'Confirmed: {n}'},
+ fr:{bConf:'✓ Confirmer',bConfAll:'Confirmer les {n} affichées',sure:'Appuie encore pour confirmer les {n} affichées',confd:'Confirmées : {n}'},
+ de:{bConf:'✓ Bestätigen',bConfAll:'Die {n} angezeigten bestätigen',sure:'Noch einmal drücken, um die {n} angezeigten zu bestätigen',confd:'Bestätigt: {n}'},
+ it:{bConf:'✓ Conferma',bConfAll:'Conferma le {n} mostrate',sure:'Premi ancora per confermare le {n} mostrate',confd:'Confermate: {n}'},
+ pt:{bConf:'✓ Confirmar',bConfAll:'Confirmar as {n} mostradas',sure:'Prime outra vez para confirmar as {n} mostradas',confd:'Confirmadas: {n}'},
+ ru:{bConf:'✓ Подтвердить',bConfAll:'Подтвердить показанные ({n})',sure:'Нажмите ещё раз, чтобы подтвердить показанные ({n})',confd:'Подтверждено: {n}'},
+ zh:{bConf:'✓ 确认',bConfAll:'确认显示的 {n} 个',sure:'再按一次以确认显示的 {n} 个',confd:'已确认：{n}'},
+ ja:{bConf:'✓ 確定',bConfAll:'表示中の {n} 個を確定',sure:'もう一度押すと表示中の {n} 個を確定します',confd:'確定しました：{n} 個'}};
+for (const l in T3) Object.assign(T[l], T3[l]);
 let lang = (navigator.language || 'es').slice(0, 2); if (!T[lang]) lang = 'en';
 try { lang = localStorage.getItem('dx7pick.lang') || lang; } catch (e) {}
 try { const ql = new URLSearchParams(location.search).get('l'); if (ql && T[ql]) lang = ql; } catch (e) {}
@@ -423,6 +434,20 @@ function showCatHelp() {
   const d = $('dlgCat'); if (d.showModal) d.showModal(); else d.setAttribute('open', '');
 }
 for (const id of ['bCatHelp', 'bCatHelp2']) $(id).onclick = showCatHelp;
+function confirmOne() {                              /* "this kind is right": it counts as set by hand, and the next voice is shown */
+  const v = infoV; if (!v) return; const i = view.indexOf(v); v.c = 2; catOptions(); refresh();
+  const j = view.indexOf(v), nx = j >= 0 ? view[j + 1] : view[Math.min(i, view.length - 1)];
+  if (nx) { const k = view.indexOf(nx), L = $('list'); if (k * RH < L.scrollTop || (k + 1) * RH > L.scrollTop + L.clientHeight) L.scrollTop = Math.max(0, k * RH - 3 * RH); pick(nx); } else showInfo(v);
+  touch();
+}
+$('bConf').onclick = confirmOne;
+let armed = 0;
+$('bConfAll').onclick = () => {                      /* every voice shown: pressed twice */
+  if (!view.length) return;
+  if (!armed) { armed = 1; $('bConfAll').textContent = t('sure', { n: view.length }); setTimeout(() => { armed = 0; $('bConfAll').textContent = t('bConfAll', { n: view.length }); }, 4000); return; }
+  armed = 0; let n = 0; for (const v of view) if (v.c !== 2) { v.c = 2; n++; } catOptions(); refresh(); say(t('confd', { n })); touch();
+};
+
 
 /* ---- the list: filtered, sorted, drawn by windows (tens of thousands of rows) ---- */
 let view = [], selId = -1, slotSel = -1; const RH = 30;
@@ -441,7 +466,7 @@ function refresh() {
   const q = $('q').value.trim().toLowerCase(), au = $('fAuth').value, al = +$('fAlg').value, ca = $('fCat').value, hide = $('fInit').checked, so = $('fSort').value;
   view = LIB.v.filter(v => (!q || v.lc.includes(q)) && (!au || v.author === au) && (!al || v.alg === al) && (!ca || (ca === 'chk' ? v.c === 1 : v.cat === +ca)) && !(hide && v.init));
   view.sort(so === 'cat' ? (a, b) => a.cat - b.cat || a.lc.localeCompare(b.lc) || a.id - b.id : so === 'author' ? (a, b) => a.author.localeCompare(b.author) || a.lc.localeCompare(b.lc) : so === 'alg' ? (a, b) => a.alg - b.alg || a.lc.localeCompare(b.lc) : (a, b) => a.lc.localeCompare(b.lc) || a.id - b.id);
-  $('spacer').style.height = view.length * RH + 'px'; $('count').textContent = t('shown', { n: view.length }); drawList();
+  $('spacer').style.height = view.length * RH + 'px'; $('count').textContent = t('shown', { n: view.length }); $('bConfAll').textContent = t('bConfAll', { n: view.length }); drawList();
 }
 function drawList() {
   const L = $('list'), sp = $('spacer'), top = Math.floor(L.scrollTop / RH), n = Math.ceil(L.clientHeight / RH) + 2; sp.innerHTML = '';
