@@ -99,6 +99,7 @@ static void t_keys_pads(void)
         if (k >= 5 && k <= 31) CHECK(panel_keys() == 1u << (k - 5), "SMK key %d is FM-1 key %d (%x)", k, k - 5, panel_keys());
         else { CHECK(panel_keys() == 0, "outer key %d is not an FM-1 key", k); int x = smk_key_extra(); CHECK(x == (k < 5 ? 1 << k : 1 << (k - 32 + 5)), "outer key %d in smk_key_extra (%x)", k, x); }
         if (k >= 5 && k <= 31) CHECK(smk_key_velocity(k - 5) == 127, "key %d velocity %d", k, smk_key_velocity(k - 5));
+        if (k < 5 || k > 31) { int o = k < 5 ? k : k - 27; CHECK(smk_outer_velocity(o) == 127, "outer key %d velocity %d", k, smk_outer_velocity(o)); }
         CHECK(panel_key_edges(&rel) == (k >= 5 && k <= 31 ? 1u << (k - 5) : 0u), "key %d press edge", k);
         m_pos(SMK_KEY_C1[k], 0); m_pos(SMK_KEY_C2[k], 0); frames(6); panel_key_edges(&rel);
     }

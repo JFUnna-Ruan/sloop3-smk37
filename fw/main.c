@@ -3078,6 +3078,7 @@ COLD __attribute__((noinline)) static void daw_set(int on)
     smk_knob_bank(1); for (int i = 0; i < 8; i++) (void)smk_knob_take(i);
     sx_kb_combo = sx_fb_combo = 1; daw_on = 1; say("DAW MODE: THE KEYBOARD IS A MIDI CONTROLLER");
 }
+static int ov7(int i);
 COLD __attribute__((noinline)) static void daw_keys(void)         /* (keys(), in DAW mode: the keys and the pads as notes) */
 {
     smk_pad_route(1);                                        /* (the pads are not keys) */
@@ -3099,7 +3100,7 @@ COLD __attribute__((noinline)) static void daw_keys(void)         /* (keys(), in
                 int n = (i < 5 ? 48 + i : 75 + i) + 12 * daw_oct;
                 if (*d) midi_out((uint8_t)(0x80 | sx_mm[0]), *d, 64, 3);
                 *d = 0;
-                if (n >= 0 && n < 128) { *d = (uint8_t)n; midi_out((uint8_t)(0x90 | sx_mm[0]), (uint8_t)n, 100, 3); }
+                if (n >= 0 && n < 128) { *d = (uint8_t)n; midi_out((uint8_t)(0x90 | sx_mm[0]), (uint8_t)n, (uint8_t)ov7(i), 3); }
             }
         }
     }
@@ -3326,6 +3327,7 @@ COLD __attribute__((noinline)) static void sx_pad_diag(int q)   /* (diagnostic: 
 /* the ten outer keys (C3..E3 below the 27, G#5..C6 above): on a drum track the sounds, else the notes five keys below / above the 27 (in the scale, octave, chord) */
 static const uint8_t OSND[10] = { 0, 0, 2, 2, 4, 15, 5, 5, 11, 12 }, OSLOT[10] = { 43, 44, 45, 46, 47, 48, 49, 50, 51, 52 };
 static const int8_t OREL[10] = { -5, -4, -3, -2, -1, 27, 28, 29, 30, 31 };   /* (from the key F3, in semitones of the keyboard) */
+COLD __attribute__((noinline)) static int ov7(int i) { int v = smk_outer_velocity(i); return v > 0 ? v : 100; }   /* (the outer key's own velocity; 100 if none) */
 COLD static int outer_notes(int i, uint8_t *nts)
 {
     if (is_drum(trk)) { nts[0] = OSND[i]; return 1; }
@@ -3350,6 +3352,7 @@ COLD __attribute__((noinline)) static void smk_pads(void)        /* the pads as 
         for (int i = 0; i < 10; i++) {
             int k = OSLOT[i];
             if (on & (1u << i)) {
+                int ov7i = ov7(i); float ovf = (float)ov7i * (1.0f / 127.0f);
                 t_input = time_ticks(); key_off(k, 0);
                 if (lay() & (1u << BTN_EDIT)) {                      /* ERASE (EDIT held): the note out of the pattern, as the 27 keys do (playing: where the playhead passes, while held) */
                     uint8_t en[5]; int ne = outer_notes(i, en), any = 0;
@@ -3361,7 +3364,7 @@ COLD __attribute__((noinline)) static void smk_pads(void)        /* the pads as 
                     }
                     sx_oheld |= (uint16_t)(1u << i); continue;
                 }
-                if (is_drum(trk)) { uint8_t nt = OSND[i]; key_on(k, trk, &nt, 1, 0.8f, latency_frames()); }
+                if (is_drum(trk)) { uint8_t nt = OSND[i]; key_on(k, trk, &nt, 1, ovf, latency_frames()); }
                 else {
                     uint8_t nts[5]; int nn = outer_notes(i, nts);
                     if (nn) {
@@ -3370,7 +3373,7 @@ COLD __attribute__((noinline)) static void smk_pads(void)        /* the pads as 
                             if (!ne_wrote) { ne_n = 0; Q.batch = 1; Q.batch_done = 0; }
                             if (gb_vmode(S.trk[trk].patch.p) != VM_POLY) ne_n = 0;
                             for (int q = 0; q < nn && ne_n < 4; q++) ne_buf[ne_n++] = nts[q];
-                            seq_step_write(&Q, trk, ne_step, ne_buf, ne_n, 100); ne_sub = 0; ne_wrote = 1;
+                            seq_step_write(&Q, trk, ne_step, ne_buf, ne_n, ov7i); ne_sub = 0; ne_wrote = 1;
                         }
                         for (int q = 0; q < nn; q++) last_chord[trk][q] = nts[q];
                         last_chord_n[trk] = (uint8_t)nn; last_note = nts[0];
@@ -3378,7 +3381,7 @@ COLD __attribute__((noinline)) static void smk_pads(void)        /* the pads as 
                             if (project_empty() && !rec_mode) { if (!ft_on) { ft_on = 1; ft_n = 0; ft_t0 = time_ticks(); ft_said = 0; } }
                             else if (!rec_count) { record_now(trk); lat = 0; }
                         }
-                        key_on(k, trk, nts, nn, 0.8f, lat);
+                        key_on(k, trk, nts, nn, ovf, lat);
                     }
                 }
                 if ((lay() & (1u << BTN_ARP)) && key_nn[k]) {          /* ROLL (ARP held): again on the grid while held */

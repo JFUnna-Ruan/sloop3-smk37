@@ -19,6 +19,7 @@ int smk_fader_value(int i);              /* FADER 1..4 = 0..3: 0..127 */
 int smk_pitch_value(void);               /* 0..16383, 8192 at rest */
 int smk_mod_value(void);                 /* 0..127 */
 int smk_key_velocity(int white_key_bit); /* MIDI velocity 1..127 of the last press of F3.. + n (n 0..26); 0 if none */
+int smk_outer_velocity(int i);          /* the same for the ten outer keys (i: bit of smk_key_extra, 0..9) */
 int smk_pad_velocity(int pad);           /* the same for pad 0..15 (reading order) */
 int smk_pad_pressure(int pad);           /* 0..127 while held */
 void smk_trs_put(const uint8_t *msg, int n);   /* queue a MIDI message for the TRS jack (never blocks; dropped when full) */

@@ -22,7 +22,7 @@ for f in hal/smk37/board.c hal/smk37/compat.c hal/smk37/panel.c hal/smk37/smk_lo
   "$TC/clang" $(echo "$CF" | sed 's/-O2/-Oz/') -c $f -o $O/o/$(basename $f .c).o
 done
 "$TC/clang" -mcpu=ac791n -c hal/fm1/ramapp_start.S -o $O/o/start.o
-"$TC/clang" -mcpu=ac791n -DCPU1_USTACK=3584 -DCPU1_SSTACK=256 -c hal/fm1/cpu1_entry.S -o $O/o/cpu1_entry.o
+"$TC/clang" -mcpu=ac791n -DCPU1_USTACK=3456 -DCPU1_SSTACK=256 -c hal/fm1/cpu1_entry.S -o $O/o/cpu1_entry.o
 "$TC/clang" -mcpu=ac791n -c hal/fm1/irq.S -o $O/o/irq_s.o
 RT=$(dirname "$TC")/lib/clang/23/lib/pi32v2/libclang_rt.builtins.a
 # the firmware itself, linked for RAM as the RAM apps

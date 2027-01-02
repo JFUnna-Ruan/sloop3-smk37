@@ -30,7 +30,7 @@ static const uint8_t ENC_TO_SMK[7] = { 1, 2, 4, 5, 6, 7, 3 };
 static const uint8_t WHITE_NOTE[16] = { 0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26 };
 #define KEY_FIRST 5                       /* the SMK key 5 (F3) is the FM-1's key 0 */
 
-static uint8_t kvel[27], pvel[16];
+static uint8_t kvel[37], pvel[16];   /* (kvel[27..36]: the ten outer keys) */
 static uint32_t b_seen, k_seen, x_seen;
 static uint32_t frame_seen;
 static int ticking;
@@ -48,13 +48,13 @@ static uint8_t cur_level[PANEL_NKEY];     /* what is shown now */
 static uint16_t pad_tint LOWBSS;          /* RGB565: what main.c asked for the lit pads (0: the default) */
 static uint16_t pad_col[16] LOWBSS;       /* a pad of its own colour this frame (0: the tint) */
 static uint8_t pad_light = 255;           /* PAD LIGHTS cap (the interface may lower it) */
-static uint32_t outer_keys;
 
 static void drain(void)                   /* the events: velocities kept; the state words are what the API reads */
 {
     smk_t *s = smk_hw_state(); smk_ev e;
     while (smk_ev_pop(s, &e)) {
         if (e.type == SMK_EV_KEY_ON && e.id >= KEY_FIRST && e.id < KEY_FIRST + 27) kvel[e.id - KEY_FIRST] = e.val;
+        else if (e.type == SMK_EV_KEY_ON && e.id < 37) kvel[e.id < 5 ? e.id + 27 : e.id] = e.val;   /* (the outer keys: SMK keys 0..4 and 32..36) */
         else if (e.type == SMK_EV_PAD_ON) { pvel[e.id] = e.val; if (e.id < 16) kvel[WHITE_NOTE[e.id]] = e.val; }   /* (and under the white key it plays) */
     }
 }
@@ -210,6 +210,7 @@ int smk_fader_value(int i) { return smk_fader(smk_hw_state(), i); }
 int smk_pitch_value(void) { return smk_pitch(smk_hw_state()); }
 int smk_mod_value(void) { return smk_mod(smk_hw_state()); }
 int smk_key_velocity(int n) { return n >= 0 && n < 27 ? kvel[n] : 0; }
+int smk_outer_velocity(int i) { return i >= 0 && i < 10 ? kvel[27 + i] : 0; }
 int smk_pad_velocity(int p) { return p >= 0 && p < 16 ? pvel[p] : 0; }
 int smk_pad_pressure(int p) { return p >= 0 && p < 16 ? smk_hw_state()->pad_press[p] : 0; }
 /* the sustain pedal (SLOOP Pro's rule): the rest level is the reading at power-on, either polarity; down when it is 450+ away,
@@ -230,6 +231,6 @@ int smk_pedal(void)
 }
 int smk_key_extra(void)
 {
-    uint64_t k = smk_hw_state()->keys; (void)outer_keys;
+    uint64_t k = smk_hw_state()->keys;
     return (int)((k & 0x1Fu) | (((k >> 32) & 0x1Fu) << 5));
 }
