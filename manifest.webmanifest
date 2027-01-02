@@ -1,7 +1,7 @@
 {
-  "name": "SLOOP 3 - SMK-37 editor",
-  "short_name": "SLOOP 3",
-  "description": "Editor for SLOOP 3 on the M-Vave SMK-37",
+  "name": "SMK-37 editor (SLOOP 3 port)",
+  "short_name": "SMK-37 editor",
+  "description": "Unofficial editor for the SLOOP 3 port on the M-Vave SMK-37",
   "start_url": "editor.html",
   "scope": "./",
   "display": "standalone",
