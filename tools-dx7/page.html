@@ -360,8 +360,11 @@ const vdist = (a, b, tol) => { let d = 0; for (let i = 0; i < 118; i++) { const 
 function similarTo(v) {                              /* the same name, or the same make with numbers a point or two apart; the closest first */
   const out = [], ek = ekey(v), nm = v.lc.trim();
   for (const x of LIB.v) { if (x === v) continue; if (nm && x.lc === v.lc) { out.push([x, vdist(v, x, 0)]); continue; } if (ekey(x) === ek) { const d = vdist(v, x, 1); if (d <= 2) out.push([x, vdist(v, x, 0)]); } }
-  return out.sort((a, b) => a[1] - b[1]).map(a => a[0]);
+  const r = out.sort((a, b) => a[1] - b[1]).map(a => a[0]);
+  if (prevV && prevV !== v && LIB.v[prevV.id] === prevV && !r.includes(prevV)) r.push(prevV);   /* the one looked at just before: always can be compared */
+  return r;
 }
+let prevV = null;
 const diffList = (a, b) => { const r = []; for (let j = 0; j < 118; j++) if (a.p[j] !== b.p[j]) r.push(plabel(j) + ' ' + a.p[j] + '→' + b.p[j]); return r; };
 const openDlg = d => { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); };
 function cmpBtn(v) { const k = similarTo(v).length; $('bCmp').hidden = !k; $('bCmp').textContent = t('cmp', { n: k }); }
@@ -452,7 +455,7 @@ function drawList() {
 $('list').onscroll = drawList; for (const id of ['q', 'fAuth', 'fAlg', 'fCat', 'fSort', 'fInit']) $(id).oninput = $(id).onchange = refresh;
 function pick(v) { selId = v.id; drawList(); showInfo(v); setPatch(v.p); if ($('play').checked) testNote(); }
 let infoV = null;
-function showInfo(v) { infoV = v; cmpBtn(v); $('cCat').value = v.cat; $('info').textContent = v.name + ' · ' + t('alg') + v.alg + ' · ' + t('fb') + ' ' + (v.p[111] & 7) + ' · ' + t('by') + ': ' + v.author + ' · ' + t('file') + ': ' + v.file + (v.bank ? ' #' + v.bank : '') + (v.c === 1 ? ' · ⚠ ' + t('guessed') : ''); }
+function showInfo(v) { if (infoV && infoV !== v) prevV = infoV; infoV = v; cmpBtn(v); $('cCat').value = v.cat; $('info').textContent = v.name + ' · ' + t('alg') + v.alg + ' · ' + t('fb') + ' ' + (v.p[111] & 7) + ' · ' + t('by') + ': ' + v.author + ' · ' + t('file') + ': ' + v.file + (v.bank ? ' #' + v.bank : '') + (v.c === 1 ? ' · ⚠ ' + t('guessed') : ''); }
 $('cCat').onchange = () => { const v = infoV; if (!v) return; v.cat = +$('cCat').value; v.c = 2; showInfo(v); catOptions(); drawList(); drawSlots(); touch(); };
 /* ---- the selection: B1..B27 ---- */
 const slots = new Array(27).fill(null), say = s => { $('msg').textContent = s; };
