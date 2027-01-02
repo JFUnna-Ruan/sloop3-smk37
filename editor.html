@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4b4f57"><link rel="apple-touch-icon" href="pwa-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SLOOP 3"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SLOOP 3 - SMK-37</title>
 <style>
 :root{--bg:#0b0a10;--bg2:#100e17;--panel:#16131f;--panel2:#1f1b2b;--panel3:#2a2439;--line:#2f2940;--ink:#efeaf7;--dim:#9a92ad;--dim2:#6d6680;
@@ -4945,5 +4945,20 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined' && document
   const mn = document.getElementById("main");
   if (mn) new MutationObserver(fitWide).observe(mn, { childList: true, subtree: true });
   addEventListener("resize", fitWide);
+})();
+
+/* The editor as an app: a service worker (opens without a connection) and an "App" button where the browser offers to install it. */
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;          /* not from a saved file */
+  if ('serviceWorker' in navigator) addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  var ev = null, btn = null;
+  addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); ev = e; if (btn) return;
+    var ref = document.getElementById('b_inst'); if (!ref || !ref.parentNode) return;
+    btn = document.createElement('a'); btn.className = 'btn sm'; btn.id = 'b_app'; btn.href = '#'; btn.style.textDecoration = 'none'; btn.textContent = '\u2B07 App'; btn.title = 'Install the editor as an app';
+    btn.onclick = function (x) { x.preventDefault(); if (!ev) return; ev.prompt(); ev.userChoice.then(function () { ev = null; if (btn) { btn.remove(); btn = null; } }); };
+    ref.parentNode.insertBefore(btn, ref);
+  });
+  addEventListener('appinstalled', function () { ev = null; if (btn) { btn.remove(); btn = null; } });
 })();
 </script></body></html>

@@ -1,0 +1,15 @@
+{
+  "name": "SLOOP 3 - SMK-37 editor",
+  "short_name": "SLOOP 3",
+  "description": "Editor for SLOOP 3 on the M-Vave SMK-37",
+  "start_url": "editor.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#5c616a",
+  "theme_color": "#4b4f57",
+  "icons": [
+    { "src": "pwa-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "pwa-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "pwa-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
