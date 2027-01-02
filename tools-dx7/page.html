@@ -23,7 +23,7 @@ main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;p
 #drop{border:2px dashed #ffffffaa;border-radius:10px;padding:18px;text-align:center}#drop.over{background:#ffffff22}
 #list{height:56vh;overflow:auto;border:1px solid #2a2d33;border-radius:8px;position:relative;background:var(--win)}
 #spacer{position:relative}.vr{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:8px;padding:0 8px;cursor:pointer;border-bottom:1px solid #43474f}
-.vr:hover{background:#43474f}.vr.sel{background:#6b5a1f}dialog{border:2px solid var(--blue);border-radius:10px;background:var(--bg2);color:var(--fg);max-width:680px;padding:16px 22px}dialog::backdrop{background:#000a}#dcTab td{padding:4px 8px;vertical-align:top}#dcTab .ct{display:inline-block}dialog h3{margin:0 0 10px;font-size:15px;letter-spacing:.08em}.ct{flex:none;width:4.4em;text-align:center;font-size:11px;font-weight:700;border-radius:4px;padding:1px 0;color:#1d1f23}
+.vr:hover{background:#43474f}.vr.sel{background:#6b5a1f}body.fs #list{height:calc(100vh - 330px);min-height:300px}dialog{border:2px solid var(--blue);border-radius:10px;background:var(--bg2);color:var(--fg);max-width:680px;padding:16px 22px}dialog::backdrop{background:#000a}#dcTab td{padding:4px 8px;vertical-align:top}#dcTab .ct{display:inline-block}dialog h3{margin:0 0 10px;font-size:15px;letter-spacing:.08em}.ct{flex:none;width:4.4em;text-align:center;font-size:11px;font-weight:700;border-radius:4px;padding:1px 0;color:#1d1f23}
 .vr .nm{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;overflow:hidden;white-space:nowrap}.vr .au{width:42%;color:var(--dim);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}.vr .al{width:3.2em;color:var(--green);text-align:right;font-size:13px}
 #slots{display:grid;gap:3px}.slot{display:flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid #2a2d33;border-radius:6px;background:var(--win);min-height:30px}.slot.sel{background:#6b5a1f}.slot.over{outline:2px solid var(--amber)}
 .slot b{width:2.6em;color:var(--amber);font-size:13px}.slot .nm{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;overflow:hidden;white-space:nowrap;cursor:pointer}
@@ -31,7 +31,7 @@ main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;p
 kbd{background:#4b4f57;border-radius:4px;padding:0 5px}
 </style></head><body>
 <header><h1>SLOOP <span>3</span> <span data-t="title"></span></h1><span class="grow"></span>
-<select id="lang"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option></select></header>
+<button id="bFull" class="sm" type="button" data-t="full"></button><select id="lang"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option></select></header>
 <main>
 <section class="card"><h2 data-t="lib"></h2>
 <div id="drop"><div data-t="drop"></div><div class="row" style="justify-content:center"><button id="bZip" data-t="bZip"></button><button id="bDir" data-t="bDir"></button><button id="bFiles" data-t="bFiles"></button></div>
@@ -93,6 +93,8 @@ const T2 = {
  zh:{bSaveLib:'保存音色库',bOpenLib:'打开音色库',remember:'在此浏览器中记住音色库',allCat:'全部类别',chkCat:'⚠ 由参数推测（请检查）',sCat:'排序：类别',catLbl:'类别：',guessed:'类别由参数推测：请检查',libSaved:'音色库已保存：{f}（{n} 个音色）',libOpened:'已打开音色库：新增 {n} 个音色',libErr:'无法打开音色库：',libPack:'正在准备音色库…',remembered:'已在此浏览器中记住音色库。',noLib:'还没有可保存的音色库。',drop:'把包含 DX7 .syx 音色库的 ZIP 或文件夹，或已保存的音色库（.dx7lib）拖到这里'},
  ja:{bSaveLib:'ライブラリを保存',bOpenLib:'ライブラリを開く',remember:'このブラウザーにライブラリを記憶',allCat:'すべてのカテゴリ',chkCat:'⚠ パラメーターから推定（要確認）',sCat:'並び順：カテゴリ',catLbl:'カテゴリ：',guessed:'カテゴリはパラメーターから推定したものです。確認してください',libSaved:'ライブラリを保存しました：{f}（{n} ボイス）',libOpened:'ライブラリを開きました：新しいボイス {n} 個',libErr:'ライブラリを開けませんでした：',libPack:'ライブラリを準備中…',remembered:'このブラウザーにライブラリを記憶しました。',noLib:'保存するライブラリがまだありません。',drop:'DX7 の .syx バンクが入った ZIP またはフォルダ、または保存したライブラリ（.dx7lib）をここにドロップ'}};
 for (const l in T2) Object.assign(T[l], T2[l]);
+const T4 = {es:{full:'Pantalla completa'},en:{full:'Full screen'},fr:{full:'Plein écran'},de:{full:'Vollbild'},it:{full:'Schermo intero'},pt:{full:'Ecrã inteiro'},ru:{full:'Полный экран'},zh:{full:'全屏'},ja:{full:'全画面表示'}};
+for (const l in T4) Object.assign(T[l], T4[l]);
 const T3 = {
  es:{bConf:'✓ Confirmar',bConfAll:'Confirmar las {n} mostradas',sure:'Pulsa otra vez para confirmar las {n} mostradas',confd:'Confirmadas: {n}'},
  en:{bConf:'✓ Confirm',bConfAll:'Confirm the {n} shown',sure:'Press again to confirm the {n} shown',confd:'Confirmed: {n}'},
@@ -302,6 +304,11 @@ function confirmOne() {                              /* "this kind is right": it
   touch();
 }
 $('bConf').onclick = confirmOne;
+/* full screen: the browser's, and a taller list */
+if (!document.documentElement.requestFullscreen) $('bFull').hidden = true;
+$('bFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); };
+document.addEventListener('fullscreenchange', () => { document.body.classList.toggle('fs', !!document.fullscreenElement); drawList(); });
+
 let armed = 0;
 $('bConfAll').onclick = () => {                      /* every voice shown: pressed twice */
   if (!view.length) return;
