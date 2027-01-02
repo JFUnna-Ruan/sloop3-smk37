@@ -54,6 +54,7 @@ kbd{background:#4b4f57;border-radius:4px;padding:0 5px}
 </main>
 <input type="file" id="fileZip" accept=".zip" hidden><input type="file" id="fileDir" webkitdirectory multiple hidden><input type="file" id="fileMany" accept=".syx,.SYX" multiple hidden><input type="file" id="fileJ" accept=".json" hidden><input type="file" id="fileOpen" accept=".syx" hidden><input type="file" id="fileLib" accept=".dx7lib" multiple hidden>
 <dialog id="dlgCat"><h3 id="dcT"></h3><table id="dcTab"></table><ul id="dcN" class="small"></ul><form method="dialog"><button id="dcX" class="pri"></button></form></dialog>
+<dialog id="dlgName"><h3 id="dnT"></h3><form method="dialog"><input id="dnIn" type="text" maxlength="80" style="width:100%;margin:6px 0 12px"><div class="row"><button id="dnOk" class="pri" value="ok"></button><button id="dnNo" value="no" formnovalidate></button></div></form></dialog>
 <script type="text/plain" id="wk">/*WORKLET*/</script>
 <script>
 "use strict";
@@ -95,6 +96,8 @@ const T2 = {
 for (const l in T2) Object.assign(T[l], T2[l]);
 const T4 = {es:{full:'Pantalla completa'},en:{full:'Full screen'},fr:{full:'Plein écran'},de:{full:'Vollbild'},it:{full:'Schermo intero'},pt:{full:'Ecrã inteiro'},ru:{full:'Полный экран'},zh:{full:'全屏'},ja:{full:'全画面表示'}};
 for (const l in T4) Object.assign(T[l], T4[l]);
+const T5 = {es:{nameT:'¿Cómo se llama esta biblioteca?',nameOk:'Guardar',nameNo:'Cancelar'},en:{nameT:'What is this library called?',nameOk:'Save',nameNo:'Cancel'},fr:{nameT:'Comment s\'appelle cette bibliothèque ?',nameOk:'Enregistrer',nameNo:'Annuler'},de:{nameT:'Wie heißt diese Bibliothek?',nameOk:'Speichern',nameNo:'Abbrechen'},it:{nameT:'Come si chiama questa libreria?',nameOk:'Salva',nameNo:'Annulla'},pt:{nameT:'Como se chama esta biblioteca?',nameOk:'Guardar',nameNo:'Cancelar'},ru:{nameT:'Как называется эта библиотека?',nameOk:'Сохранить',nameNo:'Отмена'},zh:{nameT:'这个音色库叫什么名字？',nameOk:'保存',nameNo:'取消'},ja:{nameT:'このライブラリの名前は？',nameOk:'保存',nameNo:'キャンセル'}};
+for (const l in T5) Object.assign(T[l], T5[l]);
 const T3 = {
  es:{bConf:'✓ Confirmar',bConfAll:'Confirmar las {n} mostradas',sure:'Pulsa otra vez para confirmar las {n} mostradas',confd:'Confirmadas: {n}'},
  en:{bConf:'✓ Confirm',bConfAll:'Confirm the {n} shown',sure:'Press again to confirm the {n} shown',confd:'Confirmed: {n}'},
@@ -268,13 +271,21 @@ async function persist() { try { const b = await gz(packLib()), db = await idb()
 function touch() { if (!remOn() || !LIB.v.length || !window.indexedDB) return; clearTimeout(remTimer); remTimer = setTimeout(persist, 3000); }
 async function openLibs(fs, quiet) {
   $('status').textContent = t('reading'); let n = 0;
-  try { for (const f of fs) n += unpackLib(await readBytes(f)); } catch (x) { $('status').textContent = t('libErr') + x.message; return; }
+  try { for (const f of fs) { n += unpackLib(await readBytes(f)); if (f.name) LIB.name = cleanName(f.name.replace(/\.dx7lib$/i, '')); } } catch (x) { $('status').textContent = t('libErr') + x.message; return; }
   fillFilters(); setStatus(); refresh(); if (!quiet) { say(t('libOpened', { n })); touch(); }
 }
 $('bOpenLib').onclick = () => $('fileLib').click(); $('fileLib').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; openLibs(fs); };
-$('bSaveLib').onclick = async () => {
+const cleanName = s => s.replace(/[\\/:*?"<>|\x00-\x1f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+function askName(cb) {                               /* the library's name: the last one used, or the file it was opened from */
+  const d = $('dlgName'); $('dnT').textContent = t('nameT'); $('dnOk').textContent = t('nameOk'); $('dnNo').textContent = t('nameNo'); let def = LIB.name;
+  try { def = def || localStorage.getItem('dx7pick.libname'); } catch (e) {}
+  $('dnIn').value = def || 'sloop3-dx7-library'; d.returnValue = '';
+  d.onclose = () => { if (d.returnValue !== 'ok') return; const n = cleanName($('dnIn').value) || 'sloop3-dx7-library'; LIB.name = n; try { localStorage.setItem('dx7pick.libname', n); } catch (e) {} cb(n); };
+  if (d.showModal) d.showModal(); else d.setAttribute('open', ''); if ($('dnIn').select) $('dnIn').select();
+}
+$('bSaveLib').onclick = () => {
   if (!LIB.v.length) { say(t('noLib')); return; }
-  say(t('libPack')); await new Promise(r => setTimeout(r, 20)); const f = 'sloop3-dx7-library.dx7lib'; download(await gz(packLib()), f); say(t('libSaved', { f, n: LIB.v.length }));
+  askName(async name => { say(t('libPack')); await new Promise(r => setTimeout(r, 20)); const f = name + '.dx7lib'; download(await gz(packLib()), f); say(t('libSaved', { f, n: LIB.v.length })); });
 };
 try { $('cRem').checked = localStorage.getItem('dx7pick.rem') !== '0'; } catch (e) { $('cRem').checked = true; }
 $('cRem').onchange = () => { try { localStorage.setItem('dx7pick.rem', remOn() ? '1' : '0'); } catch (e) {} if (remOn()) touch(); else if (window.indexedDB) idbDel().catch(() => {}); };
