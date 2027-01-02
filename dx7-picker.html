@@ -43,7 +43,7 @@ kbd{background:#4b4f57;border-radius:4px;padding:0 5px}
 <div class="row small"><label><input type="checkbox" id="fInit" checked style="width:auto"> <span data-t="hideInit"></span></label><span class="grow"></span><button id="bConfAll" class="sm" type="button"></button><span id="count" class="dim"></span></div>
 <div id="list"><div id="spacer"></div></div>
 <div id="info" class="dim" style="margin-top:8px"></div>
-<div class="row small"><span data-t="catLbl"></span><select id="cCat"></select><button id="bCatHelp2" class="sm" type="button">ⓘ</button><button id="bConf" class="sm" type="button" data-t="bConf"></button><button id="bCmp" class="sm" type="button" hidden></button></div>
+<div class="row small"><span data-t="catLbl"></span><select id="cCat"></select><button id="bCatHelp2" class="sm" type="button">ⓘ</button><button id="bConf" class="sm" type="button" data-t="bConf"></button><button id="bDel" class="sm" type="button" data-t="bDel"></button><button id="bCmp" class="sm" type="button" hidden></button></div>
 <div class="row"><button id="bAdd" class="pri" data-t="add"></button><label class="small"><input type="checkbox" id="play" checked style="width:auto"> <span data-t="playOnPick"></span></label><span class="grow"></span>
 <span class="small dim" data-t="octave"></span><button class="sm" id="oDn">−</button><b id="oct">4</b><button class="sm" id="oUp">+</button><button id="bTest" class="sm" data-t="test"></button></div>
 <div class="small dim" data-t="keys"></div><div id="midi" class="small dim"></div>
@@ -257,6 +257,8 @@ const T7 = {
  zh:{cmp:'与相似音色比较（{n}）',cmpTiny:'几乎相同：只有个别数值相差 1',cleanTxt:'不同的参数最多：',cleanTol:'参数变化超过下列点数才算不同：',cleanAny:'也包括名称不同的音色（算法与音高设置相同）'},
  ja:{cmp:'似たボイスと比較（{n}）',cmpTiny:'ほぼ同じ：一部の値が 1 だけ違います',cleanTxt:'違うパラメーターは最大：',cleanTol:'次の値より大きく変わったパラメーターを「違う」とみなします：',cleanAny:'名前が違うボイスも含める（同じアルゴリズムとチューニング）'}};
 for (const l in T7) Object.assign(T[l], T7[l]);
+const T8 = {es:{bDel:'🗑 Quitar de la biblioteca',delSure:'¿Seguro? Pulsa otra vez para quitar «{name}»',delDone:'Quitada: {name}'},en:{bDel:'🗑 Remove from library',delSure:'Sure? Press again to remove "{name}"',delDone:'Removed: {name}'},fr:{bDel:'🗑 Retirer de la bibliothèque',delSure:'Sûr ? Appuie encore pour retirer « {name} »',delDone:'Retirée : {name}'},de:{bDel:'🗑 Aus der Bibliothek entfernen',delSure:'Sicher? Nochmal drücken, um „{name}“ zu entfernen',delDone:'Entfernt: {name}'},it:{bDel:'🗑 Togli dalla libreria',delSure:'Sicuro? Premi ancora per togliere «{name}»',delDone:'Tolta: {name}'},pt:{bDel:'🗑 Tirar da biblioteca',delSure:'Tens a certeza? Carrega outra vez para tirar «{name}»',delDone:'Tirada: {name}'},ru:{bDel:'🗑 Удалить из библиотеки',delSure:'Уверены? Нажмите ещё раз, чтобы удалить «{name}»',delDone:'Удалено: {name}'},zh:{bDel:'🗑 从音色库移除',delSure:'确定吗？再按一次以移除“{name}”',delDone:'已移除：{name}'},ja:{bDel:'🗑 ライブラリから削除',delSure:'よろしいですか？もう一度押すと「{name}」を削除します',delDone:'削除しました：{name}'}};
+for (const l in T8) Object.assign(T[l], T8[l]);
 const T4 = {es:{full:'Pantalla completa'},en:{full:'Full screen'},fr:{full:'Plein écran'},de:{full:'Vollbild'},it:{full:'Schermo intero'},pt:{full:'Ecrã inteiro'},ru:{full:'Полный экран'},zh:{full:'全屏'},ja:{full:'全画面表示'}};
 for (const l in T4) Object.assign(T[l], T4[l]);
 const T5 = {es:{nameT:'¿Cómo se llama esta biblioteca?',nameOk:'Guardar',nameNo:'Cancelar'},en:{nameT:'What is this library called?',nameOk:'Save',nameNo:'Cancel'},fr:{nameT:'Comment s\'appelle cette bibliothèque ?',nameOk:'Enregistrer',nameNo:'Annuler'},de:{nameT:'Wie heißt diese Bibliothek?',nameOk:'Speichern',nameNo:'Abbrechen'},it:{nameT:'Come si chiama questa libreria?',nameOk:'Salva',nameNo:'Annulla'},pt:{nameT:'Como se chama esta biblioteca?',nameOk:'Guardar',nameNo:'Cancelar'},ru:{nameT:'Как называется эта библиотека?',nameOk:'Сохранить',nameNo:'Отмена'},zh:{nameT:'这个音色库叫什么名字？',nameOk:'保存',nameNo:'取消'},ja:{nameT:'このライブラリの名前は？',nameOk:'保存',nameNo:'キャンセル'}};
@@ -481,6 +483,13 @@ function showCatHelp() {
   const d = $('dlgCat'); if (d.showModal) d.showModal(); else d.setAttribute('open', '');
 }
 for (const id of ['bCatHelp', 'bCatHelp2']) $(id).onclick = showCatHelp;
+let delArm = null;
+$('bDel').onclick = () => {                         /* out of the library; the second press confirms */
+  const v = infoV; if (!v) return;
+  if (delArm !== v) { delArm = v; $('bDel').textContent = t('delSure', { name: v.name }); return; }
+  delArm = null; $('bDel').textContent = t('bDel'); const i = view.indexOf(v); removeVoices(new Set([v])); say(t('delDone', { name: v.name }));
+  const nx = view[Math.min(i, view.length - 1)]; if (nx) pick(nx);
+};
 function confirmOne() {                              /* "this kind is right": it counts as set by hand, and the next voice is shown */
   const v = infoV; if (!v) return; const i = view.indexOf(v); v.c = 2; catOptions(); refresh();
   const j = view.indexOf(v), nx = j >= 0 ? view[j + 1] : view[Math.min(i, view.length - 1)];
@@ -594,7 +603,7 @@ function drawList() {
 $('list').onscroll = drawList; for (const id of ['q', 'fAuth', 'fAlg', 'fCat', 'fSort', 'fInit']) $(id).oninput = $(id).onchange = refresh;
 function pick(v) { selId = v.id; drawList(); showInfo(v); setPatch(v.p); if ($('play').checked) testNote(); }
 let infoV = null;
-function showInfo(v) { if (infoV && infoV !== v) prevV = infoV; infoV = v; cmpBtn(v); $('cCat').value = v.cat; $('info').textContent = v.name + ' · ' + t('alg') + v.alg + ' · ' + t('fb') + ' ' + (v.p[111] & 7) + ' · ' + t('by') + ': ' + v.author + ' · ' + t('file') + ': ' + v.file + (v.bank ? ' #' + v.bank : '') + (v.c === 1 ? ' · ⚠ ' + t('guessed') : ''); }
+function showInfo(v) { if (delArm && delArm !== v) { delArm = null; $('bDel').textContent = t('bDel'); } if (infoV && infoV !== v) prevV = infoV; infoV = v; cmpBtn(v); $('cCat').value = v.cat; $('info').textContent = v.name + ' · ' + t('alg') + v.alg + ' · ' + t('fb') + ' ' + (v.p[111] & 7) + ' · ' + t('by') + ': ' + v.author + ' · ' + t('file') + ': ' + v.file + (v.bank ? ' #' + v.bank : '') + (v.c === 1 ? ' · ⚠ ' + t('guessed') : ''); }
 $('cCat').onchange = () => { const v = infoV; if (!v) return; v.cat = +$('cCat').value; v.c = 2; showInfo(v); catOptions(); drawList(); drawSlots(); touch(); };
 /* ---- the selection: B1..B27 ---- */
 const slots = new Array(27).fill(null), say = s => { $('msg').textContent = s; };
