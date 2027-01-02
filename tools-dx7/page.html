@@ -23,7 +23,7 @@ main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;p
 #drop{border:2px dashed #ffffffaa;border-radius:10px;padding:18px;text-align:center}#drop.over{background:#ffffff22}
 #list{height:56vh;overflow:auto;border:1px solid #2a2d33;border-radius:8px;position:relative;background:var(--win)}
 #spacer{position:relative}.vr{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:8px;padding:0 8px;cursor:pointer;border-bottom:1px solid #43474f}
-.vr:hover{background:#43474f}.vr.sel{background:#6b5a1f}
+.vr:hover{background:#43474f}.vr.sel{background:#6b5a1f}.ct{flex:none;width:4.4em;text-align:center;font-size:11px;font-weight:700;border-radius:4px;padding:1px 0;color:#1d1f23}
 .vr .nm{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;overflow:hidden;white-space:nowrap}.vr .au{width:42%;color:var(--dim);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}.vr .al{width:3.2em;color:var(--green);text-align:right;font-size:13px}
 #slots{display:grid;gap:3px}.slot{display:flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid #2a2d33;border-radius:6px;background:var(--win);min-height:30px}.slot.sel{background:#6b5a1f}.slot.over{outline:2px solid var(--amber)}
 .slot b{width:2.6em;color:var(--amber);font-size:13px}.slot .nm{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;overflow:hidden;white-space:nowrap;cursor:pointer}
@@ -36,12 +36,14 @@ kbd{background:#4b4f57;border-radius:4px;padding:0 5px}
 <section class="card"><h2 data-t="lib"></h2>
 <div id="drop"><div data-t="drop"></div><div class="row" style="justify-content:center"><button id="bZip" data-t="bZip"></button><button id="bDir" data-t="bDir"></button><button id="bFiles" data-t="bFiles"></button></div>
 <div class="small dim" data-t="privacy"></div></div>
+<div class="row"><button id="bSaveLib" data-t="bSaveLib"></button><button id="bOpenLib" data-t="bOpenLib"></button><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="cRem" style="width:auto"><span data-t="remember"></span></label></div>
 <div class="small dim" style="margin:8px 0"><span data-t="where"></span> <a href="https://bobbyblues.recup.ch/yamaha_dx7/dx7_patches.html" target="_blank" rel="noopener">Bobby DX7</a><span data-t="terms"></span></div>
 <div id="status" class="small dim" style="margin:8px 0"></div>
-<div class="row"><input type="search" id="q" data-ph="search" style="flex:2;min-width:140px"><select id="fAuth"></select><select id="fAlg"></select><select id="fSort"></select></div>
+<div class="row"><input type="search" id="q" data-ph="search" style="flex:2;min-width:140px"><select id="fAuth"></select><select id="fAlg"></select><select id="fCat"></select><select id="fSort"></select></div>
 <div class="row small"><label><input type="checkbox" id="fInit" checked style="width:auto"> <span data-t="hideInit"></span></label><span class="grow"></span><span id="count" class="dim"></span></div>
 <div id="list"><div id="spacer"></div></div>
 <div id="info" class="dim" style="margin-top:8px"></div>
+<div class="row small"><span data-t="catLbl"></span><select id="cCat"></select></div>
 <div class="row"><button id="bAdd" class="pri" data-t="add"></button><label class="small"><input type="checkbox" id="play" checked style="width:auto"> <span data-t="playOnPick"></span></label><span class="grow"></span>
 <span class="small dim" data-t="octave"></span><button class="sm" id="oDn">−</button><b id="oct">4</b><button class="sm" id="oUp">+</button><button id="bTest" class="sm" data-t="test"></button></div>
 <div class="small dim" data-t="keys"></div><div id="midi" class="small dim"></div>
@@ -50,7 +52,7 @@ kbd{background:#4b4f57;border-radius:4px;padding:0 5px}
 <div class="row" style="margin-top:10px"><button id="bSave" class="pri" data-t="save"></button><button id="bSaveJ" data-t="saveJ"></button><button id="bLoadJ" data-t="loadJ"></button><button id="bOpen" data-t="open"></button><button id="bClear" data-t="clear"></button><label style="display:flex;gap:6px;align-items:center;margin-left:8px"><input type="checkbox" id="cEq" checked style="width:auto"><span data-t="eq"></span></label></div>
 <div id="msg"></div><div class="small dim" data-t="howto"></div></section>
 </main>
-<input type="file" id="fileZip" accept=".zip" hidden><input type="file" id="fileDir" webkitdirectory multiple hidden><input type="file" id="fileMany" accept=".syx,.SYX" multiple hidden><input type="file" id="fileJ" accept=".json" hidden><input type="file" id="fileOpen" accept=".syx" hidden>
+<input type="file" id="fileZip" accept=".zip" hidden><input type="file" id="fileDir" webkitdirectory multiple hidden><input type="file" id="fileMany" accept=".syx,.SYX" multiple hidden><input type="file" id="fileJ" accept=".json" hidden><input type="file" id="fileOpen" accept=".syx" hidden><input type="file" id="fileLib" accept=".dx7lib" multiple hidden>
 <script type="text/plain" id="wk">/*WORKLET*/</script>
 <script>
 "use strict";
@@ -79,6 +81,17 @@ const T = {
  ru:{where:'Где найти банки DX7 (.syx):',terms:'. Сайт называет свои банки общественным достоянием и удаляет любой по запросу: проверьте условия.',title:'Сортировка банков DX7',lib:'Библиотека',drop:'Перетащите сюда ZIP или папку с вашими банками DX7 (.syx)',bZip:'Открыть ZIP',bDir:'Открыть папку',bFiles:'Открыть файлы .syx',privacy:'Всё читается в вашем браузере: ничего не загружается. На этой странице нет ни одного банка.',search:'поиск по названию…',allAuth:'все авторы',allAlg:'все алгоритмы',alg:'алгоритм ',sName:'сортировка: имя',sAuth:'сортировка: автор',sAlg:'сортировка: алгоритм',hideInit:'скрыть INIT и пустые',add:'Добавить в выбор ➜',playOnPick:'играть при выборе',octave:'октава',test:'проба',keys:'Клавиатура ПК: Z S X D C V G B H N J M (до–си), Q 2 W 3 E R 5 T 6 Y 7 U (октавой выше). MIDI-клавиатура тоже работает.',sel:'Ваш выбор · B1–B27',save:'Сохранить .syx для FM6',saveJ:'Сохранить выбор',loadJ:'Загрузить выбор',open:'Открыть здесь банк .syx',clear:'Очистить',eq:'Выровнять громкость 27 голосов при сохранении',eqing:'Выравнивание громкости… {n}/{m}',eqdone:'Громкость выровнена у {n} голосов ({s} беззвучных: без изменений, {c} слишком тихих: на максимуме)',howto:'В редакторе SMK-37: вкладка FM6 → «Load DX7 voices (.syx)» → Сохранить. Перетаскивайте ячейки, чтобы упорядочить; двойной щелчок по голосу в списке добавляет его.',reading:'Чтение… ',done:'{v} разных голосов из {b} банков и {s} отдельных голосов ({d} повторов, {x} отброшено, прочитано файлов: {f})',nolib:'Библиотека ещё не загружена.',shown:'Голосов: {n}',full:'Все 27 ячеек заняты.',added:'Добавлено в B{n}.',saved:'Сохранено: {f}',loaded:'Загружено голосов: {n}.',nosnd:'Щёлкните по странице, чтобы включить звук.',midiOn:'MIDI: ',midiNone:'нет входов MIDI',zipErr:'Не удалось прочитать ZIP: ',empty:'(пусто)',by:'автор',file:'файл',fb:'feedback',nobank:'В этом файле нет банка из 32 голосов.'},
  zh:{where:'在哪里找 DX7 音色库（.syx）：',terms:'。该网站称其音色库属于公有领域，并会应请求移除：请先查看其条款。',title:'整理 DX7 音色库',lib:'音色库',drop:'把包含 DX7 .syx 音色库的 ZIP 或文件夹拖到这里',bZip:'打开 ZIP',bDir:'打开文件夹',bFiles:'打开 .syx 文件',privacy:'所有内容都在你的浏览器中读取，不会上传。本页面不包含任何音色库。',search:'按名称搜索…',allAuth:'所有作者',allAlg:'所有算法',alg:'算法 ',sName:'排序：名称',sAuth:'排序：作者',sAlg:'排序：算法',hideInit:'隐藏 INIT 和空音色',add:'添加到选择 ➜',playOnPick:'选中时试听',octave:'八度',test:'试听',keys:'电脑键盘：Z S X D C V G B H N J M（do–si），Q 2 W 3 E R 5 T 6 Y 7 U（高一个八度）。也可使用 MIDI 键盘。',sel:'你的选择 · B1–B27',save:'保存给 FM6 的 .syx',saveJ:'保存选择',loadJ:'载入选择',open:'在此打开 .syx 音色库',clear:'清空',eq:'保存时统一 27 个音色的音量',eqing:'正在统一音量… {n}/{m}',eqdone:'已统一 {n} 个音色的音量（{s} 个无声：未改动，{c} 个太轻：已到上限）',howto:'在 SMK-37 编辑器中：FM6 标签 →「Load DX7 voices (.syx)」→ 保存。拖动格子可调整顺序；双击列表中的音色即可添加。',reading:'读取中… ',done:'{b} 个音色库和 {s} 个单独音色中共有 {v} 个不同音色（{d} 个重复，{x} 个丢弃，已读取 {f} 个文件）',nolib:'尚未载入音色库。',shown:'{n} 个音色',full:'27 个格子都已占用。',added:'已添加到 B{n}。',saved:'已保存：{f}',loaded:'已载入 {n} 个音色。',nosnd:'点击页面以开启声音。',midiOn:'MIDI：',midiNone:'没有 MIDI 输入',zipErr:'无法读取 ZIP：',empty:'（空）',by:'作者',file:'文件',fb:'反馈',nobank:'该文件不包含 32 个音色的音色库。'},
  ja:{where:'DX7 バンク（.syx）の入手先：',terms:'。このサイトはバンクをパブリックドメインとしており、要請があれば削除します。利用条件を確認してください。',title:'DX7 バンクを整理',lib:'ライブラリ',drop:'DX7 の .syx バンクが入った ZIP またはフォルダをここにドロップ',bZip:'ZIP を開く',bDir:'フォルダを開く',bFiles:'.syx ファイルを開く',privacy:'すべてブラウザ内で読み込まれ、何もアップロードされません。このページにバンクは含まれていません。',search:'名前で検索…',allAuth:'すべての作者',allAlg:'すべてのアルゴリズム',alg:'アルゴリズム ',sName:'並び順：名前',sAuth:'並び順：作者',sAlg:'並び順：アルゴリズム',hideInit:'INIT と空のものを隠す',add:'選択に追加 ➜',playOnPick:'選ぶと鳴らす',octave:'オクターブ',test:'試聴',keys:'PC キーボード：Z S X D C V G B H N J M（ド〜シ）、Q 2 W 3 E R 5 T 6 Y 7 U（1 オクターブ上）。MIDI キーボードも使えます。',sel:'あなたの選択 · B1–B27',save:'FM6 用に .syx を保存',saveJ:'選択を保存',loadJ:'選択を読み込む',open:'ここで .syx バンクを開く',clear:'クリア',eq:'保存時に 27 音色の音量をそろえる',eqing:'音量をそろえています… {n}/{m}',eqdone:'{n} 音色の音量をそろえました（無音 {s}：そのまま、小さすぎて届かない {c}：上限）',howto:'SMK-37 エディターで：FM6 タブ →「Load DX7 voices (.syx)」→ 保存。スロットをドラッグして並べ替え、リストのボイスをダブルクリックすると追加されます。',reading:'読み込み中… ',done:'{b} バンクと単独ボイス {s} 個から異なるボイス {v} 個（重複 {d}、除外 {x}、読み込んだファイル {f}）',nolib:'ライブラリはまだ読み込まれていません。',shown:'{n} ボイス',full:'27 スロットすべて使用中です。',added:'B{n} に追加しました。',saved:'保存しました：{f}',loaded:'{n} ボイスを読み込みました。',nosnd:'ページをクリックして音を有効にしてください。',midiOn:'MIDI：',midiNone:'MIDI 入力なし',zipErr:'ZIP を読み込めませんでした：',empty:'（空）',by:'作者',file:'ファイル',fb:'フィードバック',nobank:'このファイルには 32 ボイスのバンクがありません。'}};
+const T2 = {
+ es:{bSaveLib:'Guardar biblioteca',bOpenLib:'Abrir biblioteca',remember:'Recordar la biblioteca en este navegador',allCat:'todas las categorías',chkCat:'⚠ deducidas por parámetros (revisar)',sCat:'orden: categoría',catLbl:'Categoría:',guessed:'categoría deducida por los parámetros: revísala',libSaved:'Biblioteca guardada: {f} ({n} voces)',libOpened:'Biblioteca abierta: {n} voces nuevas',libErr:'No se pudo abrir la biblioteca: ',libPack:'Preparando la biblioteca…',remembered:'Biblioteca recordada en este navegador.',noLib:'Aún no hay biblioteca que guardar.',drop:'Suelta aquí un ZIP o una carpeta con tus bancos .syx del DX7, o una biblioteca guardada (.dx7lib)'},
+ en:{bSaveLib:'Save library',bOpenLib:'Open library',remember:'Remember the library in this browser',allCat:'every category',chkCat:'⚠ guessed from the parameters (check)',sCat:'sort: category',catLbl:'Category:',guessed:'category guessed from the parameters: check it',libSaved:'Library saved: {f} ({n} voices)',libOpened:'Library opened: {n} new voices',libErr:'The library could not be opened: ',libPack:'Preparing the library…',remembered:'Library remembered in this browser.',noLib:'No library to save yet.',drop:'Drop a ZIP or a folder with your DX7 .syx banks here, or a saved library (.dx7lib)'},
+ fr:{bSaveLib:'Enregistrer la bibliothèque',bOpenLib:'Ouvrir une bibliothèque',remember:'Garder la bibliothèque dans ce navigateur',allCat:'toutes les catégories',chkCat:'⚠ déduites des paramètres (à vérifier)',sCat:'tri : catégorie',catLbl:'Catégorie :',guessed:'catégorie déduite des paramètres : vérifie-la',libSaved:'Bibliothèque enregistrée : {f} ({n} voix)',libOpened:'Bibliothèque ouverte : {n} nouvelles voix',libErr:'La bibliothèque n\'a pas pu être ouverte : ',libPack:'Préparation de la bibliothèque…',remembered:'Bibliothèque gardée dans ce navigateur.',noLib:'Pas encore de bibliothèque à enregistrer.',drop:'Dépose ici un ZIP ou un dossier avec tes banques .syx du DX7, ou une bibliothèque enregistrée (.dx7lib)'},
+ de:{bSaveLib:'Bibliothek speichern',bOpenLib:'Bibliothek öffnen',remember:'Bibliothek in diesem Browser merken',allCat:'alle Kategorien',chkCat:'⚠ aus den Parametern geraten (prüfen)',sCat:'Sortierung: Kategorie',catLbl:'Kategorie:',guessed:'Kategorie aus den Parametern geraten: bitte prüfen',libSaved:'Bibliothek gespeichert: {f} ({n} Stimmen)',libOpened:'Bibliothek geöffnet: {n} neue Stimmen',libErr:'Die Bibliothek konnte nicht geöffnet werden: ',libPack:'Bibliothek wird vorbereitet…',remembered:'Bibliothek in diesem Browser gemerkt.',noLib:'Noch keine Bibliothek zum Speichern.',drop:'ZIP oder Ordner mit deinen DX7-.syx-Bänken hier ablegen, oder eine gespeicherte Bibliothek (.dx7lib)'},
+ it:{bSaveLib:'Salva la libreria',bOpenLib:'Apri una libreria',remember:'Ricorda la libreria in questo browser',allCat:'tutte le categorie',chkCat:'⚠ dedotte dai parametri (da controllare)',sCat:'ordine: categoria',catLbl:'Categoria:',guessed:'categoria dedotta dai parametri: controllala',libSaved:'Libreria salvata: {f} ({n} voci)',libOpened:'Libreria aperta: {n} voci nuove',libErr:'Non è stato possibile aprire la libreria: ',libPack:'Preparo la libreria…',remembered:'Libreria ricordata in questo browser.',noLib:'Non c\'è ancora una libreria da salvare.',drop:'Trascina qui uno ZIP o una cartella con i tuoi banchi .syx del DX7, o una libreria salvata (.dx7lib)'},
+ pt:{bSaveLib:'Guardar biblioteca',bOpenLib:'Abrir biblioteca',remember:'Lembrar a biblioteca neste navegador',allCat:'todas as categorias',chkCat:'⚠ deduzidas dos parâmetros (rever)',sCat:'ordem: categoria',catLbl:'Categoria:',guessed:'categoria deduzida dos parâmetros: revê-a',libSaved:'Biblioteca guardada: {f} ({n} vozes)',libOpened:'Biblioteca aberta: {n} vozes novas',libErr:'Não foi possível abrir a biblioteca: ',libPack:'A preparar a biblioteca…',remembered:'Biblioteca lembrada neste navegador.',noLib:'Ainda não há biblioteca para guardar.',drop:'Solta aqui um ZIP ou uma pasta com os teus bancos .syx do DX7, ou uma biblioteca guardada (.dx7lib)'},
+ ru:{bSaveLib:'Сохранить библиотеку',bOpenLib:'Открыть библиотеку',remember:'Запомнить библиотеку в этом браузере',allCat:'все категории',chkCat:'⚠ угаданы по параметрам (проверить)',sCat:'сортировка: категория',catLbl:'Категория:',guessed:'категория угадана по параметрам: проверьте её',libSaved:'Библиотека сохранена: {f} (голосов: {n})',libOpened:'Библиотека открыта: новых голосов — {n}',libErr:'Не удалось открыть библиотеку: ',libPack:'Подготовка библиотеки…',remembered:'Библиотека запомнена в этом браузере.',noLib:'Пока нечего сохранять: библиотека пуста.',drop:'Перетащите сюда ZIP или папку с банками DX7 .syx либо сохранённую библиотеку (.dx7lib)'},
+ zh:{bSaveLib:'保存音色库',bOpenLib:'打开音色库',remember:'在此浏览器中记住音色库',allCat:'全部类别',chkCat:'⚠ 由参数推测（请检查）',sCat:'排序：类别',catLbl:'类别：',guessed:'类别由参数推测：请检查',libSaved:'音色库已保存：{f}（{n} 个音色）',libOpened:'已打开音色库：新增 {n} 个音色',libErr:'无法打开音色库：',libPack:'正在准备音色库…',remembered:'已在此浏览器中记住音色库。',noLib:'还没有可保存的音色库。',drop:'把包含 DX7 .syx 音色库的 ZIP 或文件夹，或已保存的音色库（.dx7lib）拖到这里'},
+ ja:{bSaveLib:'ライブラリを保存',bOpenLib:'ライブラリを開く',remember:'このブラウザーにライブラリを記憶',allCat:'すべてのカテゴリ',chkCat:'⚠ パラメーターから推定（要確認）',sCat:'並び順：カテゴリ',catLbl:'カテゴリ：',guessed:'カテゴリはパラメーターから推定したものです。確認してください',libSaved:'ライブラリを保存しました：{f}（{n} ボイス）',libOpened:'ライブラリを開きました：新しいボイス {n} 個',libErr:'ライブラリを開けませんでした：',libPack:'ライブラリを準備中…',remembered:'このブラウザーにライブラリを記憶しました。',noLib:'保存するライブラリがまだありません。',drop:'DX7 の .syx バンクが入った ZIP またはフォルダ、または保存したライブラリ（.dx7lib）をここにドロップ'}};
+for (const l in T2) Object.assign(T[l], T2[l]);
 let lang = (navigator.language || 'es').slice(0, 2); if (!T[lang]) lang = 'en';
 try { lang = localStorage.getItem('dx7pick.lang') || lang; } catch (e) {}
 try { const ql = new URLSearchParams(location.search).get('l'); if (ql && T[ql]) lang = ql; } catch (e) {}
@@ -107,11 +120,51 @@ function vced2packed(m, o) {                      /* a single voice's 155 bytes 
   for (let j = 0; j < 4; j++) r[112 + j] = m[o + 137 + j]; r[116] = (m[o + 141] & 1) | ((m[o + 142] & 7) << 1) | ((m[o + 143] & 7) << 4); r[117] = m[o + 144];
   for (let j = 0; j < 10; j++) r[118 + j] = m[o + 145 + j]; return r;
 }
-function addVoice(p, author, file, bankNo) {
+/* ---- the kinds of SLOOP's sound browser (BASS KEYS ORGAN PAD LEAD PLUCK STAB VOICE FX) and a first guess for every voice:
+ * by its name, else by its parameters. c: 0 = by the name, 1 = by the parameters (worth a look), 2 = set by hand ---- */
+const CATS = ['BASS', 'KEYS', 'ORGAN', 'PAD', 'LEAD', 'PLUCK', 'STAB', 'VOICE', 'FX'], CLASS_VER = 2;
+const CC = ['#FF8A4C', '#5E9BFF', '#F06EC8', '#4FDB93', '#FFD34D', '#4FD6D6', '#B79BFF', '#FF9FB0', '#A9AEB6'];
+const CARMASK = [5, 5, 9, 9, 21, 21, 5, 5, 5, 9, 9, 5, 5, 5, 5, 1, 1, 1, 25, 11, 27, 29, 27, 31, 31, 11, 11, 37, 23, 39, 31, 63];   /* (the carriers of the 32 algorithms, bit k = operator k+1) */
+const KW = [                                        /* in this order, on the name in lower case with its signs turned into spaces */
+  [8, /\b(drums?|kick|snare|toms?|hi ?hats?|hihat|cymbals?|congas?|bongos?|timp\w*|taiko|tabla|claps?|gong|perc\w*|cowbell|agogo|claves|tambo\w*|bd|sd|snr|rimshot|drm\w*|dr|timbal\w*|prc|handclap|syndrum|simmons|simmtom|simsnar|cymb\w*|synperc|eledrum|snar\w*)\b|syndrum|simmons|simmtom|simsnar|handclap|eledrum|synperc|timbal|cymb/],
+  [7, /voice|vox|vocal|choir|\bchor\b|ooh|aah|ahh|human|angel|\bsing|speech|talk|\bgirl|\bboy|\bmen\b|\bmale|opera|soprano|tenor|baritone|breath|whisper|humm|\w+vc\b|\bvc ?\d|\bvo ?\d|\bvoc/],
+  [0, /bass(?!oon)|wobb|\bbas\b|bas\d|bas$|\bbss|\bbs\b|\bbs ?\d|slap|fretless|sub ?b|\bbb ?\d/],
+  [2, /\borg|organ|orgel|\borgn|caliope|calliope|leslie|pipe|church|drawbar|hammond|\bb ?3\b|accord|harmonium|cathedral|farfisa|positive/],
+  [6, /brass|\bbras\b|horn|trump|trmp|\btrb\b|tromb|tuba|cornet|flugel|fanfare|stab|\bhits?\b|sforz|\bsfz|tutti|brs|\bbr ?\d*\b|\btrp|\bhrn|bone\b|fluegel|sting/],
+  [1, /pian|steinway|grand|\bgrd\b|\bpi\b|\bpn ?\d*\b|rhods|rhds|\bclv|hpsi|hrpsc|pno|\bpf\b|\be ?p\b|\be ?pn|rhodes|wurl|fender|clav|harpsi|harpsc|cemb|celest|keyb|\bkeys?\b|honky|\btine|\bdx ?p\b|toy ?p|cp ?70|\bep ?\d/],
+  [5, /harp|guit|gtr|banjo|koto|sitar|mandol|\blute|pizz|pluck|kalimba|mbira|marimb|xylo|vibra|vibe|glock|bell|chime|steel ?dr|music ?b|dulcimer|zither|santur|balaf|tubular|\bping\b|\bpick|ukul|bouzou|shamis|\boud\b|\bkora\b|twang|pluk|marim|mallet|steels?\b|nylon|\bgit\b|segovia|\btub\b|dingle|tinkle|\bbels?\b/],
+  [4, /lead|solo|flut|\bflt|\bfl\b|sax|oboe|clarin|\bclari|recorder|whistle|piccol|harmonica|\bharmo\b|bagpipe|bassoon|fagot|violin|\bviol\b|hrmnca|\bsqr|smoothsqr|cello|viola|fiddle|kazoo|ocarina|shakuhachi|bamboo|\bpan ?fl|english ?h|cor ?angl|\breed|woodw/],
+  [3, /\bpad|string|strg|strng|stg|\bstr\b|\bens\b|orch|ensem|warm|atmos|sweep|ambi|drone|swell|lush|halo|cloud|dream|soundtrack|sustain|wash|float|glass|crystal|nebul|aurora|\bice\b|\bsyn ?str|vintage ?str|heaven/],
+  [4, /synth|\bsyn\b|\bsaw|square|\bsync|\bmono\b|scream|portam|pulse|sine|\btri\b|acid/],
+  [8, /\bfx\b|sfx|effect|noise|\bwind|rain|storm|laser|\bzap|siren|heli|explo|bomb|\bgun|\bshot|thunder|bird|crash|space|alien|robot|sci ?fi|\bufo|weird|engine|\btrain|\bdoor|bubbl|water|\bfire|lazer|poof|efx|swoosh|whoosh|radio|phone|horror|scary|evil|monster|insect|\bbug|frog|\bdog|\bcat\b|animal|jungle|cricket|heart ?beat|eerie|ghost|wave|ocean|\bsea\b|surf|\bjet\b|plane|motor|machine|computer/]];
+function feats(p) {                                 /* what a decision tree looks at: the algorithm, the pitch envelope, the strongest carrier's envelope and ratio, the modulators */
+  const car = CARMASK[p[110] & 31], m9 = v => Math.min(v, 99), f = [p[110] & 31, p[111] & 7, p[117], p[112], p[113], p[114], p[115], (p[116] >> 1) & 7, (p[116] >> 4) & 7];
+  for (let j = 102; j < 110; j++) f.push(m9(p[j]));
+  const cs = [], ms = []; let fx = 0;
+  for (let k = 0; k < 6; k++) { const o = 17 * (5 - k), x = { r: [0, 1, 2, 3].map(i => m9(p[o + i])), l: [0, 1, 2, 3].map(i => m9(p[o + 4 + i])), out: m9(p[o + 14]), co: (p[o + 15] >> 1) & 31, fi: p[o + 15] & 1, fine: p[o + 16],
+      dt: (p[o + 12] >> 3) & 15, vs: (p[o + 13] >> 2) & 7, am: p[o + 13] & 3, ld: m9(p[o + 9]), rd: m9(p[o + 10]), bp: p[o + 8] }; fx += x.fi; ((car >> k) & 1 ? cs : ms).push(x); }
+  let d = cs[0]; for (const x of cs) if (x.out > d.out) d = x;
+  f.push(...d.r, ...d.l, d.out, d.co, d.fi, d.fine, d.dt, d.vs, d.am, d.ld, d.rd, d.bp);
+  const sum = (a, g) => a.reduce((s, x) => s + g(x), 0), mean = (a, g) => a.length ? sum(a, g) / a.length : 0, max = (a, g) => a.reduce((s, x) => Math.max(s, g(x)), 0);
+  f.push(cs.length, mean(cs, x => x.out), mean(cs, x => x.co), Math.min(...cs.map(x => x.co)), max(cs, x => x.co), fx);
+  f.push(ms.length, max(ms, x => x.out), sum(ms, x => x.out), mean(ms, x => x.co), max(ms, x => x.co), sum(ms, x => x.fi));
+  f.push(mean(cs, x => x.r[0]), mean(cs, x => x.l[2]), mean(cs, x => x.r[3]), mean(cs, x => x.r[2]), mean(cs, x => x.r[1]), mean(ms, x => x.l[2]), mean(ms, x => x.r[0]), mean(ms, x => x.r[2]));
+  return f;
+}
+/* a decision tree [feature, threshold, if <=, else]; a leaf is -1 - kind. Learnt on about 19000 voices whose name says what they are (about 60 % right on voices it has not seen) */
+const TREE = [48,15.75,[50,32.63,[8,0.5,[39,1.5,[30,1.5,[33,13.5,[18,61.5,[43,397.5,[10,96.5,[51,27.25,[19,24.5,-7,-2],[20,43.5,-2,-2]],[47,84.5,-2,[49,52.25,-2,-2]]],-2],-1],[50,22.75,[51,23.25,-1,-2],-1]],[44,1.12,-1,[53,62.5,-2,[0,1.5,-2,[36,88.25,-2,[34,54.5,[25,93.5,-2,[51,85.5,-2,-2]],[34,66.0,-2,-2]]]]]]],[20,44.5,[52,0.12,[18,23.5,-6,[49,38.33,-6,-6]],[54,35.5,-2,-6]],[6,96.5,[50,18.5,[36,98.5,-2,-6],[3,32.5,[40,0.5,-2,-7],[44,2.58,-2,[34,42.0,-2,-2]]]],-6]]],[35,2.5,[20,42.5,[8,4.5,[52,78.1,[49,38.25,[53,90.35,[5,4.5,[43,310.0,[18,22.5,-6,-6],[43,410.5,-2,-6]],[10,98.5,-9,-6]],[3,34.5,[51,25.25,-6,[37,0.25,-6,-6]],-6]],[44,4.25,[9,98.5,[54,26.88,-6,-1],[29,2.5,-2,[47,80.25,-9,-2]]],[43,344.5,[44,6.12,-6,[19,18.5,-6,-6]],-2]]],[17,71.0,-4,-6]],[7,0.5,-9,-9]],[30,2.5,[17,64.5,[20,47.5,[1,6.5,-7,[45,5.5,[12,60.5,-4,-4],-4]],[53,59.5,[40,0.5,-7,-7],[54,36.38,[20,53.5,-5,-7],[53,65.62,-5,-5]]]],[49,61.25,[44,8.45,[2,4.0,[43,329.5,-1,-1],[44,1.1,[5,1.0,-1,-5],[32,1.5,-2,-1]]],[40,0.5,-2,[26,1.5,-6,[3,41.5,-6,-6]]]],[11,81.5,[17,77.5,-6,[54,28.15,-2,-1]],[51,28.5,[2,18.0,[0,10.5,-9,-1],[1,0.5,-6,-2]],[0,7.5,[2,18.0,-1,-5],[30,0.5,-1,-1]]]]]],[54,40.65,[22,59.5,[5,0.5,-2,-6],[9,58.5,[51,56.75,[9,43.0,-2,-2],[54,16.45,-2,-2]],[9,97.0,[34,14.0,[22,78.5,-2,-9],[44,3.9,-1,-6]],[44,1.45,-1,[20,66.5,-2,-2]]]]],[20,66.0,[19,25.5,-6,-2],[43,336.0,-6,[45,13.0,-6,[43,364.5,-6,-6]]]]]]],[47,92.83,[20,40.5,[10,10.5,-8,[47,51.33,-9,[49,36.29,-6,-4]]],[17,67.5,[50,21.33,[43,244.0,-4,-5],-6],[51,40.29,[0,21.5,[30,0.5,[1,6.5,-2,-6],[6,5.0,[18,21.0,-2,-2],-2]],-7],[5,5.5,[44,2.83,-2,-6],-4]]]],[20,46.5,[18,35.5,[36,95.0,-2,[42,95.0,-2,-2]],-6],[20,70.5,[44,2.5,[32,4.0,[3,33.0,-2,-2],-2],[43,250.5,[26,0.5,-2,[40,0.5,[45,19.5,-2,-2],-2]],[3,25.5,[36,98.5,-2,[2,18.0,-2,-2]],[54,28.83,[42,94.5,-2,-2],[25,90.0,-2,-2]]]]],-1]]]]],[46,1.5,[15,48.5,[51,61.17,[3,37.5,-9,-9],-9],[20,50.5,[39,0.5,[0,11.0,[0,2.5,-1,[22,41.0,-6,-6]],[18,35.0,-6,[43,419.0,[51,39.25,[5,1.0,-9,-9],-9],-9]]],[52,61.04,[10,50.5,[0,13.5,[20,44.5,-6,-2],[51,42.5,-9,-9]],[14,51.5,[3,34.5,[50,71.17,[44,2.42,-6,-6],[51,35.5,-2,-6]],[34,23.0,[36,98.9,-6,-6],[20,41.5,-6,-2]]],-9]],[51,79.42,[2,20.5,-3,-6],[42,98.5,-2,-2]]]],[50,33.25,[49,69.5,-2,[30,0.5,-1,[53,75.3,-1,-1]]],[50,49.17,[37,2.83,[44,2.1,[2,18.0,[17,83.0,-1,-1],[9,96.0,-6,-2]],[17,95.5,[52,25.25,[50,37.75,-6,-6],-1],[49,62.5,[30,1.5,-2,-2],-3]]],[47,76.83,-6,[51,60.17,-2,-2]]],[51,43.25,[8,1.5,[22,30.0,-2,-3],[4,5.0,[2,18.0,-1,-6],-1]],[51,80.42,[20,61.5,[53,86.5,-6,[54,56.0,-9,-9]],[11,98.5,[8,2.5,-6,-6],[50,58.33,-2,-9]]],[36,98.5,-9,[47,61.67,-9,-9]]]]]]]],[42,89.5,[49,54.5,[39,3.5,-6,-6],-9],[47,66.75,[26,2.5,-8,-9],[7,3.5,[6,92.0,[20,69.5,[45,14.5,[44,3.77,[17,86.5,-9,-9],[26,1.5,-9,-9]],[16,36.0,-9,-9]],[39,4.5,-9,-9]],-9],[11,53.5,-1,[34,2.5,-9,-9]]]]]]],[20,51.5,[47,61.58,[50,11.08,[43,268.5,[49,49.33,[19,9.5,-9,[29,6.0,[36,97.88,-4,-4],[30,0.5,-4,-4]]],[48,39.33,-7,-5]],[43,341.5,[44,4.38,[43,292.5,[51,47.25,[46,0.5,[53,52.25,-4,[29,9.5,-4,-4]],-4],-4],[5,11.5,[9,98.5,[3,29.5,-4,[53,68.75,-4,-4]],[8,1.5,-5,-4]],[53,77.88,[9,81.0,-4,[47,55.25,-4,-4]],-4]]],[12,98.5,-4,-5]],-5]],[9,78.5,[36,96.17,[9,16.5,[22,63.5,-9,[4,18.5,-4,-3]],[20,37.5,-9,[4,2.5,[20,40.5,-8,-9],[3,37.5,[47,54.33,[54,44.88,-8,-8],-8],-8]]]],[14,51.5,[2,16.0,[9,27.0,-4,[33,9.0,[6,26.5,[5,19.0,-5,-5],-4],-1]],[13,48.5,-8,[20,44.5,[48,93.25,-4,-4],-5]]],-9]],[43,271.5,[33,9.5,[48,91.9,[53,77.5,[13,51.5,[47,39.25,[20,41.0,-9,-5],[51,31.5,-6,-4]],-5],[49,38.33,[44,4.0,[17,70.5,-4,-6],[26,1.5,-6,-6]],-4]],[20,48.5,[5,4.0,[49,37.62,-4,-3],[1,4.5,-8,[5,20.5,-4,-4]]],-7]],[51,26.67,[53,76.83,-3,[43,240.5,-3,-3]],[18,61.5,-4,-8]]],[52,78.75,[0,11.5,[29,1.5,-7,[2,18.0,[37,1.25,-2,-4],[20,42.5,[45,6.5,-8,-6],[54,40.38,-9,-3]]]],[54,29.93,[53,58.5,-7,-4],[52,76.62,[42,88.5,[47,51.25,-4,-5],-5],[11,96.5,-5,-5]]]],[46,0.5,[53,57.38,[19,31.5,-4,-5],[45,10.5,[37,1.75,[1,6.5,-4,-4],[36,95.0,-4,-5]],[5,31.0,[11,96.5,-4,-5],-5]]],[11,78.5,[51,21.25,-5,[43,288.5,[14,50.5,-5,-5],-4]],[17,36.5,-8,[1,6.5,-4,[18,39.0,-4,-4]]]]]]]]],[20,39.5,[40,2.5,[48,74.75,[22,70.5,[17,97.5,[0,4.5,[44,1.83,-6,[10,98.5,-6,-6]],-6],[30,0.5,-6,-2]],[11,15.5,[11,0.5,-2,-8],[8,3.5,[45,7.5,[54,21.75,-9,[49,33.17,-6,-9]],[5,0.5,[43,306.0,-2,-6],[53,81.83,-6,-6]]],-9]]],[33,47.5,[11,62.0,[20,32.0,-9,-4],[46,0.5,[45,6.5,[17,59.5,-8,[17,89.0,-5,-4]],[9,98.5,[27,0.5,-6,-5],-9]],[47,88.75,-4,-8]]],[43,257.5,-3,-5]]],[44,3.42,-9,[17,57.5,-9,-9]]],[53,71.78,[34,82.5,[44,3.88,[39,2.5,[54,13.25,-4,[42,94.5,[49,42.75,[54,18.12,-7,-4],[45,1.5,-7,-7]],[20,41.5,[53,65.25,-4,-7],[44,1.29,-5,-7]]]],[43,74.0,-3,[48,89.0,-9,-4]]],[36,92.25,[22,93.0,-5,-4],[19,20.5,-9,[48,70.25,-6,-6]]]],[5,7.0,-4,-4]],[52,81.88,[43,367.5,[8,0.5,[17,97.5,[52,59.33,[49,48.58,-2,[36,96.5,-2,-2]],-7],-1],[34,23.0,[44,5.88,[42,89.5,[19,97.5,-6,-2],[18,30.5,-7,-9]],[23,82.0,[29,5.0,-6,-6],-5]],[19,17.5,[5,1.0,[44,5.2,-1,-2],[49,46.75,-6,-1]],[43,290.0,[48,89.03,-6,-5],[42,96.5,-2,-1]]]]],[47,94.5,[47,79.75,-1,-2],[33,7.5,[49,47.25,-9,-1],[20,46.5,-1,-1]]]],[41,1.5,-3,[51,25.5,[20,45.5,-5,-5],[6,3.5,[50,19.0,-4,[47,71.67,[42,88.5,-5,-4],[37,4.17,-5,-8]]],[52,98.12,-9,-9]]]]]]]],[0,27.5,[53,67.63,[50,20.17,[39,2.5,[0,16.5,[17,52.5,[20,56.5,[6,47.0,-4,-4],-5],[43,386.0,[1,3.5,-1,[44,3.88,[29,0.5,-5,-7],-5]],-6]],[43,168.5,-7,[5,14.5,[39,0.5,-7,[45,13.5,[43,428.5,-7,-7],[52,43.1,-7,-7]]],[7,1.5,[53,59.8,-7,-7],-7]]]],[52,84.58,-5,-5]],[45,1.5,[1,5.5,[47,48.5,-8,[19,34.5,-7,-5]],[33,26.0,[47,59.75,[52,85.62,-7,-4],[17,80.5,[0,5.5,-7,[49,58.38,-7,-7]],[51,39.38,-1,[54,38.25,-7,-7]]]],-1]],[47,53.75,[4,28.5,[53,58.58,[3,31.5,-9,-8],-3],[48,92.25,[48,64.33,-5,-8],[29,4.5,[17,36.5,-8,-8],-8]]],[20,60.5,[46,0.5,[18,23.0,-8,[47,57.25,-4,[8,2.5,-7,-5]]],[1,5.5,-8,-9]],[3,23.5,[52,82.25,-9,-7],[51,22.21,-3,[21,84.0,[50,62.5,-3,-5],[43,316.0,-5,-5]]]]]]]],[23,77.0,[32,51.0,[48,18.17,[53,84.62,[38,1.5,[20,54.5,-4,-7],[17,59.0,-4,-4]],-6],[46,1.5,[2,18.0,[44,3.45,[26,2.5,[43,365.5,-1,-1],-6],[22,85.5,[54,28.67,-2,-6],[37,1.75,-1,-5]]],[49,65.58,[47,69.5,[50,21.5,-4,-1],[50,41.08,-2,-6]],[20,65.5,[36,97.17,-9,-1],[22,95.5,-5,-7]]]],[44,7.43,[44,4.5,-9,-9],-8]]],[19,27.0,[33,2.5,[19,16.5,-4,-1],[13,50.5,[2,18.0,[4,2.5,[18,62.5,-1,-1],-1],[45,5.5,-1,[52,17.3,-1,-1]]],-1]],[18,41.5,-2,-6]]],[47,68.83,[1,4.5,[5,15.5,[52,95.88,[0,12.0,[23,96.0,[51,53.5,-5,-5],-5],[21,98.5,[52,46.9,-5,-5],-1]],-3],[49,61.0,[9,82.0,[10,25.5,-8,-8],-8],-9]],[4,1.0,[54,10.75,-3,[36,98.25,[46,0.5,[53,77.0,-5,-5],-3],[17,54.5,-4,[52,80.0,-7,-5]]]],[54,12.75,[43,314.5,-5,-6],[25,88.5,-3,[22,87.5,[20,62.5,-7,-5],[17,67.5,-5,-5]]]]]],[54,76.5,[2,16.0,[2,6.0,[14,50.5,[53,80.25,[47,97.5,-1,-1],-1],[47,97.5,-1,-5]],[43,146.5,-3,[49,85.75,[43,320.5,-5,-1],[53,91.43,-7,-3]]]],[23,87.5,[53,81.67,[52,47.15,-2,[22,91.0,-7,-7]],[43,183.5,[39,0.5,-7,-7],[43,331.0,-5,-1]]],[10,96.5,[53,98.8,[23,97.5,-5,-7],[49,87.87,-5,-3]],[45,9.5,[50,54.75,-5,-5],[22,89.5,-2,-2]]]]],[46,2.5,[38,0.5,[49,76.33,[4,1.0,-1,-3],[36,91.5,-9,[35,2.5,-3,-3]]],[39,2.5,[52,81.35,-2,[42,89.5,-5,-5]],[26,3.5,-3,-1]]],-9]]]]],[17,69.5,[1,3.5,[4,23.5,-8,[36,83.12,-8,-8]],[53,60.5,-3,-5]],[20,76.5,[18,77.0,-7,[38,0.5,-3,-3]],[3,3.5,-3,[20,84.5,-3,[50,20.0,-3,[37,0.63,-3,[10,69.5,-3,[36,88.78,[8,1.5,-3,-3],[51,65.83,-3,-3]]]]]]]]]]]];
+function guessParams(p) { const x = feats(p); let n = TREE; while (typeof n !== 'number') n = x[n[0]] <= n[1] ? n[2] : n[3]; return -1 - n; }
+function guess(name, p, init) {
+  if (init) return { cat: 8, c: 0 };
+  const n = name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  for (const [k, re] of KW) if (re.test(n)) return { cat: k, c: 0 };
+  return { cat: guessParams(p), c: 1 };
+}
+function addVoice(p, author, file, bankNo, meta) {
   if (!valid(p)) { LIB.bad++; return; }
-  const h = hashOf(p); if (LIB.seen.has(h)) { LIB.dup++; const o = LIB.seen.get(h); o.n = (o.n || 1) + 1; return; }
+  const h = hashOf(p); if (LIB.seen.has(h)) { const o = LIB.seen.get(h); if (meta) { o.n = (o.n || 1) + meta.n; if (meta.c === 2 && o.c !== 2) { o.cat = meta.cat; o.c = 2; } } else { LIB.dup++; o.n = (o.n || 1) + 1; } return; }
   const name = nameOf(p);
-  const vo = { id: LIB.v.length, p, name, lc: name.toLowerCase(), author, file, bank: bankNo, alg: (p[110] & 31) + 1, init: /^init/i.test(name) || /^\s*$/.test(name), n: 1 }; LIB.seen.set(h, vo); LIB.v.push(vo); authors.add(author);
+  const vo = { id: LIB.v.length, p, name, lc: name.toLowerCase(), author, file, bank: bankNo, alg: (p[110] & 31) + 1, init: /^init/i.test(name) || /^\s*$/.test(name), n: meta ? meta.n : 1 }; const g = meta || guess(name, p, vo.init); vo.cat = g.cat; vo.c = g.c; LIB.seen.set(h, vo); LIB.v.push(vo); authors.add(author);
 }
 function parseSyx(b, author, file) {             /* every message: a 32-voice bank (4104), a single voice (163); a raw 4096 bank */
   let found = false;
@@ -147,7 +200,7 @@ async function readFiles(files, progress) {
     if (++k % 300 === 0) { progress(k, files.length); await new Promise(r => setTimeout(r)); } }
 }
 function setStatus() { $('status').textContent = LIB.v.length ? t('done', { v: LIB.v.length, b: LIB.banks, s: LIB.singles, d: LIB.dup, x: LIB.bad, f: LIB.files }) : t('nolib'); }
-async function load(fn) { try { $('status').textContent = t('reading'); await fn(); } catch (e) { $('status').textContent = t('zipErr') + e.message; return; } fillFilters(); setStatus(); refresh(); }
+async function load(fn) { try { $('status').textContent = t('reading'); await fn(); } catch (e) { $('status').textContent = t('zipErr') + e.message; return; } fillFilters(); setStatus(); refresh(); touch(); }
 $('bZip').onclick = () => $('fileZip').click(); $('bDir').onclick = () => $('fileDir').click(); $('bFiles').onclick = () => $('fileMany').click();
 const prog = (a, b) => $('status').textContent = t('reading') + a + ' / ' + b;
 $('fileZip').onchange = e => { for (const f of e.target.files) load(() => readZip(f, prog)); e.target.value = ''; };
@@ -157,31 +210,91 @@ const dz = $('drop'); dz.ondragover = e => { e.preventDefault(); dz.classList.ad
 dz.ondrop = async e => { e.preventDefault(); dz.classList.remove('over'); const items = [...e.dataTransfer.items || []], files = [];
   const walk = async en => { if (en.isFile) files.push(await new Promise(r => en.file(f => { Object.defineProperty(f, 'webkitRelativePath', { value: en.fullPath.replace(/^\//, '') }); r(f); }))); else if (en.isDirectory) { const rd = en.createReader(); let all = []; for (;;) { const b = await new Promise(r => rd.readEntries(r)); if (!b.length) break; all = all.concat(b); } for (const c of all) await walk(c); } };
   const ens = items.map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
-  load(async () => { for (const en of ens) await walk(en); const zips = files.filter(f => /\.zip$/i.test(f.name)), rest = files.filter(f => !/\.zip$/i.test(f.name)); for (const z of zips) await readZip(z, prog); await readFiles(rest, prog); }); };
+  load(async () => { for (const en of ens) await walk(en); const zips = files.filter(f => /\.zip$/i.test(f.name)), rest = files.filter(f => !/\.zip$/i.test(f.name)); for (const z of zips) await readZip(z, prog); await readFiles(rest, prog); for (const l of files.filter(f => /\.dx7lib$/i.test(f.name))) unpackLib(await readBytes(l)); }); };
+
+/* ---- the library in a file (.dx7lib): gzip of a small binary table, all the voices with their kind, author, file and count ---- */
+const MAGIC = [0x53, 0x4C, 0x44, 0x58, 0x4C, 0x49, 0x42, 1];      /* SLDXLIB 1 */
+function packLib() {
+  const enc = new TextEncoder(), A = [...authors], Ai = new Map(A.map((a, i) => [a, i])), F = [], Fi = new Map();
+  for (const v of LIB.v) if (!Fi.has(v.file)) { Fi.set(v.file, F.length); F.push(v.file); }
+  const S = A.concat(F).map(s => enc.encode(s.slice(0, 200)));
+  const out = new Uint8Array(44 + S.reduce((a, b) => a + 2 + b.length, 0) + 141 * LIB.v.length), dv = new DataView(out.buffer); let o = 8;
+  out.set(MAGIC, 0); dv.setUint8(o, CLASS_VER); o += 4;
+  for (const x of [A.length, F.length, LIB.v.length, LIB.banks, LIB.singles, LIB.dup, LIB.bad, LIB.files]) { dv.setUint32(o, x, true); o += 4; }
+  for (const b of S) { dv.setUint16(o, b.length, true); o += 2; out.set(b, o); o += b.length; }
+  for (const v of LIB.v) { out.set(v.p, o); o += 128; dv.setUint8(o++, v.cat); dv.setUint8(o++, v.c); dv.setUint32(o, Ai.get(v.author), true); o += 4; dv.setUint32(o, Fi.get(v.file), true); o += 4; dv.setUint8(o++, v.bank & 255); dv.setUint16(o, Math.min(v.n || 1, 65535), true); o += 2; }
+  return out;
+}
+function unpackLib(b) {                             /* merges into the library; returns the voices that were new */
+  if (b.length < 44) throw new Error('too short');
+  for (let i = 0; i < 8; i++) if (b[i] !== MAGIC[i]) throw new Error('not a library file');
+  const dv = new DataView(b.buffer, b.byteOffset, b.byteLength), dec = new TextDecoder(), ver = b[8], nA = dv.getUint32(12, true), nF = dv.getUint32(16, true), nV = dv.getUint32(20, true); let o = 44;
+  if (nA > 1e6 || nF > 1e7 || nV > 5e6) throw new Error('bad counts');
+  const rd = n => { const a = []; for (let i = 0; i < n; i++) { if (o + 2 > b.length) throw new Error('truncated'); const l = dv.getUint16(o, true); o += 2; if (o + l > b.length) throw new Error('truncated'); a.push(dec.decode(b.subarray(o, o + l))); o += l; } return a; };
+  const A = rd(nA), F = rd(nF); if (o + 141 * nV > b.length) throw new Error('truncated');
+  let added = 0;
+  for (let i = 0; i < nV; i++) {
+    const p = b.slice(o, o + 128); o += 128; let cat = Math.min(b[o++], 8), c = b[o++]; const a = dv.getUint32(o, true); o += 4; const f = dv.getUint32(o, true); o += 4; const bank = b[o++], n = dv.getUint16(o, true); o += 2;
+    if (a >= nA || f >= nF) continue; if (c > 2) c = 0;
+    if (c !== 2 && ver < CLASS_VER) { const nm = nameOf(p), g = guess(nm, p, /^init/i.test(nm) || /^\s*$/.test(nm)); cat = g.cat; c = g.c; }
+    const before = LIB.v.length; addVoice(p, A[a], F[f], bank, { n: n || 1, cat, c }); if (LIB.v.length > before) added++;
+  }
+  LIB.banks += dv.getUint32(24, true); LIB.singles += dv.getUint32(28, true); LIB.dup += dv.getUint32(32, true); LIB.bad += dv.getUint32(36, true); LIB.files += dv.getUint32(40, true);
+  return added;
+}
+const gz = async u => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+const gunz = async u => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+const readBytes = async f => { const u = f instanceof Uint8Array ? f : new Uint8Array(await f.arrayBuffer()); return u[0] === 0x1f && u[1] === 0x8b ? gunz(u) : u; };
+
+let remTimer = 0; const remOn = () => $('cRem').checked;
+const idb = () => new Promise((res, rej) => { const r = indexedDB.open('dx7pick', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+const idbGet = async () => { const db = await idb(); return new Promise((res, rej) => { const q = db.transaction('kv').objectStore('kv').get('lib'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); };
+const idbDel = async () => { const db = await idb(); return new Promise(res => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').delete('lib'); tx.oncomplete = res; tx.onerror = res; }); };
+async function persist() { try { const b = await gz(packLib()), db = await idb(); await new Promise((res, rej) => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(b, 'lib'); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); say(t('remembered')); } catch (e) {} }
+function touch() { if (!remOn() || !LIB.v.length || !window.indexedDB) return; clearTimeout(remTimer); remTimer = setTimeout(persist, 3000); }
+async function openLibs(fs, quiet) {
+  $('status').textContent = t('reading'); let n = 0;
+  try { for (const f of fs) n += unpackLib(await readBytes(f)); } catch (x) { $('status').textContent = t('libErr') + x.message; return; }
+  fillFilters(); setStatus(); refresh(); if (!quiet) { say(t('libOpened', { n })); touch(); }
+}
+$('bOpenLib').onclick = () => $('fileLib').click(); $('fileLib').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; openLibs(fs); };
+$('bSaveLib').onclick = async () => {
+  if (!LIB.v.length) { say(t('noLib')); return; }
+  say(t('libPack')); await new Promise(r => setTimeout(r, 20)); const f = 'sloop3-dx7-library.dx7lib'; download(await gz(packLib()), f); say(t('libSaved', { f, n: LIB.v.length }));
+};
+try { $('cRem').checked = localStorage.getItem('dx7pick.rem') !== '0'; } catch (e) { $('cRem').checked = true; }
+$('cRem').onchange = () => { try { localStorage.setItem('dx7pick.rem', remOn() ? '1' : '0'); } catch (e) {} if (remOn()) touch(); else if (window.indexedDB) idbDel().catch(() => {}); };
 
 /* ---- the list: filtered, sorted, drawn by windows (tens of thousands of rows) ---- */
 let view = [], selId = -1, slotSel = -1; const RH = 30;
+function catOptions() {                              /* the kinds with their counts */
+  const c = $('fCat'), keep = c.value, cnt = new Array(9).fill(0); let chk = 0; for (const v of LIB.v) { cnt[v.cat]++; if (v.c === 1) chk++; }
+  c.innerHTML = ''; c.add(new Option(t('allCat'), '')); CATS.forEach((n, i) => c.add(new Option(n + ' (' + cnt[i] + ')', i))); c.add(new Option(t('chkCat') + ' (' + chk + ')', 'chk')); c.value = keep;
+}
 function fillFilters() {
   const a = $('fAuth'), keepA = a.value; a.innerHTML = ''; a.add(new Option(t('allAuth'), '')); for (const x of [...authors].sort((p, q) => p.localeCompare(q))) a.add(new Option(x, x)); a.value = keepA;
   const g = $('fAlg'), keepG = g.value; g.innerHTML = ''; g.add(new Option(t('allAlg'), '')); for (let i = 1; i <= 32; i++) g.add(new Option(t('alg') + i, i)); g.value = keepG;
-  const s = $('fSort'), keepS = s.value || 'name'; s.innerHTML = ''; s.add(new Option(t('sName'), 'name')); s.add(new Option(t('sAuth'), 'author')); s.add(new Option(t('sAlg'), 'alg')); s.value = keepS;
+  catOptions(); const cc = $('cCat'); if (!cc.options.length) CATS.forEach((n, i) => cc.add(new Option(n, i)));
+  const s = $('fSort'), keepS = s.value || 'cat'; s.innerHTML = ''; s.add(new Option(t('sCat'), 'cat')); s.add(new Option(t('sName'), 'name')); s.add(new Option(t('sAuth'), 'author')); s.add(new Option(t('sAlg'), 'alg')); s.value = keepS;
 }
 function refresh() {
-  const q = $('q').value.trim().toLowerCase(), au = $('fAuth').value, al = +$('fAlg').value, hide = $('fInit').checked, so = $('fSort').value;
-  view = LIB.v.filter(v => (!q || v.lc.includes(q)) && (!au || v.author === au) && (!al || v.alg === al) && !(hide && v.init));
-  view.sort(so === 'author' ? (a, b) => a.author.localeCompare(b.author) || a.lc.localeCompare(b.lc) : so === 'alg' ? (a, b) => a.alg - b.alg || a.lc.localeCompare(b.lc) : (a, b) => a.lc.localeCompare(b.lc) || a.id - b.id);
+  const q = $('q').value.trim().toLowerCase(), au = $('fAuth').value, al = +$('fAlg').value, ca = $('fCat').value, hide = $('fInit').checked, so = $('fSort').value;
+  view = LIB.v.filter(v => (!q || v.lc.includes(q)) && (!au || v.author === au) && (!al || v.alg === al) && (!ca || (ca === 'chk' ? v.c === 1 : v.cat === +ca)) && !(hide && v.init));
+  view.sort(so === 'cat' ? (a, b) => a.cat - b.cat || a.lc.localeCompare(b.lc) || a.id - b.id : so === 'author' ? (a, b) => a.author.localeCompare(b.author) || a.lc.localeCompare(b.lc) : so === 'alg' ? (a, b) => a.alg - b.alg || a.lc.localeCompare(b.lc) : (a, b) => a.lc.localeCompare(b.lc) || a.id - b.id);
   $('spacer').style.height = view.length * RH + 'px'; $('count').textContent = t('shown', { n: view.length }); drawList();
 }
 function drawList() {
   const L = $('list'), sp = $('spacer'), top = Math.floor(L.scrollTop / RH), n = Math.ceil(L.clientHeight / RH) + 2; sp.innerHTML = '';
   for (let i = top; i < Math.min(view.length, top + n); i++) { const v = view[i], d = document.createElement('div'); d.className = 'vr' + (v.id === selId ? ' sel' : ''); d.style.top = i * RH + 'px';
-    d.innerHTML = '<span class="nm"></span><span class="au"></span><span class="al"></span>'; d.children[0].textContent = (v.name || t('empty')) + (v.n > 1 ? '  ×' + v.n : ''); const src = v.author + ' · ' + v.file.replace(/\.syx$/i, '') + (v.bank ? ' #' + v.bank : ''); d.children[1].textContent = src; d.children[1].title = src; d.children[2].textContent = v.alg;
+    d.innerHTML = '<span class="ct"></span><span class="nm"></span><span class="au"></span><span class="al"></span>'; d.children[0].textContent = CATS[v.cat] + (v.c === 1 ? '?' : ''); d.children[0].style.background = CC[v.cat]; d.children[1].textContent = (v.name || t('empty')) + (v.n > 1 ? '  ×' + v.n : ''); const src = v.author + ' · ' + v.file.replace(/\.syx$/i, '') + (v.bank ? ' #' + v.bank : ''); d.children[2].textContent = src; d.children[2].title = src; d.children[3].textContent = v.alg;
     d.draggable = true; d.ondragstart = e => e.dataTransfer.setData('text/plain', 'v:' + v.id);
     d.onclick = () => pick(v); d.ondblclick = () => addSel(v); sp.appendChild(d); }
 }
-$('list').onscroll = drawList; for (const id of ['q', 'fAuth', 'fAlg', 'fSort', 'fInit']) $(id).oninput = $(id).onchange = refresh;
+$('list').onscroll = drawList; for (const id of ['q', 'fAuth', 'fAlg', 'fCat', 'fSort', 'fInit']) $(id).oninput = $(id).onchange = refresh;
 function pick(v) { selId = v.id; drawList(); showInfo(v); setPatch(v.p); if ($('play').checked) testNote(); }
-function showInfo(v) { $('info').textContent = v.name + ' · ' + t('alg') + v.alg + ' · ' + t('fb') + ' ' + (v.p[111] & 7) + ' · ' + t('by') + ': ' + v.author + ' · ' + t('file') + ': ' + v.file + (v.bank ? ' #' + v.bank : ''); }
+let infoV = null;
+function showInfo(v) { infoV = v; $('cCat').value = v.cat; $('info').textContent = v.name + ' · ' + t('alg') + v.alg + ' · ' + t('fb') + ' ' + (v.p[111] & 7) + ' · ' + t('by') + ': ' + v.author + ' · ' + t('file') + ': ' + v.file + (v.bank ? ' #' + v.bank : '') + (v.c === 1 ? ' · ⚠ ' + t('guessed') : ''); }
+$('cCat').onchange = () => { const v = infoV; if (!v) return; v.cat = +$('cCat').value; v.c = 2; showInfo(v); catOptions(); drawList(); drawSlots(); touch(); };
 /* ---- the selection: B1..B27 ---- */
 const slots = new Array(27).fill(null), say = s => { $('msg').textContent = s; };
 function addSel(v) { const i = slots.indexOf(null); if (i < 0) { say(t('full')); return; } slots[i] = v; slotSel = i; drawSlots(); say(t('added', { n: i + 1 })); }
@@ -189,7 +302,7 @@ $('bAdd').onclick = () => { const v = LIB.v[selId]; if (v) addSel(v); };
 function drawSlots() {
   const S = $('slots'); S.innerHTML = '';
   slots.forEach((v, i) => { const d = document.createElement('div'); d.className = 'slot' + (i === slotSel ? ' sel' : ''); d.draggable = !!v;
-    const b = document.createElement('b'); b.textContent = 'B' + (i + 1); const nm = document.createElement('span'); nm.className = 'nm' + (v ? '' : ' empty'); nm.textContent = v ? v.name + '  · ' + t('alg') + v.alg : t('empty');
+    const b = document.createElement('b'); b.textContent = 'B' + (i + 1); const nm = document.createElement('span'); nm.className = 'nm' + (v ? '' : ' empty'); nm.textContent = v ? v.name + '  · ' + t('alg') + v.alg + ' · ' + CATS[v.cat] : t('empty');
     nm.onclick = () => { slotSel = i; if (v) { setPatch(v.p); showInfo(v); if ($('play').checked) testNote(); } drawSlots(); };
     d.append(b, nm);
     if (v) for (const [lab, f] of [['↑', () => move(i, i - 1)], ['↓', () => move(i, i + 1)], ['✕', () => { slots[i] = null; drawSlots(); }]]) { const x = document.createElement('button'); x.className = 'sm'; x.textContent = lab; x.onclick = f; d.appendChild(x); }
@@ -262,9 +375,9 @@ $('bSave').onclick = async () => {
   try { const { out, st } = await levelSlots(); download(bankSyx(out), 'sloop3-fm6-selection.syx'); say(t('eqdone', st)); } finally { $('bSave').disabled = false; }
 };
 const hex = p => [...p].map(x => x.toString(16).padStart(2, '0')).join(''), unhex = s => Uint8Array.from(s.match(/../g).map(h => parseInt(h, 16)));
-$('bSaveJ').onclick = () => download(JSON.stringify({ app: 'sloop3-dx7-picker', slots: slots.map(v => v ? { name: v.name, author: v.author, p: hex(v.p) } : null) }), 'sloop3-dx7-selection.json', 'application/json');
-function fromPacked(p, author, file) { return { id: -1, p, name: nameOf(p), lc: nameOf(p).toLowerCase(), author, file, bank: 0, alg: (p[110] & 31) + 1 }; }
-$('bLoadJ').onclick = () => $('fileJ').click(); $('fileJ').onchange = async e => { try { const j = JSON.parse(await e.target.files[0].text()); j.slots.slice(0, 27).forEach((s, i) => slots[i] = s && s.p.length === 256 ? fromPacked(unhex(s.p), s.author || '—', '') : null); drawSlots(); say(t('loaded', { n: slots.filter(Boolean).length })); } catch (x) { say(String(x)); } e.target.value = ''; };
+$('bSaveJ').onclick = () => download(JSON.stringify({ app: 'sloop3-dx7-picker', slots: slots.map(v => v ? { name: v.name, author: v.author, cat: v.cat, p: hex(v.p) } : null) }), 'sloop3-dx7-selection.json', 'application/json');
+function fromPacked(p, author, file) { const g = guess(nameOf(p), p, false); return { id: -1, p, name: nameOf(p), lc: nameOf(p).toLowerCase(), author, file, bank: 0, alg: (p[110] & 31) + 1, cat: g.cat, c: g.c }; }
+$('bLoadJ').onclick = () => $('fileJ').click(); $('fileJ').onchange = async e => { try { const j = JSON.parse(await e.target.files[0].text()); j.slots.slice(0, 27).forEach((s, i) => { const v = s && s.p.length === 256 ? fromPacked(unhex(s.p), s.author || '—', '') : null; if (v && Number.isInteger(s.cat) && s.cat >= 0 && s.cat < 9) { v.cat = s.cat; v.c = 2; } slots[i] = v; }); drawSlots(); say(t('loaded', { n: slots.filter(Boolean).length })); } catch (x) { say(String(x)); } e.target.value = ''; };
 $('bOpen').onclick = () => $('fileOpen').click(); $('fileOpen').onchange = async e => { const b = new Uint8Array(await e.target.files[0].arrayBuffer()), tmp = []; let ok = false;
   for (let i = 0; i < b.length && !ok; i++) if (b[i] === 0xF0 && b.length - i >= 4104 && b[i + 3] === 9) { for (let k = 0; k < 32; k++) tmp.push(b.slice(i + 6 + 128 * k, i + 134 + 128 * k)); ok = true; } if (!ok && b.length === 4096) { for (let k = 0; k < 32; k++) tmp.push(b.slice(128 * k, 128 * k + 128)); ok = true; }
   if (!ok) say(t('nobank')); else { tmp.slice(0, 27).forEach((p, i) => slots[i] = valid(p) ? fromPacked(p, '—', e.target.files[0].name) : null); drawSlots(); say(t('loaded', { n: slots.filter(Boolean).length })); } e.target.value = ''; };
@@ -288,4 +401,5 @@ document.addEventListener('pointerdown', () => { if (!ac) audio(); }, { once: tr
 if (navigator.requestMIDIAccess) navigator.requestMIDIAccess().then(m => { const hook = () => { let c = 0; for (const i of m.inputs.values()) { c++; i.onmidimessage = ev => { const [s, a, b] = ev.data, ty = s & 0xF0; if (ty === 0x90 && b) noteOn(a, b); else if (ty === 0x80 || (ty === 0x90 && !b)) noteOff(a); }; }
   $('midi').textContent = c ? t('midiOn') + [...m.inputs.values()].map(i => i.name).join(', ') : t('midiNone'); }; hook(); m.onstatechange = hook; }).catch(() => {});
 applyLang();
+if (remOn() && window.indexedDB) idbGet().then(b => { if (b) openLibs([b], true); }).catch(() => {});
 </script></body></html>
