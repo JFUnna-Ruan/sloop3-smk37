@@ -56,7 +56,7 @@ kbd{background:#4b4f57;border-radius:4px;padding:0 5px}
 <dialog id="dlgCat"><h3 id="dcT"></h3><table id="dcTab"></table><ul id="dcN" class="small"></ul><form method="dialog"><button id="dcX" class="pri"></button></form></dialog>
 <dialog id="dlgName"><h3 id="dnT"></h3><form method="dialog"><input id="dnIn" type="text" maxlength="80" style="width:100%;margin:6px 0 12px"><div class="row"><button id="dnOk" class="pri" value="ok"></button><button id="dnNo" value="no" formnovalidate></button></div></form></dialog>
 <dialog id="dlgCmp"><h3 id="dcmT"></h3><table id="dcmTab"></table><p id="dcmN" class="small dim"></p><form method="dialog"><button id="dcmX" class="pri"></button></form></dialog>
-<dialog id="dlgClean"><h3 id="dclT"></h3><p class="small" id="dclTxt"></p><div class="row"><input id="dclN" type="number" min="0" max="8" value="2" style="width:5em"></div><form method="dialog"><div class="row"><button type="button" id="dclGo" class="pri"></button><button id="dclX"></button></div></form></dialog>
+<dialog id="dlgClean"><h3 id="dclT"></h3><p class="small" id="dclTxt"></p><div class="row"><input id="dclN" type="number" min="0" max="4" value="0" style="width:5em"></div><p class="small" id="dclTolT"></p><div class="row"><input id="dclTol" type="number" min="0" max="5" value="1" style="width:5em"></div><label class="small" style="display:flex;gap:6px;align-items:center;margin:8px 0"><input id="dclAny" type="checkbox" checked style="width:auto"><span id="dclAnyT"></span></label><form method="dialog"><div class="row"><button type="button" id="dclGo" class="pri"></button><button id="dclX"></button></div></form></dialog>
 <script type="text/plain" id="wk">/*WORKLET*/</script>
 <script>
 "use strict";
@@ -107,6 +107,17 @@ const T6 = {
  zh:{cmp:'与同名音色比较（{n}）',cmpT:'名为“{name}”的音色',cmpSame:'除名称外完全相同',cmpDiff:'有 {d} 个参数不同',cmpRef:'你选中的这个',cmpDel:'移除',cmpRen:'重命名',cmpNone:'没有其他同名音色。',cmpNote:'参数名称与 DX7 相同：OP = 算子（1 至 6），R = 速率，L = 电平，OUT = 算子输出，COARSE 和 FINE = 频率。“移除”只是把它从音色库中去掉（保存时文件才会改变）。',cleanB:'移除重复…',cleanT:'移除几乎相同的音色',cleanTxt:'同名，且不同的参数不超过：',cleanGo:'移除 {n} 个音色',cleanSure:'再按一次以移除 {n} 个音色',cleanDone:'已移除 {n} 个重复音色。',cleanNone:'没有符合此条件的音色。'},
  ja:{cmp:'同じ名前のボイスと比較（{n}）',cmpT:'「{name}」というボイス',cmpSame:'名前以外は同じ',cmpDiff:'{d} 個のパラメーターが違います',cmpRef:'選択中のボイス',cmpDel:'外す',cmpRen:'名前を変更',cmpNone:'同じ名前のボイスはほかにありません。',cmpNote:'パラメーター名は DX7 と同じです：OP = オペレーター（1〜6）、R = レート、L = レベル、OUT = オペレーター出力、COARSE と FINE = 周波数。「外す」はライブラリから外すだけです（ファイルは保存したときに変わります）。',cleanB:'重複を外す…',cleanT:'ほぼ同じボイスを外す',cleanTxt:'同じ名前で、違うパラメーターが次の数以下：',cleanGo:'{n} 個のボイスを外す',cleanSure:'もう一度押すと {n} 個のボイスを外します',cleanDone:'重複したボイスを {n} 個外しました。',cleanNone:'この条件に合うボイスはありません。'}};
 for (const l in T6) Object.assign(T[l], T6[l]);
+const T7 = {
+ es:{cmp:'Comparar con parecidas ({n})',cmpTiny:'casi igual: solo cambian valores en 1 punto',cleanTxt:'Como mucho, esta cantidad de parámetros distintos:',cleanTol:'Un parámetro cuenta como distinto si cambia en más de este número de puntos:',cleanAny:'Incluir también las de otro nombre (mismo algoritmo y afinación)'},
+ en:{cmp:'Compare with similar ones ({n})',cmpTiny:'nearly the same: some values differ by 1 point only',cleanTxt:'At most this many different parameters:',cleanTol:'A parameter counts as different if it changes by more than this many points:',cleanAny:'Include those with another name too (same algorithm and tuning)'},
+ fr:{cmp:'Comparer avec les voix proches ({n})',cmpTiny:'presque identique : quelques valeurs ne diffèrent que d\'un point',cleanTxt:'Au plus ce nombre de paramètres différents :',cleanTol:'Un paramètre compte comme différent s\'il change de plus de ce nombre de points :',cleanAny:'Inclure aussi celles d\'un autre nom (même algorithme et même accordage)'},
+ de:{cmp:'Mit ähnlichen vergleichen ({n})',cmpTiny:'fast gleich: einige Werte unterscheiden sich nur um 1 Punkt',cleanTxt:'Höchstens so viele abweichende Parameter:',cleanTol:'Ein Parameter gilt als verschieden, wenn er sich um mehr als so viele Punkte ändert:',cleanAny:'Auch solche mit anderem Namen einbeziehen (gleicher Algorithmus und gleiche Stimmung)'},
+ it:{cmp:'Confronta con simili ({n})',cmpTiny:'quasi uguale: alcuni valori cambiano di un solo punto',cleanTxt:'Al massimo questo numero di parametri diversi:',cleanTol:'Un parametro conta come diverso se cambia di più di questi punti:',cleanAny:'Includi anche quelle con un altro nome (stesso algoritmo e stessa intonazione)'},
+ pt:{cmp:'Comparar com parecidas ({n})',cmpTiny:'quase igual: alguns valores mudam só 1 ponto',cleanTxt:'No máximo este número de parâmetros diferentes:',cleanTol:'Um parâmetro conta como diferente se mudar mais do que este número de pontos:',cleanAny:'Incluir também as de outro nome (mesmo algoritmo e afinação)'},
+ ru:{cmp:'Сравнить с похожими ({n})',cmpTiny:'почти одинаковы: некоторые значения отличаются лишь на 1',cleanTxt:'Не больше стольких различающихся параметров:',cleanTol:'Параметр считается другим, если он изменён больше чем на столько пунктов:',cleanAny:'Учитывать и голоса с другим названием (тот же алгоритм и строй)'},
+ zh:{cmp:'与相似音色比较（{n}）',cmpTiny:'几乎相同：只有个别数值相差 1',cleanTxt:'不同的参数最多：',cleanTol:'参数变化超过下列点数才算不同：',cleanAny:'也包括名称不同的音色（算法与音高设置相同）'},
+ ja:{cmp:'似たボイスと比較（{n}）',cmpTiny:'ほぼ同じ：一部の値が 1 だけ違います',cleanTxt:'違うパラメーターは最大：',cleanTol:'次の値より大きく変わったパラメーターを「違う」とみなします：',cleanAny:'名前が違うボイスも含める（同じアルゴリズムとチューニング）'}};
+for (const l in T7) Object.assign(T[l], T7[l]);
 const T4 = {es:{full:'Pantalla completa'},en:{full:'Full screen'},fr:{full:'Plein écran'},de:{full:'Vollbild'},it:{full:'Schermo intero'},pt:{full:'Ecrã inteiro'},ru:{full:'Полный экран'},zh:{full:'全屏'},ja:{full:'全画面表示'}};
 for (const l in T4) Object.assign(T[l], T4[l]);
 const T5 = {es:{nameT:'¿Cómo se llama esta biblioteca?',nameOk:'Guardar',nameNo:'Cancelar'},en:{nameT:'What is this library called?',nameOk:'Save',nameNo:'Cancel'},fr:{nameT:'Comment s\'appelle cette bibliothèque ?',nameOk:'Enregistrer',nameNo:'Annuler'},de:{nameT:'Wie heißt diese Bibliothek?',nameOk:'Speichern',nameNo:'Abbrechen'},it:{nameT:'Come si chiama questa libreria?',nameOk:'Salva',nameNo:'Annulla'},pt:{nameT:'Como se chama esta biblioteca?',nameOk:'Guardar',nameNo:'Cancelar'},ru:{nameT:'Как называется эта библиотека?',nameOk:'Сохранить',nameNo:'Отмена'},zh:{nameT:'这个音色库叫什么名字？',nameOk:'保存',nameNo:'取消'},ja:{nameT:'このライブラリの名前は？',nameOk:'保存',nameNo:'キャンセル'}};
@@ -332,11 +343,18 @@ $('bConf').onclick = confirmOne;
 const PNAMES = ['R1', 'R2', 'R3', 'R4', 'L1', 'L2', 'L3', 'L4', 'BREAKPOINT', 'L.DEPTH', 'R.DEPTH', 'CURVES', 'RS/DETUNE', 'AMS/KVS', 'OUT', 'COARSE', 'FINE'];
 const GNAMES = ['PEG R1', 'PEG R2', 'PEG R3', 'PEG R4', 'PEG L1', 'PEG L2', 'PEG L3', 'PEG L4', 'ALGORITHM', 'FEEDBACK', 'LFO SPEED', 'LFO DELAY', 'LFO PMD', 'LFO AMD', 'LFO WAVE/PMS', 'TRANSPOSE'];
 const plabel = j => j < 102 ? 'OP' + (6 - Math.floor(j / 17)) + ' ' + PNAMES[j % 17] : GNAMES[j - 102];
-const sameName = v => v.lc.trim() ? LIB.v.filter(x => x.lc === v.lc && x !== v) : [];
-const vdist = (a, b) => { let d = 0; for (let i = 0; i < 118; i++) if (a.p[i] !== b.p[i]) d++; return d; };
+/* two voices are 'the same sound' when the bytes that are not plain numbers (algorithm, feedback, curves, detune, frequency ratios, transposition...) agree and the numbers differ by a point or so */
+const EXACT = (() => { const a = []; for (let k = 0; k < 6; k++) for (const j of [11, 12, 13, 15]) a.push(17 * k + j); a.push(110, 111, 116, 117); return a; })(), isExact = new Uint8Array(118); for (const j of EXACT) isExact[j] = 1;
+const ekey = v => v.ek || (v.ek = EXACT.map(j => v.p[j]).join(','));
+const vdist = (a, b, tol) => { let d = 0; for (let i = 0; i < 118; i++) { const x = a.p[i] - b.p[i]; if (x && (isExact[i] || x > tol || -x > tol)) d++; } return d; };
+function similarTo(v) {                              /* the same name, or the same make with numbers a point or two apart; the closest first */
+  const out = [], ek = ekey(v), nm = v.lc.trim();
+  for (const x of LIB.v) { if (x === v) continue; if (nm && x.lc === v.lc) { out.push([x, vdist(v, x, 0)]); continue; } if (ekey(x) === ek) { const d = vdist(v, x, 1); if (d <= 2) out.push([x, vdist(v, x, 0)]); } }
+  return out.sort((a, b) => a[1] - b[1]).map(a => a[0]);
+}
 const diffList = (a, b) => { const r = []; for (let j = 0; j < 118; j++) if (a.p[j] !== b.p[j]) r.push(plabel(j) + ' ' + a.p[j] + '→' + b.p[j]); return r; };
 const openDlg = d => { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); };
-function cmpBtn(v) { const k = sameName(v).length; $('bCmp').hidden = !k; $('bCmp').textContent = t('cmp', { n: k }); }
+function cmpBtn(v) { const k = similarTo(v).length; $('bCmp').hidden = !k; $('bCmp').textContent = t('cmp', { n: k }); }
 function removeVoices(set) {                        /* out of the library; the numbers of the others are made again */
   for (const v of set) LIB.seen.delete(hashOf(v.p));
   LIB.v = LIB.v.filter(v => !set.has(v)); LIB.v.forEach((v, i) => v.id = i); selId = -1; if (set.has(infoV)) infoV = null;
@@ -349,13 +367,13 @@ function renameVoice(w, s) {
 }
 function showCmp() {
   const v = infoV, d = $('dlgCmp'); if (!v) { if (d.close) d.close(); return; }
-  const others = sameName(v), tb = $('dcmTab'); $('dcmT').textContent = t('cmpT', { name: v.name }); $('dcmX').textContent = chL().x; $('dcmN').textContent = t('cmpNote'); tb.innerHTML = '';
+  const others = similarTo(v), tb = $('dcmTab'); $('dcmT').textContent = t('cmpT', { name: v.name }); $('dcmX').textContent = chL().x; $('dcmN').textContent = t('cmpNote'); tb.innerHTML = '';
   const btn = (k, f) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sm'; b.textContent = t(k); b.onclick = f; return b; };
   const row = (w, ref) => {
     const r = tb.insertRow(), a = r.insertCell(), b = r.insertCell(), k = r.insertCell();
     a.textContent = w.author + ' · ' + w.file.replace(/\.syx$/i, '') + (w.bank ? ' #' + w.bank : '') + (w.n > 1 ? '  ×' + w.n : ''); a.style.cursor = 'pointer'; a.onclick = () => { setPatch(w.p); testNote(); };
     if (ref) { b.textContent = t('cmpRef'); b.style.color = 'var(--amber)'; }
-    else { const df = diffList(v, w); b.textContent = df.length ? t('cmpDiff', { d: df.length }) + ': ' + df.slice(0, 8).join(', ') + (df.length > 8 ? '…' : '') : t('cmpSame'); }
+    else { const df = diffList(v, w); b.textContent = df.length ? (vdist(v, w, 1) === 0 ? t('cmpTiny') : t('cmpDiff', { d: df.length })) + ': ' + df.slice(0, 8).join(', ') + (df.length > 8 ? '…' : '') : t('cmpSame'); }
     const inp = document.createElement('input'); inp.value = w.name; inp.maxLength = 10; inp.style.width = '9em';
     k.append(inp, btn('cmpRen', () => { renameVoice(w, inp.value); showInfo(infoV || w); showCmp(); }), btn('cmpDel', () => { removeVoices(new Set([w])); if (infoV) showInfo(infoV); showCmp(); }));
   };
@@ -364,19 +382,20 @@ function showCmp() {
   openDlg(d);
 }
 $('bCmp').onclick = showCmp;
-function planClean(thr) {                           /* the voices to drop, each with the one that stays in its place */
-  const g = new Map(); for (const v of LIB.v) { if (v.init || !v.lc.trim()) continue; let a = g.get(v.lc); if (!a) g.set(v.lc, a = []); a.push(v); }
+function planClean(thr, tol, any) {                 /* the voices to drop, each with the one that stays in its place */
+  const g = new Map(); for (const v of LIB.v) { if (v.init || !v.lc.trim()) continue; const k = any ? ekey(v) : v.lc; let a = g.get(k); if (!a) g.set(k, a = []); a.push(v); }
   const drop = new Map();
-  for (const arr of g.values()) { if (arr.length < 2) continue; const a = arr.length > 400 ? arr.slice(0, 400) : arr; a.sort((x, y) => (y.n || 1) - (x.n || 1) || x.id - y.id); const kept = [];
-    for (const v of a) { let host = null; for (const k of kept) if (vdist(v, k) <= thr) { host = k; break; } if (host) drop.set(v, host); else kept.push(v); } }
+  for (const arr of g.values()) { if (arr.length < 2) continue; const a = arr.length > 600 ? arr.slice(0, 600) : arr; a.sort((x, y) => (y.n || 1) - (x.n || 1) || x.id - y.id); const kept = [];
+    for (const v of a) { let host = null; for (const k of kept) if (vdist(v, k, tol) <= thr) { host = k; break; } if (host) drop.set(v, host); else kept.push(v); } }
   return drop;
 }
+const cleanArgs = () => [Math.max(0, Math.min(4, +$('dclN').value || 0)), Math.max(0, Math.min(5, +$('dclTol').value || 0)), $('dclAny').checked];
 let armedC = 0;
-function cleanPreview() { const n = planClean(Math.max(0, Math.min(8, +$('dclN').value || 0))).size, b = $('dclGo'); armedC = 0; b.disabled = !n; b.textContent = n ? t('cleanGo', { n }) : t('cleanNone'); return n; }
-$('bClean').onclick = () => { $('dclT').textContent = t('cleanT'); $('dclTxt').textContent = t('cleanTxt'); $('dclX').textContent = chL().x; cleanPreview(); openDlg($('dlgClean')); };
-$('dclN').oninput = cleanPreview;
+function cleanPreview() { const n = planClean(...cleanArgs()).size, b = $('dclGo'); armedC = 0; b.disabled = !n; b.textContent = n ? t('cleanGo', { n }) : t('cleanNone'); return n; }
+$('bClean').onclick = () => { $('dclT').textContent = t('cleanT'); $('dclTxt').textContent = t('cleanTxt'); $('dclTolT').textContent = t('cleanTol'); $('dclAnyT').textContent = t('cleanAny'); $('dclX').textContent = chL().x; cleanPreview(); openDlg($('dlgClean')); };
+for (const id of ['dclN', 'dclTol', 'dclAny']) $(id).oninput = $(id).onchange = cleanPreview;
 $('dclGo').onclick = () => {
-  const thr = Math.max(0, Math.min(8, +$('dclN').value || 0)), drop = planClean(thr), n = drop.size; if (!n) return;
+  const drop = planClean(...cleanArgs()), n = drop.size; if (!n) return;
   if (!armedC) { armedC = 1; $('dclGo').textContent = t('cleanSure', { n }); return; }
   armedC = 0; for (const [v, h] of drop) { h.n = (h.n || 1) + (v.n || 1); if (v.c === 2 && h.c !== 2) { h.cat = v.cat; h.c = 2; } }
   removeVoices(new Set(drop.keys())); fillFilters(); setStatus(); say(t('cleanDone', { n })); const d = $('dlgClean'); if (d.close) d.close();
